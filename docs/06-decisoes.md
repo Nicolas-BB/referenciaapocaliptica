@@ -68,3 +68,9 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | C1-A | O CI baixa o Godot do GitHub oficial e guarda no cache só o necessário |
 | C2-A | O `.exe` sai em um arquivo só, com o jogo embutido |
 | C3-A | Nome do arquivo: `ReferenciaApocaliptica.exe` |
+
+## Rodada 7 · Release (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| V1-A | A release grava a versão no `.exe` (propriedades do arquivo) e no projeto (`config/version`), para saber qual versão cada colega tem |

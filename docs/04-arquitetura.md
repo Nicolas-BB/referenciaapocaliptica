@@ -84,6 +84,15 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 - `tests/` e `addons/gut/` ficam fora do `.exe`.
 - O `.exe` "de console" (que mostra as mensagens do servidor num terminal) fica para decidir no M1.
 
+### Como sai uma versão (I4-A, V1-A)
+
+1. **O usuário publica a release** (o agente nunca cria tags nem releases): `gh release create vX.Y.Z --target main --generate-notes`, ou pelo site do GitHub.
+2. O job **`verify`** do `release.yml` confere: tag no formato `vX.Y.Z`, commit da tag dentro da `main` e check `ci` verde nesse commit. Se o CI ainda estiver rodando, o `verify` falha. Espere o CI ficar verde e rode o workflow de novo ("Re-run all jobs"), sem recriar a release.
+3. O job **`build`** grava a versão (ex.: `0.1.0`) só na cópia do CI: no `config/version` do `project.godot` e nas propriedades do `.exe` no Windows. Depois exporta o `ReferenciaApocaliptica.exe` e o anexa na release.
+4. As notas da release ganham a seção **"Como jogar"** (`.github/release-como-jogar.md`): onde baixar, como passar pelo aviso do Windows e a regra de todos jogarem com a mesma versão.
+
+**Versão (SemVer):** algum `feat` desde a última versão → sobe o número do meio (`0.1.0` → `0.2.0`); só `fix`, `perf` ou `security` → sobe o último (`0.1.0` → `0.1.1`); `1.0.0` no lançamento do M6.
+
 ### Proteção da `main`
 
 | Configuração | Valor |

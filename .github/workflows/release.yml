@@ -1,0 +1,127 @@
+# Gera o .exe quando o usuário publica uma release (I4-A) e o anexa na página dela.
+# O agente nunca cria tags nem releases: quem publica é o usuário.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  # Confere a release antes de gerar qualquer coisa: formato da tag, commit na main e CI verde nele.
+  verify:
+    name: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Formato da tag (vX.Y.Z)
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::A tag \"$TAG\" precisa seguir o formato vX.Y.Z (ex.: v0.1.0)."
+            exit 1
+          fi
+
+      - name: Commit da tag está na main
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          git fetch --quiet origin main
+          if ! git merge-base --is-ancestor "$SHA" origin/main; then
+            echo "::error::O commit $SHA da tag não está na main. Crie a release com --target main."
+            exit 1
+          fi
+
+      - name: CI verde nesse commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          conclusion=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=ci" \
+            --jq '[.check_runs[].conclusion] | if index("success") then "success" else (first // "nenhum") end')
+          if [[ "$conclusion" != "success" ]]; then
+            echo "::error::O check 'ci' do commit $SHA está \"$conclusion\". Espere o CI ficar verde e rode este workflow de novo (Re-run all jobs)."
+            exit 1
+          fi
+
+  build:
+    name: build
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write # anexar o .exe e completar as notas da release
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # V1-A: a versão da tag vai para o .exe (propriedades do arquivo) e para o projeto
+      # (application/config/version), só nesta cópia do CI. Nada muda no repositório.
+      - name: Gravar a versão no projeto
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          sed -i "s|^config/name=.*|&\nconfig/version=\"${version}\"|" project.godot
+          printf 'application/file_version="%s.0"\napplication/product_version="%s.0"\n' "$version" "$version" >> export_presets.cfg
+          grep -n "config/version" project.godot
+          grep -n "_version" export_presets.cfg
+
+      - name: Preparar o Godot
+        uses: ./.github/actions/setup-godot
+        with:
+          version: ${{ env.GODOT_VERSION }}
+
+      - name: Importar o projeto
+        run: godot --headless --path . --import
+
+      - name: Exportar o .exe
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          godot --headless --path . --export-release "Windows Desktop" build/ReferenciaApocaliptica.exe
+          test -s build/ReferenciaApocaliptica.exe
+          ls -lh build
+
+      - name: Anexar o .exe na release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" build/ReferenciaApocaliptica.exe --repo "$REPO" --clobber
+
+      - name: Completar as notas com o "como jogar"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$REPO" --json body --jq .body > notes.md
+          if ! grep -q "## Como jogar" notes.md; then
+            cat .github/release-como-jogar.md >> notes.md
+            gh release edit "$TAG" --repo "$REPO" --notes-file notes.md
+          fi
