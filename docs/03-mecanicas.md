@@ -61,13 +61,33 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 
 ## Câmera e arma (M2)
 
-- Primeira pessoa. A arma é uma **imagem 2D na parte de baixo da tela**, com quadros de animação para atirar e recarregar (N3-B).
-- **Mira com o botão direito:** a câmera dá um zoom leve, o tiro fica mais preciso e a imagem da arma troca para a versão "mirando". Cada arma tem uma imagem a mais para isso (N3-B).
+- Primeira pessoa. ~~A arma é uma **imagem 2D na parte de baixo da tela**, com quadros de animação para atirar e recarregar (N3-B).~~ (revisto em 2026-12-11, ver X9-A) A arma é um **modelo 3D preso à câmera**, no canto inferior direito da tela (X9-A, X10-A).
+- **Mira com o botão direito:** a câmera dá um zoom leve, o tiro fica mais preciso e a arma desliza para o centro de baixo da tela (N3-B, X10-A).
+- **Mirando, a Bia não corre:** o Shift é ignorado e ela anda a 5 m/s. Sem correr, também não começa um slide. O mouse fica mais lento, na mesma proporção do zoom (G8-A).
 - **Tiro instantâneo (hitscan):** no clique, o jogo traça uma linha reta invisível a partir da mira, e o primeiro alvo tocado leva o dano. Armas especiais, como um lança-granadas, podem usar projéteis que viajam pelo mapa (N4-A).
 - **Quem decide o acerto é o servidor** (L10-A): o PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele. O efeito do tiro (clarão e marca de acerto) aparece na hora em quem atirou; só o dano espera a resposta.
 - **Sem fogo amigo** (N8-A): o tiro atravessa os colegas, sem dano, e acerta o que estiver atrás.
-- **Visual provisório até a arte do M4** (X4-Ok): a pistola é um desenho 2D de retângulos cinza no canto de baixo da tela (no centro, mirando). No centro da tela fica uma cruz pequena (a mira), e um "x" rápido aparece quando o tiro acerta.
-- Os números da pistola (dano, tiro na cabeça, cadência, pente, recarga, precisão e zoom) são decididos na rodada da PES-18.
+- **Tiro na cabeça** (G4-A): o tiro que pega acima de 1,5 m da cápsula do zumbi (os 30 cm do topo) dá dano em dobro.
+- **Um tiro por clique** (G5-A): segurar o botão não dispara de novo.
+- **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3).
+- **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
+- **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4.
+
+### Valores iniciais da pistola (proposto, a ajustar jogando; rodada 16)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Vida do zumbi | 100 | G3-B |
+| Dano por tiro | 25 no corpo (4 tiros), 50 na cabeça (2 tiros) | G3-B, G4-A |
+| Intervalo mínimo entre tiros | 0,15 s (até ~6 por segundo) | G5-A |
+| Pente | 12 balas; reserva infinita no M2 | G6-A |
+| Recarga | 1,5 s | G6-A |
+| Precisão | Sem mirar, um cone de 1,5° (até ~26 cm do centro a 10 m); mirando, exato no centro. Andar e pular não mudam | G7-A |
+| Zoom ao mirar | Campo de visão de 75° para 60° (1,25×), em 0,15 s | G8-A |
+| Mouse ao mirar | ×0,8 | G8-A |
+| Alcance | 100 m (mais que o mapa cinza inteiro) | — |
+
+As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Zumbis de teste (M2)
 
@@ -78,7 +98,8 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele (o ataque chega na PES-19).
 - **Só com jogadores** (A5-A): no servidor dedicado, os zumbis começam a surgir quando entra o primeiro jogador e somem todos quando o último sai.
-- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final tem um desenho para cada lado (X5-A, veja o 05).
+- **Vida** (G3-B, Z15-A): 100. Com a vida zerada, o zumbi some na hora, e outro surge 3 s depois (Z8-B).
+- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).
 
 ### Valores iniciais dos zumbis (proposto, a ajustar jogando; rodada 15)
 

@@ -6,7 +6,7 @@
 
 A protagonista é a **Bia**. O jogo começa na **Referência Digital**: a cada zumbi derrubado entra dinheiro, que abre novas salas, compra armas e reforça barricadas. O **Fabiano** aparece primeiro como um fantasma e, depois de um puzzle secreto, é enfrentado em forma física. Vencê-lo é o caminho para escapar.
 
-O visual é **2.5D**: o mundo é 3D, mas personagens, inimigos, armas, interface e cenário usam imagens 2D.
+~~O visual é **2.5D**: o mundo é 3D, mas personagens, inimigos, armas, interface e cenário usam imagens 2D.~~ (revisto em 2026-12-11, ver X9-A) O visual é **3D**: personagens, zumbis, armas, objetos e cenário são modelos 3D leves, e só a interface (menus e informações na tela) é 2D.
 
 ## Para quem
 

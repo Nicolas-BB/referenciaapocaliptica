@@ -43,10 +43,11 @@ game/main.tscn              a partida, com o menu por cima
   ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
+game/player/pistol.tscn     a pistola, presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho e envio da posição
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -64,11 +65,24 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 - **Os zumbis são do servidor** (L10-A). O "diretor" (`Horde`) só trabalha no servidor: ele mantém o número de zumbis, escolhe o ponto de surgimento e, a cada 0,5 s, o alvo de cada um. As contas ficam em `game/core/zombie_rules.gd` (Z3-Ok). Os outros PCs só mostram os zumbis.
 - A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento, e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
-- O `MultiplayerSynchronizer` do zumbi manda **posição e rotação** do servidor para os outros a cada quadro, sem suavização, como o das Bias (L11-A). A rotação é para onde o zumbi está virado (Z14-A): no M4, ela escolhe o desenho de cada lado (X5-A).
+- O `MultiplayerSynchronizer` do zumbi manda **posição e rotação** do servidor para os outros a cada quadro, sem suavização, como o das Bias (L11-A). A rotação é para onde o zumbi está virado (Z14-A): no M4, ela gira o modelo 3D (X9-A).
 - **Mapa de caminhos** (*navmesh*, Z4-A): um "mapa do chão andável", como um GPS que sabe onde dá para pisar. O servidor o calcula a partir das formas do mapa quando a partida abre (~7 ms), no nó `World/Navigation`. As formas entram pelo grupo `navigation_mesh_source_group` do nó `Geometry`. Cada zumbi tem um **guia de caminho** (`NavigationAgent3D`) que pede a esse mapa a rota até o alvo.
 - **Medidas do mapa de caminhos** (Z13-A): as alturas são medidas de **0,05 em 0,05 m**, nas duas pontas: no mapa de caminhos (`cell_height`) e no padrão do projeto (`navigation/3d/default_cell_height` no `project.godot`), que precisam ser iguais. O degrau máximo é de 0,1 m (o que a cápsula consegue subir), e o caminho fica a 0,5 m das paredes. Com o padrão do Godot (0,25 m), o arredondamento fazia o zumbi tentar subir na lateral da ladeira e empacar.
 - Ao calcular, o Godot avisa que ler as formas do mapa pelo desenho é lento. Num mapa deste tamanho leva poucos milésimos, e só uma vez por partida, então o aviso fica.
 - **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai.
+- **Vida** (G3-B): fica só no servidor, no próprio zumbi. Com a vida zerada, o servidor apaga o zumbi, e a fábrica o apaga em todos os PCs (Z15-A).
+
+### Pistola e tiro (M2)
+
+- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A).
+- **Como sai um tiro** (L10-A, L12-A):
+  1. O PC do dono confere munição, cadência e recarga (`WeaponRules`) e sorteia a direção dentro do cone da precisão.
+  2. Na hora, ele traça a linha nos zumbis que vê e mostra o recuo, o clarão e o "x" de acerto. Esse "x" sai da conta do próprio PC.
+  3. Ele avisa o servidor: "atirei daqui, nesta direção" (`_report_shot`, uma RPC, que é um "recado" de um PC para outro). No anfitrião, que já é o servidor, não há recado.
+  4. O servidor só confere se o recado veio do dono da Bia, traça a mesma linha nos zumbis dele e aplica o dano. Munição e cadência ficam por conta do PC de quem atira, como no movimento (L1-A); trapacear não importa numa brincadeira interna.
+- A **pistola é uma peça da Bia**, presa à câmera (`Camera3D/Pistol`). Ela existe em todos os PCs, porque o recado precisa chegar ao mesmo nó no servidor, mas o modelo 3D e a mira só aparecem para o dono (X8-A).
+- A mira na tela (cruz, "x" e munição) fica numa camada de desenho (`CanvasLayer`) **abaixo dos menus**, para o menu do Esc ficar por cima dela.
+- Chegando muito perto de uma parede, a ponta da pistola pode atravessá-la. No M2, isso fica assim (X10-A).
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
@@ -86,14 +100,14 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ## Estrutura de pastas
 
-Organizada **por assunto** (S1-A): a cena, o script e as imagens de uma coisa ficam juntos. Cada pasta nasce quando recebe o primeiro arquivo.
+Organizada **por assunto** (S1-A): a cena, o script e a arte de uma coisa ficam juntos. Cada pasta nasce quando recebe o primeiro arquivo.
 
 ```
 project.godot
 game/
   core/      regras de cálculo puras (ondas, preços): as que têm teste
   network/   hospedar, entrar, servidor dedicado
-  player/    a Bia: movimento, câmera
+  player/    a Bia: movimento, câmera, pistola
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD

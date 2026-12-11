@@ -54,7 +54,7 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | ID | Requisito | Origem |
 |---|---|---|
 | RF-14 | Pistola com tiro instantâneo (hitscan) | N4-A |
-| RF-15 | Mira com o botão direito: zoom leve, tiro mais preciso e imagem da arma "mirando" | N3-B |
+| RF-15 | ~~Mira com o botão direito: zoom leve, tiro mais preciso e imagem da arma "mirando"~~ (revisto em 2026-12-11, ver X9-A) Mira com o botão direito: zoom leve, tiro mais preciso e a arma 3D no centro da tela | N3-B, X9-A, X10-A |
 | RF-16 | Um tipo de zumbi que persegue e ataca o jogador mais próximo | Fases |
 | RF-17 | Vida dos jogadores e dos zumbis | Fases |
 | RF-18 | Jogador sem vida fica **caído**, atirando com pistola, e um colega o reanima segurando o botão de interação | N6-A |
@@ -79,7 +79,7 @@ O M2 ainda não tem ondas (elas chegam no M3). Até lá:
 
 | ID | Requisito | Origem |
 |---|---|---|
-| RF-25 | Mapa da Referência Digital, com as salas abrindo conforme o grupo avança, e arte 2D | E1-A |
+| RF-25 | ~~Mapa da Referência Digital, com as salas abrindo conforme o grupo avança, e arte 2D~~ (revisto em 2026-12-11, ver X9-A) Mapa da Referência Digital, com as salas abrindo conforme o grupo avança, e arte em modelos 3D | E1-A, X9-A |
 | RF-26 | Caixa misteriosa (arma aleatória por um preço) | E1-A |
 | RF-27 | Power-ups que caem dos zumbis (ex.: explosão que mata todos, conserto das barricadas, munição cheia) | E1-A |
 

@@ -4,6 +4,8 @@ extends CharacterBody3D
 ## Each PC moves its own player and the others only show it (L1-A).
 ## The node name is the peer id of the PC that owns this player (1 = server).
 ## The steepest slope she walks up is the CharacterBody3D default, 45° (P1-Ok).
+## She holds the pistol; while aiming she zooms, turns slower and does not run (G8-A).
+## She is on physics layer 2 (players), the one the shots do not see (N8-A).
 ##
 ## The Synchronizer node sends position and rotation from the owner to the others every frame
 ## (F2-A), and "crouched" when it changes (Q7-Ok). The name and the slot come once, in the
@@ -40,6 +42,7 @@ var _headroom := CylinderShape3D.new()
 @onready var _name_tag: Label3D = $NameTag
 @onready var _standing_shape: CollisionShape3D = $StandingShape
 @onready var _crouching_shape: CollisionShape3D = $CrouchingShape
+@onready var _pistol: Pistol = $Camera3D/Pistol
 
 
 func _enter_tree() -> void:
@@ -67,8 +70,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and controls_enabled and captured:
-		var motion := event as InputEventMouseMotion
-		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion.relative)
+		var motion := (event as InputEventMouseMotion).relative
+		if _pistol.aiming:
+			motion *= WeaponRules.AIM_SENSITIVITY
+		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
 		rotation.y = look.x
 		_camera.rotation.x = look.y
 
@@ -80,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var sprint_held := playing and Input.is_action_pressed("sprint")
+	var sprint_held := playing and Input.is_action_pressed("sprint") and not _pistol.aiming
 	var crouch_held := playing and Input.is_action_pressed("crouch")
 	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
 	var jump_pressed := playing and Input.is_action_just_pressed("jump")
@@ -183,6 +188,7 @@ func _can_stand() -> bool:
 
 ## The camera goes down and up in ~0.1 s (Q2-Ok). The field of view widens while running
 ## forward on the floor or sliding, and keeps what it was in the air (Q8-B, Q11-Ok).
+## Aiming narrows it to the zoom in ~0.15 s, over everything else (G8-A).
 func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 	if on_floor or _sliding:
 		var running_fast := (
@@ -191,6 +197,10 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 		_fast_view = _sliding or running_fast
 	var fov_rate := (Movement.FAST_FOV - Movement.FOV) / Movement.FOV_CHANGE_TIME
 	var target_fov := Movement.FAST_FOV if _fast_view else Movement.FOV
+	if _pistol.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
+		fov_rate = (Movement.FOV - WeaponRules.AIM_FOV) / WeaponRules.AIM_TIME
+	if _pistol.aiming:
+		target_fov = WeaponRules.AIM_FOV
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (
 		(Movement.STAND_CAMERA_HEIGHT - Movement.CROUCH_CAMERA_HEIGHT) / Movement.CROUCH_CAMERA_TIME
