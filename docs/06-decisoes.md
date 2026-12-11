@@ -74,3 +74,4 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Código | Decisão |
 |---|---|
 | V1-A | A release grava a versão no `.exe` (propriedades do arquivo) e no projeto (`config/version`), para saber qual versão cada colega tem |
+| R2-B | O `pr-title.yml` usa o gatilho `pull_request`, porque o GitHub bloqueia o `pull_request_target` em repositórios públicos |

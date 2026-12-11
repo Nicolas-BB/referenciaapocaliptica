@@ -65,7 +65,7 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Workflow | Quando roda | O que faz | Decisão |
 |---|---|---|---|
 | `ci.yml` | PR e push na `main` | Formatação → lint → testes (GUT) → exportação de teste do `.exe` | I3-B |
-| `pr-title.yml` | PR aberto ou editado | Confere o título em Conventional Commits, com o ID do Linear | Modo de trabalho |
+| `pr-title.yml` | PR aberto ou editado (gatilho `pull_request`) | Confere o título em Conventional Commits, com o ID do Linear | Modo de trabalho, R2-B |
 | `codeql.yml` | PR, push na `main` e semanal | Análise de segurança dos próprios workflows (o CodeQL não lê GDScript) | T3-A |
 | `release.yml` | Release publicada pelo usuário | Confere a tag e o CI → gera o `.exe` → anexa na release | I4-A |
 
