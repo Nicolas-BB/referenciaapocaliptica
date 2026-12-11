@@ -26,6 +26,22 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 - **Mesma versão** (L4-Ok): ao conectar, o jogador envia a versão dele (a que a release grava, V1-A). Se for diferente da do servidor, a conexão é recusada com uma mensagem dizendo as duas versões.
 - **Desconexões** (L5-Ok): se um jogador sai, o servidor o remove para todos. Se o servidor fecha, os jogadores voltam ao menu com um aviso.
 
+### Como a partida é montada (G1-A, G2-Ok)
+
+```
+game/main.tscn              a partida: junta o mapa e os jogadores
+  ├─ World                  o mapa cinza (game/world/test_map.tscn)
+  ├─ Players                onde as Bias aparecem
+  └─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
+game/player/player.tscn     a Bia: corpo (cápsula), câmera e script de movimento
+game/core/movement.gd       as contas do movimento, com testes
+```
+
+- Cada PC da partida tem um **número**; o servidor é sempre o **1**.
+- A **"fábrica"** é o `MultiplayerSpawner` do Godot: o servidor cria a Bia de cada jogador dentro de `Players`, e a fábrica repete a criação nos outros PCs.
+- O **nome do nó da Bia é o número do PC dono dela** (ex.: `1`). Com isso, cada Bia sabe de quem é: só o PC dono mexe nela e usa a câmera dela (L1-A).
+- Até a PES-11, o jogo roda no **modo offline** do Godot: ele se comporta como o servidor nº 1, sem abrir porta nenhuma. Na PES-11, o modo offline dá lugar à conexão real, sem mudar a Bia.
+
 ### Riscos conhecidos
 
 - Redes de empresa às vezes **bloqueiam a conexão entre computadores** do mesmo Wi-Fi. Por isso o M1 tem um teste na rede real do escritório (RF-13).
@@ -83,7 +99,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 ### Exportação (C2-A, C3-A)
 
 - Preset **"Windows Desktop"** no `export_presets.cfg`.
-- A cena principal é a `game/main.tscn`. Por enquanto ela está vazia, e o M1 a preenche com o menu e o mapa.
+- A cena principal é a `game/main.tscn`. Por enquanto ela abre direto a partida no mapa cinza; o menu chega na PES-11.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
 - `tests/` e `addons/gut/` ficam fora do `.exe`.
 - Sem `.exe` "de console" (que mostraria as mensagens do servidor num terminal): o painel do servidor dedicado já mostra o que importa (U2-C).

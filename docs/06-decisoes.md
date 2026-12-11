@@ -95,3 +95,17 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | U4-Ok | Esc abre um menu com Voltar e Sair para o menu, sem pausar |
 | W1-Ok | Mapa cinza: galpão de ~40 × 40 m com caixas, corredor, rampa, ladeira e 4 pontos de nascimento |
 | D1-Ok | O M1 dividido em 6 issues, cada uma com seu PR (PES-9 a PES-14) |
+
+## Rodada 9 · Mapa cinza e a Bia andando, PES-10 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| G1-A | Até a PES-11, o jogo usa o modo offline do Godot: é o servidor nº 1, sem abrir porta |
+| G2-Ok | Cenas: `main` (partida, com o mapa, os jogadores e a "fábrica" `MultiplayerSpawner`), `world/test_map` e `player/player`; contas em `core/movement.gd` |
+| P1-Ok | Cápsula de 1,8 m × 0,35 m; mouse a 0,1° por pixel; olhar até 89°; arrancar e parar em ~0,1 s; no ar, 30% da força do chão; subir até 45° |
+| P2-A | Contas puras do movimento em `game/core/movement.gd`, com testes no GUT; sai o teste provisório |
+| X1-A | Mapa cinza montado com CSG |
+| X2-A | Um sol sem sombras, luz ambiente e 3 tons de cinza |
+| X3-Ok | Planta do mapa cinza: galpão sem teto com paredes de 6 m, caixas de 0,5/1/1,5 m, corredor de 2 × 12 m, rampa de 20° até uma plataforma de 2 m, ladeira de 15 m a ~8° e um ponto de nascimento em cada canto |
+| J1-B | Tela cheia só no `.exe`; pelo editor, o jogo abre em janela. Alt+Enter alterna nos dois |
+| J2-Ok | Até o menu do Esc (PES-13), o Esc só solta o mouse, e um clique prende de novo |
