@@ -93,7 +93,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 - Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
-- **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
+- **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
 - **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s.
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
