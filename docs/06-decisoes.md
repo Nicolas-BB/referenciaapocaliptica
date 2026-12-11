@@ -280,3 +280,5 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | R6-B | As notas "Como jogar" ganham os controles do combate (atirar, mirar, recarregar, reanimar) e uma seção curta "Sobreviver", antes de "Controles" |
 | Y5-Ok | O roteiro do teste em grupo fica na issue PES-21, com o notebook como servidor dedicado; cobre também o teste com janela das PES-20 e PES-22 |
 | Y6-A | O PR que fecha o M2 vem depois do teste em grupo (M2 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M3) |
+
+**Fechamento do M2 (2026-12-11):** a release v0.2.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.2.0 e o roteiro da PES-21, tudo estava ok: pistola, zumbis, golpe e vida, cair e reanimar, espectador e fim de jogo.
