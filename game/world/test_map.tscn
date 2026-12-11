@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [sub_resource type="Environment" id="Environment_grey"]
 background_mode = 1
@@ -16,6 +16,13 @@ albedo_color = Color(0.7, 0.7, 0.7, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
 albedo_color = Color(0.35, 0.35, 0.35, 1)
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_zombies"]
+geometry_source_geometry_mode = 1
+cell_height = 0.05
+agent_height = 1.8
+agent_radius = 0.5
+agent_max_climb = 0.1
+
 [node name="TestMap" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -24,7 +31,7 @@ environment = SubResource("Environment_grey")
 [node name="Sun" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.383022, 0.321394, 0, 0.642788, 0.766044, -0.5, -0.663414, 0.55667, 0, 10, 0)
 
-[node name="Geometry" type="CSGCombiner3D" parent="."]
+[node name="Geometry" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="Geometry"]
@@ -94,6 +101,9 @@ polygon = PackedVector2Array(0, 0, 15, 0, 0, 2.108)
 depth = 4.0
 material = SubResource("StandardMaterial3D_obstacle")
 
+[node name="Navigation" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_zombies")
+
 [node name="SpawnPoints" type="Node3D" parent="."]
 
 [node name="SpawnNorthWest" type="Marker3D" parent="SpawnPoints"]
@@ -107,3 +117,17 @@ transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 
 
 [node name="SpawnSouthEast" type="Marker3D" parent="SpawnPoints"]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 17, 0, 17)
+
+[node name="ZombieSpawnPoints" type="Node3D" parent="."]
+
+[node name="North" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+
+[node name="South" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 18)
+
+[node name="West" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 8)
+
+[node name="East" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -8)

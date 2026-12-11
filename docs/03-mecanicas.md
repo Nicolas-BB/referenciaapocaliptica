@@ -73,8 +73,25 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 
 - Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
-- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias.
-- Quantos zumbis, onde ficam os pontos, o tempo de espera, a velocidade e o ataque são decididos nas rodadas da PES-17 e da PES-19.
+- **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
+- **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s.
+- **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
+- **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele (o ataque chega na PES-19).
+- **Só com jogadores** (A5-A): no servidor dedicado, os zumbis começam a surgir quando entra o primeiro jogador e somem todos quando o último sai.
+- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final tem um desenho para cada lado (X5-A, veja o 05).
+
+### Valores iniciais dos zumbis (proposto, a ajustar jogando; rodada 15)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Zumbis vivos ao mesmo tempo | 6 | Z5-B |
+| Velocidade | 4 m/s (a Bia anda a 5 m/s) | Z9-B |
+| Pontos de surgimento | 4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8) | Z6-A |
+| Qual ponto é usado | Sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A |
+| Ritmo de surgimento | No começo, um por segundo até completar; depois que um morre, outro em 3 s | Z8-B |
+| Distância em que para | ~1 m do alvo | Z12-A |
+
+As contas ficam em `game/core/zombie_rules.gd`, com testes no GUT (Z3-Ok). O ataque é decidido na rodada da PES-19.
 
 ## Ondas (M3)
 
@@ -137,7 +154,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
   | O servidor fechou ou caiu | "A conexão com o servidor caiu" |
 
   Partida cheia (o 5º jogador) cai na mensagem de "não foi possível conectar". Quem sai pelo menu do Esc volta ao menu sem mensagem (L8-A).
-- **Painel do servidor dedicado** (A1-Ok): o botão Servidor dedicado troca o mapa por este painel. O mapa continua carregado por baixo, sem ser desenhado, para os zumbis do M3 (A2-A).
+- **Painel do servidor dedicado** (A1-Ok): o botão Servidor dedicado troca o mapa por este painel. O mapa continua carregado por baixo, sem ser desenhado, para os zumbis (A2-A).
 
   ```
                SERVIDOR DEDICADO
@@ -188,6 +205,7 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 - Sem teto, com paredes de 6 m. A caixa de 1,5 m não dá para subir pulando, de propósito: testa o limite do pulo (X3-Ok).
 - Cada jogador nasce no ponto da sua vaga (N1 a N4), olhando para o centro.
 - Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
+- Desde o M2, o mapa também tem os 4 pontos de surgimento dos zumbis (Z6-A) e o mapa de caminhos deles (Z4-A). Veja "Zumbis de teste".
 - Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
 ## A decidir nas próximas rodadas

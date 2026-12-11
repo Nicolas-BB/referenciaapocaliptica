@@ -190,3 +190,24 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | W2-A | No M2, o servidor mantém um número fixo de zumbis vivos; quando um morre, outro surge depois de alguns segundos num ponto perto das paredes |
 | X4-Ok | Visual provisório até o M4: zumbi como cápsula verde-escura; pistola em 2D de retângulos cinza (no centro, mirando); cruz no centro da tela e "x" ao acertar |
 | Z3-Ok | As contas do combate em `game/core`, com testes no GUT |
+
+## Rodada 15 · PES-17, zumbi que persegue (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| Z4-A | Mapa de caminhos (navmesh) calculado pelo servidor quando a partida abre; cada zumbi tem um guia de caminho. O zumbi não pula nem escala |
+| Z9-B | Velocidade do zumbi: 4 m/s (proposto) |
+| Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
+| Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 |
+| Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
+| Z5-B | 6 zumbis vivos ao mesmo tempo (proposto) |
+| Z6-A | 4 pontos de surgimento, um no meio de cada parede do mapa cinza, a 2 m dela |
+| Z7-A | O ponto é sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe |
+| Z8-B | No começo, um zumbi por segundo até completar; depois que um morre, outro surge em 3 s |
+| A5-A | Os zumbis só existem com pelo menos 1 jogador na partida; quando o último sai, somem todos |
+| L11-A | O servidor envia posição e rotação dos zumbis a cada quadro, sem suavização (como F2-A) |
+| F7-A | Zumbi em `game/zombie/`, o diretor (`horde.gd`) só no servidor, as regras em `game/core/zombie_rules.gd`; nós `Zombies`, `ZombieSpawner` e `Horde` na partida |
+| Z13-A | Mapa de caminhos com alturas de 0,05 m (em vez de 0,25 m), degrau máximo de 0,1 m e 0,5 m de folga das paredes. Corrige o zumbi que empacava na lateral da ladeira |
+| X5-A | Zumbis e personagens com um desenho para cada lado (frente, esquerda, direita e costas), escolhido pelo ângulo. Revê o "sempre virados para a câmera" do 05. Espelhar a lateral fica para a rodada de arte do M4 |
+| X6-A | Os desenhos por lado valem também para as Bias |
+| Z14-A | Andando, o zumbi fica virado para onde anda; parado perto do alvo, de frente para ele |

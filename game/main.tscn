@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/test_map.tscn" id="2_map"]
 [ext_resource type="PackedScene" path="res://game/ui/main_menu.tscn" id="3_menu"]
 [ext_resource type="PackedScene" path="res://game/ui/esc_menu.tscn" id="4_esc"]
 [ext_resource type="PackedScene" path="res://game/ui/server_panel.tscn" id="5_panel"]
+[ext_resource type="Script" path="res://game/zombie/horde.gd" id="6_horde"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -15,6 +16,19 @@ script = ExtResource("1_main")
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Players")
+
+[node name="Zombies" type="Node3D" parent="."]
+
+[node name="ZombieSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Zombies")
+
+[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "spawn_points", "navigation")]
+script = ExtResource("6_horde")
+players = NodePath("../Players")
+zombies = NodePath("../Zombies")
+spawner = NodePath("../ZombieSpawner")
+spawn_points = NodePath("../World/ZombieSpawnPoints")
+navigation = NodePath("../World/Navigation")
 
 [node name="HostAddress" type="Label" parent="."]
 visible = false

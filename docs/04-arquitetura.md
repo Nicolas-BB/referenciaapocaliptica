@@ -28,21 +28,25 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 - **Desconexões** (L5-Ok): se um jogador sai, o servidor o remove para todos. Se o servidor fecha, os jogadores voltam ao menu com um aviso.
 - **Voltar ao menu recarrega a partida inteira** (L8-A): fecha a conexão e abre a cena `main` do zero, como se o jogo acabasse de abrir. Assim nada da partida anterior sobra. A mensagem para o menu (ex.: "A conexão com o servidor caiu") fica guardada no `Network`, que sobrevive à recarga.
 
-### Como a partida é montada (G2-Ok, F1-A, F6-A, Z1-Ok)
+### Como a partida é montada (G2-Ok, F1-A, F6-A, Z1-Ok, F7-A)
 
 ```
 game/main.tscn              a partida, com o menu por cima
-  ├─ World                  o mapa cinza (game/world/test_map.tscn)
+  ├─ World                  o mapa cinza (game/world/test_map.tscn), com o mapa de caminhos e os pontos dos zumbis
   ├─ Players                onde as Bias aparecem
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
+  ├─ Zombies                onde os zumbis aparecem
+  ├─ ZombieSpawner          "fábrica" que cria cada zumbi em todos os PCs
+  ├─ Horde                  o "diretor" dos zumbis, só no servidor (game/zombie/horde.gd)
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
   ├─ EscMenu                o menu do Esc (game/ui/esc_menu.tscn)
   ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
+game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho e envio da posição
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -55,6 +59,16 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
 - **Servidor dedicado** (A2-A): o mapa fica carregado, mas o Godot desliga o desenho 3D da janela (`disable_3d`), e o painel aparece no lugar. Ao voltar ao menu, o desenho é religado. Rodando com `--headless`, a partida abre o servidor dedicado sozinha (B1-A); os scripts de teste (`-s`) ficam de fora dessa regra.
 - **Menu do Esc** (U6-Ok): enquanto ele está aberto, a chave `Player.controls_enabled` fica desligada, e a própria Bia ignora teclado e mouse.
+
+### Zumbis (M2)
+
+- **Os zumbis são do servidor** (L10-A). O "diretor" (`Horde`) só trabalha no servidor: ele mantém o número de zumbis, escolhe o ponto de surgimento e, a cada 0,5 s, o alvo de cada um. As contas ficam em `game/core/zombie_rules.gd` (Z3-Ok). Os outros PCs só mostram os zumbis.
+- A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento, e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
+- O `MultiplayerSynchronizer` do zumbi manda **posição e rotação** do servidor para os outros a cada quadro, sem suavização, como o das Bias (L11-A). A rotação é para onde o zumbi está virado (Z14-A): no M4, ela escolhe o desenho de cada lado (X5-A).
+- **Mapa de caminhos** (*navmesh*, Z4-A): um "mapa do chão andável", como um GPS que sabe onde dá para pisar. O servidor o calcula a partir das formas do mapa quando a partida abre (~7 ms), no nó `World/Navigation`. As formas entram pelo grupo `navigation_mesh_source_group` do nó `Geometry`. Cada zumbi tem um **guia de caminho** (`NavigationAgent3D`) que pede a esse mapa a rota até o alvo.
+- **Medidas do mapa de caminhos** (Z13-A): as alturas são medidas de **0,05 em 0,05 m**, nas duas pontas: no mapa de caminhos (`cell_height`) e no padrão do projeto (`navigation/3d/default_cell_height` no `project.godot`), que precisam ser iguais. O degrau máximo é de 0,1 m (o que a cápsula consegue subir), e o caminho fica a 0,5 m das paredes. Com o padrão do Godot (0,25 m), o arredondamento fazia o zumbi tentar subir na lateral da ladeira e empacar.
+- Ao calcular, o Godot avisa que ler as formas do mapa pelo desenho é lento. Num mapa deste tamanho leva poucos milésimos, e só uma vez por partida, então o aviso fica.
+- **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
@@ -80,6 +94,7 @@ game/
   core/      regras de cálculo puras (ondas, preços): as que têm teste
   network/   hospedar, entrar, servidor dedicado
   player/    a Bia: movimento, câmera
+  zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD
 assets/      arte e som gerados por IA (a partir do M4)
