@@ -57,7 +57,6 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
 
 - O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
-- Até a pasta `game/` existir (o primeiro arquivo dela chega no M1), use só `tests` nos comandos de formatação e lint.
 - Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.
 - Todos os arquivos de texto usam fim de linha LF (`.gitattributes`, S4-A), igual no Windows e no CI.
 
@@ -71,3 +70,29 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | `release.yml` | Release publicada pelo usuário | Confere a tag e o CI → gera o `.exe` → anexa na release | I4-A |
 
 O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
+
+### O Godot no CI (C1-A)
+
+- A action local `.github/actions/setup-godot` baixa o Godot para Linux e as bases de exportação **do GitHub oficial do Godot**, confere as somas SHA-512 publicadas por ele e guarda no **cache** só o Godot e a base do Windows (~170 MB, em vez de 1,35 GB).
+- A versão fica na variável `GODOT_VERSION` dos workflows. Para trocar a versão do Godot, mude ali e no `config/features` do `project.godot`. O cache novo é criado sozinho na primeira execução.
+
+### Exportação (C2-A, C3-A)
+
+- Preset **"Windows Desktop"** no `export_presets.cfg`.
+- A cena principal é a `game/main.tscn`. Por enquanto ela está vazia, e o M1 a preenche com o menu e o mapa.
+- Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
+- `tests/` e `addons/gut/` ficam fora do `.exe`.
+- O `.exe` "de console" (que mostra as mensagens do servidor num terminal) fica para decidir no M1.
+
+### Proteção da `main`
+
+| Configuração | Valor |
+|---|---|
+| PR obrigatório, sem push direto | Sim, inclusive para administradores |
+| Checks obrigatórios | `ci`, `codeql`, `pr-title` |
+| Branch em dia com a `main` | Sim |
+| Histórico linear e conversas resolvidas | Sim |
+| Force push e exclusão da `main` | Proibidos |
+| Aprovações exigidas | 0 (a revisão acontece na conversa) |
+| Tipo de merge | Só squash; título do commit = título do PR |
+| Apagar a branch depois do merge | Sim |

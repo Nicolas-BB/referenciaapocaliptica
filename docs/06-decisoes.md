@@ -60,3 +60,11 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | S2-A | GUT 9.7.1 copiado para `addons/gut/`, com autorização para os arquivos binários dele |
 | S3-A | Regras padrão do `gdlint` |
 | S4-A | Todos os arquivos de texto com fim de linha LF (`.gitattributes`) |
+
+## Rodada 6 · CI (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| C1-A | O CI baixa o Godot do GitHub oficial e guarda no cache só o necessário |
+| C2-A | O `.exe` sai em um arquivo só, com o jogo embutido |
+| C3-A | Nome do arquivo: `ReferenciaApocaliptica.exe` |
