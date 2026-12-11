@@ -17,7 +17,7 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | RNF-04 | Toda mecânica nasce sincronizada pela rede; jogar sozinho é hospedar sem ninguém conectado | E6-A |
 | RNF-05 | Código, arte e som gerados por IA (regra do desafio) | Desafio |
 | RNF-06 | Nenhum nome, personagem, arte, música ou som do Call of Duty | Visão |
-| RNF-07 | Cada versão sai de uma release publicada pelo usuário, com o `.exe` gerado a partir da `main` | I4-A |
+| RNF-07 | ~~Cada versão sai de uma release publicada pelo usuário, com o `.exe` gerado a partir da `main`~~ (revisto em 2026-12-11, ver R5-Ok) Cada versão sai de uma release, publicada pelo agente depois do OK do usuário (ou pelo próprio usuário), com o `.exe` gerado a partir da `main` | I4-A, R5-Ok |
 
 ## M0 · Base (sem versão)
 
@@ -59,6 +59,11 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | RF-17 | Vida dos jogadores e dos zumbis | Fases |
 | RF-18 | Jogador sem vida fica **caído**, atirando com pistola, e um colega o reanima segurando o botão de interação | N6-A |
 | RF-19 | Quem cai e não é reanimado a tempo vira espectador até a próxima onda. O jogo acaba quando todos caem; jogando sozinho, cair é fim de jogo | N6-A, N7 |
+
+O M2 ainda não tem ondas (elas chegam no M3). Até lá:
+- o servidor mantém um número fixo de zumbis vivos (W2-A);
+- quem não é reanimado fica espectador até o fim da partida (N9-A);
+- no fim de jogo, a partida recomeça no mesmo servidor (N10-A).
 
 ## M3 · Ondas e dinheiro (v0.3.0)
 

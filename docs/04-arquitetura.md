@@ -16,7 +16,8 @@
 O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto nível).
 
 - **O servidor manda.** Ele é o único que decide o que acontece de verdade: posição e vida dos zumbis, dinheiro, portas abertas, quem acertou quem. Os jogadores enviam o que querem fazer ("atirei daqui para lá") e recebem o resultado. É como um jogo de tabuleiro com um mestre.
-- **Exceção: o movimento do próprio jogador** (L1-A). Cada PC calcula onde o seu jogador está e avisa o servidor ("estou aqui"), que repassa para os outros. Assim o movimento não tem nenhum atraso, mesmo para quem não é o anfitrião. O preço é que dá para trapacear editando o jogo, o que não importa numa brincadeira interna. Como fica o tiro é decidido na rodada do M2.
+- **Exceção: o movimento do próprio jogador** (L1-A). Cada PC calcula onde o seu jogador está e avisa o servidor ("estou aqui"), que repassa para os outros. Assim o movimento não tem nenhum atraso, mesmo para quem não é o anfitrião. O preço é que dá para trapacear editando o jogo, o que não importa numa brincadeira interna.
+- **O tiro é decidido pelo servidor** (L10-A), como um juiz que olha o lance e marca o gol. O PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele e aplica o dano. O efeito do tiro aparece na hora em quem atirou, sem esperar a resposta. Na rede local, a diferença de tempo é de milésimos. Os zumbis também são do servidor: ele decide para onde andam, quem atacam e quando morrem.
 - **A rede existe desde o primeiro dia** (E6-A). Toda mecânica nasce sincronizada, e jogar sozinho é só hospedar sem ninguém conectado. Assim, nada precisa ser reescrito para o coop.
 - **Dois modos de servidor** (E7-A):
   - **Hospedar e jogar** (*listen server*): o anfitrião também tem um jogador.

@@ -176,3 +176,17 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | R5-Ok | O agente cria as releases (e as tags) deste projeto, sempre depois do OK do usuário. Exceção à regra global "releases só pelo usuário" |
 
 **Fechamento do M1 (2026-12-11):** a release v0.1.0 foi criada pelo agente, com autorização expressa do usuário. No teste no escritório, com o `.exe` da v0.1.0, o jogo funcionou na rede real, e tudo estava ok (RF-13).
+
+## Rodada 14 · M2, combate (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| D2-Ok | O M2 em 6 issues, cada uma com seu PR: docs (PES-16) → zumbi que persegue (PES-17) → pistola (PES-18) → zumbi ataca e vida do jogador (PES-19) → cair, reanimar e fim de jogo (PES-20) → teste e release v0.2.0 (PES-21) |
+| L10-A | O servidor decide se o tiro acertou; o efeito aparece na hora em quem atirou, e só o dano espera o servidor |
+| N8-A | Sem fogo amigo: o tiro atravessa os colegas, sem dano |
+| K4-Ok | Atirar no botão esquerdo, mirar segurando o botão direito, recarregar no R, interagir (reanimar) segurando E |
+| N9-A | No M2, quem não é reanimado a tempo fica espectador até o fim da partida (câmera num colega vivo); no M3, volta na próxima onda |
+| N10-A | No fim de jogo, "FIM DE JOGO" por alguns segundos e a partida recomeça no mesmo servidor, sem desconectar ninguém |
+| W2-A | No M2, o servidor mantém um número fixo de zumbis vivos; quando um morre, outro surge depois de alguns segundos num ponto perto das paredes |
+| X4-Ok | Visual provisório até o M4: zumbi como cápsula verde-escura; pistola em 2D de retângulos cinza (no centro, mirando); cruz no centro da tela e "x" ao acertar |
+| Z3-Ok | As contas do combate em `game/core`, com testes no GUT |
