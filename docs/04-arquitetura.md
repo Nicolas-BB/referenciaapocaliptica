@@ -35,7 +35,7 @@ game/main.tscn              a partida, com o menu por cima
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
-game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição
+game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
 game/network/network.gd     autoload Network: hospedar, entrar e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local
@@ -47,6 +47,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - A **"fábrica"** é o `MultiplayerSpawner` do Godot. Para criar uma Bia, o servidor manda a todos os PCs um pacotinho com número, nome e vaga, e cada PC monta a Bia a partir dele. Quem entra depois recebe os pacotinhos das Bias que já estão lá. Quando o servidor apaga uma Bia, a fábrica apaga em todos.
 - O **nome do nó da Bia é o número do PC dono dela** (ex.: `1`). Com isso, cada Bia sabe de quem é: só o PC dono mexe nela e usa a câmera dela (L1-A).
 - O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). O servidor repassa para os demais.
+- O "agachado" vai pelo mesmo `MultiplayerSynchronizer`, mas só **quando muda** (Q7-Ok). Quem entra com a partida rolando já recebe o estado atual. O slide em si não é enviado: os outros veem a Bia baixa se movendo rápido, porque a posição já chega a cada quadro.
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A)
