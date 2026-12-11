@@ -2,7 +2,7 @@
 
 Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. **Os valores exatos** (velocidades, tempos, danos) são decididos na rodada de cada fase, começam como "proposto" e são ajustados jogando.
 
-## Controles (M1)
+## Controles (M1 e M2)
 
 | Ação | Tecla | Decisão |
 |---|---|---|
@@ -11,6 +11,10 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Correr | Segurar **Shift** | K1-Ok |
 | Pular | **Espaço** | K1-Ok |
 | Agachar / slide | Segurar **Ctrl**, com **C** como alternativa | K1-Ok, K2-A |
+| Atirar (M2) | **Botão esquerdo** do mouse | K4-Ok |
+| Mirar (M2) | Segurar o **botão direito** do mouse | K4-Ok |
+| Recarregar (M2) | **R** | K4-Ok |
+| Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 
@@ -60,6 +64,17 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - Primeira pessoa. A arma é uma **imagem 2D na parte de baixo da tela**, com quadros de animação para atirar e recarregar (N3-B).
 - **Mira com o botão direito:** a câmera dá um zoom leve, o tiro fica mais preciso e a imagem da arma troca para a versão "mirando". Cada arma tem uma imagem a mais para isso (N3-B).
 - **Tiro instantâneo (hitscan):** no clique, o jogo traça uma linha reta invisível a partir da mira, e o primeiro alvo tocado leva o dano. Armas especiais, como um lança-granadas, podem usar projéteis que viajam pelo mapa (N4-A).
+- **Quem decide o acerto é o servidor** (L10-A): o PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele. O efeito do tiro (clarão e marca de acerto) aparece na hora em quem atirou; só o dano espera a resposta.
+- **Sem fogo amigo** (N8-A): o tiro atravessa os colegas, sem dano, e acerta o que estiver atrás.
+- **Visual provisório até a arte do M4** (X4-Ok): a pistola é um desenho 2D de retângulos cinza no canto de baixo da tela (no centro, mirando). No centro da tela fica uma cruz pequena (a mira), e um "x" rápido aparece quando o tiro acerta.
+- Os números da pistola (dano, tiro na cabeça, cadência, pente, recarga, precisão e zoom) são decididos na rodada da PES-18.
+
+## Zumbis de teste (M2)
+
+- Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).
+- O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
+- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias.
+- Quantos zumbis, onde ficam os pontos, o tempo de espera, a velocidade e o ataque são decididos nas rodadas da PES-17 e da PES-19.
 
 ## Ondas (M3)
 
@@ -69,9 +84,11 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 ## Cair e reanimar (M2)
 
 - Com a vida zerada, o jogador **cai**: fica no chão e ainda pode atirar com uma pistola (N6-A).
-- Um colega reanima segurando o botão de interação perto dele por alguns segundos (N6-A).
-- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7).
+- Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok).
+- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). **No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A).
+- **Depois do fim de jogo** (N10-A): aparece "FIM DE JOGO" por alguns segundos, e a partida recomeça no mesmo servidor, com os zumbis zerados e todos de pé nas suas vagas. Ninguém se desconecta.
+- Os tempos, a distância para reanimar, a vida ao voltar e o que a tela de fim mostra são decididos na rodada da PES-20.
 
 ## Cooperativo (M1)
 
@@ -175,4 +192,4 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 
 ## A decidir nas próximas rodadas
 
-Dinheiro e preços, armas, barricadas e portas (M3); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do combate (M2, na rodada de cada issue, da PES-17 à PES-20); dinheiro e preços, armas, barricadas e portas (M3); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
