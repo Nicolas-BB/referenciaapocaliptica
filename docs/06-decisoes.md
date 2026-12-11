@@ -109,3 +109,23 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | X3-Ok | Planta do mapa cinza: galpão sem teto com paredes de 6 m, caixas de 0,5/1/1,5 m, corredor de 2 × 12 m, rampa de 20° até uma plataforma de 2 m, ladeira de 15 m a ~8° e um ponto de nascimento em cada canto |
 | J1-B | Tela cheia só no `.exe`; pelo editor, o jogo abre em janela. Alt+Enter alterna nos dois |
 | J2-Ok | Até o menu do Esc (PES-13), o Esc só solta o mouse, e um clique prende de novo |
+
+## Rodada 10 · Hospedar e Entrar, PES-11 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| F1-A | O código da rede fica no autoload `Network` (`game/network/network.gd`), vivo o tempo todo |
+| F2-A | A posição de cada Bia é enviada a cada quadro (60 vezes por segundo), sem suavização |
+| F3-Ok | Ordem de entrada: conecta → entra na partida → avisa o servidor com o nome → o servidor cria a Bia na menor vaga livre |
+| F4-A | Quem fecha o jogo some para os outros já na PES-11; "o servidor caiu" fica na PES-13 |
+| F5-Ok | 5 s de espera ao entrar, depois a mensagem de erro |
+| F6-A | O menu é uma camada por cima da partida: Hospedar ou Entrar só esconde o menu. Evita a "corrida" de o servidor mandar Bias para quem ainda não carregou a partida |
+| H1-A | Menu com nome, Hospedar e jogar, IP + Entrar, Sair e linha de mensagens; o botão Servidor dedicado só aparece na PES-13 |
+| H2-Ok | Mensagens do menu (tabela no [03-mecanicas.md](03-mecanicas.md)) |
+| H3-A | O jogo lembra o nome e o último IP digitado |
+| O1-Ok | Nome de 1 a 16 caracteres, sem espaços nas pontas; vazio vira "Jogador"; repetidos permitidos; o servidor também confere |
+| O2-Ok | Vagas com ponto e cor: N1 vermelho, N2 azul, N3 verde, N4 amarelo; o servidor dá a menor vaga livre |
+| O3-A | O nome sobre a cabeça aparece através das paredes |
+| O4-Ok | Quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo, só com endereços de rede local |
+| Z1-Ok | Tela cheia e Alt+Enter no autoload `WindowMode` (`game/ui/window_mode.gd`), valendo em todas as telas |
+| Z2-Ok | Regras puras do nome, da vaga e do IP de rede local em `game/core`, com testes no GUT |
