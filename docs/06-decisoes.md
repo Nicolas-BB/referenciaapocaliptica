@@ -282,3 +282,18 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | Y6-A | O PR que fecha o M2 vem depois do teste em grupo (M2 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M3) |
 
 **Fechamento do M2 (2026-12-11):** a release v0.2.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.2.0 e o roteiro da PES-21, tudo estava ok: pistola, zumbis, golpe e vida, cair e reanimar, espectador e fim de jogo.
+
+## Rodada 21 · M3, ondas e dinheiro (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| D5-A | O M3 em 7 issues, cada uma com seu PR: docs (PES-23) → ondas (PES-24) → dinheiro (PES-25) → armas na parede (PES-26) → portas pagas (PES-27) → barricadas (PES-28) → teste e release v0.3.0 (PES-29) |
+| W4-A | O mapa cinza é ampliado: o galpão vira a sala inicial, salas novas ficam atrás de portas pagas, e as paredes de fora ganham janelas com barricadas, com os zumbis surgindo do lado de fora. A planta fica para as issues de portas e de barricadas |
+| N18-A | Cada jogador tem o seu dinheiro; quem acerta ganha, e quem abre a porta paga |
+| N19-A | Cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo; acaba quando o último morre; depois, uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida |
+| G9-A | Até 2 armas por jogador (a pistola do começo + 1 comprada); comprar com as duas cheias troca a arma da mão; 1, 2 e a roda do mouse trocam de arma; 2 armas novas na parede (ex.: espingarda e fuzil automático), com visual provisório de caixas; a munição de reserva passa a acabar e é comprada na mesma parede |
+| K5-A | Comprar com um toque no E, perto da arma ou da porta, com um texto como "E: comprar Espingarda · 500"; segurar o E continua para reanimar e reconstruir |
+| L15-A | O servidor decide o dinheiro, as compras, as portas e as barricadas e guarda quais armas cada jogador tem (o dano depende da arma); munição e ritmo de tiro continuam no PC de quem atira (L12-A) |
+| H7-A | Textos simples na tela, no estilo atual (dinheiro, "Onda N", texto de compra); a tela final continua no M5 (RF-31) |
+| Z21-A | Impedir que um zumbi surja em cima de outro entra na issue das ondas |
+| F11-A | Regras puras em `game/core/` (ex.: `wave_rules.gd`, `money_rules.gd`), com testes no GUT, como a Z3-Ok |

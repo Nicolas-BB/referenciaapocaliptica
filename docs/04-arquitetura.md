@@ -114,6 +114,14 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - A mira na tela (cruz, "x" e munição) fica numa camada de desenho (`CanvasLayer`) **abaixo dos menus**, para o menu do Esc ficar por cima dela.
 - Chegando muito perto de uma parede, a ponta da pistola pode atravessá-la. No M2, isso fica assim (X10-A).
 
+### Ondas, dinheiro e compras (M3)
+
+- **O servidor decide** (L15-A): as ondas, o dinheiro de cada jogador, as compras, as portas e as barricadas. O PC de quem compra só pede ("quero comprar esta arma"); o servidor confere o dinheiro, aplica a compra e avisa todos.
+- **O servidor guarda quais armas cada jogador tem**, porque o dano do tiro depende da arma: ao receber o recado do tiro, ele usa o dano da arma que aquele jogador tem na mão.
+- **Munição e ritmo de tiro continuam no PC de quem atira**, como na pistola (L12-A).
+- **As contas ficam em `game/core/`** (F11-A), com testes no GUT, como no M2 (Z3-Ok): por exemplo, `wave_rules.gd` para as ondas e `money_rules.gd` para o dinheiro.
+- Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-24 a PES-28).
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
