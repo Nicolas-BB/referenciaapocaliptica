@@ -5,7 +5,7 @@ description: Instala o Godot (Linux) e a base de exportação do Windows, com ca
 
 inputs:
   version:
-    description: Versão do Godot, ex.: 4.8
+    description: "Versão do Godot, ex.: 4.8"
     required: true
 
 runs:
