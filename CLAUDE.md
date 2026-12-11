@@ -1,7 +1,7 @@
 # Referência Apocalíptica — instruções para agentes
 
 FPS cooperativo de sobrevivência por ondas, em 2.5D, para o desafio interno da equipe da Referência Digital. Godot 4.8, GDScript, renderizador Compatibility, só Windows, até 4 jogadores na rede local.
-Repo: `nbbrdev/referenciaapocaliptica` (público) · Linear: time "Pessoal" (chave `PES`), projeto "Referência Apocalíptica".
+Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nicolas-BB/referenciaapocaliptica.git`) · Linear: time "Pessoal" (chave `PES`), projeto "Referência Apocalíptica".
 
 ## Fontes da verdade
 - **Conteúdo:** `docs/`. Leia `docs/README.md` primeiro. Escopo em `docs/02-escopo.md`: **nada fora dele é implementado**.

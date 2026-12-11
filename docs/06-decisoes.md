@@ -37,7 +37,8 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Código | Decisão |
 |---|---|
 | Fases | Fases M0 a M6 aprovadas (tabela no [README](README.md)) |
-| I1 | Nome do jogo: "Referência Apocalíptica"; repositório `nbbrdev/referenciaapocaliptica` |
+| I1 | Nome do jogo: "Referência Apocalíptica"; repositório ~~`nbbrdev/referenciaapocaliptica`~~ `Nicolas-BB/referenciaapocaliptica` (revisto em 2026-12-11, ver R1-A) |
+| R1-A | O repositório foi transferido da conta `nbbrdev` para a conta pessoal `Nicolas-BB` (2026-12-11) |
 | I2-A | Sem licença: o código fica visível, sem permissão de reuso |
 | I3-B | CI com formatação, lint, exportação de teste e testes automáticos das regras de cálculo (GUT) |
 | I4-A | A release publicada pelo usuário gera o `.exe` e o anexa sozinha |
