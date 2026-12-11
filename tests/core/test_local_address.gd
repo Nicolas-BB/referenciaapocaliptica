@@ -27,3 +27,13 @@ func test_keeps_only_local_addresses_in_order_without_repeats() -> void:
 		["127.0.0.1", "192.168.0.12", "fe80::1", "10.0.0.7", "192.168.0.12"]
 	)
 	assert_eq(LocalAddress.local_ipv4s(all), PackedStringArray(["192.168.0.12", "10.0.0.7"]))
+
+
+func test_shows_every_local_address() -> void:
+	var all := PackedStringArray(["127.0.0.1", "192.168.0.12", "10.0.0.7"])
+	assert_eq(LocalAddress.shown(all), "192.168.0.12, 10.0.0.7")
+
+
+func test_shows_a_note_without_a_local_address() -> void:
+	var none := PackedStringArray(["127.0.0.1", "fe80::1"])
+	assert_eq(LocalAddress.shown(none), "nenhum IP de rede local")

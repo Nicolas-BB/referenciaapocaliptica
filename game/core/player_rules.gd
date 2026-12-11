@@ -32,3 +32,13 @@ static func first_free_slot(taken: Array) -> int:
 		if not taken.has(slot):
 			return slot
 	return -1
+
+
+## One line of the server panel, like "N1 · Bia" (A1-Ok).
+static func player_line(slot: int, player_name: String) -> String:
+	return "N%d · %s" % [slot + 1, player_name]
+
+
+## The title of the player list in the server panel, like "Jogadores (2 de 4)" (A1-Ok).
+static func players_title(count: int) -> String:
+	return "Jogadores (%d de %d)" % [count, MAX_PLAYERS]

@@ -15,6 +15,10 @@ const HEADROOM_RADIUS := 0.3
 const HEADROOM_BOTTOM := Movement.CROUCH_HEIGHT + 0.03
 const HEADROOM_TOP := Movement.STAND_HEIGHT
 
+## False while the Esc menu is open: the own player ignores keys and mouse, while gravity
+## goes on (U6-Ok). One value for the whole PC, and only the own player reads the input.
+static var controls_enabled := true
+
 ## Shown over the head to the other players (U1-Ok, O3-A).
 var player_name := PlayerRules.DEFAULT_NAME
 ## 0 to 3 (N1 to N4): picks the color of the capsule (O2-Ok).
@@ -62,32 +66,32 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-	if event is InputEventMouseMotion and captured:
+	if event is InputEventMouseMotion and controls_enabled and captured:
 		var motion := event as InputEventMouseMotion
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion.relative)
 		rotation.y = look.x
 		_camera.rotation.x = look.y
-	elif event.is_action_pressed("open_menu"):
-		# Until the Esc menu exists (PES-13), Esc only frees the mouse (J2-Ok).
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton and event.is_pressed() and not captured:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _physics_process(delta: float) -> void:
 	_time_since_slide += delta
 	var on_floor := is_on_floor()
-	var keys := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var sprint_held := Input.is_action_pressed("sprint")
-	var crouch_held := Input.is_action_pressed("crouch")
+	var playing := controls_enabled
+	var keys := Vector2.ZERO
+	if playing:
+		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var sprint_held := playing and Input.is_action_pressed("sprint")
+	var crouch_held := playing and Input.is_action_pressed("crouch")
+	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
+	var jump_pressed := playing and Input.is_action_just_pressed("jump")
 	var speed := Vector2(velocity.x, velocity.z).length()
 
-	if on_floor and Input.is_action_just_pressed("jump") and _can_stand():
+	if on_floor and jump_pressed and _can_stand():
 		_jump()
 		on_floor = false  # from now on the keys only steer, so a slide jump keeps its speed
 	elif (
 		not _sliding
-		and Input.is_action_just_pressed("crouch")
+		and crouch_pressed
 		and Movement.can_start_slide(on_floor, sprint_held, speed, _time_since_slide)
 	):
 		_start_slide()
@@ -96,7 +100,7 @@ func _physics_process(delta: float) -> void:
 		_update_slide(crouch_held, on_floor, delta)
 	var sprinting := false
 	if not _sliding:
-		_update_crouch(crouch_held)
+		_update_crouch(crouch_held, crouch_pressed)
 		sprinting = sprint_held and Movement.can_sprint(keys) and not crouched
 		_walk(keys, sprinting, on_floor, delta)
 	if not on_floor:
@@ -143,8 +147,8 @@ func _end_slide() -> void:
 
 
 ## Crouch while the key is held; stand up when it is released and there is room (K2-A, Q2-Ok).
-func _update_crouch(crouch_held: bool) -> void:
-	if not crouch_held or Input.is_action_just_pressed("crouch"):
+func _update_crouch(crouch_held: bool, crouch_pressed: bool) -> void:
+	if not crouch_held or crouch_pressed:
 		_crouch_needs_new_press = false
 	if crouch_held and not _crouch_needs_new_press:
 		crouched = true

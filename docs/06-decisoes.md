@@ -145,3 +145,21 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Q9-Ok | Regras novas em `game/core/movement.gd`, com testes no GUT |
 | Q10-A | O slide tem um freio fixo (11 → 2,5 m/s em 0,8 s no plano), e a gravidade inteira do jogo (20 m/s²) soma na descida e subtrai na subida; termina a 2,5 m/s; máximo de 16 m/s |
 | Q11-Ok | O campo de visão vai de 75° a 80° correndo para a frente no chão ou no slide; no ar, fica como estava; a mudança leva ~0,2 s |
+
+## Rodada 12 · Servidor dedicado, versão, desconexões e menu do Esc, PES-13 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| A1-Ok | Painel do servidor dedicado com título, IP e porta, versão, "Jogadores (2 de 4)" com uma linha por jogador ("N1 · Bia") e o botão Fechar servidor; sem lista de acontecimentos. O botão Servidor dedicado fica entre Hospedar e jogar e o IP |
+| A2-A | No servidor dedicado, o mapa fica carregado, com o desenho 3D desligado (pronto para os zumbis do M3) |
+| A3-Ok | No servidor dedicado, as 4 vagas são dos colegas; o primeiro a entrar é o N1 |
+| A4-Ok | Fechar servidor volta ao menu, e os jogadores recebem "A conexão com o servidor caiu" |
+| B1-A | `ReferenciaApocaliptica.exe --headless` abre o servidor dedicado direto |
+| B2-Ok | Sem janela, o terminal mostra a abertura (versão, IP e porta) e quem entra e sai; porta ocupada mostra o erro e fecha |
+| L6-A | A versão é conferida na autenticação do Godot, antes de entrar na partida |
+| L7-Ok | Sem número de versão, o jogo é a "versão de desenvolvimento"; dois jogos de desenvolvimento se conectam |
+| L8-A | Voltar ao menu recarrega a partida inteira; a mensagem fica guardada no `Network`; quem sai por vontade própria volta sem mensagem |
+| L9-Ok | Regras puras (versões, mensagem, linhas do painel) em `game/core`, com testes no GUT |
+| U5-Ok | Menu do Esc com Voltar e Sair para o menu, por cima do jogo escurecido, sem título |
+| U6-Ok | Com o menu do Esc aberto, a Bia ignora teclado e mouse (a gravidade continua); Esc de novo volta; o clique para prender o mouse (J2-Ok) sai |
+| U7-A | Só para o anfitrião, o aviso "Você é o anfitrião: sair fecha a partida para todos." abaixo dos botões |

@@ -58,6 +58,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Hospedar e jogar"
 
+[node name="DedicatedButton" type="Button" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Servidor dedicado"
+
 [node name="AddressRow" type="HBoxContainer" parent="Center/Items"]
 layout_mode = 2
 
