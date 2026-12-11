@@ -1,14 +1,11 @@
 class_name ZombieRules
 extends RefCounted
-## Pure rules for the test zombies of M2 (Z3-Ok). Only the server applies them (L10-A).
-## The values are proposed, to be tuned by playing.
+## Pure rules for the zombies (Z3-Ok). Only the server applies them (L10-A).
+## The values are proposed, to be tuned by playing. How many come is in [WaveRules].
 
-const ALIVE_COUNT := 6  # zombies alive at the same time (W2-A, Z5-B)
-const SPEED := 4.0  # m/s; Bia walks at 5 (Z9-B)
+const SPEED := 4.0  # m/s in every wave; Bia walks at 5 (Z9-B, Z27-A)
 const STOP_DISTANCE := 1.0  # m: stops this close to the target, facing it (Z12-A)
 const TARGET_INTERVAL := 0.5  # s between two choices of the nearest player (Z10-A)
-const START_INTERVAL := 1.0  # s between two zombies when the match starts (Z8-B)
-const RESPAWN_DELAY := 3.0  # s for a new zombie after one dies (Z8-B)
 const SAFE_SPAWN_DISTANCE := 10.0  # m: spawn points closer to a player are avoided (Z7-A)
 
 
@@ -42,15 +39,6 @@ static func spawn_choices(points: Array[Vector3], players: Array[Vector3]) -> Ar
 	if choices.is_empty() and farthest != -1:
 		choices.append(farthest)
 	return choices
-
-
-## The waiting time of each zombie when the match starts: the first one right away, then
-## one every [constant START_INTERVAL] seconds until [constant ALIVE_COUNT] (Z8-B).
-static func start_delays() -> Array[float]:
-	var delays: Array[float] = []
-	for index in ALIVE_COUNT:
-		delays.append(index * START_INTERVAL)
-	return delays
 
 
 static func _distance_to_nearest(point: Vector3, players: Array[Vector3]) -> float:

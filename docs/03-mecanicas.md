@@ -94,7 +94,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Zumbis de teste (M2)
 
-- Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).
+- ~~Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).~~ (substituído no M3 pelas ondas, ver "Ondas") Os zumbis chegam em ondas, num ponto de surgimento perto das paredes do mapa.
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
 - **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s.
@@ -103,19 +103,19 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
 - **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
 - **O golpe é visível** (X11-A): ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.
-- **Só com jogadores** (A5-A): no servidor dedicado, os zumbis começam a surgir quando entra o primeiro jogador e somem todos quando o último sai.
-- **Vida** (G3-B, Z15-A): 100. Com a vida zerada, o zumbi some na hora, e outro surge 3 s depois (Z8-B).
+- **Só com jogadores** (A5-A): no servidor dedicado, as ondas começam quando entra o primeiro jogador; quando o último sai, os zumbis somem todos, e a contagem volta à onda 1.
+- **Vida** (G3-B, Z15-A, Z26-A): 100 na onda 1, e mais a cada onda. Com a vida zerada, o zumbi some na hora.
 - **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).
 
 ### Valores iniciais dos zumbis (proposto, a ajustar jogando; rodada 15)
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Zumbis vivos ao mesmo tempo | 6 | Z5-B |
-| Velocidade | 4 m/s (a Bia anda a 5 m/s) | Z9-B |
+| Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
+| Velocidade | 4 m/s em todas as ondas (a Bia anda a 5 m/s) | Z9-B, Z27-A |
 | Pontos de surgimento | 4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8) | Z6-A |
-| Qual ponto é usado | Sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A |
-| Ritmo de surgimento | No começo, um por segundo até completar; depois que um morre, outro em 3 s | Z8-B |
+| Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A, Z28-A |
+| Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
 | Distância em que para | ~1 m do alvo | Z12-A |
 | Dano do golpe | 25 (4 golpes zeram a vida da Bia) | Z16-A |
 | Ritmo do golpe | O primeiro 0,5 s depois de chegar ao alcance; depois, um a cada 1 s | Z16-A |
@@ -140,10 +140,36 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 - **Progressão** (W3-Ok): os zumbis não começam fortes. O jogo cresce com a variedade de zumbis e de armas, mais zumbis por onda, mais dano, mais vida etc. (M3 e M5). Os números do M2 são o ponto de partida dessa curva.
 - Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M6).
 - **Como uma onda funciona** (N19-A): cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo. A onda acaba quando o último morre. Depois vem uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida. As ondas substituem o número fixo de zumbis do M2 (W2-A).
-- O espectador volta ao jogo na onda seguinte (N7, N9-A), e a tela de fim de jogo mostra a onda alcançada (N16-A).
-- Um zumbi não surge em cima de outro (Z21-A).
-- "Onda N" aparece na tela, num texto simples (H7-A).
-- Os números (total por onda, limite de vivos, vida, pausa e o efeito do número de jogadores) ficam para a rodada da PES-24. As contas vão para `game/core/wave_rules.gd`, com testes no GUT (F11-A).
+- **A partida começa com uma pausa** (N20-A): quando entra o primeiro jogador, vêm 10 s de pausa antes da onda 1, para o grupo se espalhar.
+- **Os zumbis surgem um por segundo** (Z25-A), enquanto houver vaga abaixo do limite de vivos e ainda faltarem zumbis na onda. Quem entra no meio de uma onda aumenta o limite na hora; o total da onda é contado quando ela começa.
+- **Mais jogadores, mais zumbis** (Z23-A, Z24-A): o total da onda e o limite de vivos crescem com o número de jogadores.
+- **Quem está caído no fim da onda continua caído** (N21-A), com o relógio correndo: o colega ainda precisa reanimar.
+- **O espectador volta no fim da onda** (N7, N22-A): em pé, com vida 100 e pente cheio, na sua vaga (N1 a N4), no começo da pausa.
+- **Um zumbi não surge em cima de outro** (Z21-A, Z28-A): um ponto de surgimento com um zumbi a menos de 1 m fica de fora do sorteio. Com todos ocupados, o diretor espera e tenta de novo no quadro seguinte.
+- **Na tela** (H8-A): "Onda 3" no canto superior direito, a partida inteira; durante a pausa, "Próxima onda em 10" no centro de cima, com a contagem. Durante a pausa, o canto já mostra a onda que vem. O painel do servidor dedicado ganha a linha "Onda 3".
+- **No fim de jogo** (N16-A, H9-A): a tela mostra a onda alcançada, e o recomeço volta à onda 1. Se todos caírem durante a pausa, conta a última onda enfrentada.
+
+### Valores iniciais das ondas (proposto, a ajustar jogando; rodada 22)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Zumbis por onda, com 1 jogador | 6 na onda 1, mais 3 a cada onda (onda 10: 33) | Z22-A |
+| Com mais jogadores | O total vezes 1,5 com 2 jogadores, 2 com 3 e 2,5 com 4, arredondado para baixo | Z23-A |
+| Zumbis vivos ao mesmo tempo | 6 com 1 jogador, mais 2 por jogador a mais (12 com 4) | Z24-A |
+| Ritmo de surgimento | Um por segundo | Z25-A |
+| Vida do zumbi | 100 na onda 1, mais 20 a cada onda (onda 10: 280) | Z26-A |
+| Velocidade | 4 m/s em todas as ondas | Z27-A |
+| Pausa | 10 s entre as ondas e antes da onda 1 | N20-A |
+| Ponto ocupado | Um zumbi a menos de 1 m | Z28-A |
+
+| Quando | Texto |
+|---|---|
+| A partida inteira (canto superior direito, 28 px) | "Onda 3" |
+| Durante a pausa (centro de cima) | "Próxima onda em 10", com a contagem |
+| Painel do servidor dedicado | "Onda 3" |
+| Fim de jogo (centro da tela) | "Vocês chegaram à onda 7" |
+
+As contas ficam em `game/core/wave_rules.gd`, com testes no GUT (F11-A).
 
 ## Dinheiro (M3)
 
@@ -173,10 +199,10 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 - **Como ela aparece** (X12-A): para os colegas, a cápsula fica deitada, e o nome fica vermelho, com "(caída)", visível através das paredes. A câmera dela desce para 0,4 m. Ela não esbarra em zumbis nem em colegas, só no mapa.
 - Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok). **Como** (N14-A): segurando E a até 2 m, sem precisar mirar. Quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso. Ela volta de pé, com metade da vida (B4-B), e pode cair de novo quantas vezes acontecer.
 - **Tempo no chão** (N13-B): 30 s, com o relógio parado enquanto alguém a reanima.
-- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). **No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).
+- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
 - **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
-- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e os zumbis recomeçam do zero. Ninguém se desconecta.
+- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Ninguém se desconecta.
 - Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
 
 ### Textos da tela (H6-A)
@@ -188,7 +214,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 | Em pé, perto de um colega caído | "Segure E para reanimar Carlos" |
 | Segurando E | "Reanimando Carlos", com uma barra |
 | Espectador | "Espectador · seguindo Carlos · clique para trocar" |
-| Fim de jogo (no centro da tela) | "FIM DE JOGO" e "Recomeçando em 5" |
+| Fim de jogo (no centro da tela) | "FIM DE JOGO", "Vocês chegaram à onda 7" (desde o M3, H9-A) e "Recomeçando em 5" |
 
 ### Valores iniciais (proposto, a ajustar jogando; rodada 18)
 
@@ -308,4 +334,4 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 
 ## A decidir nas próximas rodadas
 
-Os números do M3 (na rodada de cada issue, da PES-24 à PES-28): ondas, dinheiro, armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do M3 (na rodada de cada issue, da PES-25 à PES-28): dinheiro, armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

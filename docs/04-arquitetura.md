@@ -37,7 +37,8 @@ game/main.tscn              a partida, com o menu por cima
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ Zombies                onde os zumbis aparecem
   ├─ ZombieSpawner          "fábrica" que cria cada zumbi em todos os PCs
-  ├─ Horde                  o "diretor" dos zumbis, só no servidor (game/zombie/horde.gd)
+  ├─ Horde                  o "diretor" dos zumbis e das ondas, que decide no servidor (game/zombie/horde.gd)
+  ├─ WaveHud                "Onda 3" e "Próxima onda em 10" na tela (game/ui/wave_hud.tscn)
   ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
   ├─ EscMenu                o menu do Esc (game/ui/esc_menu.tscn)
@@ -49,7 +50,7 @@ game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar, ondas
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -65,14 +66,14 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ### Zumbis (M2)
 
-- **Os zumbis são do servidor** (L10-A). O "diretor" (`Horde`) só trabalha no servidor: ele mantém o número de zumbis, escolhe o ponto de surgimento e, a cada 0,5 s, o alvo de cada um. As contas ficam em `game/core/zombie_rules.gd` (Z3-Ok). Os outros PCs só mostram os zumbis.
-- A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento, e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
+- **Os zumbis são do servidor** (L10-A). O "diretor" (`Horde`) só decide no servidor: ele conduz as ondas (desde o M3), escolhe o ponto de surgimento e, a cada 0,5 s, o alvo de cada um. As contas ficam em `game/core/zombie_rules.gd` (Z3-Ok). Os outros PCs só mostram os zumbis.
+- A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento e a vida da onda (desde o M3), e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
 - O `MultiplayerSynchronizer` do zumbi manda **posição e rotação** do servidor para os outros a cada quadro, sem suavização, como o das Bias (L11-A). A rotação é para onde o zumbi está virado (Z14-A): no M4, ela gira o modelo 3D (X9-A).
 - **Mapa de caminhos** (*navmesh*, Z4-A): um "mapa do chão andável", como um GPS que sabe onde dá para pisar. O servidor o calcula a partir das formas do mapa quando a partida abre (~7 ms), no nó `World/Navigation`. As formas entram pelo grupo `navigation_mesh_source_group` do nó `Geometry`. Cada zumbi tem um **guia de caminho** (`NavigationAgent3D`) que pede a esse mapa a rota até o alvo.
 - **Medidas do mapa de caminhos** (Z13-A): as alturas são medidas de **0,05 em 0,05 m**, nas duas pontas: no mapa de caminhos (`cell_height`) e no padrão do projeto (`navigation/3d/default_cell_height` no `project.godot`), que precisam ser iguais. O degrau máximo é de 0,1 m (o que a cápsula consegue subir), e o caminho fica a 0,5 m das paredes. Com o padrão do Godot (0,25 m), o arredondamento fazia o zumbi tentar subir na lateral da ladeira e empacar.
 - **Curvas do zumbi** (Z20-A): o guia de caminho passa para o próximo ponto da rota quando o zumbi chega a **0,3 m** dele (`path_desired_distance` no `zombie.tscn`; o padrão do Godot é 1 m). Com 1 m, o zumbi cortava a curva perto da lateral da ladeira, encostava num degrau de ~0,12 m e empacava (PES-22). Baixar o degrau máximo para 0,05 m (Z19-A) também resolvia, mas quebrava o caminho pela rampa até a plataforma.
 - Ao calcular, o Godot avisa que ler as formas do mapa pelo desenho é lento. Num mapa deste tamanho leva poucos milésimos, e só uma vez por partida, então o aviso fica.
-- **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai.
+- **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai; a contagem volta à onda 1.
 - **Vida** (G3-B): fica só no servidor, no próprio zumbi. Com a vida zerada, o servidor apaga o zumbi, e a fábrica o apaga em todos os PCs (Z15-A).
 - **Golpe** (Z16-A, Z17-A): também só no servidor. A cada quadro de física, o zumbi confere se o alvo está ao alcance (`HealthRules.can_reach`); se está, conta o tempo até o golpe e chama `take_damage` na peça `Health` do alvo.
 - **Inclinação do golpe** (X11-A): o zumbi conta os golpes que deu (`attacks`), e o `MultiplayerSynchronizer` dele manda esse número **só quando muda**. Em cada PC, a mudança faz o corpo inclinar e voltar. O corpo fica num nó `Pivot` nos pés, para inclinar a partir do chão; a forma de colisão não inclina.
@@ -95,11 +96,11 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega.
 - **Os zumbis só veem quem está em pé:** o diretor escolhe os alvos entre os em pé, e o golpe confere o estado do alvo antes de bater (Z18-A).
 - **Fim de jogo** (`GameOver`, F10-A): a cada quadro, o servidor confere se há jogadores e nenhum em pé. Quando há, ele:
-  1. para o diretor dos zumbis (`Horde.halt`), que apaga todos;
+  1. pega a onda alcançada (`Horde.reached_wave`, desde o M3) e para o diretor dos zumbis (`Horde.halt`), que apaga todos;
   2. congela as peças `Health` (o relógio do chão para);
-  3. mostra a tela em todos os PCs por um recado (RPC);
+  3. mostra a tela em todos os PCs por um recado (RPC), que leva a onda alcançada;
   4. 5 s depois, devolve a vida e o estado "em pé" a todos e pede a cada dono "volte para a sua vaga" (`Player.respawn`, uma RPC), porque a posição é do dono (L1-A);
-  5. religa o diretor (`Horde.resume`).
+  5. religa o diretor (`Horde.resume`), que recomeça da pausa antes da onda 1.
 - No servidor dedicado, a tela de fim não aparece: o painel continua como está.
 
 ### Pistola e tiro (M2)
@@ -121,6 +122,15 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Munição e ritmo de tiro continuam no PC de quem atira**, como na pistola (L12-A).
 - **As contas ficam em `game/core/`** (F11-A), com testes no GUT, como no M2 (Z3-Ok): por exemplo, `wave_rules.gd` para as ondas e `money_rules.gd` para o dinheiro.
 - Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-24 a PES-28).
+
+#### Ondas (PES-24, F12-A)
+
+- **As ondas ficam no próprio diretor** (`Horde`), que já cria os zumbis. As contas (total da onda, limite de vivos, vida, pontos livres) ficam em `game/core/wave_rules.gd`, com testes.
+- **O ciclo:** pausa de 10 s → onda (um zumbi por segundo, enquanto há vaga e faltam zumbis) → a onda acaba quando não falta nenhum e não há vivos → nova pausa, com a onda seguinte. O total é contado no fim da pausa, com o número de jogadores daquele momento; o limite de vivos usa o número atual a cada quadro.
+- **No fim da onda**, o diretor devolve cada espectador: vida e estado "em pé" na peça `Health` (do servidor) e o recado "volte para a sua vaga" ao dono (`Player.respawn`), como no recomeço do fim de jogo.
+- **O carteiro do diretor** (um `MultiplayerSynchronizer` filho dele, `Horde/Synchronizer`) manda a onda (`wave`) e os segundos da pausa (`pause_seconds`, inteiro) do servidor para todos, **só quando mudam**. Quem entra com a partida rolando já recebe os valores atuais.
+- **A tela das ondas** (`WaveHud`) lê esses dois valores do diretor a cada quadro, numa camada de desenho abaixo dos menus, como a mira. No servidor dedicado, ela fica escondida, e o painel mostra a linha "Onda 3" pelo sinal `wave_changed` do diretor.
+- **Ponto ocupado** (Z28-A): antes de sortear, o diretor tira os pontos com um zumbi a menos de 1 m (`WaveRules.free_points`). Sem ponto livre, tenta de novo no quadro seguinte.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

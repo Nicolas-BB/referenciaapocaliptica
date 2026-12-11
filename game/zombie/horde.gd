@@ -1,9 +1,14 @@
 class_name Horde
 extends Node
-## The director of the test zombies of M2, working on the server only (W2-A, F7-A).
-## Keeps [constant ZombieRules.ALIVE_COUNT] zombies alive while there is at least one player
-## in the match (A5-A), picks the spawn point (Z7-A) and the target of each zombie (Z10-A).
-## The spawner creates each zombie on every PC, the ones that join later included.
+## The director of the zombies and of the waves, working on the server only (F7-A, F12-A).
+## While there is at least one player in the match (A5-A), it runs the waves (N19-A): a pause
+## (N20-A), then the zombies of the wave appear one by one up to the limit alive (Z25-A), and
+## the wave ends when the last one dies. Then the spectators come back (N22-A), and the pause
+## of the next wave starts. It also picks the spawn point (Z7-A, Z28-A) and the target of
+## each zombie (Z10-A). The spawner creates each zombie on every PC, the ones that join later
+## included, and the Synchronizer node sends the wave and the pause to every PC when they change.
+
+signal wave_changed(wave: int)
 
 const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
 
@@ -11,11 +16,22 @@ const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
 @export var zombies: Node3D
 @export var spawner: MultiplayerSpawner
 @export var spawn_points: Node3D
+@export var player_spawn_points: Node3D
 @export var navigation: NavigationRegion3D
 
-var _active := false  # true while there are players and zombies
+## The wave being fought, or the next one during the pause; 0 out of a match. Sent by the
+## server to every PC when it changes.
+var wave := 0:
+	set = _set_wave
+## Whole seconds until the next wave starts; 0 while a wave is being fought. Sent like the wave.
+var pause_seconds := 0
+
+var _active := false  # true while there are players
 var _halted := false  # true during the end screen (N17-A)
-var _waiting: Array[float] = []  # seconds until each zombie still to come appears
+var _fighting := false  # true during a wave, false during the pause
+var _pause_left := 0.0
+var _to_spawn := 0  # zombies of the wave still to appear
+var _spawn_wait := 0.0  # s until the next zombie may appear
 var _time_to_retarget := 0.0
 
 
@@ -25,7 +41,7 @@ func _ready() -> void:
 
 
 ## Server only, when the match opens: builds the navigation map from the map (Z4-A).
-## The zombies come with the first player.
+## The waves start with the first player.
 func open() -> void:
 	navigation.bake_navigation_mesh(false)
 	set_physics_process(true)
@@ -38,9 +54,14 @@ func halt() -> void:
 	_clear()
 
 
-## Server only, when the new match starts: the zombies start again from zero (N17-A).
+## Server only, when the new match starts: the waves start again from wave 1 (N17-A, H9-A).
 func resume() -> void:
 	_halted = false
+
+
+## Server only: the wave shown on the end screen (H9-A).
+func reached_wave() -> int:
+	return WaveRules.reached_wave(wave, _fighting)
 
 
 func _physics_process(delta: float) -> void:
@@ -53,7 +74,10 @@ func _physics_process(delta: float) -> void:
 		_clear()
 	if not _active:
 		return
-	_spawn_due(delta)
+	if _fighting:
+		_fight(delta)
+	else:
+		_count_pause(delta)
 	_time_to_retarget -= delta
 	if _time_to_retarget <= 0.0:
 		_time_to_retarget = ZombieRules.TARGET_INTERVAL
@@ -62,48 +86,98 @@ func _physics_process(delta: float) -> void:
 
 func _start() -> void:
 	_active = true
-	_waiting = ZombieRules.start_delays()
 	_time_to_retarget = 0.0
+	wave = 1
+	_begin_pause()
 
 
-## The last player left: all the zombies go away, and the next one starts from zero (A5-A).
+## The last player left, or everybody is down: all the zombies go away, and the next match
+## starts from wave 1 (A5-A, N17-A).
 func _clear() -> void:
 	_active = false
-	_waiting.clear()
+	_fighting = false
+	_to_spawn = 0
+	wave = 0
+	pause_seconds = 0
 	for zombie in zombies.get_children():
 		zombie.queue_free()
 
 
-func _spawn_due(delta: float) -> void:
-	for index in range(_waiting.size() - 1, -1, -1):
-		_waiting[index] -= delta
-		if _waiting[index] <= 0.0:
-			_waiting.remove_at(index)
-			_spawn_zombie()
+func _begin_pause() -> void:
+	_fighting = false
+	_pause_left = WaveRules.PAUSE_TIME
+	pause_seconds = ceili(_pause_left)
 
 
-func _spawn_zombie() -> void:
+func _count_pause(delta: float) -> void:
+	_pause_left -= delta
+	if _pause_left > 0.0:
+		pause_seconds = ceili(_pause_left)
+		return
+	_fighting = true
+	pause_seconds = 0
+	_to_spawn = WaveRules.total(wave, players.get_child_count())
+	_spawn_wait = 0.0
+
+
+func _fight(delta: float) -> void:
+	var alive := _alive_zombies()
+	if _to_spawn == 0 and alive.is_empty():
+		_end_wave()
+		return
+	_spawn_wait -= delta
+	var room := alive.size() < WaveRules.alive_limit(players.get_child_count())
+	if _to_spawn > 0 and room and _spawn_wait <= 0.0 and _spawn_zombie(alive):
+		_to_spawn -= 1
+		_spawn_wait = WaveRules.SPAWN_INTERVAL
+
+
+## The last zombie of the wave died: the spectators come back, and the pause of the next
+## wave starts (N22-A). The ones down stay down (N21-A).
+func _end_wave() -> void:
+	wave += 1
+	_begin_pause()
+	for player: Player in players.get_children():
+		if player.health.state == DownRules.State.SPECTATOR:
+			player.health.reset()
+			player.respawn((player_spawn_points.get_child(player.slot) as Node3D).global_transform)
+
+
+## The zombies still alive: a dead one stays in the tree until the end of the frame.
+func _alive_zombies() -> Array[Node3D]:
+	var alive: Array[Node3D] = []
+	for zombie: Node3D in zombies.get_children():
+		if not zombie.is_queued_for_deletion():
+			alive.append(zombie)
+	return alive
+
+
+## Picks a free spawn point (Z28-A) away from the players (Z7-A) and spawns a zombie there.
+## False when every point is taken: the horde tries again in the next frame.
+func _spawn_zombie(alive: Array[Node3D]) -> bool:
 	var points: Array[Vector3] = []
 	for point: Node3D in spawn_points.get_children():
 		points.append(point.global_position)
-	var choices := ZombieRules.spawn_choices(points, _player_positions())
-	if not choices.is_empty():
-		spawner.spawn({"position": points[choices.pick_random()]})
+	var zombie_positions: Array[Vector3] = []
+	for zombie in alive:
+		zombie_positions.append(zombie.global_position)
+	var free_points: Array[Vector3] = []
+	for index in WaveRules.free_points(points, zombie_positions):
+		free_points.append(points[index])
+	var choices := ZombieRules.spawn_choices(free_points, _player_positions())
+	if choices.is_empty():
+		return false
+	var at := free_points[choices.pick_random()]
+	spawner.spawn({"position": at, "health": WaveRules.zombie_health(wave)})
+	return true
 
 
 ## Runs on every PC: builds a zombie from the package the server sent.
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.position = data.position
-	if multiplayer.is_server():
-		zombie.tree_exiting.connect(_on_zombie_gone)
+	zombie.health = data.health  # only the server uses it (Z26-A)
 	return zombie
-
-
-## A zombie died: another one comes after a while (Z8-B). Not when the horde is cleared.
-func _on_zombie_gone() -> void:
-	if _active:
-		_waiting.append(ZombieRules.RESPAWN_DELAY)
 
 
 ## Only the players standing are targets: the ones down are left alone (Z18-A).
@@ -124,3 +198,10 @@ func _player_positions() -> Array[Vector3]:
 	for player: Node3D in players.get_children():
 		positions.append(player.global_position)
 	return positions
+
+
+func _set_wave(value: int) -> void:
+	if value == wave:
+		return
+	wave = value
+	wave_changed.emit(wave)

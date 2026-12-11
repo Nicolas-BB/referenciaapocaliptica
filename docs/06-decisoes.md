@@ -185,9 +185,9 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | L10-A | O servidor decide se o tiro acertou; o efeito aparece na hora em quem atirou, e só o dano espera o servidor |
 | N8-A | Sem fogo amigo: o tiro atravessa os colegas, sem dano |
 | K4-Ok | Atirar no botão esquerdo, mirar segurando o botão direito, recarregar no R, interagir (reanimar) segurando E |
-| N9-A | No M2, quem não é reanimado a tempo fica espectador até o fim da partida (câmera num colega vivo); no M3, volta na próxima onda |
+| N9-A | No M2, quem não é reanimado a tempo fica espectador até o fim da partida (câmera num colega vivo); no M3, volta na próxima onda (detalhado em 2026-12-11 pela N22-A: volta no fim da onda) |
 | N10-A | No fim de jogo, "FIM DE JOGO" por alguns segundos e a partida recomeça no mesmo servidor, sem desconectar ninguém |
-| W2-A | No M2, o servidor mantém um número fixo de zumbis vivos; quando um morre, outro surge depois de alguns segundos num ponto perto das paredes |
+| W2-A | ~~No M2, o servidor mantém um número fixo de zumbis vivos; quando um morre, outro surge depois de alguns segundos num ponto perto das paredes~~ (substituído em 2026-12-11 pelas ondas, ver N19-A e a rodada 22) |
 | X4-Ok | Visual provisório até o M4: zumbi como cápsula verde-escura; ~~pistola em 2D de retângulos cinza (no centro, mirando)~~ (revisto em 2026-12-11, ver X10-A: pistola 3D de caixas); cruz no centro da tela e "x" ao acertar |
 | Z3-Ok | As contas do combate em `game/core`, com testes no GUT |
 
@@ -200,10 +200,10 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
 | Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 (feito na rodada 17) |
 | Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
-| Z5-B | 6 zumbis vivos ao mesmo tempo (proposto) |
+| Z5-B | ~~6 zumbis vivos ao mesmo tempo (proposto)~~ (revisto em 2026-12-11, ver Z24-A) |
 | Z6-A | 4 pontos de surgimento, um no meio de cada parede do mapa cinza, a 2 m dela |
 | Z7-A | O ponto é sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe |
-| Z8-B | No começo, um zumbi por segundo até completar; depois que um morre, outro surge em 3 s |
+| Z8-B | ~~No começo, um zumbi por segundo até completar; depois que um morre, outro surge em 3 s~~ (revisto em 2026-12-11, ver Z25-A) |
 | A5-A | Os zumbis só existem com pelo menos 1 jogador na partida; quando o último sai, somem todos |
 | L11-A | O servidor envia posição e rotação dos zumbis a cada quadro, sem suavização (como F2-A) |
 | F7-A | Zumbi em `game/zombie/`, o diretor (`horde.gd`) só no servidor, as regras em `game/core/zombie_rules.gd`; nós `Zombies`, `ZombieSpawner` e `Horde` na partida |
@@ -226,7 +226,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | G6-A | Pente de 12, reserva infinita no M2, recarga de 1,5 s. Clicar com o pente vazio recarrega; R com o pente cheio não faz nada; não atira durante a recarga |
 | G7-A | Sem mirar, cone de 1,5°; mirando, exato no centro. Andar e pular não mudam a precisão |
 | G8-A | Mirar leva o campo de visão de 75° a 60° em 0,15 s, deixa o mouse ×0,8 e impede correr (anda a 5 m/s) |
-| Z15-A | O zumbi some na hora ao morrer; outro surge em 3 s |
+| Z15-A | O zumbi some na hora ao morrer; ~~outro surge em 3 s~~ (revisto em 2026-12-11, ver Z25-A) |
 | L12-A | O servidor só confere se o tiro veio do dono da Bia; munição, cadência e precisão ficam no PC de quem atira |
 | F8-A | Regras em `game/core/weapon_rules.gd`; pistola em `game/player/pistol.tscn`, presa à câmera; vida no zumbi; teclas `shoot`, `aim` e `reload`; camadas de física `world`, `players` e `zombies` |
 
@@ -297,3 +297,21 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H7-A | Textos simples na tela, no estilo atual (dinheiro, "Onda N", texto de compra); a tela final continua no M5 (RF-31) |
 | Z21-A | Impedir que um zumbi surja em cima de outro entra na issue das ondas |
 | F11-A | Regras puras em `game/core/` (ex.: `wave_rules.gd`, `money_rules.gd`), com testes no GUT, como a Z3-Ok |
+
+## Rodada 22 · PES-24, ondas infinitas (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| Z22-A | Onda 1 com 6 zumbis (1 jogador), mais 3 a cada onda (proposto) |
+| Z23-A | Com mais jogadores, o total da onda vezes 1,5 (2 jogadores), 2 (3) e 2,5 (4), arredondado para baixo (proposto) |
+| Z24-A | Limite de vivos: 6, mais 2 por jogador a mais (12 com 4) (proposto). Revê a Z5-B |
+| Z25-A | Um zumbi por segundo, quando há vaga; sai a espera de 3 s depois de uma morte. Revê a Z8-B |
+| Z26-A | Vida do zumbi: 100 na onda 1, mais 20 a cada onda (proposto) |
+| Z27-A | Velocidade fixa de 4 m/s em todas as ondas (Z9-B) |
+| N20-A | Pausa de 10 s entre as ondas e também antes da onda 1 (proposto) |
+| N21-A | Quem está caído no fim da onda continua caído, com o relógio correndo |
+| N22-A | O espectador volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga |
+| H8-A | "Onda 3" no canto superior direito, 28 px, branca com contorno; "Próxima onda em 10" no centro de cima durante a pausa; linha "Onda 3" no painel do servidor dedicado |
+| H9-A | Tela de fim: "FIM DE JOGO", "Vocês chegaram à onda 7" e "Recomeçando em 5"; o recomeço volta à onda 1 |
+| Z28-A | Um ponto de surgimento com um zumbi a menos de 1 m conta como ocupado; o sorteio é entre os livres; com todos ocupados, tenta de novo no quadro seguinte |
+| F12-A | As ondas ficam no próprio diretor (`Horde`); as contas em `game/core/wave_rules.gd`, com testes; o carteiro do diretor envia a onda e a pausa; saem `ALIVE_COUNT` e `RESPAWN_DELAY` do `zombie_rules.gd` |

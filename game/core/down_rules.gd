@@ -2,8 +2,8 @@ class_name DownRules
 extends RefCounted
 ## Pure rules of going down, reviving, watching and the end of the match (F10-A), with tests.
 ## A player with no health goes down; a colleague revives her holding E, or she becomes a
-## spectator until the end of the match; when nobody is standing, the match ends and starts
-## again on the same server (N6-A, N9-A, N10-A).
+## spectator until the end of the wave; when nobody is standing, the match ends and starts
+## again on the same server (N6-A, N22-A, N10-A).
 
 enum State { STANDING, DOWN, SPECTATOR }
 

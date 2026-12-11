@@ -50,6 +50,13 @@ unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 
+[node name="Wave" type="Label" parent="Center/Items"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
 [node name="PlayersTitle" type="Label" parent="Center/Items"]
 unique_name_in_owner = true
 layout_mode = 2

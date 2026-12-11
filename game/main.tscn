@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/test_map.tscn" id="2_map"]
@@ -7,6 +7,15 @@
 [ext_resource type="PackedScene" path="res://game/ui/server_panel.tscn" id="5_panel"]
 [ext_resource type="Script" path="res://game/zombie/horde.gd" id="6_horde"]
 [ext_resource type="PackedScene" path="res://game/ui/game_over.tscn" id="7_game_over"]
+[ext_resource type="PackedScene" path="res://game/ui/wave_hud.tscn" id="8_wave_hud"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_horde"]
+properties/0/path = NodePath(".:wave")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:pause_seconds")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -23,13 +32,21 @@ spawn_path = NodePath("../Players")
 [node name="ZombieSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Zombies")
 
-[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "spawn_points", "navigation")]
+[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "spawn_points", "player_spawn_points", "navigation")]
 script = ExtResource("6_horde")
 players = NodePath("../Players")
 zombies = NodePath("../Zombies")
 spawner = NodePath("../ZombieSpawner")
 spawn_points = NodePath("../World/ZombieSpawnPoints")
+player_spawn_points = NodePath("../World/SpawnPoints")
 navigation = NodePath("../World/Navigation")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="Horde"]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_horde")
+
+[node name="WaveHud" parent="." node_paths=PackedStringArray("horde") instance=ExtResource("8_wave_hud")]
+horde = NodePath("../Horde")
 
 [node name="GameOver" parent="." node_paths=PackedStringArray("players", "horde", "spawn_points") instance=ExtResource("7_game_over")]
 players = NodePath("../Players")
@@ -45,6 +62,7 @@ theme_override_constants/outline_size = 6
 
 [node name="EscMenu" parent="." instance=ExtResource("4_esc")]
 
-[node name="ServerPanel" parent="." instance=ExtResource("5_panel")]
+[node name="ServerPanel" parent="." node_paths=PackedStringArray("horde") instance=ExtResource("5_panel")]
+horde = NodePath("../Horde")
 
 [node name="MainMenu" parent="." instance=ExtResource("3_menu")]
