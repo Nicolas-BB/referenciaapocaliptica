@@ -163,3 +163,12 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | U5-Ok | Menu do Esc com Voltar e Sair para o menu, por cima do jogo escurecido, sem título |
 | U6-Ok | Com o menu do Esc aberto, a Bia ignora teclado e mouse (a gravidade continua); Esc de novo volta; o clique para prender o mouse (J2-Ok) sai |
 | U7-A | Só para o anfitrião, o aviso "Você é o anfitrião: sair fecha a partida para todos." abaixo dos botões |
+
+## Rodada 13 · Teste no escritório e release v0.1.0, PES-14 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| R3-A | Notas "Como jogar" completas: baixar e o aviso do Windows, mesma rede e versão, os três jeitos de começar, o Firewall e os controles. Entram na `main` antes da release |
+| R4-A | O servidor sem janela (`--headless`) fica só nos docs, fora das notas |
+| Y1-A | A v0.1.0 é publicada antes do teste no escritório, e o teste usa o `.exe` da release; problema achado vira uma v0.1.1 |
+| Y2-A | O roteiro do teste no escritório fica na issue PES-14 |
