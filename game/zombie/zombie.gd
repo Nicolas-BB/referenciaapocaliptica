@@ -68,8 +68,14 @@ func _physics_process(delta: float) -> void:
 ## [constant HealthRules.FIRST_ATTACK_DELAY] after it gets within reach, then one every
 ## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A).
 func _attack(delta: float) -> void:
+	var target_health: Health = null
+	if is_instance_valid(target):
+		target_health = target.get_node_or_null("Health") as Health
+	# A player who is down is left alone (Z18-A); the horde picks another target soon.
 	var in_reach := (
-		is_instance_valid(target) and HealthRules.can_reach(global_position, target.global_position)
+		target_health != null
+		and target_health.is_standing()
+		and HealthRules.can_reach(global_position, target.global_position)
 	)
 	if not in_reach:
 		_was_in_reach = false
@@ -81,9 +87,7 @@ func _attack(delta: float) -> void:
 	if _attack_wait > 0.0:
 		return
 	_attack_wait += HealthRules.ATTACK_INTERVAL
-	var target_health := target.get_node_or_null("Health") as Health
-	if target_health != null:
-		target_health.take_damage(HealthRules.ZOMBIE_DAMAGE)
+	target_health.take_damage(HealthRules.ZOMBIE_DAMAGE)
 	attacks += 1
 
 

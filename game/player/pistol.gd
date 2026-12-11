@@ -31,6 +31,7 @@ var _mark_left := 0.0
 var _rng := RandomNumberGenerator.new()
 
 @onready var _camera: Camera3D = get_parent()
+@onready var _player: Player = _camera.get_parent()
 @onready var _model: Node3D = $Model
 @onready var _flash: Node3D = $Model/Flash
 @onready var _hud: CanvasLayer = $Hud
@@ -48,8 +49,19 @@ func _ready() -> void:
 	_show_ammo()
 
 
+## On the PC of the owner, at the start of a new match: a full magazine (N17-A).
+func refill() -> void:
+	_ammo = WeaponRules.MAGAZINE
+	_reload_left = 0.0
+	_show_ammo()
+
+
 func _physics_process(delta: float) -> void:
-	var playing := Player.controls_enabled
+	# A spectator has no pistol, and the click picks the colleague to follow (N15-A).
+	var watching := _player.health.state == DownRules.State.SPECTATOR
+	_model.visible = not watching
+	_hud.visible = not watching
+	var playing := Player.controls_enabled and not watching
 	aiming = playing and Input.is_action_pressed("aim")
 	_time_since_shot += delta
 	if _reload_left > 0.0:

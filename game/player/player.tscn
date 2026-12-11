@@ -26,6 +26,9 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath(".:crouched")
 properties/2/spawn = false
 properties/2/replication_mode = 2
+properties/3/path = NodePath(".:reviving")
+properties/3/spawn = false
+properties/3/replication_mode = 2
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2

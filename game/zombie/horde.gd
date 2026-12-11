@@ -14,6 +14,7 @@ const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
 @export var navigation: NavigationRegion3D
 
 var _active := false  # true while there are players and zombies
+var _halted := false  # true during the end screen (N17-A)
 var _waiting: Array[float] = []  # seconds until each zombie still to come appears
 var _time_to_retarget := 0.0
 
@@ -30,7 +31,21 @@ func open() -> void:
 	set_physics_process(true)
 
 
+## Server only, when everybody is down: all the zombies go away at once, and none comes
+## until [method resume] (N17-A).
+func halt() -> void:
+	_halted = true
+	_clear()
+
+
+## Server only, when the new match starts: the zombies start again from zero (N17-A).
+func resume() -> void:
+	_halted = false
+
+
 func _physics_process(delta: float) -> void:
+	if _halted:
+		return
 	var has_players := players.get_child_count() > 0
 	if has_players and not _active:
 		_start()
@@ -91,12 +106,17 @@ func _on_zombie_gone() -> void:
 		_waiting.append(ZombieRules.RESPAWN_DELAY)
 
 
+## Only the players standing are targets: the ones down are left alone (Z18-A).
 func _retarget() -> void:
-	var player_nodes := players.get_children()
-	var positions := _player_positions()
+	var standing: Array[Player] = []
+	var positions: Array[Vector3] = []
+	for player: Player in players.get_children():
+		if player.health.is_standing():
+			standing.append(player)
+			positions.append(player.global_position)
 	for zombie: Zombie in zombies.get_children():
 		var index := ZombieRules.nearest_target(zombie.global_position, positions)
-		zombie.target = player_nodes[index] if index != -1 else null
+		zombie.target = standing[index] if index != -1 else null
 
 
 func _player_positions() -> Array[Vector3]:

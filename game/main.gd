@@ -14,6 +14,7 @@ const PLAYER_SCENE := preload("res://game/player/player.tscn")
 @onready var _server_panel: Control = $ServerPanel
 @onready var _menu: Control = $MainMenu
 @onready var _horde: Horde = $Horde
+@onready var _game_over: GameOver = $GameOver
 
 
 func _ready() -> void:
@@ -39,6 +40,7 @@ func _on_match_started() -> void:
 	_menu.hide()
 	if multiplayer.is_server():
 		_horde.open()
+		_game_over.open()
 	if Network.dedicated:
 		get_viewport().disable_3d = true  # the map stays loaded for the server, not drawn (A2-A)
 		_server_panel.open()

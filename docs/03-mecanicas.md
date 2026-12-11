@@ -98,6 +98,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
+- **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
 - **O golpe é visível** (X11-A): ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.
 - **Só com jogadores** (A5-A): no servidor dedicado, os zumbis começam a surgir quando entra o primeiro jogador e somem todos quando o último sai.
 - **Vida** (G3-B, Z15-A): 100. Com a vida zerada, o zumbi some na hora, e outro surge 3 s depois (Z8-B).
@@ -126,7 +127,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 - **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
 - **Na tela, só para o dono** (H4-A): uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro. A munição fica no canto inferior direito (veja a pistola).
 - **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
-- **Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.
+- ~~**Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.~~ (substituído na rodada 18) Com a vida zerada, a Bia **cai** (veja "Cair e reanimar"). Caída ou espectadora, a vida não volta sozinha.
 
 As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 
@@ -139,11 +140,40 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 ## Cair e reanimar (M2)
 
 - Com a vida zerada, o jogador **cai**: fica no chão e ainda pode atirar com uma pistola (N6-A).
-- Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok).
+- **O que a caída faz** (N12-A): fica parada no chão. Gira a câmera, atira, mira e recarrega como de pé, mas não anda, não pula e não agacha.
+- **Como ela aparece** (X12-A): para os colegas, a cápsula fica deitada, e o nome fica vermelho, com "(caída)", visível através das paredes. A câmera dela desce para 0,4 m. Ela não esbarra em zumbis nem em colegas, só no mapa.
+- Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok). **Como** (N14-A): segurando E a até 2 m, sem precisar mirar. Quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso. Ela volta de pé, com metade da vida (B4-B), e pode cair de novo quantas vezes acontecer.
+- **Tempo no chão** (N13-B): 30 s, com o relógio parado enquanto alguém a reanima.
 - Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). **No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).
-- O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A).
-- **Depois do fim de jogo** (N10-A): aparece "FIM DE JOGO" por alguns segundos, e a partida recomeça no mesmo servidor, com os zumbis zerados e todos de pé nas suas vagas. Ninguém se desconecta.
-- Os tempos, a distância para reanimar, a vida ao voltar e o que a tela de fim mostra são decididos na rodada da PES-20.
+- **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
+- O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
+- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e os zumbis recomeçam do zero. Ninguém se desconecta.
+- Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
+
+### Textos da tela (H6-A)
+
+| Quando | Texto, no centro de baixo da tela |
+|---|---|
+| Caída | "Você caiu! Espere um colega · 0:30", com a contagem |
+| Caída, sendo reanimada | "Bia está te reanimando", com uma barra |
+| Em pé, perto de um colega caído | "Segure E para reanimar Carlos" |
+| Segurando E | "Reanimando Carlos", com uma barra |
+| Espectador | "Espectador · seguindo Carlos · clique para trocar" |
+| Fim de jogo (no centro da tela) | "FIM DE JOGO" e "Recomeçando em 5" |
+
+### Valores iniciais (proposto, a ajustar jogando; rodada 18)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Tempo no chão até virar espectador | 30 s, parado enquanto alguém reanima | N13-B |
+| Tempo segurando E | 3 s | N14-A |
+| Distância para reanimar | Até 2 m | N14-A |
+| Vida ao voltar | 50 | B4-B |
+| Altura da câmera caída | 0,4 m | X12-A |
+| Câmera do espectador | 3 m atrás e 1,5 m acima do colega | N15-A |
+| Tela de fim de jogo | 5 s | N17-A |
+
+As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 ## Cooperativo (M1)
 
@@ -248,4 +278,4 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 
 ## A decidir nas próximas rodadas
 
-Os números do combate (M2, na rodada de cada issue, da PES-17 à PES-20); dinheiro e preços, armas, barricadas e portas (M3); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Dinheiro e preços, armas, barricadas e portas (M3); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

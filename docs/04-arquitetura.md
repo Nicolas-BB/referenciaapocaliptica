@@ -38,17 +38,18 @@ game/main.tscn              a partida, com o menu por cima
   ├─ Zombies                onde os zumbis aparecem
   ├─ ZombieSpawner          "fábrica" que cria cada zumbi em todos os PCs
   ├─ Horde                  o "diretor" dos zumbis, só no servidor (game/zombie/horde.gd)
+  ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
   ├─ EscMenu                o menu do Esc (game/ui/esc_menu.tscn)
   ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
-game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
+game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
 game/player/pistol.tscn     a pistola, presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
-game/player/health.tscn     a vida da Bia: valor do servidor, envio só quando muda, barra e aviso de dano na tela
+game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -81,7 +82,24 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Essa peça é do servidor, não do dono** (L13-A). A Bia inteira pertence ao PC dono (L1-A), mas a peça `Health` devolve a si mesma ao servidor (`set_multiplayer_authority(1)`) ao entrar na cena. Isso funciona porque o Godot roda a entrada da Bia antes da entrada das peças dela, então a peça tem a palavra final.
 - A peça tem o **próprio `MultiplayerSynchronizer`**, que manda a vida do servidor para todos **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
 - O servidor guarda a vida com casas decimais, porque a recuperação soma frações a cada quadro, e envia só o número inteiro.
-- A barra, o aviso de dano e o aviso de vida zerada só aparecem para o dono, numa camada de desenho abaixo dos menus, como a mira.
+- A barra, o aviso de dano e a linha de estado ("Você caiu!...", "Segure E...") só aparecem para o dono, numa camada de desenho abaixo dos menus, como a mira.
+
+### Cair, reanimar e fim de jogo (M2)
+
+- **O estado fica na peça `Health`** (L14-A): "em pé", "caída" ou "espectador" (`DownRules.State`), mais os segundos que faltam no chão, o progresso da reanimação e quem está reanimando. Tudo é decidido pelo servidor e vai a todos pelo carteiro da peça, só quando muda. As contas ficam em `game/core/down_rules.gd` (F10-A).
+- **"Segurando E"** (`reviving`) vai pelo carteiro da própria Bia, do dono para todos, só quando muda, como o "agachado". A cada quadro de física, o servidor olha, para cada caída, se algum colega em pé está segurando E a até 2 m e avança o progresso.
+- **Cada PC aplica o estado na Bia** quando ele muda (sinal `state_changed`):
+  - caída: cápsula deitada, nome vermelho e colisão só com o mapa;
+  - espectador: cápsula escondida e sem colisão.
+  - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega.
+- **Os zumbis só veem quem está em pé:** o diretor escolhe os alvos entre os em pé, e o golpe confere o estado do alvo antes de bater (Z18-A).
+- **Fim de jogo** (`GameOver`, F10-A): a cada quadro, o servidor confere se há jogadores e nenhum em pé. Quando há, ele:
+  1. para o diretor dos zumbis (`Horde.halt`), que apaga todos;
+  2. congela as peças `Health` (o relógio do chão para);
+  3. mostra a tela em todos os PCs por um recado (RPC);
+  4. 5 s depois, devolve a vida e o estado "em pé" a todos e pede a cada dono "volte para a sua vaga" (`Player.respawn`, uma RPC), porque a posição é do dono (L1-A);
+  5. religa o diretor (`Horde.resume`).
+- No servidor dedicado, a tela de fim não aparece: o painel continua como está.
 
 ### Pistola e tiro (M2)
 
@@ -118,7 +136,7 @@ project.godot
 game/
   core/      regras de cálculo puras (ondas, preços): as que têm teste
   network/   hospedar, entrar, servidor dedicado
-  player/    a Bia: movimento, câmera, pistola, vida
+  player/    a Bia: movimento, câmera, pistola, vida e estado
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD

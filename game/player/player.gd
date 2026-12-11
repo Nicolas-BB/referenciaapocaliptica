@@ -6,12 +6,17 @@ extends CharacterBody3D
 ## The steepest slope she walks up is the CharacterBody3D default, 45° (P1-Ok).
 ## She holds the pistol; while aiming she zooms, turns slower and does not run (G8-A).
 ## She is on physics layer 2 (players), the one the shots do not see (N8-A).
+## Her Health node, which belongs to the server, says if she is standing, down or a
+## spectator. Down, she lies on the floor and only turns, shoots and reloads (N12-A, X12-A);
+## as a spectator, her camera follows a standing colleague (N15-A).
 ##
 ## The Synchronizer node sends position and rotation from the owner to the others every frame
-## (F2-A), and "crouched" when it changes (Q7-Ok). The name and the slot come once, in the
-## package the server sends to create the player.
+## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name and the
+## slot come once, in the package the server sends to create the player.
 
 const NAME_TAG_GAP := 0.35  # m between the top of the capsule and the name
+const DOWN_TAG_COLOR := Color(1.0, 0.3, 0.3)  # the name of a player who is down (X12-A)
+const SPECTATOR_LOOK_HEIGHT := 1.2  # m above the feet of the followed colleague
 ## The space a crouched player needs free above the head to stand up (Q2-Ok).
 const HEADROOM_RADIUS := 0.3
 const HEADROOM_BOTTOM := Movement.CROUCH_HEIGHT + 0.03
@@ -28,7 +33,15 @@ var slot := 0
 ## Crouched or sliding: lower capsule, camera and name (Q2-Ok, Q7-Ok).
 var crouched := false:
 	set = _set_crouched
+## True while the owner holds E standing. The server reads it to revive (N14-A, L14-A).
+var reviving := false
+## Owner only: the colleague down within reach to revive, or null (N14-A).
+var revive_target: Player = null
+## Owner only, as a spectator: the name of the colleague the camera follows (N15-A).
+var followed_name := ""
 
+var _is_mine := false
+var _followed_id := -1  # as a spectator: the peer id of the followed colleague
 var _sliding := false
 var _slide_direction := Vector3.ZERO
 var _slide_speed := 0.0
@@ -37,6 +50,8 @@ var _fast_view := false  # the wider field of view while running or sliding (Q11
 var _crouch_needs_new_press := false  # after a jump, a held crouch key only counts again pressed
 var _headroom := CylinderShape3D.new()
 
+## Her health and her state: standing, down or spectator. Belongs to the server (L13-A).
+@onready var health: Health = $Health
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
 @onready var _name_tag: Label3D = $NameTag
@@ -50,26 +65,49 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	var is_mine := is_multiplayer_authority()
-	_camera.current = is_mine
-	_body.visible = not is_mine  # the own body would only block the camera
-	_name_tag.visible = not is_mine
-	_name_tag.text = player_name
+	_is_mine = is_multiplayer_authority()
+	_camera.current = _is_mine
 	var color := StandardMaterial3D.new()
 	color.albedo_color = PlayerRules.SLOT_COLORS[slot]
 	_body.material_override = color
 	_headroom.radius = HEADROOM_RADIUS
 	_headroom.height = HEADROOM_TOP - HEADROOM_BOTTOM
-	_apply_crouched()
-	set_physics_process(is_mine)
-	set_process_unhandled_input(is_mine)
-	if is_mine:
+	health.state_changed.connect(_apply_state)
+	_apply_state()
+	set_physics_process(_is_mine)
+	set_process_unhandled_input(_is_mine)
+	if _is_mine:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Server only: back to [param at], standing, with a full magazine, at the start of a new
+## match (N17-A). Each PC moves its own player (L1-A), so the server asks the owner.
+func respawn(at: Transform3D) -> void:
+	if _is_mine:
+		_go_to(at)
+	else:
+		_respawn_at.rpc_id(get_multiplayer_authority(), at)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _respawn_at(at: Transform3D) -> void:
+	if multiplayer.get_remote_sender_id() == 1:  # only the server sends players back
+		_go_to(at)
+
+
+func _go_to(at: Transform3D) -> void:
+	global_transform = at
+	velocity = Vector3.ZERO
+	_end_slide()
+	crouched = false
+	_camera.rotation.x = 0.0
+	_pistol.refill()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
-	if event is InputEventMouseMotion and controls_enabled and captured:
+	var watching := health.state == DownRules.State.SPECTATOR  # the camera follows a colleague
+	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
 		var motion := (event as InputEventMouseMotion).relative
 		if _pistol.aiming:
 			motion *= WeaponRules.AIM_SENSITIVITY
@@ -79,9 +117,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if health.state == DownRules.State.SPECTATOR:
+		reviving = false
+		revive_target = null
+		_watch()
+		return
+	var standing := health.is_standing()
+	reviving = standing and controls_enabled and Input.is_action_pressed("interact")
+	revive_target = _nearest_down() if standing else null
 	_time_since_slide += delta
 	var on_floor := is_on_floor()
-	var playing := controls_enabled
+	var playing := controls_enabled and standing  # down, she only turns and shoots (N12-A)
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -206,7 +252,67 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 		(Movement.STAND_CAMERA_HEIGHT - Movement.CROUCH_CAMERA_HEIGHT) / Movement.CROUCH_CAMERA_TIME
 	)
 	var target_height := Movement.CROUCH_CAMERA_HEIGHT if crouched else Movement.STAND_CAMERA_HEIGHT
+	if health.state == DownRules.State.DOWN:
+		target_height = DownRules.DOWN_CAMERA_HEIGHT  # X12-A
 	_camera.position.y = move_toward(_camera.position.y, target_height, height_rate * delta)
+
+
+## Owner only: the colleague down closest to her within reach to revive, or null (N14-A).
+func _nearest_down() -> Player:
+	var best: Player = null
+	var best_distance := INF
+	for other: Player in get_parent().get_children():
+		if other == self or other.health.state != DownRules.State.DOWN:
+			continue
+		if not DownRules.can_revive(global_position, other.global_position):
+			continue
+		var distance := global_position.distance_to(other.global_position)
+		if distance < best_distance:
+			best = other
+			best_distance = distance
+	return best
+
+
+## Owner only, as a spectator: the camera goes behind and above a standing colleague, and
+## a click moves it to the next one (N15-A). With nobody standing, it stays where it is.
+func _watch() -> void:
+	var standing: Array[int] = []
+	for other: Player in get_parent().get_children():
+		if other.health.is_standing():
+			standing.append(other.name.to_int())
+	var clicked := controls_enabled and Input.is_action_just_pressed("shoot")
+	if clicked or not standing.has(_followed_id):
+		_followed_id = DownRules.next_followed(_followed_id, standing)
+	var followed := get_parent().get_node_or_null(str(_followed_id)) as Player
+	if followed == null:
+		followed_name = ""
+		return
+	followed_name = followed.player_name
+	var feet := followed.global_position
+	var behind := followed.global_basis.z  # the front of a node is -Z
+	_camera.global_position = (
+		feet + behind * DownRules.SPECTATOR_BACK + Vector3.UP * DownRules.SPECTATOR_UP
+	)
+	_camera.look_at(feet + Vector3.UP * SPECTATOR_LOOK_HEIGHT)
+
+
+## On every PC, when the state changes: lying on the floor while down, gone as a spectator
+## (X12-A, N15-A). Down, she only collides with the map; as a spectator, with nothing.
+func _apply_state() -> void:
+	var down := health.state == DownRules.State.DOWN
+	var watching := health.state == DownRules.State.SPECTATOR
+	collision_layer = 2 if health.is_standing() else 0
+	collision_mask = 7 if health.is_standing() else (1 if down else 0)
+	_body.visible = not _is_mine and not watching  # the own body would only block the camera
+	_name_tag.visible = not _is_mine and not watching
+	_name_tag.text = player_name + (" (caída)" if down else "")
+	_name_tag.modulate = DOWN_TAG_COLOR if down else Color.WHITE
+	if _is_mine and _camera.top_level != watching:
+		_camera.top_level = watching
+		if not watching:  # back from watching: the camera goes back to her head
+			_camera.position = Vector3(0.0, Movement.STAND_CAMERA_HEIGHT, 0.0)
+			_camera.rotation = Vector3.ZERO
+	_apply_crouched()
 
 
 func _set_crouched(value: bool) -> void:
@@ -217,11 +323,19 @@ func _set_crouched(value: bool) -> void:
 		_apply_crouched()
 
 
-## Lower capsule and name while crouched. Runs on every PC, the others included (Q7-Ok).
+## Lower capsule and name while crouched, and the capsule lying while down. Runs on every PC,
+## the others included (Q7-Ok, X12-A).
 func _apply_crouched() -> void:
 	var height := Movement.CROUCH_HEIGHT if crouched else Movement.STAND_HEIGHT
 	_standing_shape.disabled = crouched
 	_crouching_shape.disabled = not crouched
 	_body.scale.y = height / Movement.STAND_HEIGHT
 	_body.position.y = height / 2.0
+	_body.rotation.x = 0.0
 	_name_tag.position.y = height + NAME_TAG_GAP
+	if health.state == DownRules.State.DOWN:
+		var radius := (_body.mesh as CapsuleMesh).radius
+		_body.scale.y = 1.0
+		_body.position.y = radius
+		_body.rotation.x = PI / 2.0  # the length of the capsule along the floor
+		_name_tag.position.y = radius * 2.0 + NAME_TAG_GAP
