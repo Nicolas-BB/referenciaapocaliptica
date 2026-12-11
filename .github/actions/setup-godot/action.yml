@@ -1,0 +1,52 @@
+# Prepara o Godot no CI (C1-A): baixa do GitHub oficial, confere as somas SHA-512
+# e guarda no cache só o Godot para Linux e a base de exportação do Windows.
+name: Preparar o Godot
+description: Instala o Godot (Linux) e a base de exportação do Windows, com cache.
+
+inputs:
+  version:
+    description: Versão do Godot, ex.: 4.8
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Cache do Godot
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/godot-cache
+        key: godot-${{ inputs.version }}-stable-linux-windows-template-v1
+
+    - name: Baixar e conferir o Godot e a base do Windows
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        GODOT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+        editor="Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+        templates="Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+        mkdir -p ~/godot-cache/templates
+        cd ~/godot-cache
+        curl -fsSL -o SHA512-SUMS.txt "$base/SHA512-SUMS.txt"
+        curl -fsSL -o "$editor" "$base/$editor"
+        curl -fsSL -o "$templates" "$base/$templates"
+        grep -E " (${editor}|${templates})\$" SHA512-SUMS.txt | sha512sum --check
+        unzip -q "$editor"
+        mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" godot
+        unzip -q -j "$templates" templates/windows_release_x86_64.exe templates/version.txt -d templates
+        rm "$editor" "$templates" SHA512-SUMS.txt
+
+    - name: Instalar
+      shell: bash
+      env:
+        GODOT_VERSION: ${{ inputs.version }}
+      run: |
+        set -euo pipefail
+        dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+        mkdir -p "$dir"
+        cp ~/godot-cache/templates/* "$dir/"
+        chmod +x ~/godot-cache/godot
+        echo "$HOME/godot-cache" >> "$GITHUB_PATH"
