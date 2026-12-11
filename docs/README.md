@@ -17,8 +17,8 @@ Porta de entrada da documentação. **A fonte da verdade é esta pasta:** os Lin
 
 | Fase | O que entrega | Versão | Situação |
 |---|---|---|---|
-| M0 · Base | Repositório, projeto Godot vazio, CI, docs e Linear | — | Em andamento |
-| M1 · Movimento e rede | Correr, slide e pulo; Hospedar / Entrar / Servidor dedicado; até 4 jogadores | v0.1.0 | — |
+| M0 · Base | Repositório, projeto Godot vazio, CI, docs e Linear | — | Concluída (2026-12-11) |
+| M1 · Movimento e rede | Correr, slide e pulo; Hospedar / Entrar / Servidor dedicado; até 4 jogadores | v0.1.0 | Em andamento |
 | M2 · Combate | Pistola com mira, tiro instantâneo, zumbi, vida, cair e reanimar | v0.2.0 | — |
 | M3 · Ondas e dinheiro | Ondas infinitas, dinheiro, armas na parede, portas, barricadas | v0.3.0 | — |
 | M4 · Referência Digital | O mapa de verdade com arte 2D, caixa misteriosa, power-ups | v0.4.0 | — |

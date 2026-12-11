@@ -15,17 +15,21 @@
 
 O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto nível).
 
-- **O servidor manda.** Ele é o único que decide o que acontece de verdade: posição e vida dos zumbis, dinheiro, portas abertas, quem acertou quem. Os jogadores enviam o que querem fazer ("andei para cá", "atirei daqui para lá") e recebem o resultado. É como um jogo de tabuleiro com um mestre.
+- **O servidor manda.** Ele é o único que decide o que acontece de verdade: posição e vida dos zumbis, dinheiro, portas abertas, quem acertou quem. Os jogadores enviam o que querem fazer ("atirei daqui para lá") e recebem o resultado. É como um jogo de tabuleiro com um mestre.
+- **Exceção: o movimento do próprio jogador** (L1-A). Cada PC calcula onde o seu jogador está e avisa o servidor ("estou aqui"), que repassa para os outros. Assim o movimento não tem nenhum atraso, mesmo para quem não é o anfitrião. O preço é que dá para trapacear editando o jogo, o que não importa numa brincadeira interna. Como fica o tiro é decidido na rodada do M2.
 - **A rede existe desde o primeiro dia** (E6-A). Toda mecânica nasce sincronizada, e jogar sozinho é só hospedar sem ninguém conectado. Assim, nada precisa ser reescrito para o coop.
 - **Dois modos de servidor** (E7-A):
   - **Hospedar e jogar** (*listen server*): o anfitrião também tem um jogador.
-  - **Servidor dedicado:** o mesmo `.exe`, iniciado sem tela (`--headless`). Não desenha nada, só calcula, então qualquer PC aguenta.
-- **Conexão pelo IP** do anfitrião na rede local, com até 4 jogadores (E8-B).
+  - **Servidor dedicado** (U2-C): um botão no menu transforma a janela num **painel do servidor**, com o IP, a porta e quem está conectado. O painel não desenha o mapa, então fica leve. O mesmo `.exe` também roda **sem janela nenhuma**, pela linha de comando (`--headless`).
+- **Conexão pelo IP** do anfitrião na rede local, com até 4 jogadores (E8-B). Quem hospeda vê o próprio IP na tela, para passar aos outros (L3-A). Uma lista automática das partidas abertas está no Backlog (PES-15).
+- **Porta 7777** (L2-Ok): o "número do apartamento" do jogo dentro do PC. É a mesma no servidor e nos jogadores, e é ela que o Firewall do Windows pede para liberar.
+- **Mesma versão** (L4-Ok): ao conectar, o jogador envia a versão dele (a que a release grava, V1-A). Se for diferente da do servidor, a conexão é recusada com uma mensagem dizendo as duas versões.
+- **Desconexões** (L5-Ok): se um jogador sai, o servidor o remove para todos. Se o servidor fecha, os jogadores voltam ao menu com um aviso.
 
 ### Riscos conhecidos
 
 - Redes de empresa às vezes **bloqueiam a conexão entre computadores** do mesmo Wi-Fi. Por isso o M1 tem um teste na rede real do escritório (RF-13).
-- O **Firewall do Windows** do anfitrião precisa liberar o jogo. Na primeira vez o Windows pergunta, e a permissão precisa valer para a rede em uso.
+- O **Firewall do Windows** do anfitrião precisa liberar o jogo (porta 7777). Na primeira vez o Windows pergunta, e a permissão precisa valer para a rede em uso.
 
 ## Estrutura de pastas
 
@@ -82,7 +86,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 - A cena principal é a `game/main.tscn`. Por enquanto ela está vazia, e o M1 a preenche com o menu e o mapa.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
 - `tests/` e `addons/gut/` ficam fora do `.exe`.
-- O `.exe` "de console" (que mostra as mensagens do servidor num terminal) fica para decidir no M1.
+- Sem `.exe` "de console" (que mostraria as mensagens do servidor num terminal): o painel do servidor dedicado já mostra o que importa (U2-C).
 
 ### Como sai uma versão (I4-A, V1-A)
 

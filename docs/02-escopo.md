@@ -32,15 +32,22 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 
 | ID | Requisito | Origem |
 |---|---|---|
-| RF-05 | Andar e correr com Shift; correr não gasta fôlego | N1-B |
-| RF-06 | Pular e agachar | N2-B |
+| RF-05 | Andar e correr com Shift; correr não gasta fôlego | N1-B, K1-Ok |
+| RF-06 | Pular e agachar (agacha enquanto a tecla estiver apertada) | N2-B, K2-A |
 | RF-07 | Slide ao agachar enquanto corre | N2-B |
 | RF-08 | Pular durante o slide mantém a velocidade do deslize | N2-B |
-| RF-09 | Menu com **Hospedar e jogar**, **Entrar** (pelo IP do anfitrião) e **Servidor dedicado** | E7-A |
-| RF-10 | Servidor dedicado roda sem tela (modo `--headless`) | E7-A |
+| RF-09 | Menu com **Hospedar e jogar**, **Entrar** (pelo IP do anfitrião) e **Servidor dedicado** | E7-A, L3-A |
+| RF-10 | Servidor dedicado também roda sem janela nenhuma (modo `--headless`) | E7-A, U2-C |
 | RF-11 | 2 a 4 jogadores no mesmo mapa, vendo uns aos outros se mexer | E8-B |
-| RF-12 | Mapa cinza de teste (blocos sem textura) com obstáculos, rampas e corredores | Fases |
+| RF-12 | Mapa cinza de teste (blocos sem textura, ~40 × 40 m) com caixas, corredor, rampa, ladeira e 4 pontos de nascimento | Fases, W1-Ok |
 | RF-13 | Teste de conexão na rede real do escritório (usuário) | Fases |
+| RF-37 | Nome do jogador num campo do menu, lembrado da última vez e mostrado flutuando sobre a cabeça | U1-Ok |
+| RF-38 | O anfitrião e o servidor dedicado mostram o próprio IP na tela, para os outros digitarem | L3-A |
+| RF-39 | O botão **Servidor dedicado** transforma a janela num painel com o IP, a porta e quem está conectado, sem desenhar o mapa | U2-C |
+| RF-40 | Conexão recusada quando as versões são diferentes, com uma mensagem dizendo as duas versões | L4-Ok |
+| RF-41 | Jogador que sai some para os outros; se o servidor fecha, todos voltam ao menu com o aviso "A conexão com o servidor caiu" | L5-Ok |
+| RF-42 | Esc durante a partida abre um menu com **Voltar** e **Sair para o menu**, sem pausar o jogo | U4-Ok |
+| RF-43 | Tela cheia sem bordas, alternando para janela com Alt+Enter | U3-A |
 
 ## M2 · Combate (v0.2.0)
 
@@ -80,6 +87,7 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | RF-30 | Alma de um gato que guia o jogador | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
 | RF-32 | Sons e música | Fases |
+| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume e trocar teclas. Até lá, os valores são fixos | K3-A |
 
 ## M6 · Fabiano e fuga (v1.0.0)
 
