@@ -1,11 +1,21 @@
+class_name Player
 extends CharacterBody3D
 ## Bia: first-person body, camera and movement.
 ## Each PC moves its own player and the others only show it (L1-A).
 ## The node name is the peer id of the PC that owns this player (1 = server).
 ## The steepest slope she walks up is the CharacterBody3D default, 45° (P1-Ok).
+##
+## The Synchronizer node sends position and rotation from the owner to the others every frame
+## (F2-A). The name and the slot come once, in the package the server sends to create it.
+
+## Shown over the head to the other players (U1-Ok, O3-A).
+var player_name := PlayerRules.DEFAULT_NAME
+## 0 to 3 (N1 to N4): picks the color of the capsule (O2-Ok).
+var slot := 0
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
+@onready var _name_tag: Label3D = $NameTag
 
 
 func _enter_tree() -> void:
@@ -16,6 +26,11 @@ func _ready() -> void:
 	var is_mine := is_multiplayer_authority()
 	_camera.current = is_mine
 	_body.visible = not is_mine  # the own body would only block the camera
+	_name_tag.visible = not is_mine
+	_name_tag.text = player_name
+	var color := StandardMaterial3D.new()
+	color.albedo_color = PlayerRules.SLOT_COLORS[slot]
+	_body.material_override = color
 	set_physics_process(is_mine)
 	set_process_unhandled_input(is_mine)
 	if is_mine:

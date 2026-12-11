@@ -79,13 +79,45 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
   - **Entrar:** digita o IP do anfitrião, que aparece na tela de quem hospeda (L3-A).
   - **Servidor dedicado:** um PC (ex.: o notebook) só hospeda e todos os outros entram. A janela vira um painel com o IP, a porta e quem está conectado, sem desenhar o mapa. Também dá para rodar sem janela nenhuma (U2-C).
 - Jogar sozinho é "hospedar sem ninguém conectado" (E6-A).
-- Cada jogador escolhe um **nome** no menu. O jogo lembra o nome da última vez, e ele aparece flutuando sobre a cabeça de cada um (U1-Ok).
+- Cada jogador escolhe um **nome** no menu. O jogo lembra o nome da última vez, e ele aparece flutuando sobre a cabeça de cada um (U1-Ok), **inclusive através das paredes**, para achar o grupo (O3-A).
+- **Regras do nome** (O1-Ok): de 1 a 16 caracteres, sem espaços nas pontas e sem caracteres invisíveis; vazio vira "Jogador"; nomes repetidos são permitidos. O servidor também confere o nome que chega.
 - No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.
+- **Vagas** (O2-Ok): cada vaga tem um ponto de nascimento e uma cor: **N1 vermelho, N2 azul, N3 verde, N4 amarelo**. O servidor dá a menor vaga livre: quem hospeda fica com a 1, e a vaga de quem sai é reaproveitada.
 - Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0" (L4-Ok).
 - **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha, todos voltam ao menu com o aviso "A conexão com o servidor caiu".
 
 ## Tela e menus (M1)
 
+- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5:
+
+  ```
+          REFERÊNCIA APOCALÍPTICA
+
+     Seu nome  [ Bia______________ ]
+
+          [   Hospedar e jogar   ]
+
+     IP do anfitrião [ 192.168.0.12 ]
+          [        Entrar        ]
+
+          [         Sair         ]
+
+     (linha de mensagens: erros e "Conectando...")
+  ```
+
+  O botão **Servidor dedicado** aparece quando o servidor dedicado existir (RF-39).
+- **Mensagens do menu** (H2-Ok):
+
+  | Quando | Mensagem |
+  |---|---|
+  | Durante a conexão | "Conectando a 192.168.0.12..." |
+  | Não conectou em 5 s | "Não foi possível conectar a 192.168.0.12. Confira o IP e se a partida está aberta." |
+  | A porta já está em uso ao hospedar | "Não foi possível hospedar: a porta 7777 já está em uso." |
+  | IP vazio | "Digite o IP do anfitrião." |
+
+  Partida cheia (o 5º jogador) cai na mensagem de "não foi possível conectar".
+- O jogo **lembra o nome e o último IP** entre sessões (H3-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
+- **IP na tela** (O4-Ok): durante a partida, quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo. Aparecem só os endereços de rede local; se o PC tiver mais de um (ex.: Wi-Fi e cabo), aparecem todos.
 - O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
 - **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok).
 
@@ -107,7 +139,7 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 ```
 
 - Sem teto, com paredes de 6 m. A caixa de 1,5 m não dá para subir pulando, de propósito: testa o limite do pulo (X3-Ok).
-- Nesta fase, a Bia nasce no N1, olhando para o centro.
+- Cada jogador nasce no ponto da sua vaga (N1 a N4), olhando para o centro.
 - Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
 - Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
