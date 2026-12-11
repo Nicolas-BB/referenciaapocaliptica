@@ -271,3 +271,12 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | D4-A | Corrigir o zumbi que empaca perto da ladeira ainda no M2, antes da release v0.2.0 |
 | Z19-A | ~~Baixar o degrau máximo do mapa de caminhos de 0,1 m para 0,05 m~~ (revisto em 2026-12-11 pela Z20-A: sozinho, quebrava o caminho pela rampa até a plataforma) |
 | Z20-A | O degrau máximo continua em 0,1 m (Z13-A); o zumbi passa para o próximo ponto da rota a 0,3 m dele, não a 1 m, e para de cortar a curva perto da lateral da ladeira |
+
+## Rodada 20 · PES-21, teste do combate e release v0.2.0 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| Y4-A | Mesma ordem da v0.1.0: PR das notas, release v0.2.0, teste em grupo com o `.exe` da release (problema achado vira uma v0.2.1) e PR de fechamento do M2 |
+| R6-B | As notas "Como jogar" ganham os controles do combate (atirar, mirar, recarregar, reanimar) e uma seção curta "Sobreviver", antes de "Controles" |
+| Y5-Ok | O roteiro do teste em grupo fica na issue PES-21, com o notebook como servidor dedicado; cobre também o teste com janela das PES-20 e PES-22 |
+| Y6-A | O PR que fecha o M2 vem depois do teste em grupo (M2 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M3) |

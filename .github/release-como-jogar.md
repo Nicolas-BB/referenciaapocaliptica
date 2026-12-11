@@ -14,6 +14,10 @@
 
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
+### Sobreviver
+
+Zumbis aparecem perto das paredes e perseguem quem está mais perto. A pistola tem 12 balas, e acertar a cabeça dá o dobro de dano. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir. Se todos caírem, é fim de jogo, e a partida recomeça em 5 s.
+
 ### Controles
 
 | Ação | Tecla |
@@ -23,5 +27,9 @@ Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em
 | Correr | Shift |
 | Pular | Espaço |
 | Agachar (correndo: slide) | Ctrl ou C |
+| Atirar | Botão esquerdo do mouse |
+| Mirar | Segurar o botão direito |
+| Recarregar | R |
+| Reanimar um colega | Segurar E perto dele |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
