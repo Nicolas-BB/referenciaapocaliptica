@@ -263,3 +263,11 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | H6-A | Textos: "Você caiu! Espere um colega · 0:30", "Bia está te reanimando" (com barra), "Segure E para reanimar Carlos", "Reanimando Carlos" (com barra), "Espectador · seguindo Carlos · clique para trocar", "FIM DE JOGO" e "Recomeçando em 5". Sai o aviso "Sem vida" da N11-A |
 
 Consequências apresentadas ao usuário, sem objeção: caída e espectador não recuperam vida; sozinho (ou com uma pessoa só no servidor dedicado), cair é fim de jogo; se o último em pé sai da partida, também é fim de jogo; quem entra no meio da partida chega em pé.
+
+## Rodada 19 · PES-22, zumbi empacado perto da ladeira (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| D4-A | Corrigir o zumbi que empaca perto da ladeira ainda no M2, antes da release v0.2.0 |
+| Z19-A | ~~Baixar o degrau máximo do mapa de caminhos de 0,1 m para 0,05 m~~ (revisto em 2026-12-11 pela Z20-A: sozinho, quebrava o caminho pela rampa até a plataforma) |
+| Z20-A | O degrau máximo continua em 0,1 m (Z13-A); o zumbi passa para o próximo ponto da rota a 0,3 m dele, não a 1 m, e para de cortar a curva perto da lateral da ladeira |
