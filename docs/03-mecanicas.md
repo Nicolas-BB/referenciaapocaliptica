@@ -16,7 +16,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 
 Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções fica para o M5 (K3-A, RF-44).
 
-Até o menu do Esc chegar (RF-42), o Esc só solta o mouse, e um clique na janela prende de novo (J2-Ok).
+O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na janela não prende mais o mouse: quem prende é o botão Voltar (U6-Ok, no lugar do J2-Ok).
 
 ## Movimento (M1)
 
@@ -84,9 +84,9 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - Cada jogador escolhe um **nome** no menu. O jogo lembra o nome da última vez, e ele aparece flutuando sobre a cabeça de cada um (U1-Ok), **inclusive através das paredes**, para achar o grupo (O3-A).
 - **Regras do nome** (O1-Ok): de 1 a 16 caracteres, sem espaços nas pontas e sem caracteres invisíveis; vazio vira "Jogador"; nomes repetidos são permitidos. O servidor também confere o nome que chega.
 - No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.
-- **Vagas** (O2-Ok): cada vaga tem um ponto de nascimento e uma cor: **N1 vermelho, N2 azul, N3 verde, N4 amarelo**. O servidor dá a menor vaga livre: quem hospeda fica com a 1, e a vaga de quem sai é reaproveitada.
-- Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0" (L4-Ok).
-- **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha, todos voltam ao menu com o aviso "A conexão com o servidor caiu".
+- **Vagas** (O2-Ok): cada vaga tem um ponto de nascimento e uma cor: **N1 vermelho, N2 azul, N3 verde, N4 amarelo**. O servidor dá a menor vaga livre: quem hospeda fica com a 1, e a vaga de quem sai é reaproveitada. No servidor dedicado, que não é jogador, as 4 vagas são dos colegas, e o primeiro a entrar fica com a 1 (A3-Ok).
+- Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0." (L4-Ok). O jogo sem número de versão (pelo editor, antes de uma release) é a **"versão de desenvolvimento"**, e dois jogos de desenvolvimento se conectam (L7-Ok).
+- **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha (Fechar servidor, o anfitrião sai ou o PC dele cai), todos voltam ao menu com o aviso "A conexão com o servidor caiu" (A4-Ok). Se o PC do servidor cai de repente, sem fechar o jogo, os colegas levam alguns segundos para perceber.
 
 ## Tela e menus (M1)
 
@@ -98,6 +98,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
      Seu nome  [ Bia______________ ]
 
           [   Hospedar e jogar   ]
+          [  Servidor dedicado   ]
 
      IP do anfitrião [ 192.168.0.12 ]
           [        Entrar        ]
@@ -107,8 +108,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
      (linha de mensagens: erros e "Conectando...")
   ```
 
-  O botão **Servidor dedicado** aparece quando o servidor dedicado existir (RF-39).
-- **Mensagens do menu** (H2-Ok):
+- **Mensagens do menu** (H2-Ok, L4-Ok, L5-Ok):
 
   | Quando | Mensagem |
   |---|---|
@@ -116,12 +116,40 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
   | Não conectou em 5 s | "Não foi possível conectar a 192.168.0.12. Confira o IP e se a partida está aberta." |
   | A porta já está em uso ao hospedar | "Não foi possível hospedar: a porta 7777 já está em uso." |
   | IP vazio | "Digite o IP do anfitrião." |
+  | Versão diferente | "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0." |
+  | O servidor fechou ou caiu | "A conexão com o servidor caiu" |
 
-  Partida cheia (o 5º jogador) cai na mensagem de "não foi possível conectar".
+  Partida cheia (o 5º jogador) cai na mensagem de "não foi possível conectar". Quem sai pelo menu do Esc volta ao menu sem mensagem (L8-A).
+- **Painel do servidor dedicado** (A1-Ok): o botão Servidor dedicado troca o mapa por este painel. O mapa continua carregado por baixo, sem ser desenhado, para os zumbis do M3 (A2-A).
+
+  ```
+               SERVIDOR DEDICADO
+
+     IP: 192.168.1.213 · porta 7777
+     Versão 0.1.0
+
+     Jogadores (2 de 4)
+       N1 · Bia
+       N2 · Carlos
+
+            [  Fechar servidor  ]
+  ```
+
+- **Servidor sem janela** (B1-A, B2-Ok): `ReferenciaApocaliptica.exe --headless` abre o servidor dedicado direto, e o terminal mostra:
+
+  ```
+  Servidor dedicado aberto · versão 0.1.0 · IP 192.168.1.213 · porta 7777
+  Entrou: Bia (N1)
+  Saiu: Bia (N1)
+  ```
+
+  Com a porta ocupada, mostra o mesmo erro do menu e fecha.
 - O jogo **lembra o nome e o último IP** entre sessões (H3-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
 - **IP na tela** (O4-Ok): durante a partida, quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo. Aparecem só os endereços de rede local; se o PC tiver mais de um (ex.: Wi-Fi e cabo), aparecem todos.
 - O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
-- **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok).
+- **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**, por cima do jogo escurecido e sem título. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok, U5-Ok).
+  - Com o menu aberto, o mouse fica solto e a Bia ignora teclado e mouse; a gravidade continua. Esc de novo é o mesmo que Voltar (U6-Ok).
+  - Só para o anfitrião, abaixo dos botões: "Você é o anfitrião: sair fecha a partida para todos." (U7-A)
 
 ## Mapa cinza (M1)
 

@@ -25,3 +25,10 @@ static func local_ipv4s(addresses: PackedStringArray) -> PackedStringArray:
 		if is_local_ipv4(address) and not result.has(address):
 			result.append(address)
 	return result
+
+
+## The addresses shown on screen: every local network one, or a note when there is none.
+## Used by the host's corner text and by the dedicated server (O4-Ok, A1-Ok).
+static func shown(addresses: PackedStringArray) -> String:
+	var local := local_ipv4s(addresses)
+	return ", ".join(local) if not local.is_empty() else "nenhum IP de rede local"

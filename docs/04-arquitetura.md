@@ -23,8 +23,9 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
   - **Servidor dedicado** (U2-C): um botão no menu transforma a janela num **painel do servidor**, com o IP, a porta e quem está conectado. O painel não desenha o mapa, então fica leve. O mesmo `.exe` também roda **sem janela nenhuma**, pela linha de comando (`--headless`).
 - **Conexão pelo IP** do anfitrião na rede local, com até 4 jogadores (E8-B). Quem hospeda vê o próprio IP na tela, para passar aos outros (L3-A). Uma lista automática das partidas abertas está no Backlog (PES-15).
 - **Porta 7777** (L2-Ok): o "número do apartamento" do jogo dentro do PC. É a mesma no servidor e nos jogadores, e é ela que o Firewall do Windows pede para liberar.
-- **Mesma versão** (L4-Ok): ao conectar, o jogador envia a versão dele (a que a release grava, V1-A). Se for diferente da do servidor, a conexão é recusada com uma mensagem dizendo as duas versões.
+- **Mesma versão** (L4-Ok, L6-A): a versão é conferida na **autenticação** do Godot, uma etapa que acontece logo depois de conectar e **antes** de entrar na partida, como um segurança que confere o ingresso na porta. Os dois lados mandam a sua versão (a que a release grava, V1-A). Se forem diferentes, quem está entrando desiste e mostra as duas versões no menu; o servidor nunca deixa a pessoa entrar, e o Godot a desconecta depois de alguns segundos. Nenhuma Bia chega a aparecer.
 - **Desconexões** (L5-Ok): se um jogador sai, o servidor o remove para todos. Se o servidor fecha, os jogadores voltam ao menu com um aviso.
+- **Voltar ao menu recarrega a partida inteira** (L8-A): fecha a conexão e abre a cena `main` do zero, como se o jogo acabasse de abrir. Assim nada da partida anterior sobra. A mensagem para o menu (ex.: "A conexão com o servidor caiu") fica guardada no `Network`, que sobrevive à recarga.
 
 ### Como a partida é montada (G2-Ok, F1-A, F6-A, Z1-Ok)
 
@@ -34,11 +35,13 @@ game/main.tscn              a partida, com o menu por cima
   ├─ Players                onde as Bias aparecem
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
+  ├─ EscMenu                o menu do Esc (game/ui/esc_menu.tscn)
+  ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
-game/network/network.gd     autoload Network: hospedar, entrar e a lista de jogadores
+game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -49,14 +52,17 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). O servidor repassa para os demais.
 - O "agachado" vai pelo mesmo `MultiplayerSynchronizer`, mas só **quando muda** (Q7-Ok). Quem entra com a partida rolando já recebe o estado atual. O slide em si não é enviado: os outros veem a Bia baixa se movendo rápido, porque a posição já chega a cada quadro.
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
+- **Servidor dedicado** (A2-A): o mapa fica carregado, mas o Godot desliga o desenho 3D da janela (`disable_3d`), e o painel aparece no lugar. Ao voltar ao menu, o desenho é religado. Rodando com `--headless`, a partida abre o servidor dedicado sozinha (B1-A); os scripts de teste (`-s`) ficam de fora dessa regra.
+- **Menu do Esc** (U6-Ok): enquanto ele está aberto, a chave `Player.controls_enabled` fica desligada, e a própria Bia ignora teclado e mouse.
 
-### Ordem de entrada (F3-Ok, F5-Ok, F6-A)
+### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
-1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia.
+1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
 2. **Entrar:** conecta ao IP digitado. Se em 5 s não conectar, o menu mostra o erro.
-3. Conectou: o menu some e o PC avisa o servidor "cheguei, meu nome é X".
-4. O servidor limpa o nome (O1-Ok), dá a **menor vaga livre** (O2-Ok) e cria a Bia. Partida cheia: o servidor desconecta quem chegou.
-5. Quem sai some para os outros (F4-A). O caso "o servidor caiu" chega na PES-13.
+3. Conectou: os dois lados trocam as versões (autenticação). Versão diferente: o menu mostra as duas, e a pessoa não entra.
+4. Versões iguais: o menu some e o PC avisa o servidor "cheguei, meu nome é X".
+5. O servidor limpa o nome (O1-Ok), dá a **menor vaga livre** (O2-Ok) e cria a Bia. Partida cheia: o servidor desconecta quem chegou.
+6. Quem sai some para os outros (F4-A). Se o servidor fecha ou cai, os colegas voltam ao menu com "A conexão com o servidor caiu" (L5-Ok).
 
 ### Riscos conhecidos
 
@@ -91,6 +97,8 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Conferir a formatação sem mudar nada | `py -m gdtoolkit.formatter --check game tests` |
 | Lint | `py -m gdtoolkit.linter game tests` |
 | Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
+| Servidor dedicado sem janela, pelo código (B1-A) | `<Godot>_console.exe --headless --path .` |
+| Servidor dedicado sem janela, pelo `.exe` da release | `ReferenciaApocaliptica.exe --headless` |
 
 - O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
 - Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.

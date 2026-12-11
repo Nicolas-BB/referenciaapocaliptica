@@ -1,6 +1,7 @@
 extends Node
 ## The match: the grey map, the players, the spawner that creates each player on every PC,
 ## and the main menu as a layer on top (F6-A). The menu hides when this PC enters a match.
+## Leaving the match reloads this whole scene (L8-A).
 
 const PLAYER_SCENE := preload("res://game/player/player.tscn")
 
@@ -8,26 +9,44 @@ const PLAYER_SCENE := preload("res://game/player/player.tscn")
 @onready var _spawner: MultiplayerSpawner = $PlayerSpawner
 @onready var _spawn_points: Node3D = $World/SpawnPoints
 @onready var _host_address: Label = $HostAddress
+@onready var _esc_menu: Control = $EscMenu
+@onready var _server_panel: Control = $ServerPanel
 @onready var _menu: Control = $MainMenu
 
 
 func _ready() -> void:
+	get_viewport().disable_3d = false  # the dedicated server turned it off before a reload
 	_spawner.spawn_function = _create_player
 	Network.match_started.connect(_on_match_started)
 	Network.player_registered.connect(_spawn_player)
 	Network.player_left.connect(_remove_player)
+	# Test scripts (run with -s) give the scene tree a script of their own: no server there.
+	if DisplayServer.get_name() == "headless" and get_tree().get_script() == null:
+		_start_headless_server.call_deferred()
+
+
+## Run with --headless, the game is a dedicated server right away (B1-A).
+func _start_headless_server() -> void:
+	var error := Network.host_dedicated()
+	if not error.is_empty():
+		printerr(error)
+		get_tree().quit(1)
 
 
 func _on_match_started() -> void:
 	_menu.hide()
+	if Network.dedicated:
+		get_viewport().disable_3d = true  # the map stays loaded for the server, not drawn (A2-A)
+		_server_panel.open()
+		return
+	_esc_menu.enabled = true
 	if multiplayer.is_server():
 		_show_host_address()
 
 
 ## Only the host sees its own IP, so the others can type it (O4-Ok).
 func _show_host_address() -> void:
-	var addresses := LocalAddress.local_ipv4s(IP.get_local_addresses())
-	var shown := ", ".join(addresses) if not addresses.is_empty() else "nenhum IP de rede local"
+	var shown := LocalAddress.shown(IP.get_local_addresses())
 	_host_address.text = "Seu IP: %s · porta %d" % [shown, Network.PORT]
 	_host_address.show()
 
