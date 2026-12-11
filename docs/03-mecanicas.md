@@ -16,6 +16,8 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 
 Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções fica para o M5 (K3-A, RF-44).
 
+Até o menu do Esc chegar (RF-42), o Esc só solta o mouse, e um clique na janela prende de novo (J2-Ok).
+
 ## Movimento (M1)
 
 | Ação | Como funciona | Decisão |
@@ -27,7 +29,7 @@ Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções
 | Slide | Agachar enquanto corre: desliza alguns metros, perdendo velocidade, e termina agachado | N2-B |
 | Pulo com impulso | Pular durante o slide sai com a velocidade do deslize. Dá para encadear para fugir dos zumbis | N2-B |
 
-### Valores iniciais (proposto, a ajustar jogando; M1-Ok)
+### Valores iniciais (proposto, a ajustar jogando; M1-Ok, P1-Ok)
 
 | O quê | Valor | Para comparar |
 |---|---|---|
@@ -37,10 +39,17 @@ Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções
 | Slide | Começa a **11 m/s** e perde velocidade por **0,8 s** | Só funciona correndo e no chão, com intervalo de 0,5 s entre slides |
 | Pulo | Até ~1,1 m de altura | Sobe numa mesa |
 | Pulo do slide | Mantém a velocidade do slide no ar | — |
-| Controle no ar | 30% | Dá para corrigir a direção no ar, mas não fazer curvas inteiras |
+| Arrancar e parar | Chega à velocidade máxima em ~0,1 s e para em ~0,1 s, no chão | Resposta rápida, sem "patinar" |
+| Controle no ar | No ar, a força para mudar de direção é 30% da do chão. Sem apertar nada, mantém o embalo | Dá para corrigir a direção no ar, mas não fazer curvas inteiras |
 | Gravidade | 20 m/s² | O dobro da real. Pulo mais "seco", comum em FPS |
+| Corpo da Bia | Cápsula de 1,8 m de altura e 0,35 m de raio | Uma pessoa |
 | Altura da câmera | 1,6 m em pé, 1,0 m agachada | — |
 | Campo de visão (FOV) | 75° na vertical | ≈ 106° na horizontal numa tela 16:9 |
+| Sensibilidade do mouse | 0,1° por pixel | Arrastar o mouse 900 pixels gira 90° |
+| Olhar para cima e para baixo | Até 89° | Não deixa "dar cambalhota" com a câmera |
+| Inclinação máxima para subir andando | 45° | Padrão do Godot |
+
+As contas ficam em `game/core/movement.gd`, com testes no GUT (P2-A).
 
 Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica registrada no [06-decisoes.md](06-decisoes.md).
 
@@ -77,12 +86,30 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 
 ## Tela e menus (M1)
 
-- O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A).
+- O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
 - **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok).
 
 ## Mapa cinza (M1)
 
 Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e a rede: caixas para pular, um corredor estreito, uma rampa, uma ladeira para testar o slide e 4 pontos de nascimento espalhados (W1-Ok). O mapa de verdade, a Referência Digital, chega no M4, a partir de fotos do escritório.
+
+```
+┌──────────────────────────────────────┐
+│ N1                               N2  │
+│      ▪ ▪ ▪  caixas de 0,5 / 1 / 1,5 m│
+│                                      │
+│  ══════ corredor ══════   rampa ↗ ▓▓ │  plataforma de 2 m
+│  (2 m de largura, 12 m)       (20°)  │
+│                                      │
+│    ladeira longa ↘ (15 m, ~8°)       │
+│ N3                               N4  │
+└──────────────────────────────────────┘
+```
+
+- Sem teto, com paredes de 6 m. A caixa de 1,5 m não dá para subir pulando, de propósito: testa o limite do pulo (X3-Ok).
+- Nesta fase, a Bia nasce no N1, olhando para o centro.
+- Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
+- Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
 ## A decidir nas próximas rodadas
 
