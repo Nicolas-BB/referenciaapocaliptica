@@ -9,7 +9,7 @@ Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nic
 - Mudou `docs/`? Atualize o Linear Doc correspondente na mesma tarefa.
 
 ## Fase atual
-**M2 · Combate** (v0.2.0): pistola com mira, tiro instantâneo, zumbi, vida, cair e reanimar. As issues ainda vão ser planejadas na rodada de decisões do M2. O M1 · Movimento e rede foi concluído em 2026-12-11 (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
+**M3 · Ondas e dinheiro** (v0.3.0): ondas infinitas, dinheiro, armas na parede, portas e barricadas. As issues ainda vão ser planejadas na rodada de decisões do M3. O M2 · Combate foi concluído em 2026-12-11 (release v0.2.0, testada em grupo), o M1 · Movimento e rede também (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
 
 Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação sem janela), GUT 9.7.1 em `addons/gut/`, gdtoolkit 4.5.0 (`requirements-dev.txt`). Comandos em `docs/04-arquitetura.md`. O `gdformat` pode reformatar arquivos (só forma), como o Prettier.
 
