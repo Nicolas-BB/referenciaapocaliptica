@@ -4,16 +4,28 @@ extends CharacterBody3D
 ## Only the server moves it (L10-A); the Synchronizer node sends its position and rotation
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
 ## It collides with the walls, the players and the other zombies (Z11-A), and it neither
-## jumps nor climbs.
+## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
+## Server only (G3-B). The others never need it.
+var health := WeaponRules.ZOMBIE_HEALTH
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 
 
 func _ready() -> void:
 	set_physics_process(multiplayer.is_server())
+
+
+## Server only. With no health left, the zombie goes away at once, on every PC, and the
+## horde brings another one (Z15-A, Z8-B).
+func take_damage(amount: int) -> void:
+	if health <= 0:
+		return  # already dead, waiting to be removed
+	health -= amount
+	if health <= 0:
+		queue_free()
 
 
 func _physics_process(delta: float) -> void:

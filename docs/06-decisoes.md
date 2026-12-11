@@ -26,7 +26,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 |---|---|
 | N1-B | Andar + correr com Shift, sem limite de fôlego |
 | N2-B | Slide ao agachar correndo, e o pulo durante o slide mantém o impulso |
-| N3-B | Arma 2D na tela, com mira no botão direito (zoom + imagem "mirando") |
+| N3-B | ~~Arma 2D na tela, com mira no botão direito (zoom + imagem "mirando")~~ (revisto em 2026-12-11, ver X9-A e X10-A) Mira no botão direito, com zoom; a arma é 3D |
 | N4-A | Tiro instantâneo (hitscan) nas armas de fogo |
 | N5-A | Ondas infinitas; o Fabiano e a fuga vêm pelo puzzle secreto |
 | N6-A | Caído e reanimável; todos caídos (ou sozinho caído) = fim |
@@ -188,7 +188,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | N9-A | No M2, quem não é reanimado a tempo fica espectador até o fim da partida (câmera num colega vivo); no M3, volta na próxima onda |
 | N10-A | No fim de jogo, "FIM DE JOGO" por alguns segundos e a partida recomeça no mesmo servidor, sem desconectar ninguém |
 | W2-A | No M2, o servidor mantém um número fixo de zumbis vivos; quando um morre, outro surge depois de alguns segundos num ponto perto das paredes |
-| X4-Ok | Visual provisório até o M4: zumbi como cápsula verde-escura; pistola em 2D de retângulos cinza (no centro, mirando); cruz no centro da tela e "x" ao acertar |
+| X4-Ok | Visual provisório até o M4: zumbi como cápsula verde-escura; ~~pistola em 2D de retângulos cinza (no centro, mirando)~~ (revisto em 2026-12-11, ver X10-A: pistola 3D de caixas); cruz no centro da tela e "x" ao acertar |
 | Z3-Ok | As contas do combate em `game/core`, com testes no GUT |
 
 ## Rodada 15 · PES-17, zumbi que persegue (2026-12-11)
@@ -208,6 +208,24 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | L11-A | O servidor envia posição e rotação dos zumbis a cada quadro, sem suavização (como F2-A) |
 | F7-A | Zumbi em `game/zombie/`, o diretor (`horde.gd`) só no servidor, as regras em `game/core/zombie_rules.gd`; nós `Zombies`, `ZombieSpawner` e `Horde` na partida |
 | Z13-A | Mapa de caminhos com alturas de 0,05 m (em vez de 0,25 m), degrau máximo de 0,1 m e 0,5 m de folga das paredes. Corrige o zumbi que empacava na lateral da ladeira |
-| X5-A | Zumbis e personagens com um desenho para cada lado (frente, esquerda, direita e costas), escolhido pelo ângulo. Revê o "sempre virados para a câmera" do 05. Espelhar a lateral fica para a rodada de arte do M4 |
-| X6-A | Os desenhos por lado valem também para as Bias |
+| X5-A | ~~Zumbis e personagens com um desenho para cada lado (frente, esquerda, direita e costas), escolhido pelo ângulo. Revê o "sempre virados para a câmera" do 05. Espelhar a lateral fica para a rodada de arte do M4~~ (revisto em 2026-12-11, ver X9-A: modelos 3D) |
+| X6-A | ~~Os desenhos por lado valem também para as Bias~~ (revisto em 2026-12-11, ver X9-A) |
 | Z14-A | Andando, o zumbi fica virado para onde anda; parado perto do alvo, de frente para ele |
+
+## Rodada 16 · PES-18, pistola e troca para 3D (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| X9-A | O jogo deixa de ser 2.5D: personagens, zumbis, armas, objetos e cenário em modelos 3D leves (poucos polígonos, texturas pequenas, RNF-01); só a interface em 2D. Ferramenta de IA para 3D e animação na rodada de arte do M4, com o risco do esqueleto e das animações. Revê o 2.5D da visão, N3-B, X5-A, X6-A, RF-15 e RF-25 |
+| X10-A | Pistola provisória 3D de caixas cinza presa à câmera, no canto inferior direito; mirando, desliza para o centro em 0,15 s. Recuo e clarão amarelo ao atirar; desce e volta na recarga. Cruz, "x" de acerto (branco no corpo, vermelho na cabeça) e número da munição em 2D |
+| X8-A | Os colegas não veem a sua pistola no M2 |
+| D3-A | A troca para 3D é registrada no PR da PES-18 |
+| G3-B | Zumbi com 100 de vida; pistola com 25 de dano (4 tiros no corpo, 2 na cabeça) |
+| G4-A | Cabeça: o tiro pegou acima de 1,5 m da cápsula; dano em dobro |
+| G5-A | Um tiro por clique, com intervalo mínimo de 0,15 s |
+| G6-A | Pente de 12, reserva infinita no M2, recarga de 1,5 s. Clicar com o pente vazio recarrega; R com o pente cheio não faz nada; não atira durante a recarga |
+| G7-A | Sem mirar, cone de 1,5°; mirando, exato no centro. Andar e pular não mudam a precisão |
+| G8-A | Mirar leva o campo de visão de 75° a 60° em 0,15 s, deixa o mouse ×0,8 e impede correr (anda a 5 m/s) |
+| Z15-A | O zumbi some na hora ao morrer; outro surge em 3 s |
+| L12-A | O servidor só confere se o tiro veio do dono da Bia; munição, cadência e precisão ficam no PC de quem atira |
+| F8-A | Regras em `game/core/weapon_rules.gd`; pistola em `game/player/pistol.tscn`, presa à câmera; vida no zumbi; teclas `shoot`, `aim` e `reload`; camadas de física `world`, `players` e `zombies` |

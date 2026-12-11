@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://game/player/pistol.tscn" id="2_pistol"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -26,6 +27,8 @@ properties/2/spawn = false
 properties/2/replication_mode = 2
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 7
 script = ExtResource("1_player")
 
 [node name="StandingShape" type="CollisionShape3D" parent="."]
@@ -44,6 +47,8 @@ mesh = SubResource("CapsuleMesh_body")
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 fov = 75.0
+
+[node name="Pistol" parent="Camera3D" instance=ExtResource("2_pistol")]
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
