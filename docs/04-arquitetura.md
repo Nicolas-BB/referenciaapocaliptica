@@ -29,7 +29,37 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 
 ## Estrutura de pastas
 
-A definir na issue do projeto Godot base (M0).
+Organizada **por assunto** (S1-A): a cena, o script e as imagens de uma coisa ficam juntos. Cada pasta nasce quando recebe o primeiro arquivo.
+
+```
+project.godot
+game/
+  core/      regras de cálculo puras (ondas, preços): as que têm teste
+  network/   hospedar, entrar, servidor dedicado
+  player/    a Bia: movimento, câmera
+  world/     mapas (começa com o mapa cinza)
+  ui/        menus e HUD
+assets/      arte e som gerados por IA (a partir do M4)
+tests/       testes do GUT (arquivos test_*.gd)
+addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
+```
+
+A pasta `core/` é a separação que importa: as **regras puras** ficam fora das cenas, então dá para testá-las sem abrir o jogo.
+
+## Comandos
+
+| Para quê | Comando |
+|---|---|
+| Instalar o gdtoolkit (uma vez) | `py -m pip install -r requirements-dev.txt` |
+| Formatar | `py -m gdtoolkit.formatter game tests` |
+| Conferir a formatação sem mudar nada | `py -m gdtoolkit.formatter --check game tests` |
+| Lint | `py -m gdtoolkit.linter game tests` |
+| Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
+
+- O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
+- Até a pasta `game/` existir (o primeiro arquivo dela chega no M1), use só `tests` nos comandos de formatação e lint.
+- Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.
+- Todos os arquivos de texto usam fim de linha LF (`.gitattributes`, S4-A), igual no Windows e no CI.
 
 ## CI e releases
 

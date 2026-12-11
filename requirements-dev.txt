@@ -1,0 +1,3 @@
+# Ferramentas de desenvolvimento (Python). Instalar com:
+#   py -m pip install -r requirements-dev.txt
+gdtoolkit==4.5.0
