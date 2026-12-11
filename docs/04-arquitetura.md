@@ -66,7 +66,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ### Riscos conhecidos
 
-- Redes de empresa às vezes **bloqueiam a conexão entre computadores** do mesmo Wi-Fi. Por isso o M1 tem um teste na rede real do escritório (RF-13).
+- Redes de empresa às vezes **bloqueiam a conexão entre computadores** do mesmo Wi-Fi. Por isso o M1 tem um teste na rede real do escritório (RF-13). No teste de 2026-12-11, com a v0.1.0, a rede do escritório deixou os PCs se conectarem.
 - O **Firewall do Windows** do anfitrião precisa liberar o jogo (porta 7777). Na primeira vez o Windows pergunta, e a permissão precisa valer para a rede em uso.
 
 ## Estrutura de pastas

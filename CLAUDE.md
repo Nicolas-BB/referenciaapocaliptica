@@ -9,7 +9,7 @@ Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nic
 - Mudou `docs/`? Atualize o Linear Doc correspondente na mesma tarefa.
 
 ## Fase atual
-**M1 · Movimento e rede** (v0.1.0). Ordem decidida com o usuário em 2026-12-11 (D1-Ok): PES-9 (docs) → PES-10 (mapa cinza e a Bia andando) → PES-11 (Hospedar e Entrar) → PES-12 (movimento completo) → PES-13 (servidor dedicado e regras da conexão) → PES-14 (teste no escritório e release v0.1.0, pelo usuário). O M0 · Base foi concluído em 2026-12-11.
+**M2 · Combate** (v0.2.0): pistola com mira, tiro instantâneo, zumbi, vida, cair e reanimar. As issues ainda vão ser planejadas na rodada de decisões do M2. O M1 · Movimento e rede foi concluído em 2026-12-11 (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
 
 Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação sem janela), GUT 9.7.1 em `addons/gut/`, gdtoolkit 4.5.0 (`requirements-dev.txt`). Comandos em `docs/04-arquitetura.md`. O `gdformat` pode reformatar arquivos (só forma), como o Prettier.
 
