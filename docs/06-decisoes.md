@@ -75,3 +75,23 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 |---|---|
 | V1-A | A release grava a versão no `.exe` (propriedades do arquivo) e no projeto (`config/version`), para saber qual versão cada colega tem |
 | R2-B | O `pr-title.yml` usa o gatilho `pull_request`, porque o GitHub bloqueia o `pull_request_target` em repositórios públicos |
+
+## Rodada 8 · M1, movimento e rede (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| L1-A | Cada PC calcula o movimento do próprio jogador e avisa o servidor; o servidor continua mandando em todo o resto |
+| K1-Ok | Teclas: W A S D, Shift corre, Espaço pula, Ctrl (ou C) agacha e faz o slide, Esc abre o menu e solta o mouse |
+| K2-A | Agachar segurando a tecla |
+| K3-A | Valores fixos no M1; a tela de opções fica para o M5 (RF-44) |
+| M1-Ok | Valores iniciais do movimento, como "proposto" e a ajustar jogando (tabela no [03-mecanicas.md](03-mecanicas.md)). O código é da rodada; não confundir com a fase M1 |
+| L2-Ok | Porta 7777 |
+| L3-A | Entrar digitando o IP, que aparece na tela de quem hospeda; a lista automática de partidas vai para o Backlog (PES-15) |
+| L4-Ok | Conexão recusada quando as versões são diferentes, com mensagem |
+| L5-Ok | Jogador que sai some para os outros; servidor fechado leva todos ao menu com aviso |
+| U1-Ok | Nome no menu, lembrado da última vez, flutuando sobre a cabeça |
+| U2-C | Servidor dedicado pelo botão do menu (painel com IP, porta e conectados) e também sem janela (`--headless`); sem `.exe` de console |
+| U3-A | Tela cheia sem bordas, alternando para janela com Alt+Enter |
+| U4-Ok | Esc abre um menu com Voltar e Sair para o menu, sem pausar |
+| W1-Ok | Mapa cinza: galpão de ~40 × 40 m com caixas, corredor, rampa, ladeira e 4 pontos de nascimento |
+| D1-Ok | O M1 dividido em 6 issues, cada uma com seu PR (PES-9 a PES-14) |
