@@ -44,10 +44,11 @@ game/main.tscn              a partida, com o menu por cima
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera, nome e envio da posição e do agachado
 game/player/pistol.tscn     a pistola, presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
-game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho e envio da posição
+game/player/health.tscn     a vida da Bia: valor do servidor, envio só quando muda, barra e aviso de dano na tela
+game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -71,6 +72,16 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - Ao calcular, o Godot avisa que ler as formas do mapa pelo desenho é lento. Num mapa deste tamanho leva poucos milésimos, e só uma vez por partida, então o aviso fica.
 - **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai.
 - **Vida** (G3-B): fica só no servidor, no próprio zumbi. Com a vida zerada, o servidor apaga o zumbi, e a fábrica o apaga em todos os PCs (Z15-A).
+- **Golpe** (Z16-A, Z17-A): também só no servidor. A cada quadro de física, o zumbi confere se o alvo está ao alcance (`HealthRules.can_reach`); se está, conta o tempo até o golpe e chama `take_damage` na peça `Health` do alvo.
+- **Inclinação do golpe** (X11-A): o zumbi conta os golpes que deu (`attacks`), e o `MultiplayerSynchronizer` dele manda esse número **só quando muda**. Em cada PC, a mudança faz o corpo inclinar e voltar. O corpo fica num nó `Pivot` nos pés, para inclinar a partir do chão; a forma de colisão não inclina.
+
+### Vida da Bia (M2)
+
+- **A vida é uma peça da Bia** (F9-A): `game/player/health.tscn`, no nó `Health`. As contas ficam em `game/core/health_rules.gd` (Z3-Ok).
+- **Essa peça é do servidor, não do dono** (L13-A). A Bia inteira pertence ao PC dono (L1-A), mas a peça `Health` devolve a si mesma ao servidor (`set_multiplayer_authority(1)`) ao entrar na cena. Isso funciona porque o Godot roda a entrada da Bia antes da entrada das peças dela, então a peça tem a palavra final.
+- A peça tem o **próprio `MultiplayerSynchronizer`**, que manda a vida do servidor para todos **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
+- O servidor guarda a vida com casas decimais, porque a recuperação soma frações a cada quadro, e envia só o número inteiro.
+- A barra, o aviso de dano e o aviso de vida zerada só aparecem para o dono, numa camada de desenho abaixo dos menus, como a mira.
 
 ### Pistola e tiro (M2)
 
@@ -107,7 +118,7 @@ project.godot
 game/
   core/      regras de cálculo puras (ondas, preços): as que têm teste
   network/   hospedar, entrar, servidor dedicado
-  player/    a Bia: movimento, câmera, pistola
+  player/    a Bia: movimento, câmera, pistola, vida
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD
