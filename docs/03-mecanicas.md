@@ -96,7 +96,9 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
 - **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s.
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
-- **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele (o ataque chega na PES-19).
+- **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
+- **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
+- **O golpe é visível** (X11-A): ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.
 - **Só com jogadores** (A5-A): no servidor dedicado, os zumbis começam a surgir quando entra o primeiro jogador e somem todos quando o último sai.
 - **Vida** (G3-B, Z15-A): 100. Com a vida zerada, o zumbi some na hora, e outro surge 3 s depois (Z8-B).
 - **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).
@@ -111,12 +113,27 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 | Qual ponto é usado | Sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A |
 | Ritmo de surgimento | No começo, um por segundo até completar; depois que um morre, outro em 3 s | Z8-B |
 | Distância em que para | ~1 m do alvo | Z12-A |
+| Dano do golpe | 25 (4 golpes zeram a vida da Bia) | Z16-A |
+| Ritmo do golpe | O primeiro 0,5 s depois de chegar ao alcance; depois, um a cada 1 s | Z16-A |
+| Alcance do golpe | Até 1,5 m na horizontal e até 1,2 m de diferença de altura | Z17-A |
+| Inclinação do golpe | Até 25° para a frente, ida e volta em 0,2 s | X11-A |
 
-As contas ficam em `game/core/zombie_rules.gd`, com testes no GUT (Z3-Ok). O ataque é decidido na rodada da PES-19.
+As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
+
+## Vida da Bia (M2)
+
+- **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100.
+- **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
+- **Na tela, só para o dono** (H4-A): uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro. A munição fica no canto inferior direito (veja a pistola).
+- **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
+- **Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.
+
+As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Ondas (M3)
 
 - **Infinitas:** cada onda tem mais zumbis, e eles têm mais vida. Entre uma onda e outra há uma pausa curta (N5-A).
+- **Progressão** (W3-Ok): os zumbis não começam fortes. O jogo cresce com a variedade de zumbis e de armas, mais zumbis por onda, mais dano, mais vida etc. (M3 e M5). Os números do M2 são o ponto de partida dessa curva.
 - Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M6).
 
 ## Cair e reanimar (M2)

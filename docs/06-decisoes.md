@@ -198,7 +198,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Z4-A | Mapa de caminhos (navmesh) calculado pelo servidor quando a partida abre; cada zumbi tem um guia de caminho. O zumbi não pula nem escala |
 | Z9-B | Velocidade do zumbi: 4 m/s (proposto) |
 | Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
-| Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 |
+| Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 (feito na rodada 17) |
 | Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
 | Z5-B | 6 zumbis vivos ao mesmo tempo (proposto) |
 | Z6-A | 4 pontos de surgimento, um no meio de cada parede do mapa cinza, a 2 m dela |
@@ -229,3 +229,18 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Z15-A | O zumbi some na hora ao morrer; outro surge em 3 s |
 | L12-A | O servidor só confere se o tiro veio do dono da Bia; munição, cadência e precisão ficam no PC de quem atira |
 | F8-A | Regras em `game/core/weapon_rules.gd`; pistola em `game/player/pistol.tscn`, presa à câmera; vida no zumbi; teclas `shoot`, `aim` e `reload`; camadas de física `world`, `players` e `zombies` |
+
+## Rodada 17 · PES-19, golpe do zumbi e vida da Bia (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| Z16-A | Golpe de 25 de dano, a cada 1 s; o primeiro sai 0,5 s depois de o zumbi chegar ao alcance (proposto) |
+| Z17-A | Alcance de até 1,5 m na horizontal e até 1,2 m de diferença de altura; o zumbi golpeia só o alvo que persegue |
+| X11-A | Ao golpear, a cápsula do zumbi inclina para a frente e volta em 0,2 s, para todos |
+| B3-A | Vida da Bia: 100; depois de 4 s sem levar dano, recupera 25 por segundo até 100 (proposto) |
+| H4-A | Barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro |
+| H5-A | Ao levar dano, a tela inteira pisca num vermelho transparente que some em 0,3 s |
+| N11-A | Até a PES-20, com a vida zerada a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)"; a vida volta sozinha |
+| L13-A | A vida vai por um `MultiplayerSynchronizer` próprio, que pertence ao servidor e envia só quando muda |
+| F9-A | Regras em `game/core/health_rules.gd`, com testes; vida em `game/player/health.tscn` e `health.gd`, uma peça da Bia; golpe no `zombie.gd` |
+| W3-Ok | Observação do usuário: os zumbis não começam fortes. O jogo terá progressão (variedade de zumbis e armas, mais zumbis por onda, mais dano, mais vida etc.) no M3 e no M5; os números do M2 são o ponto de partida |

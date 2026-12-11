@@ -5,17 +5,39 @@ extends CharacterBody3D
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
 ## It collides with the walls, the players and the other zombies (Z11-A), and it neither
 ## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
+## Within reach of its target, it hits it (Z16-A, Z17-A) and leans its body forward (X11-A).
+
+const LUNGE_TIME := 0.2  # s of the lean of a hit (X11-A)
+const LUNGE_DEGREES := 25.0
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
 ## Server only (G3-B). The others never need it.
 var health := WeaponRules.ZOMBIE_HEALTH
+## How many hits it gave. The server counts them, the Synchronizer node sends each change,
+## and every PC leans the body when it changes (X11-A).
+var attacks := 0:
+	set = _set_attacks
+
+var _was_in_reach := false  # server only
+var _attack_wait := 0.0  # server only: s until the next hit
+var _lunge_left := 0.0
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
+@onready var _pivot: Node3D = $Pivot
 
 
 func _ready() -> void:
 	set_physics_process(multiplayer.is_server())
+
+
+func _process(delta: float) -> void:
+	if _lunge_left <= 0.0:
+		return
+	_lunge_left = maxf(0.0, _lunge_left - delta)
+	var progress := 1.0 - _lunge_left / LUNGE_TIME
+	# A negative angle on X leans the top towards -Z, the front of the zombie.
+	_pivot.rotation.x = -deg_to_rad(LUNGE_DEGREES) * sin(PI * progress)
 
 
 ## Server only. With no health left, the zombie goes away at once, on every PC, and the
@@ -39,6 +61,38 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
+	_attack(delta)
+
+
+## Server only. Hits only its target: the first hit comes
+## [constant HealthRules.FIRST_ATTACK_DELAY] after it gets within reach, then one every
+## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A).
+func _attack(delta: float) -> void:
+	var in_reach := (
+		is_instance_valid(target) and HealthRules.can_reach(global_position, target.global_position)
+	)
+	if not in_reach:
+		_was_in_reach = false
+		return
+	if not _was_in_reach:
+		_was_in_reach = true
+		_attack_wait = HealthRules.FIRST_ATTACK_DELAY
+	_attack_wait -= delta
+	if _attack_wait > 0.0:
+		return
+	_attack_wait += HealthRules.ATTACK_INTERVAL
+	var target_health := target.get_node_or_null("Health") as Health
+	if target_health != null:
+		target_health.take_damage(HealthRules.ZOMBIE_DAMAGE)
+	attacks += 1
+
+
+## The first sync of a new zombie may send the same value: that is not a hit.
+func _set_attacks(value: int) -> void:
+	if value == attacks:
+		return
+	attacks = value
+	_lunge_left = LUNGE_TIME
 
 
 ## Until it is [constant ZombieRules.STOP_DISTANCE] away from the target, returns the
