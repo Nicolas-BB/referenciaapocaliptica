@@ -51,3 +51,12 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | T2-A | Python local com gdtoolkit; o `gdformat` segue a regra do Prettier (só muda a forma) |
 | T3-A | CodeQL só nos workflows + Dependabot nas actions |
 | T4-Ok | Docs: `README`, `01-visao` a `06-decisoes`, sem arquivo de segurança |
+
+## Rodada 5 · Projeto Godot base (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| S1-A | Pastas por assunto (`game/core`, `game/network`, `game/player`, `game/world`, `game/ui`), com as regras puras em `game/core` |
+| S2-A | GUT 9.7.1 copiado para `addons/gut/`, com autorização para os arquivos binários dele |
+| S3-A | Regras padrão do `gdlint` |
+| S4-A | Todos os arquivos de texto com fim de linha LF (`.gitattributes`) |

@@ -11,6 +11,8 @@ Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nic
 ## Fase atual
 **M0 · Base** (sem versão). Ordem decidida com o usuário em 2026-12-11: PES-5 (docs) → PES-6 (projeto Godot base) → PES-7 (CI e proteção da `main`) → PES-8 (workflow de release).
 
+Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação sem janela), GUT 9.7.1 em `addons/gut/`, gdtoolkit 4.5.0 (`requirements-dev.txt`). Comandos em `docs/04-arquitetura.md`. O `gdformat` pode reformatar arquivos (só forma), como o Prettier.
+
 ## Como trabalhar com o usuário
 - Siga a skill **`modo-de-trabalho`** e as regras globais do usuário.
 - **Nenhuma decisão sozinho, nem as pequenas.** Valores de jogo (velocidades, danos, preços, tempos) também são decisões: proponha e pergunte antes de escrever.
