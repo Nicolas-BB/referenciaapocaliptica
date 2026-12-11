@@ -57,7 +57,6 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
 
 - O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
-- Até a pasta `game/` existir (o primeiro arquivo dela chega no M1), use só `tests` nos comandos de formatação e lint.
 - Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.
 - Todos os arquivos de texto usam fim de linha LF (`.gitattributes`, S4-A), igual no Windows e no CI.
 
@@ -80,6 +79,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 ### Exportação (C2-A, C3-A)
 
 - Preset **"Windows Desktop"** no `export_presets.cfg`.
+- A cena principal é a `game/main.tscn`. Por enquanto ela está vazia, e o M1 a preenche com o menu e o mapa.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
 - `tests/` e `addons/gut/` ficam fora do `.exe`.
 - O `.exe` "de console" (que mostra as mensagens do servidor num terminal) fica para decidir no M1.

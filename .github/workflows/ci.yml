@@ -38,7 +38,7 @@ jobs:
       - name: Instalar o gdtoolkit
         run: python -m pip install -r requirements-dev.txt
 
-      # Só as pastas com GDScript do projeto que já existem (a game/ nasce no M1); o addons/ fica de fora.
+      # Só as pastas com GDScript do projeto que existem; o addons/ (terceiros) fica de fora.
       - name: Pastas com GDScript
         id: dirs
         run: echo "list=$(ls -d game tests 2>/dev/null | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
