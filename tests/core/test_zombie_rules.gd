@@ -1,5 +1,5 @@
 extends GutTest
-## Tests for the zombie rules in game/core/zombie_rules.gd (Z7-A, Z8-B, Z10-A).
+## Tests for the zombie rules in game/core/zombie_rules.gd (Z7-A, Z10-A).
 
 ## The 4 spawn points of the grey map (Z6-A).
 var points: Array[Vector3] = [
@@ -52,11 +52,3 @@ func test_uses_the_farthest_point_when_all_are_near() -> void:
 func test_no_choice_without_points() -> void:
 	var players: Array[Vector3] = [Vector3.ZERO]
 	assert_eq(ZombieRules.spawn_choices([], players), [])
-
-
-func test_start_delays_one_zombie_per_second() -> void:
-	assert_eq(ZombieRules.start_delays(), [0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
-
-
-func test_start_delays_fill_the_alive_count() -> void:
-	assert_eq(ZombieRules.start_delays().size(), ZombieRules.ALIVE_COUNT)

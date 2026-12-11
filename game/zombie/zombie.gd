@@ -1,6 +1,6 @@
 class_name Zombie
 extends CharacterBody3D
-## A test zombie of M2: chases its target along the navigation map of the server (Z4-A).
+## A zombie: chases its target along the navigation map of the server (Z4-A).
 ## Only the server moves it (L10-A); the Synchronizer node sends its position and rotation
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
 ## It collides with the walls, the players and the other zombies (Z11-A), and it neither
@@ -12,7 +12,7 @@ const LUNGE_DEGREES := 25.0
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
-## Server only (G3-B). The others never need it.
+## Server only (G3-B). The horde sets it by the wave (Z26-A); the others never need it.
 var health := WeaponRules.ZOMBIE_HEALTH
 ## How many hits it gave. The server counts them, the Synchronizer node sends each change,
 ## and every PC leans the body when it changes (X11-A).
@@ -40,8 +40,8 @@ func _process(delta: float) -> void:
 	_pivot.rotation.x = -deg_to_rad(LUNGE_DEGREES) * sin(PI * progress)
 
 
-## Server only. With no health left, the zombie goes away at once, on every PC, and the
-## horde brings another one (Z15-A, Z8-B).
+## Server only. With no health left, the zombie goes away at once, on every PC (Z15-A).
+## The horde brings the next one of the wave, if there is one (Z25-A).
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return  # already dead, waiting to be removed

@@ -110,7 +110,7 @@ func _update_down(delta: float) -> void:
 	elif _bleed_left <= 0.0:
 		reviver_id = 0
 		revive_progress = 0.0
-		state = DownRules.State.SPECTATOR  # until the end of the match in M2 (N9-A)
+		state = DownRules.State.SPECTATOR  # until the end of the wave (N22-A)
 
 
 ## The standing colleague holding E closest to her, within reach; or null.
