@@ -75,6 +75,12 @@ O M2 ainda não tem ondas (elas chegam no M3). Até lá:
 | RF-23 | Portas pagas que abrem novas salas | Fases |
 | RF-24 | Barricadas que os zumbis quebram e os jogadores reconstroem | Fases |
 
+Decisões gerais do M3 (rodada 21):
+- o mapa cinza é ampliado, com salas atrás de portas e janelas com barricadas; o mapa real fica para o M4 (W4-A);
+- cada jogador tem o seu dinheiro (N18-A);
+- até 2 armas por jogador, com 2 armas novas na parede, e a munição de reserva passa a acabar (G9-A);
+- a tela continua provisória, e a final fica para o M5 (H7-A, RF-31).
+
 ## M4 · Referência Digital (v0.4.0)
 
 | ID | Requisito | Origem |

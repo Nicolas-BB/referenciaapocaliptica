@@ -2,7 +2,7 @@
 
 Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. **Os valores exatos** (velocidades, tempos, danos) são decididos na rodada de cada fase, começam como "proposto" e são ajustados jogando.
 
-## Controles (M1 e M2)
+## Controles (M1 a M3)
 
 | Ação | Tecla | Decisão |
 |---|---|---|
@@ -15,6 +15,9 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Mirar (M2) | Segurar o **botão direito** do mouse | K4-Ok |
 | Recarregar (M2) | **R** | K4-Ok |
 | Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
+| Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** | G9-A |
+| Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A |
+| Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 
@@ -136,6 +139,32 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 - **Infinitas:** cada onda tem mais zumbis, e eles têm mais vida. Entre uma onda e outra há uma pausa curta (N5-A).
 - **Progressão** (W3-Ok): os zumbis não começam fortes. O jogo cresce com a variedade de zumbis e de armas, mais zumbis por onda, mais dano, mais vida etc. (M3 e M5). Os números do M2 são o ponto de partida dessa curva.
 - Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M6).
+- **Como uma onda funciona** (N19-A): cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo. A onda acaba quando o último morre. Depois vem uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida. As ondas substituem o número fixo de zumbis do M2 (W2-A).
+- O espectador volta ao jogo na onda seguinte (N7, N9-A), e a tela de fim de jogo mostra a onda alcançada (N16-A).
+- Um zumbi não surge em cima de outro (Z21-A).
+- "Onda N" aparece na tela, num texto simples (H7-A).
+- Os números (total por onda, limite de vivos, vida, pausa e o efeito do número de jogadores) ficam para a rodada da PES-24. As contas vão para `game/core/wave_rules.gd`, com testes no GUT (F11-A).
+
+## Dinheiro (M3)
+
+- **Cada jogador tem o seu** (N18-A): ganha ao acertar e ao derrubar zumbis (RF-21). Quem abre uma porta paga por ela.
+- O valor aparece na tela, num texto simples (H7-A).
+- Quem decide é o servidor (L15-A).
+- Os valores ficam para a rodada da PES-25. As contas vão para `game/core/money_rules.gd`, com testes no GUT (F11-A).
+
+## Armas na parede (M3)
+
+- **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão. As teclas **1** e **2** e a roda do mouse trocam de arma.
+- **2 armas novas na parede** (G9-A), por exemplo uma espingarda e um fuzil automático, com visual provisório de caixas, como a pistola.
+- **A munição de reserva passa a acabar** (G9-A) e é comprada na mesma parede da arma.
+- **Comprar** (K5-A): um toque no E perto da arma, com um texto como "E: comprar Espingarda · 500".
+- Os nomes, os valores das armas e os preços ficam para a rodada da PES-26.
+
+## Portas e barricadas (M3)
+
+- **O mapa cinza é ampliado** (W4-A): o galpão vira a sala inicial, e salas novas ficam atrás de **portas pagas** (RF-23). Abrir uma porta é um toque no E perto dela (K5-A), e a porta abre para todos.
+- As paredes de fora ganham **janelas com barricadas** (RF-24). Os zumbis passam a surgir do lado de fora e quebram a barricada antes de entrar. O jogador reconstrói segurando o E (K5-A).
+- A planta, os preços e os tempos ficam para as rodadas da PES-27 (portas) e da PES-28 (barricadas).
 
 ## Cair e reanimar (M2)
 
@@ -274,8 +303,9 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 - Cada jogador nasce no ponto da sua vaga (N1 a N4), olhando para o centro.
 - Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
 - Desde o M2, o mapa também tem os 4 pontos de surgimento dos zumbis (Z6-A) e o mapa de caminhos deles (Z4-A). Veja "Zumbis de teste".
+- No M3, o mapa ganha salas atrás de portas pagas e janelas com barricadas, e os zumbis passam a surgir do lado de fora delas (W4-A). Veja "Portas e barricadas".
 - Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
 ## A decidir nas próximas rodadas
 
-Dinheiro e preços, armas, barricadas e portas (M3); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do M3 (na rodada de cada issue, da PES-24 à PES-28): ondas, dinheiro, armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
