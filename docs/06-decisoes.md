@@ -240,7 +240,26 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | B3-A | Vida da Bia: 100; depois de 4 s sem levar dano, recupera 25 por segundo até 100 (proposto) |
 | H4-A | Barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro |
 | H5-A | Ao levar dano, a tela inteira pisca num vermelho transparente que some em 0,3 s |
-| N11-A | Até a PES-20, com a vida zerada a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)"; a vida volta sozinha |
+| N11-A | ~~Até a PES-20, com a vida zerada a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)"; a vida volta sozinha~~ (substituído em 2026-12-11 pela rodada 18: a Bia cai) |
 | L13-A | A vida vai por um `MultiplayerSynchronizer` próprio, que pertence ao servidor e envia só quando muda |
 | F9-A | Regras em `game/core/health_rules.gd`, com testes; vida em `game/player/health.tscn` e `health.gd`, uma peça da Bia; golpe no `zombie.gd` |
 | W3-Ok | Observação do usuário: os zumbis não começam fortes. O jogo terá progressão (variedade de zumbis e armas, mais zumbis por onda, mais dano, mais vida etc.) no M3 e no M5; os números do M2 são o ponto de partida |
+
+## Rodada 18 · PES-20, cair, reanimar, espectador e fim de jogo (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| N12-A | A caída fica parada no chão; gira a câmera, atira, mira e recarrega como de pé, mas não anda, não pula e não agacha |
+| Z18-A | Os zumbis ignoram a caída e vão atrás do colega em pé mais perto |
+| X12-A | Para os colegas, a cápsula da caída fica deitada; a câmera dela desce para 0,4 m; ela não esbarra em zumbis nem em colegas, só no mapa; o nome fica vermelho com "(caída)", visível através das paredes |
+| N13-B | 30 s no chão até virar espectador (proposto); o relógio para enquanto alguém reanima |
+| N14-A | Reanimar: segurar E por 3 s a até 2 m da caída, sem mirar (proposto); quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso |
+| B4-B | Volta com 50 de vida (proposto); dá para cair e ser reanimada quantas vezes acontecer no M2 |
+| N15-A | Espectador com a câmera 3 m atrás e 1,5 m acima de um colega em pé; o clique esquerdo troca de colega; a cápsula do espectador some para os outros |
+| N16-A | Tela de fim com "FIM DE JOGO" e "Recomeçando em 5"; a onda alcançada entra no M3 |
+| N17-A | Quando todos caem, os zumbis somem na hora; a tela fica 5 s, com todos parados; depois, todos voltam de pé às vagas, com vida 100 e pente cheio, e os zumbis recomeçam do zero |
+| L14-A | Estado (em pé, caída, espectador), relógio do chão e progresso da reanimação na peça `Health`, do servidor, enviados quando mudam; "segurando E" pelo carteiro da Bia; no recomeço, um recado (RPC) do servidor manda cada dono voltar à vaga |
+| F10-A | Regras em `game/core/down_rules.gd`, com testes; estado em `health.gd`; câmera do espectador dentro da Bia; tela de fim em `game/ui/game_over.tscn`, na partida |
+| H6-A | Textos: "Você caiu! Espere um colega · 0:30", "Bia está te reanimando" (com barra), "Segure E para reanimar Carlos", "Reanimando Carlos" (com barra), "Espectador · seguindo Carlos · clique para trocar", "FIM DE JOGO" e "Recomeçando em 5". Sai o aviso "Sem vida" da N11-A |
+
+Consequências apresentadas ao usuário, sem objeção: caída e espectador não recuperam vida; sozinho (ou com uma pessoa só no servidor dedicado), cair é fim de jogo; se o último em pé sai da partida, também é fim de jogo; quem entra no meio da partida chega em pé.

@@ -1,26 +1,44 @@
 class_name Health
 extends Node
-## The health of a player (F9-A). This node belongs to the server, unlike the rest of the
-## player: the server takes the hits and counts the regen (B3-A), and its Synchronizer
-## sends the value to every PC when it changes (L13-A). The PC that owns the player shows
-## the bar, the red flash of a hit and the warning of an empty health (H4-A, H5-A, N11-A).
+## The health and the state of a player: standing, down or spectator (F9-A, F10-A).
+## This node belongs to the server, unlike the rest of the player: the server takes the hits,
+## counts the regen (B3-A), the time on the floor and the revive (N13-B, N14-A), and its
+## Synchronizer sends each value to every PC when it changes (L13-A, L14-A).
+## The PC that owns the player shows the bar, the red flash of a hit (H4-A, H5-A) and the
+## line of the state in the middle of the bottom of the screen (H6-A).
+
+## On every PC, when [member state] changes: the player changes the way it looks.
+signal state_changed
 
 const FLASH_TIME := 0.3  # s for the red flash to fade (H5-A)
-const FLASH_ALPHA := 0.35
 
 ## Whole points, from 0 to [constant HealthRules.PLAYER_HEALTH]. Set by the server only.
 var health := HealthRules.PLAYER_HEALTH:
 	set = _set_health
+## A [enum DownRules.State]. Set by the server only.
+var state: int = DownRules.State.STANDING:
+	set = _set_state
+## Down: the whole seconds left on the floor, for the countdown (N13-B).
+var bleed_seconds := 0
+## Down: the seconds of the revive so far, from 0 to [constant DownRules.REVIVE_TIME].
+var revive_progress := 0.0
+## Down: the peer id of the colleague reviving her, or 0.
+var reviver_id := 0
+## Server only: true while the end screen shows, when nothing changes (N17-A).
+var frozen := false
 
 var _exact := float(HealthRules.PLAYER_HEALTH)  # server only: the regen adds fractions
-var _time_since_damage := HealthRules.REGEN_DELAY
+var _time_since_damage := HealthRules.REGEN_DELAY  # server only
+var _bleed_left := 0.0  # server only
 var _flash_left := 0.0
 
+@onready var _player: Player = get_parent()
 @onready var _hud: CanvasLayer = $Hud
 @onready var _bar: ProgressBar = $Hud/Bar
 @onready var _number: Label = $Hud/Bar/Number
 @onready var _flash: ColorRect = $Hud/Flash
-@onready var _empty_warning: Label = $Hud/EmptyWarning
+@onready var _status: Label = $Hud/Status
+@onready var _revive_bar: ProgressBar = $Hud/ReviveBar
 
 
 ## Runs after the player set itself and its children to its owner: this node, and its
@@ -30,32 +48,134 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	var is_mine := get_parent().get_multiplayer_authority() == multiplayer.get_unique_id()
+	var is_mine := _player.get_multiplayer_authority() == multiplayer.get_unique_id()
 	_hud.visible = is_mine
 	_flash.visible = false
 	_bar.max_value = HealthRules.PLAYER_HEALTH
+	_revive_bar.max_value = DownRules.REVIVE_TIME
 	set_physics_process(multiplayer.is_server())
 	set_process(is_mine)
 	_show_health()
 
 
-## Server only: a zombie hit this player (Z16-A).
+func is_standing() -> bool:
+	return state == DownRules.State.STANDING
+
+
+## Server only: a zombie hit this player (Z16-A). With no health left, she goes down (N6-A).
 func take_damage(amount: int) -> void:
+	if not is_standing() or frozen:
+		return
 	_exact = HealthRules.after_damage(_exact, amount)
 	_time_since_damage = 0.0
 	health = int(_exact)
+	if _exact <= 0.0:
+		_go_down()
+
+
+## Server only: the start of a new match, standing with full health (N17-A).
+func reset() -> void:
+	frozen = false
+	_stand_up(HealthRules.PLAYER_HEALTH)
 
 
 func _physics_process(delta: float) -> void:
-	_time_since_damage += delta
-	_exact = HealthRules.regenerated(_exact, _time_since_damage, delta)
-	health = int(_exact)
+	if frozen:
+		return
+	if state == DownRules.State.STANDING:
+		_time_since_damage += delta
+		_exact = HealthRules.regenerated(_exact, _time_since_damage, delta)
+		health = int(_exact)
+	elif state == DownRules.State.DOWN:
+		_update_down(delta)
+
+
+func _go_down() -> void:
+	_bleed_left = DownRules.BLEED_OUT_TIME
+	bleed_seconds = ceili(_bleed_left)
+	revive_progress = 0.0
+	reviver_id = 0
+	state = DownRules.State.DOWN
+
+
+## The time on the floor runs out, unless a colleague holds E close by (N13-B, N14-A).
+func _update_down(delta: float) -> void:
+	var reviver := _find_reviver()
+	reviver_id = reviver.name.to_int() if reviver else 0
+	revive_progress = DownRules.revive_progress(revive_progress, reviver != null, delta)
+	_bleed_left = DownRules.bleed_left(_bleed_left, reviver != null, delta)
+	bleed_seconds = ceili(_bleed_left)
+	if revive_progress >= DownRules.REVIVE_TIME:
+		_stand_up(DownRules.REVIVE_HEALTH)  # B4-B
+	elif _bleed_left <= 0.0:
+		reviver_id = 0
+		revive_progress = 0.0
+		state = DownRules.State.SPECTATOR  # until the end of the match in M2 (N9-A)
+
+
+## The standing colleague holding E closest to her, within reach; or null.
+func _find_reviver() -> Player:
+	var best: Player = null
+	var best_distance := INF
+	for other: Player in _player.get_parent().get_children():
+		if other == _player or not other.reviving or not other.health.is_standing():
+			continue
+		if not DownRules.can_revive(other.global_position, _player.global_position):
+			continue
+		var distance := other.global_position.distance_to(_player.global_position)
+		if distance < best_distance:
+			best = other
+			best_distance = distance
+	return best
+
+
+func _stand_up(amount: int) -> void:
+	_exact = amount
+	health = amount
+	_time_since_damage = 0.0
+	revive_progress = 0.0
+	reviver_id = 0
+	state = DownRules.State.STANDING
 
 
 func _process(delta: float) -> void:
 	_flash_left -= delta
 	_flash.visible = _flash_left > 0.0
 	_flash.modulate.a = clampf(_flash_left / FLASH_TIME, 0.0, 1.0)
+	_bar.visible = state != DownRules.State.SPECTATOR
+	_show_status()
+
+
+## The line in the middle of the bottom of the screen, and its bar while reviving (H6-A).
+func _show_status() -> void:
+	var text := ""
+	var progress := -1.0  # no bar
+	if state == DownRules.State.DOWN:
+		if reviver_id != 0:
+			text = "%s está te reanimando" % _name_of(reviver_id)
+			progress = revive_progress
+		else:
+			text = "Você caiu! Espere um colega · %s" % DownRules.clock(bleed_seconds)
+	elif state == DownRules.State.SPECTATOR:
+		text = "Espectador"
+		if not _player.followed_name.is_empty():
+			text += " · seguindo %s · clique para trocar" % _player.followed_name
+	elif _player.revive_target != null:
+		var target := _player.revive_target
+		if target.health.reviver_id == multiplayer.get_unique_id():
+			text = "Reanimando %s" % target.player_name
+			progress = target.health.revive_progress
+		else:
+			text = "Segure E para reanimar %s" % target.player_name
+	_status.text = text
+	_status.visible = not text.is_empty()
+	_revive_bar.visible = progress >= 0.0
+	_revive_bar.value = progress
+
+
+func _name_of(peer_id: int) -> String:
+	var other := _player.get_parent().get_node_or_null(str(peer_id)) as Player
+	return other.player_name if other else ""
 
 
 ## On every PC, when the server changes the value; the owner also sees the flash of a hit.
@@ -69,7 +189,13 @@ func _set_health(value: int) -> void:
 		_show_health()
 
 
+func _set_state(value: int) -> void:
+	if value == state:
+		return
+	state = value
+	state_changed.emit()
+
+
 func _show_health() -> void:
 	_bar.value = health
 	_number.text = str(health)
-	_empty_warning.visible = health <= 0
