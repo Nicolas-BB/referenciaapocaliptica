@@ -28,7 +28,8 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 
 - Com a vida zerada, o jogador **cai**: fica no chão e ainda pode atirar com uma pistola (N6-A).
 - Um colega reanima segurando o botão de interação perto dele por alguns segundos (N6-A).
-- Se ninguém reanimar a tempo, ou se todos caírem, é fim de jogo. Jogando sozinho, cair é fim de jogo (N6-A).
+- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7).
+- O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A).
 
 ## Cooperativo (M1)
 

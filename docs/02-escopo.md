@@ -51,7 +51,7 @@ As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | RF-16 | Um tipo de zumbi que persegue e ataca o jogador mais próximo | Fases |
 | RF-17 | Vida dos jogadores e dos zumbis | Fases |
 | RF-18 | Jogador sem vida fica **caído**, atirando com pistola, e um colega o reanima segurando o botão de interação | N6-A |
-| RF-19 | Fim de jogo quando todos caem ou quando alguém caído não é reanimado a tempo; jogando sozinho, cair é fim de jogo | N6-A |
+| RF-19 | Quem cai e não é reanimado a tempo vira espectador até a próxima onda. O jogo acaba quando todos caem; jogando sozinho, cair é fim de jogo | N6-A, N7 |
 
 ## M3 · Ondas e dinheiro (v0.3.0)
 

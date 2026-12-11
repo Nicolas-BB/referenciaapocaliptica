@@ -30,6 +30,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | N4-A | Tiro instantâneo (hitscan) nas armas de fogo |
 | N5-A | Ondas infinitas; o Fabiano e a fuga vêm pelo puzzle secreto |
 | N6-A | Caído e reanimável; todos caídos (ou sozinho caído) = fim |
+| N7 | Quem não é reanimado a tempo vira espectador até a próxima onda (decidido na revisão do PR #1) |
 
 ## Rodada 3 · Base (2026-12-11)
 
