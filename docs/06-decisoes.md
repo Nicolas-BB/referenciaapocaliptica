@@ -129,3 +129,19 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | O4-Ok | Quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo, só com endereços de rede local |
 | Z1-Ok | Tela cheia e Alt+Enter no autoload `WindowMode` (`game/ui/window_mode.gd`), valendo em todas as telas |
 | Z2-Ok | Regras puras do nome, da vaga e do IP de rede local em `game/core`, com testes no GUT |
+
+## Rodada 11 · Movimento completo, PES-12 (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| Q1-B | Correr só para a frente (incluindo as diagonais da frente); para trás e para os lados, 5 m/s |
+| Q2-Ok | Agachada, a cápsula vai de 1,8 m para 1,2 m; não levanta se tiver algo em cima; a câmera desce e sobe em ~0,1 s |
+| Q3-A | Pular agachada levanta e pula |
+| Q4-Ok | O slide começa com Ctrl/C no chão, segurando Shift e acima de 5 m/s, com 0,5 s de intervalo; sai a 11 m/s e cai em linha reta até 2,5 m/s em 0,8 s (no plano); direção travada; soltar a tecla acaba o slide |
+| Q5-B | Na descida, a gravidade empurra o slide (dura mais e pode ganhar velocidade). Números na Q10 |
+| Q6-Ok | Pular no slide levanta e mantém a velocidade; no ar, as teclas só mudam a direção, sem frear; ao cair, volta à velocidade normal em ~0,1 s; dá para encadear |
+| Q7-Ok | Os outros veem a cápsula baixa (1,2 m) e o nome desce junto; o "agachado" é enviado quando muda |
+| Q8-B | O campo de visão abre +5° ao correr e no slide. Detalhes na Q11 |
+| Q9-Ok | Regras novas em `game/core/movement.gd`, com testes no GUT |
+| Q10-A | O slide tem um freio fixo (11 → 2,5 m/s em 0,8 s no plano), e a gravidade inteira do jogo (20 m/s²) soma na descida e subtrai na subida; termina a 2,5 m/s; máximo de 16 m/s |
+| Q11-Ok | O campo de visão vai de 75° a 80° correndo para a frente no chão ou no slide; no ar, fica como estava; a mudança leva ~0,2 s |

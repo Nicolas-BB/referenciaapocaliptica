@@ -23,28 +23,30 @@ Até o menu do Esc chegar (RF-42), o Esc só solta o mouse, e um clique na janel
 | Ação | Como funciona | Decisão |
 |---|---|---|
 | Andar | Padrão | N1-B |
-| Correr | Segurar Shift. Sem fôlego: dá para correr o tempo todo | N1-B |
-| Pular | Padrão | N2-B |
-| Agachar | Fica mais baixo e mais lento enquanto a tecla estiver apertada | N2-B, K2-A |
-| Slide | Agachar enquanto corre: desliza alguns metros, perdendo velocidade, e termina agachado | N2-B |
-| Pulo com impulso | Pular durante o slide sai com a velocidade do deslize. Dá para encadear para fugir dos zumbis | N2-B |
+| Correr | Segurar Shift indo para a frente (as diagonais da frente valem). Sem fôlego: dá para correr o tempo todo. Para trás e para os lados, a Bia só anda | N1-B, Q1-B |
+| Pular | Padrão. Agachada, a Bia levanta e pula | N2-B, Q3-A |
+| Agachar | Fica mais baixa e mais lenta enquanto a tecla estiver apertada. Não levanta se tiver algo em cima da cabeça | N2-B, K2-A, Q2-Ok |
+| Slide | Apertar Ctrl (ou C) correndo, no chão: desliza em linha reta, perdendo velocidade, e termina agachada. Soltar a tecla ou sair do chão acaba o slide. Na descida, a gravidade empurra (dura mais e pode ganhar velocidade); na subida, para antes | N2-B, Q4-Ok, Q5-B, Q10-A |
+| Pulo com impulso | Pular durante o slide levanta a Bia e sai com a velocidade do deslize. No ar, as teclas só mudam a direção, sem frear. Ao cair, solta e aperta Ctrl de novo para encadear outro slide | N2-B, Q6-Ok |
+| O que os outros veem | A Bia agachada fica mais baixa, e o nome desce junto | Q7-Ok |
 
-### Valores iniciais (proposto, a ajustar jogando; M1-Ok, P1-Ok)
+### Valores iniciais (proposto, a ajustar jogando; M1-Ok, P1-Ok, rodada 11)
 
 | O quê | Valor | Para comparar |
 |---|---|---|
 | Andar | 5 m/s | Uma pessoa caminhando rápido |
 | Correr | 8 m/s | Uma corrida forte |
 | Agachado | 2,5 m/s | — |
-| Slide | Começa a **11 m/s** e perde velocidade por **0,8 s** | Só funciona correndo e no chão, com intervalo de 0,5 s entre slides |
+| Slide | Começa a **11 m/s** e cai em linha reta até **2,5 m/s** em **0,8 s**, no plano | Precisa estar no chão, segurando Shift e acima de 5 m/s, com intervalo de 0,5 s entre slides |
+| Slide em ladeira | Além do freio fixo, soma a gravidade inteira (20 m/s²) na descida e subtrai na subida. Termina a 2,5 m/s, e o máximo é **16 m/s** | Na ladeira de ~8° do mapa cinza, dura ~1,1 s descendo e ~0,6 s subindo; na rampa de 20°, ~2,2 s descendo |
 | Pulo | Até ~1,1 m de altura | Sobe numa mesa |
-| Pulo do slide | Mantém a velocidade do slide no ar | — |
+| Pulo do slide | Mantém a velocidade do slide no ar. Ao cair, volta à velocidade normal em ~0,1 s | — |
 | Arrancar e parar | Chega à velocidade máxima em ~0,1 s e para em ~0,1 s, no chão | Resposta rápida, sem "patinar" |
 | Controle no ar | No ar, a força para mudar de direção é 30% da do chão. Sem apertar nada, mantém o embalo | Dá para corrigir a direção no ar, mas não fazer curvas inteiras |
 | Gravidade | 20 m/s² | O dobro da real. Pulo mais "seco", comum em FPS |
-| Corpo da Bia | Cápsula de 1,8 m de altura e 0,35 m de raio | Uma pessoa |
-| Altura da câmera | 1,6 m em pé, 1,0 m agachada | — |
-| Campo de visão (FOV) | 75° na vertical | ≈ 106° na horizontal numa tela 16:9 |
+| Corpo da Bia | Cápsula de 1,8 m de altura (1,2 m agachada) e 0,35 m de raio | Uma pessoa |
+| Altura da câmera | 1,6 m em pé, 1,0 m agachada. Desce e sobe em ~0,1 s | — |
+| Campo de visão (FOV) | 75° na vertical. Abre para **80°** correndo para a frente no chão ou no slide; no ar, fica como estava. A mudança leva ~0,2 s | ≈ 106° na horizontal numa tela 16:9; a abertura dá a sensação de velocidade |
 | Sensibilidade do mouse | 0,1° por pixel | Arrastar o mouse 900 pixels gira 90° |
 | Olhar para cima e para baixo | Até 89° | Não deixa "dar cambalhota" com a câmera |
 | Inclinação máxima para subir andando | 45° | Padrão do Godot |
