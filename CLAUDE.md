@@ -22,5 +22,5 @@ Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação 
 - **PCs fracos:** nada que exija placa de vídeo dedicada (renderizador Compatibility).
 - **Nada do Call of Duty:** mecânicas do gênero, sim; nomes, arte, músicas e sons, não.
 - Commits e **títulos de PR** em Conventional Commits, pt-BR, com o ID do Linear.
-- Versões só saem de **releases criadas pelo usuário**. O agente nunca cria tags nem releases.
+- Versões só saem de **releases**. Neste projeto, o agente cria a release (e a tag), sempre **depois do OK do usuário** (R5-Ok, 2026-12-11). É uma exceção à regra global "releases só pelo usuário" e vale só aqui.
 - Requisitos (RF, RNF) e códigos de decisão nunca são renumerados.

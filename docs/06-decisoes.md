@@ -173,5 +173,6 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Y1-A | A v0.1.0 é publicada antes do teste no escritório, e o teste usa o `.exe` da release; problema achado vira uma v0.1.1 |
 | Y2-A | O roteiro do teste no escritório fica na issue PES-14 |
 | Y3-Ok | O PR que fecha o M1 vem depois do teste no escritório; antes da release, só o PR das notas |
+| R5-Ok | O agente cria as releases (e as tags) deste projeto, sempre depois do OK do usuário. Exceção à regra global "releases só pelo usuário" |
 
 **Fechamento do M1 (2026-12-11):** a release v0.1.0 foi criada pelo agente, com autorização expressa do usuário. No teste no escritório, com o `.exe` da v0.1.0, o jogo funcionou na rede real, e tudo estava ok (RF-13).

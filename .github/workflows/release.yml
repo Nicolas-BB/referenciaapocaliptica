@@ -1,5 +1,5 @@
-# Gera o .exe quando o usuário publica uma release (I4-A) e o anexa na página dela.
-# O agente nunca cria tags nem releases: quem publica é o usuário.
+# Gera o .exe quando uma release é publicada (I4-A) e o anexa na página dela.
+# Quem publica é o agente, depois do OK do usuário (R5-Ok), ou o próprio usuário.
 name: Release
 
 on:
