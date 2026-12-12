@@ -351,3 +351,18 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H14-A | "Daily · 6 / 30" e "Pistola · 12 / ∞" no canto inferior direito, com a reserva em vermelho quando zera |
 | F14-A | A peça `Gun` cuida de todas as armas, com os valores num dicionário em `game/core/weapon_rules.gd`; modelos 3D em `game/player/models/`; a placa em `game/world/wall_weapon.tscn`; o servidor guarda as armas de cada jogador e vende pela `Wallet` |
 | G15-A | A arma que acumula tarefas no zumbi até ele explodir e as próximas ideias do time ficam na issue de Backlog PES-30, "Armas temáticas (ideias do time)" |
+
+## Rodada 25 · PES-27, portas pagas e salas novas (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| D7-A | A PES-27 em 1 PR, com o mapa e as portas juntos |
+| W6-A | Duas salas em sequência, vazias, com paredes de 6 m: a Sala 1 (16 × 20) a leste do galpão, pela porta P1, e a Sala 2 (16 × 20) ao sul dela, pela porta P2 |
+| W7-B | A Sprint vai para a parede do fundo da Sala 1, de frente para a P1. Revê o lugar da W5-A |
+| G16-A | P1 a R$ 750, P2 a R$ 1.000 (proposto) |
+| Z29-A | 1 ponto de surgimento por sala, no canto oposto à porta, que só vale depois que a sala abre; vira janela na PES-28 |
+| X14-B | Porta de 3 × 3 m, marrom-madeira; sobe por dentro da parede em 0,5 s, com a passagem livre na hora; quem entra no meio já encontra aberta, sem a subida (proposto) |
+| K7-A | Abrir com um toque no E a até 2 m do meio da porta, sem precisar olhar, só em pé; uma colega caída ao alcance tem prioridade (proposto) |
+| H15-A | "E: abrir porta · R$ 750", em vermelho sem dinheiro; aberta, sem texto |
+| N32-A | No fim de jogo, as portas fecham de novo |
+| F15-A | A porta cuida de si (`game/world/door.tscn`, `Door`): texto e pedido no PC do jogador, conferência e abertura no servidor, carteiro com "aberta"; o diretor refaz o mapa de caminhos e liga o ponto da sala; contas em `game/core/door_rules.gd`; preço como valor de cada porta no mapa |

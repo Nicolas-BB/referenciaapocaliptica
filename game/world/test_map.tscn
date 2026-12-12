@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
+[ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
 
 [sub_resource type="Environment" id="Environment_grey"]
 background_mode = 1
@@ -103,6 +104,41 @@ polygon = PackedVector2Array(0, 0, 15, 0, 0, 2.108)
 depth = 4.0
 material = SubResource("StandardMaterial3D_obstacle")
 
+[node name="FloorRooms" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.5, 0)
+size = Vector3(17, 1, 40)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="WallNorthRooms" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 3, -20.5)
+size = Vector3(17, 6, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallSouthRooms" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 3, 20.5)
+size = Vector3(17, 6, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallEastRooms" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, 3, 0)
+size = Vector3(1, 6, 42)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WallBetweenRooms" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 3, 0)
+size = Vector3(16, 6, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="DoorwayRoom1" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.5, -10)
+operation = 2
+size = Vector3(1.2, 3, 3)
+
+[node name="DoorwayRoom2" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 1.5, 0)
+operation = 2
+size = Vector3(3, 3, 1.2)
+
 [node name="Navigation" type="NavigationRegion3D" parent="."]
 navigation_mesh = SubResource("NavigationMesh_zombies")
 
@@ -134,6 +170,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 8)
 [node name="East" type="Marker3D" parent="ZombieSpawnPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -8)
 
+[node name="Room1" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -18)
+
+[node name="Room2" type="Marker3D" parent="ZombieSpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 18)
+
 [node name="WallWeapons" type="Node3D" parent="."]
 
 [node name="Daily" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
@@ -141,5 +183,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
 weapon = 1
 
 [node name="Sprint" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 0, 8)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 37, 0, -10)
 weapon = 2
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="Room1" parent="Doors" node_paths=PackedStringArray("spawn_point") instance=ExtResource("2_door")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.5, 0, -10)
+price = 750
+spawn_point = NodePath("../../ZombieSpawnPoints/Room1")
+
+[node name="Room2" parent="Doors" node_paths=PackedStringArray("spawn_point") instance=ExtResource("2_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
+price = 1000
+spawn_point = NodePath("../../ZombieSpawnPoints/Room2")

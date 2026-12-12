@@ -51,9 +51,10 @@ game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
+game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -141,7 +142,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Quem paga é o tiro, no servidor:** ao traçar o tiro (`_apply_shot`, na peça `Gun`), o servidor aplica o dano. O `take_damage` do zumbi responde se aquele tiro matou, e o servidor paga o acerto ou o abate na carteira de quem atirou (`Wallet.earn`). Um zumbi que já morreu e só espera ser apagado (`Zombie.is_alive`) não paga nada.
 - **No recomeço do fim de jogo**, o servidor devolve cada carteira ao dinheiro inicial (`Wallet.reset`), junto com a vida.
 - **A tela do dinheiro** ("R$ 1.250" e o "+50") fica dentro da peça, só para o dono, numa camada de desenho abaixo dos menus, como a barra de vida. O "+50" é calculado no PC do dono, quando o valor sobe.
-- As compras tiram dinheiro dessa mesma carteira (`Wallet.spend`, desde a PES-26), que recusa um valor maior que o saldo. As portas da PES-27 vão usar a mesma função.
+- As compras tiram dinheiro dessa mesma carteira (`Wallet.spend`, desde a PES-26), que recusa um valor maior que o saldo. As portas da PES-27 usam a mesma função.
 
 #### Armas (PES-26, F14-A)
 
@@ -156,6 +157,17 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   3. Ele atualiza a lista `_owned` e pede ao dono "pegue esta arma nesta vaga" (`_take_from_server`) ou "encha a munição desta arma" (`_fill_from_server`).
 - **No recomeço do fim de jogo**, o servidor devolve cada jogador só à pistola (`Gun.reset`, com o recado `_reset_from_server`), antes do recado "volte para a sua vaga". Esse recado enche toda a munição de todas as vagas (`Gun.refill`), no fim de jogo e na volta do espectador.
 - **Teclas novas** no `project.godot`: `weapon_1` (1), `weapon_2` (2) e `switch_weapon` (roda do mouse para cima e para baixo). A troca é lida em `_unhandled_input`, porque a roda manda só um "apertou e soltou" no mesmo quadro, que a leitura por quadro pode perder.
+
+#### Portas (PES-27, F15-A)
+
+- **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e o ponto de surgimento da sala de trás (`spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
+- **A passagem na parede** é um bloco de **subtração** do CSG (`DoorwayRoom1` e `DoorwayRoom2` no `Geometry`): uma "forma que recorta" as paredes, como um molde de biscoito. A porta é uma peça à parte (corpo, forma de colisão e caixa marrom), que fecha esse buraco.
+- **No PC de cada jogador**, a porta acha a Bia local pelo grupo `players` (desde a PES-27, toda Bia entra nele), mostra o texto quando ela está perto e, com o E, pede ao servidor: "quero abrir esta porta" (`_request_open`, uma RPC). No anfitrião, não há recado.
+- **No servidor**, ela confere se o pedido veio de uma Bia em pé, a distância (com 0,5 m de folga, como nas armas) e o dinheiro (`Wallet.spend`), e marca `opened`.
+- **O carteiro da porta** (`Door/Synchronizer`) manda `opened` do servidor para todos, **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
+- **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e faz a porta subir em 0,5 s, por dentro da parede. Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece em cima, sem subir.
+- **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora o ponto de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
+- **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
