@@ -1,9 +1,10 @@
-class_name Pistol
+class_name Gun
 extends Node3D
-## The pistol of a player, held by the camera (F8-A). On the PC that owns the player: the
-## buttons, the ammo, the reload, the 3D pistol of boxes and the 2D crosshair, hit mark and
-## ammo count (X10-A). Hits show right away from a local check, and the server, told
-## "I shot from here, this way", decides the damage and the money (L10-A, L12-A, G10-A).
+## The gun of a player, held by the camera (F8-A, F14-A); for now, only the pistol.
+## On the PC that owns the player: the buttons, the ammo, the reload, the 3D pistol of boxes
+## and the 2D crosshair, hit mark and ammo count (X10-A). Hits show right away from a local
+## check, and the server, told "I shot from here, this way", decides the damage and the
+## money (L10-A, L12-A, G10-A).
 ## The shot only sees the map and the zombies, so it goes through the other players (N8-A).
 
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
