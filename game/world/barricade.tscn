@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://game/world/barricade.gd" id="1_barricade"]
 
@@ -16,6 +16,10 @@ size = Vector3(4, 1, 5)
 resource_local_to_scene = true
 size = Vector3(1.6, 2.2, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_boards"]
+resource_local_to_scene = true
+size = Vector3(1.6, 2.2, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
 albedo_color = Color(0.25, 0.25, 0.27, 1)
 
@@ -26,6 +30,18 @@ size = Vector3(1.8, 0.1, 1.1)
 [sub_resource type="BoxMesh" id="BoxMesh_frame_side"]
 material = SubResource("StandardMaterial3D_frame")
 size = Vector3(0.1, 2.2, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.45, 0.3, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_wood")
+size = Vector3(1.6, 0.25, 0.05)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_barricade"]
+properties/0/path = NodePath(".:boards")
+properties/0/spawn = true
+properties/0/replication_mode = 2
 
 [node name="Barricade" type="Node3D" groups=["barricades"]]
 script = ExtResource("1_barricade")
@@ -48,6 +64,37 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="Blocker"]
 shape = SubResource("BoxShape3D_blocker")
 
+[node name="BoardsBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.5)
+collision_layer = 16
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BoardsBody"]
+shape = SubResource("BoxShape3D_boards")
+
+[node name="Boards" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.9)
+
+[node name="Board1" type="MeshInstance3D" parent="Boards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Board2" type="MeshInstance3D" parent="Boards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Board3" type="MeshInstance3D" parent="Boards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Board4" type="MeshInstance3D" parent="Boards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Board5" type="MeshInstance3D" parent="Boards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("BoxMesh_board")
+
 [node name="Frame" type="Node3D" parent="."]
 
 [node name="Top" type="MeshInstance3D" parent="Frame"]
@@ -61,3 +108,29 @@ mesh = SubResource("BoxMesh_frame_side")
 [node name="Right" type="MeshInstance3D" parent="Frame"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.1, -0.5)
 mesh = SubResource("BoxMesh_frame_side")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_barricade")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" type="Label" parent="Hud"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.0
+offset_top = -96.0
+offset_right = 320.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1

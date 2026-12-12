@@ -33,3 +33,32 @@ func test_a_zombie_arrives_within_30_cm() -> void:
 
 func test_the_height_does_not_count_to_arrive() -> void:
 	assert_true(BarricadeRules.arrived(Vector3(6, 0.9, -21.5), Vector3(6, 0, -21.5)))
+
+
+func test_a_barricade_has_5_boards() -> void:
+	assert_eq(BarricadeRules.BOARDS, 5)
+
+
+func test_a_zombie_tears_within_1_5_m_of_the_front_of_the_opening() -> void:
+	var front := Vector3(6, 0, -21.5)
+	assert_true(BarricadeRules.can_tear(Vector3(6, 0, -21.8), front))  # the first, 0.3 m short
+	assert_true(BarricadeRules.can_tear(Vector3(6, 0, -22.5), front))  # the second, behind it
+	assert_false(BarricadeRules.can_tear(Vector3(6, 0, -23.2), front))
+
+
+func test_rebuilding_is_from_the_inside_within_1_5_m() -> void:
+	assert_true(BarricadeRules.can_rebuild(Vector3(0, 0, 1)))
+	assert_true(BarricadeRules.can_rebuild(Vector3(0.5, 0, 1.3)))
+	assert_false(BarricadeRules.can_rebuild(Vector3(0, 0, 1.6)))  # too far
+	assert_false(BarricadeRules.can_rebuild(Vector3(0, 0, -1)))  # outside
+
+
+func test_rebuilding_pays_10_a_board_up_to_100_a_wave() -> void:
+	assert_eq(BarricadeRules.pay(0), 10)
+	assert_eq(BarricadeRules.pay(90), 10)
+	assert_eq(BarricadeRules.pay(95), 5)
+	assert_eq(BarricadeRules.pay(100), 0)
+
+
+func test_the_text_shows_the_boards() -> void:
+	assert_eq(BarricadeRules.prompt(2), "Segure E para reconstruir · 2/5")

@@ -272,10 +272,10 @@ As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 - **O pátio** (W10-A): do lado de fora de cada entrada, um pátio de 4 × 4 m com chão escuro e sem paredes. O zumbi surge nele, a 3 m da parede.
 - **Como o zumbi entra** (Z30-A): anda em linha reta até a frente da abertura e passa por ela. Enquanto está lá fora, não persegue ninguém; do lado de dentro, persegue o jogador mais perto, como sempre.
 - **Só os zumbis passam** (W10-A): uma barreira invisível na abertura segura as Bias, em pé ou caídas. Os tiros passam pela abertura, nos dois sentidos.
-- **Barricadas** (G17-A, Z30-A, Z31-A, N33-A): cada entrada tem uma barricada de 5 tábuas. O zumbi para na frente e arranca 1 tábua a cada 1,5 s; ele só arranca, sem golpear quem está do outro lado. Cada zumbi arranca no seu ritmo, então 2 zumbis na mesma entrada arrancam mais rápido. O zumbi só passa quando não sobra tábua. O tiro atravessa as tábuas.
-- **Reconstruir** (K8-A, G18-A): segurando o E a até 1,5 m da entrada, do lado de dentro e em pé, a Bia recoloca 1 tábua a cada 1 s. Uma colega caída ao alcance tem prioridade: o E reanima. Cada tábua dá R$ 10, até R$ 100 por onda para cada jogador.
+- **Barricadas** (G17-A, Z30-A, Z31-A, N33-A, X15-A): cada entrada tem uma barricada de 5 tábuas marrons horizontais, que somem uma a uma, de cima para baixo. O zumbi para na frente e arranca 1 tábua a cada 1,5 s; ele só arranca, sem golpear quem está do outro lado. Cada zumbi arranca no seu ritmo, então 2 zumbis na mesma entrada arrancam mais rápido (o segundo, encostado no primeiro, também alcança). O zumbi só passa quando não sobra tábua. O tiro atravessa as tábuas.
+- **Reconstruir** (K8-A, G18-A): segurando o E a até 1,5 m da entrada, do lado de dentro e em pé, a Bia recoloca 1 tábua a cada 1 s; soltar o E zera o tempo. Uma colega caída ao alcance tem prioridade: o E reanima. Duas Bias na mesma entrada reconstroem cada uma no seu ritmo. Enquanto um zumbi passa pela abertura, nenhuma tábua entra: ela entra assim que ele sai. Cada tábua dá R$ 10, até R$ 100 por onda para cada jogador; o limite recomeça a cada onda.
 - **Nova partida** (N34-A): as barricadas voltam inteiras.
-- **Em duas partes** (D8-B): o primeiro PR traz as entradas e os zumbis vindo de fora, com as aberturas livres; o segundo traz as tábuas, a reconstrução e o dinheiro.
+- **Em duas partes** (D8-B): o primeiro PR trouxe as entradas e os zumbis vindo de fora; o segundo, as tábuas, a reconstrução e o dinheiro.
 
 #### Valores iniciais das entradas e barricadas (proposto, a ajustar jogando; rodada 26)
 
@@ -288,6 +288,7 @@ As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 | Pátio | 4 × 4 m; o zumbi surge a 3 m da parede | W10-A |
 | Tábuas | 5 por barricada | G17-A |
 | Arrancar | 1 tábua a cada 1,5 s, por zumbi | G17-A, Z31-A |
+| Onde o zumbi arranca | Até 1,5 m da frente da abertura, do lado de fora (cabem 2 em fila) | — |
 | Reconstruir | 1 tábua a cada 1 s | G17-A |
 | Distância para reconstruir | Até 1,5 m da entrada, do lado de dentro | K8-A |
 | Dinheiro | R$ 10 por tábua, até R$ 100 por onda para cada jogador | G18-A |
@@ -295,6 +296,7 @@ As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 | Quando | Texto, no centro de baixo da tela |
 |---|---|
 | Perto de uma barricada incompleta, do lado de dentro | "Segure E para reconstruir · 2/5" (H16-A) |
+| Barricada inteira | Nenhum (H16-A) |
 
 As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 
@@ -308,7 +310,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A), com as suas armas e toda a munição cheia (N31-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
 - **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
-- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A), e desde a PES-27 as portas fecham de novo (N32-A). Ninguém se desconecta.
+- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A), e desde a PES-27 as portas fecham de novo (N32-A), e desde a PES-28 as barricadas voltam inteiras (N34-A). Ninguém se desconecta.
 - Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
 
 ### Textos da tela (H6-A)
