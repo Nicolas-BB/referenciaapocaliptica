@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
-[ext_resource type="PackedScene" path="res://game/player/pistol.tscn" id="2_pistol"]
+[ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
 [ext_resource type="PackedScene" path="res://game/player/health.tscn" id="3_health"]
 [ext_resource type="PackedScene" path="res://game/player/wallet.tscn" id="4_wallet"]
 
@@ -53,7 +53,7 @@ mesh = SubResource("CapsuleMesh_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 fov = 75.0
 
-[node name="Pistol" parent="Camera3D" instance=ExtResource("2_pistol")]
+[node name="Gun" parent="Camera3D" instance=ExtResource("2_gun")]
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)

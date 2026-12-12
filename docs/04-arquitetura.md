@@ -45,7 +45,7 @@ game/main.tscn              a partida, com o menu por cima
   ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
-game/player/pistol.tscn     a pistola, presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
+game/player/gun.tscn        a arma (por enquanto, só a pistola), presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
@@ -112,7 +112,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   2. Na hora, ele traça a linha nos zumbis que vê e mostra o recuo, o clarão e o "x" de acerto. Esse "x" sai da conta do próprio PC.
   3. Ele avisa o servidor: "atirei daqui, nesta direção" (`_report_shot`, uma RPC, que é um "recado" de um PC para outro). No anfitrião, que já é o servidor, não há recado.
   4. O servidor só confere se o recado veio do dono da Bia, traça a mesma linha nos zumbis dele e aplica o dano. Munição e cadência ficam por conta do PC de quem atira, como no movimento (L1-A); trapacear não importa numa brincadeira interna.
-- A **pistola é uma peça da Bia**, presa à câmera (`Camera3D/Pistol`). Ela existe em todos os PCs, porque o recado precisa chegar ao mesmo nó no servidor, mas o modelo 3D e a mira só aparecem para o dono (X8-A).
+- A **pistola é uma peça da Bia**, presa à câmera (`Camera3D/Gun`, a peça `Gun`, que no M3 passa a cuidar de todas as armas, F14-A). Ela existe em todos os PCs, porque o recado precisa chegar ao mesmo nó no servidor, mas o modelo 3D e a mira só aparecem para o dono (X8-A).
 - A mira na tela (cruz, "x" e munição) fica numa camada de desenho (`CanvasLayer`) **abaixo dos menus**, para o menu do Esc ficar por cima dela.
 - Chegando muito perto de uma parede, a ponta da pistola pode atravessá-la. No M2, isso fica assim (X10-A).
 

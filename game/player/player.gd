@@ -60,7 +60,7 @@ var _headroom := CylinderShape3D.new()
 @onready var _name_tag: Label3D = $NameTag
 @onready var _standing_shape: CollisionShape3D = $StandingShape
 @onready var _crouching_shape: CollisionShape3D = $CrouchingShape
-@onready var _pistol: Pistol = $Camera3D/Pistol
+@onready var _gun: Gun = $Camera3D/Gun
 
 
 func _enter_tree() -> void:
@@ -104,7 +104,7 @@ func _go_to(at: Transform3D) -> void:
 	_end_slide()
 	crouched = false
 	_camera.rotation.x = 0.0
-	_pistol.refill()
+	_gun.refill()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,7 +112,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var watching := health.state == DownRules.State.SPECTATOR  # the camera follows a colleague
 	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
 		var motion := (event as InputEventMouseMotion).relative
-		if _pistol.aiming:
+		if _gun.aiming:
 			motion *= WeaponRules.AIM_SENSITIVITY
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
 		rotation.y = look.x
@@ -134,7 +134,7 @@ func _physics_process(delta: float) -> void:
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var sprint_held := playing and Input.is_action_pressed("sprint") and not _pistol.aiming
+	var sprint_held := playing and Input.is_action_pressed("sprint") and not _gun.aiming
 	var crouch_held := playing and Input.is_action_pressed("crouch")
 	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
 	var jump_pressed := playing and Input.is_action_just_pressed("jump")
@@ -246,9 +246,9 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 		_fast_view = _sliding or running_fast
 	var fov_rate := (Movement.FAST_FOV - Movement.FOV) / Movement.FOV_CHANGE_TIME
 	var target_fov := Movement.FAST_FOV if _fast_view else Movement.FOV
-	if _pistol.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
+	if _gun.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
 		fov_rate = (Movement.FOV - WeaponRules.AIM_FOV) / WeaponRules.AIM_TIME
-	if _pistol.aiming:
+	if _gun.aiming:
 		target_fov = WeaponRules.AIM_FOV
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (

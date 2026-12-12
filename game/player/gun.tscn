@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://game/player/pistol.gd" id="1_pistol"]
+[ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grey"]
 albedo_color = Color(0.32, 0.32, 0.34, 1)
@@ -25,8 +25,8 @@ size = Vector3(0.02, 0.02, 0.03)
 material = SubResource("StandardMaterial3D_flash")
 size = Vector3(0.06, 0.06, 0.02)
 
-[node name="Pistol" type="Node3D"]
-script = ExtResource("1_pistol")
+[node name="Gun" type="Node3D"]
+script = ExtResource("1_gun")
 
 [node name="Model" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.2, -0.45)
