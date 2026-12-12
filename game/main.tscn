@@ -32,12 +32,11 @@ spawn_path = NodePath("../Players")
 [node name="ZombieSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Zombies")
 
-[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "spawn_points", "player_spawn_points", "navigation")]
+[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points", "navigation")]
 script = ExtResource("6_horde")
 players = NodePath("../Players")
 zombies = NodePath("../Zombies")
 spawner = NodePath("../ZombieSpawner")
-spawn_points = NodePath("../World/ZombieSpawnPoints")
 player_spawn_points = NodePath("../World/SpawnPoints")
 navigation = NodePath("../World/Navigation")
 

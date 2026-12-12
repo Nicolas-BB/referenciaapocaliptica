@@ -33,7 +33,7 @@ properties/3/replication_mode = 2
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_player")
 
 [node name="StandingShape" type="CollisionShape3D" parent="."]

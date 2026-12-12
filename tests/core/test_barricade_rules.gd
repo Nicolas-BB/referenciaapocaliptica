@@ -1,0 +1,35 @@
+extends GutTest
+## Tests for the barricade rules in game/core/barricade_rules.gd (W10-A, Z30-A, X15-A).
+
+
+func test_a_window_is_wider_than_a_hole() -> void:
+	assert_eq(BarricadeRules.width(BarricadeRules.Kind.WINDOW), 1.6)
+	assert_eq(BarricadeRules.width(BarricadeRules.Kind.HOLE), 1.4)
+
+
+func test_both_let_a_zombie_through() -> void:
+	# The zombie is a capsule of 0.35 m of radius and 1.8 m of height.
+	assert_gt(BarricadeRules.width(BarricadeRules.Kind.HOLE), 0.7)
+	assert_gt(BarricadeRules.HEIGHT, 1.8)
+
+
+func test_a_zombie_appears_in_the_yard_3_m_out_of_the_wall() -> void:
+	# The inner face of the wall is at z = 0, and the outer face at z = -1.
+	assert_eq(BarricadeRules.SPAWN_POINT.z + 1.0, -3.0)
+
+
+func test_the_way_in_goes_from_outside_to_inside() -> void:
+	assert_lt(BarricadeRules.SPAWN_POINT.z, BarricadeRules.OUTSIDE_POINT.z)
+	assert_lt(BarricadeRules.OUTSIDE_POINT.z, -1.0)  # in front of the outer face
+	assert_gt(BarricadeRules.INSIDE_POINT.z, 0.0)  # past the inner face
+
+
+func test_a_zombie_arrives_within_30_cm() -> void:
+	var point := Vector3(6, 0, -21.5)
+	assert_true(BarricadeRules.arrived(Vector3(6, 0, -21.3), point))
+	assert_true(BarricadeRules.arrived(Vector3(6.2, 0, -21.5), point))
+	assert_false(BarricadeRules.arrived(Vector3(6, 0, -21.1), point))
+
+
+func test_the_height_does_not_count_to_arrive() -> void:
+	assert_true(BarricadeRules.arrived(Vector3(6, 0.9, -21.5), Vector3(6, 0, -21.5)))

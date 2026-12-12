@@ -32,7 +32,7 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 
 ```
 game/main.tscn              a partida, com o menu por cima
-  ├─ World                  o mapa cinza (game/world/test_map.tscn), com o mapa de caminhos e os pontos dos zumbis
+  ├─ World                  o mapa cinza (game/world/test_map.tscn), com o mapa de caminhos e as entradas dos zumbis
   ├─ Players                onde as Bias aparecem
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ Zombies                onde os zumbis aparecem
@@ -52,9 +52,10 @@ game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
+game/world/barricade.tscn   uma entrada dos zumbis: o pátio de fora, a moldura da janela e a barreira das Bias
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -71,7 +72,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 ### Zumbis (M2)
 
 - **Os zumbis são do servidor** (L10-A). O "diretor" (`Horde`) só decide no servidor: ele conduz as ondas (desde o M3), escolhe o ponto de surgimento e, a cada 0,5 s, o alvo de cada um. As contas ficam em `game/core/zombie_rules.gd` (Z3-Ok). Os outros PCs só mostram os zumbis.
-- A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento e a vida da onda (desde o M3), e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
+- A **fábrica dos zumbis** (`ZombieSpawner`) funciona como a das Bias: o servidor manda um pacotinho com o ponto de surgimento, a vida da onda (desde o M3) e a entrada por onde ele vem (desde a PES-28), e cada PC monta o zumbi. Quem entra depois recebe os zumbis que já estão lá.
 - O `MultiplayerSynchronizer` do zumbi manda **posição e rotação** do servidor para os outros a cada quadro, sem suavização, como o das Bias (L11-A). A rotação é para onde o zumbi está virado (Z14-A): no M4, ela gira o modelo 3D (X9-A).
 - **Mapa de caminhos** (*navmesh*, Z4-A): um "mapa do chão andável", como um GPS que sabe onde dá para pisar. O servidor o calcula a partir das formas do mapa quando a partida abre (~7 ms), no nó `World/Navigation`. As formas entram pelo grupo `navigation_mesh_source_group` do nó `Geometry`. Cada zumbi tem um **guia de caminho** (`NavigationAgent3D`) que pede a esse mapa a rota até o alvo.
 - **Medidas do mapa de caminhos** (Z13-A): as alturas são medidas de **0,05 em 0,05 m**, nas duas pontas: no mapa de caminhos (`cell_height`) e no padrão do projeto (`navigation/3d/default_cell_height` no `project.godot`), que precisam ser iguais. O degrau máximo é de 0,1 m (o que a cápsula consegue subir), e o caminho fica a 0,5 m das paredes. Com o padrão do Godot (0,25 m), o arredondamento fazia o zumbi tentar subir na lateral da ladeira e empacar.
@@ -95,7 +96,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O estado fica na peça `Health`** (L14-A): "em pé", "caída" ou "espectador" (`DownRules.State`), mais os segundos que faltam no chão, o progresso da reanimação e quem está reanimando. Tudo é decidido pelo servidor e vai a todos pelo carteiro da peça, só quando muda. As contas ficam em `game/core/down_rules.gd` (F10-A).
 - **"Segurando E"** (`reviving`) vai pelo carteiro da própria Bia, do dono para todos, só quando muda, como o "agachado". A cada quadro de física, o servidor olha, para cada caída, se algum colega em pé está segurando E a até 2 m e avança o progresso.
 - **Cada PC aplica o estado na Bia** quando ele muda (sinal `state_changed`):
-  - caída: cápsula deitada, nome vermelho e colisão só com o mapa;
+  - caída: cápsula deitada, nome vermelho e colisão só com o mapa (e, desde a PES-28, com as barreiras das entradas);
   - espectador: cápsula escondida e sem colisão.
   - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega.
 - **Os zumbis só veem quem está em pé:** o diretor escolhe os alvos entre os em pé, e o golpe confere o estado do alvo antes de bater (Z18-A).
@@ -109,7 +110,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ### Pistola e tiro (M2)
 
-- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A).
+- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A).
 - **Como sai um tiro** (L10-A, L12-A):
   1. O PC do dono confere munição, cadência e recarga (`WeaponRules`) e sorteia a direção dentro do cone da precisão.
   2. Na hora, ele traça a linha nos zumbis que vê e mostra o recuo, o clarão e o "x" de acerto. Esse "x" sai da conta do próprio PC.
@@ -160,14 +161,26 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 #### Portas (PES-27, F15-A)
 
-- **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e o ponto de surgimento da sala de trás (`spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
+- **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e ~~o ponto de surgimento~~ (desde a PES-28) a entrada da sala de trás (`entry`, antes `spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
 - **A passagem na parede** é um bloco de **subtração** do CSG (`DoorwayRoom1` e `DoorwayRoom2` no `Geometry`): uma "forma que recorta" as paredes, como um molde de biscoito. A porta é uma peça à parte (corpo, forma de colisão e caixa marrom), que fecha esse buraco.
 - **No PC de cada jogador**, a porta acha a Bia local pelo grupo `players` (desde a PES-27, toda Bia entra nele), mostra o texto quando ela está perto e, com o E, pede ao servidor: "quero abrir esta porta" (`_request_open`, uma RPC). No anfitrião, não há recado.
 - **No servidor**, ela confere se o pedido veio de uma Bia em pé, a distância (com 0,5 m de folga, como nas armas) e o dinheiro (`Wallet.spend`), e marca `opened`.
 - **O carteiro da porta** (`Door/Synchronizer`) manda `opened` do servidor para todos, **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
 - **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e faz a porta subir em 0,5 s, por dentro da parede. Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece em cima, sem subir.
-- **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora o ponto de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
+- **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora a entrada de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
 - **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E.
+
+#### Entradas e barricadas (PES-28, F16-A)
+
+- **A entrada cuida de si:** `game/world/barricade.tscn`, a classe `Barricade`, no grupo `barricades`. A origem fica no chão, no meio da abertura, na face de dentro da parede, e o +Z local aponta para dentro. O tipo (`kind`: janela ou buraco) é um valor de cada entrada no mapa e escolhe a largura da barreira e se a moldura aparece. As medidas e os pontos do caminho ficam em `game/core/barricade_rules.gd`, com testes.
+- **A abertura na parede** é um bloco de subtração do CSG, como a passagem das portas (`Opening...` no `Geometry`). Por ela, o mapa de caminhos não muda: ele só cobre o chão de dentro.
+- **As peças da entrada:**
+  - `Yard`: o pátio de fora, um bloco escuro na camada 1. Ele tem 5 m de fundo, e o primeiro metro fica embaixo da parede, para o zumbi não cair no vão sem chão da abertura;
+  - `Blocker`: a barreira invisível, na camada 4, do tamanho da abertura;
+  - `Frame`: a moldura, só visual, que só aparece na janela.
+- **Onde o zumbi surge:** o diretor (`Horde`) sorteia entre as entradas livres (sem a de uma sala fechada) e manda no pacotinho da fábrica o ponto do pátio e o caminho da entrada (`entry`). No servidor, o zumbi guarda essa entrada.
+- **Como ele entra** (Z30-A): enquanto tem uma entrada, o zumbi (só no servidor) anda em linha reta, sem o mapa de caminhos, até a frente da abertura (`outside_position`) e depois até 1 m para dentro (`inside_position`). Lá, ele esquece a entrada, e o diretor passa a dar o alvo dele na próxima escolha. Enquanto ele está lá fora, o diretor não dá alvo.
+- As tábuas, a reconstrução (com o "segurando E" que já é enviado) e o dinheiro chegam no segundo PR da PES-28 (D8-B).
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

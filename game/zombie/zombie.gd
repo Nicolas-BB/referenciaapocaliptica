@@ -6,6 +6,8 @@ extends CharacterBody3D
 ## It collides with the walls, the players and the other zombies (Z11-A), and it neither
 ## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
 ## Within reach of its target, it hits it (Z16-A, Z17-A) and leans its body forward (X11-A).
+## It appears outside, in the yard of an entry, and first walks in through it in a straight
+## line, with no target (Z30-A); once inside, the horde gives it the nearest player.
 
 const LUNGE_TIME := 0.2  # s of the lean of a hit (X11-A)
 const LUNGE_DEGREES := 25.0
@@ -18,7 +20,11 @@ var health := WeaponRules.ZOMBIE_HEALTH
 ## and every PC leans the body when it changes (X11-A).
 var attacks := 0:
 	set = _set_attacks
+## Server only: the entry it comes in through, while it is still outside (Z30-A); null once
+## inside. Set by the horde.
+var entry: Barricade = null
 
+var _at_opening := false  # server only: reached the front of its entry, outside
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
 var _lunge_left := 0.0
@@ -60,7 +66,9 @@ func is_alive() -> bool:
 
 func _physics_process(delta: float) -> void:
 	var walk := Vector3.ZERO
-	if is_instance_valid(target):
+	if entry != null:
+		walk = _come_in()
+	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
 	velocity.x = walk.x
 	velocity.z = walk.z
@@ -123,6 +131,22 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
 	return to_corner.normalized() * ZombieRules.SPEED
+
+
+## Server only, outside: straight to the front of the entry, then through the opening to the
+## inside, where it starts to chase (Z30-A). Returns the velocity, facing where it walks.
+func _come_in() -> Vector3:
+	var point := entry.inside_position() if _at_opening else entry.outside_position()
+	if BarricadeRules.arrived(global_position, point):
+		if _at_opening:
+			entry = null  # inside: from the next choice on, the horde gives it a target
+			return Vector3.ZERO
+		_at_opening = true
+		point = entry.inside_position()
+	var to_point := point - global_position
+	to_point.y = 0.0
+	_face(to_point)
+	return to_point.normalized() * ZombieRules.SPEED
 
 
 func _face(direction: Vector3) -> void:

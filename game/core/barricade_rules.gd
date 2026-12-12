@@ -1,0 +1,24 @@
+class_name BarricadeRules
+extends RefCounted
+## Pure rules for the entries in the outside walls, where the zombies come in (RF-24, F16-A).
+## Every entry follows the same rules; only the look changes (W8-A). The points are in the
+## space of the entry: the origin is on the floor, in the middle of the opening, on the inner
+## face of the wall, and +Z points inside. The wall is 1 m thick.
+
+enum Kind { WINDOW, HOLE }
+
+const HEIGHT := 2.2  # m of the opening (X15-A)
+const SPAWN_POINT := Vector3(0, 0, -4)  # in the yard, 3 m out of the wall (W10-A)
+const OUTSIDE_POINT := Vector3(0, 0, -1.5)  # in front of the opening, outside (Z30-A)
+const INSIDE_POINT := Vector3(0, 0, 1)  # through the opening: from here on, it chases
+const ARRIVE_DISTANCE := 0.3  # m: a zombie coming in reached the next point of its way
+
+
+## The width of the opening: 1.6 m for a window, 1.4 m for a hole in the wall (X15-A).
+static func width(kind: Kind) -> float:
+	return 1.6 if kind == Kind.WINDOW else 1.4
+
+
+## True when a zombie at [param from] reached [param point] of its way in, on the floor.
+static func arrived(from: Vector3, point: Vector3) -> bool:
+	return Vector2(from.x, from.z).distance_to(Vector2(point.x, point.z)) <= ARRIVE_DISTANCE

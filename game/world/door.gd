@@ -22,8 +22,8 @@ const JOIN_TIME := 1000  # ms after joining: a door already open shows open, wit
 
 ## The price to open it (G16-A).
 @export var price := 750
-## The zombie spawn point of the room behind it, which works only once it is open (Z29-A).
-@export var spawn_point: Node3D
+## The entry of the room behind it, where zombies come in only once it is open (Z29-A, W9-A).
+@export var entry: Barricade
 
 ## True once somebody paid for it. Set by the server only.
 var opened := false:
