@@ -394,3 +394,5 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | R7-A | As notas "Como jogar" ganham a seção "Sobreviver" reescrita (zumbis vindo de fora, espectador voltando na onda seguinte, onda no fim de jogo), uma seção "Ondas e dinheiro" e os controles de trocar de arma, comprar e reconstruir. Sem preços: eles aparecem na tela e mudam com o equilíbrio do jogo |
 | Y8-Ok | O roteiro do teste em grupo fica na issue PES-29, com o notebook como servidor dedicado; cobre também o teste com janela das PES-24 a PES-28 |
 | Y9-A | O PR que fecha o M3 vem depois do teste em grupo (M3 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M4); os itens "Teste com janela" das PES-24 a PES-28 são marcados pelo resultado do teste |
+
+**Fechamento do M3 (2026-12-12):** a release v0.3.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.3.0 e o roteiro da PES-29, tudo estava ok: ondas, dinheiro, armas na parede, portas, barricadas e entrar no meio.

@@ -20,7 +20,7 @@ Porta de entrada da documentação. **A fonte da verdade é esta pasta:** os Lin
 | M0 · Base | Repositório, projeto Godot vazio, CI, docs e Linear | — | Concluída (2026-12-11) |
 | M1 · Movimento e rede | Correr, slide e pulo; Hospedar / Entrar / Servidor dedicado; até 4 jogadores | v0.1.0 | Concluída (2026-12-11) |
 | M2 · Combate | Pistola com mira, tiro instantâneo, zumbi, vida, cair e reanimar | v0.2.0 | Concluída (2026-12-11) |
-| M3 · Ondas e dinheiro | Ondas infinitas, dinheiro, armas na parede, portas, barricadas | v0.3.0 | — |
+| M3 · Ondas e dinheiro | Ondas infinitas, dinheiro, armas na parede, portas, barricadas | v0.3.0 | Concluída (2026-12-12) |
 | M4 · Referência Digital | O mapa de verdade com modelos 3D, caixa misteriosa, power-ups | v0.4.0 | — |
 | M5 · Variedade | Mais inimigos e armas, gato guia, HUD final, sons | v0.5.0 | — |
 | M6 · Fabiano e fuga | Puzzle secreto, Fabiano fantasma e chefe, final | v1.0.0 | — |
