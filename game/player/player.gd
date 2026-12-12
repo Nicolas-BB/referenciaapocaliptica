@@ -8,7 +8,8 @@ extends CharacterBody3D
 ## She is on physics layer 2 (players), the one the shots do not see (N8-A).
 ## Her Health node, which belongs to the server, says if she is standing, down or a
 ## spectator. Down, she lies on the floor and only turns, shoots and reloads (N12-A, X12-A);
-## as a spectator, her camera follows a standing colleague (N15-A).
+## as a spectator, her camera follows a standing colleague (N15-A). Her Wallet node, which
+## also belongs to the server, keeps her money (F13-A).
 ##
 ## The Synchronizer node sends position and rotation from the owner to the others every frame
 ## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name and the
@@ -52,6 +53,8 @@ var _headroom := CylinderShape3D.new()
 
 ## Her health and her state: standing, down or spectator. Belongs to the server (L13-A).
 @onready var health: Health = $Health
+## Her money. Belongs to the server, like the health (F13-A).
+@onready var wallet: Wallet = $Wallet
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
 @onready var _name_tag: Label3D = $NameTag

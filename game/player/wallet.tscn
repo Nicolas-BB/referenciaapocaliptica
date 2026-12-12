@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/player/wallet.gd" id="1_wallet"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wallet"]
+properties/0/path = NodePath(".:money")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Wallet" type="Node"]
+script = ExtResource("1_wallet")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_wallet")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Row" type="HBoxContainer" parent="Hud"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -80.0
+offset_right = 324.0
+offset_bottom = -46.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Amount" type="Label" parent="Hud/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "R$ 500"
+vertical_alignment = 1
+
+[node name="Gain" type="Label" parent="Hud/Row"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.95, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "+50"
+vertical_alignment = 1

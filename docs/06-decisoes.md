@@ -315,3 +315,19 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H9-A | Tela de fim: "FIM DE JOGO", "Vocês chegaram à onda 7" e "Recomeçando em 5"; o recomeço volta à onda 1 |
 | Z28-A | Um ponto de surgimento com um zumbi a menos de 1 m conta como ocupado; o sorteio é entre os livres; com todos ocupados, tenta de novo no quadro seguinte |
 | F12-A | As ondas ficam no próprio diretor (`Horde`); as contas em `game/core/wave_rules.gd`, com testes; o carteiro do diretor envia a onda e a pausa; saem `ALIVE_COUNT` e `RESPAWN_DELAY` do `zombie_rules.gd` |
+
+## Rodada 23 · PES-25, dinheiro por acerto e por abate (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| G10-A | Acerto: 10; o tiro que mata paga o abate no lugar do acerto: 50 no corpo, 80 na cabeça (proposto) |
+| G11-A | Cada jogador começa com 500 (proposto) |
+| N23-A | O abate vai para quem deu o tiro que zerou a vida |
+| N24-A | A caída também ganha dinheiro com os tiros |
+| N25-A | No fim de jogo, todos voltam ao dinheiro inicial |
+| N26-A | Quem entra no meio da partida começa com o dinheiro inicial; quem sai e volta também |
+| N27-A | Cair não custa dinheiro |
+| H10-A | "R$ 1.250", com ponto nos milhares, no canto inferior esquerdo, logo acima da barra de vida; 24 px, verde-claro com contorno preto |
+| H11-A | Ao ganhar, "+50" ao lado do valor por 1 s |
+| H12-A | No M3, cada um vê só o seu dinheiro; o painel do servidor dedicado não muda |
+| F13-A | Peça `Wallet` da Bia (`game/player/wallet.tscn`), do servidor, com carteiro próprio que envia o valor quando muda; contas em `game/core/money_rules.gd`, com testes; o `take_damage` do zumbi responde se matou |

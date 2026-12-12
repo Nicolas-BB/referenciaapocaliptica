@@ -47,10 +47,11 @@ game/main.tscn              a partida, com o menu por cima
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
 game/player/pistol.tscn     a pistola, presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
+game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar, ondas
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar, ondas, dinheiro
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -132,6 +133,14 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **A tela das ondas** (`WaveHud`) lê esses dois valores do diretor a cada quadro, numa camada de desenho abaixo dos menus, como a mira. No servidor dedicado, ela fica escondida, e o painel mostra a linha "Onda 3" pelo sinal `wave_changed` do diretor.
 - **Ponto ocupado** (Z28-A): antes de sortear, o diretor tira os pontos com um zumbi a menos de 1 m (`WaveRules.free_points`). Sem ponto livre, tenta de novo no quadro seguinte.
 
+#### Dinheiro (PES-25, F13-A)
+
+- **O dinheiro é uma peça da Bia**, a "carteira": `game/player/wallet.tscn`, no nó `Wallet`. Como a `Health`, ela devolve a si mesma ao servidor ao entrar na cena (L13-A). O carteiro dela manda o valor (`money`) do servidor para todos, **só quando muda**. As contas ficam em `game/core/money_rules.gd`.
+- **Quem paga é o tiro, no servidor:** ao traçar o tiro (`_apply_shot`, na pistola), o servidor aplica o dano. O `take_damage` do zumbi responde se aquele tiro matou, e o servidor paga o acerto ou o abate na carteira de quem atirou (`Wallet.earn`). Um zumbi que já morreu e só espera ser apagado (`Zombie.is_alive`) não paga nada.
+- **No recomeço do fim de jogo**, o servidor devolve cada carteira ao dinheiro inicial (`Wallet.reset`), junto com a vida.
+- **A tela do dinheiro** ("R$ 1.250" e o "+50") fica dentro da peça, só para o dono, numa camada de desenho abaixo dos menus, como a barra de vida. O "+50" é calculado no PC do dono, quando o valor sobe.
+- As compras da PES-26 e da PES-27 vão tirar dinheiro dessa mesma carteira.
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
@@ -155,7 +164,7 @@ project.godot
 game/
   core/      regras de cálculo puras (ondas, preços): as que têm teste
   network/   hospedar, entrar, servidor dedicado
-  player/    a Bia: movimento, câmera, pistola, vida e estado
+  player/    a Bia: movimento, câmera, pistola, vida, estado e dinheiro
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD

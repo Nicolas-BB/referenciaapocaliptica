@@ -3,7 +3,7 @@ extends Node3D
 ## The pistol of a player, held by the camera (F8-A). On the PC that owns the player: the
 ## buttons, the ammo, the reload, the 3D pistol of boxes and the 2D crosshair, hit mark and
 ## ammo count (X10-A). Hits show right away from a local check, and the server, told
-## "I shot from here, this way", decides the damage (L10-A, L12-A).
+## "I shot from here, this way", decides the damage and the money (L10-A, L12-A, G10-A).
 ## The shot only sees the map and the zombies, so it goes through the other players (N8-A).
 
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
@@ -119,11 +119,19 @@ func _report_shot(origin: Vector3, direction: Vector3) -> void:
 	_apply_shot(origin, direction.normalized())
 
 
-## Server only: traces the shot on its own zombies and applies the damage (G3-B, G4-A).
+## Server only: traces the shot on its own zombies, applies the damage (G3-B, G4-A) and pays
+## this player: the hit, or the kill in its place (G10-A, N23-A). Down, she earns the same
+## (N24-A).
 func _apply_shot(origin: Vector3, direction: Vector3) -> void:
 	var hit := _cast(origin, direction)
-	if hit.collider is Zombie:
-		(hit.collider as Zombie).take_damage(WeaponRules.damage(_is_head(hit)))
+	if not (hit.collider is Zombie):
+		return
+	var zombie := hit.collider as Zombie
+	if not zombie.is_alive():
+		return  # already dead, waiting to be removed: no money
+	var headshot := _is_head(hit)
+	var killed := zombie.take_damage(WeaponRules.damage(headshot))
+	_player.wallet.earn(MoneyRules.reward(killed, headshot))
 
 
 ## The first wall or zombie on the line of the shot, or an empty answer.
