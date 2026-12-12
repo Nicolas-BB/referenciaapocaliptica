@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/world/barricade.gd" id="1_barricade"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yard"]
+material = SubResource("StandardMaterial3D_yard")
+size = Vector3(4, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yard"]
+size = Vector3(4, 1, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+resource_local_to_scene = true
+size = Vector3(1.6, 2.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_top"]
+material = SubResource("StandardMaterial3D_frame")
+size = Vector3(1.8, 0.1, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame_side"]
+material = SubResource("StandardMaterial3D_frame")
+size = Vector3(0.1, 2.2, 1.1)
+
+[node name="Barricade" type="Node3D" groups=["barricades"]]
+script = ExtResource("1_barricade")
+
+[node name="Yard" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2.5)
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Yard"]
+mesh = SubResource("BoxMesh_yard")
+
+[node name="Shape" type="CollisionShape3D" parent="Yard"]
+shape = SubResource("BoxShape3D_yard")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.5)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+shape = SubResource("BoxShape3D_blocker")
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Top" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -0.5)
+mesh = SubResource("BoxMesh_frame_top")
+
+[node name="Left" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.1, -0.5)
+mesh = SubResource("BoxMesh_frame_side")
+
+[node name="Right" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.1, -0.5)
+mesh = SubResource("BoxMesh_frame_side")

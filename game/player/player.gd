@@ -23,6 +23,9 @@ const SPECTATOR_LOOK_HEIGHT := 1.2  # m above the feet of the followed colleague
 const HEADROOM_RADIUS := 0.3
 const HEADROOM_BOTTOM := Movement.CROUCH_HEIGHT + 0.03
 const HEADROOM_TOP := Movement.STAND_HEIGHT
+## Physics layers she collides with: 1 world, 2 players, 3 zombies, 4 player blockers (W10-A).
+const STANDING_MASK := 1 | 2 | 4 | 8
+const DOWN_MASK := 1 | 8  # down: only the map and the blockers of the entries
 
 ## False while the Esc menu is open: the own player ignores keys and mouse, while gravity
 ## goes on (U6-Ok). One value for the whole PC, and only the own player reads the input.
@@ -305,11 +308,12 @@ func _watch() -> void:
 
 ## On every PC, when the state changes: lying on the floor while down, gone as a spectator
 ## (X12-A, N15-A). Down, she only collides with the map; as a spectator, with nothing.
+## The blockers of the entries keep her inside in both standing and down (W10-A).
 func _apply_state() -> void:
 	var down := health.state == DownRules.State.DOWN
 	var watching := health.state == DownRules.State.SPECTATOR
 	collision_layer = 2 if health.is_standing() else 0
-	collision_mask = 7 if health.is_standing() else (1 if down else 0)
+	collision_mask = STANDING_MASK if health.is_standing() else (DOWN_MASK if down else 0)
 	_body.visible = not _is_mine and not watching  # the own body would only block the camera
 	_name_tag.visible = not _is_mine and not watching
 	_name_tag.text = player_name + (" (caída)" if down else "")

@@ -94,10 +94,10 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Zumbis de teste (M2)
 
-- ~~Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).~~ (substituído no M3 pelas ondas, ver "Ondas") Os zumbis chegam em ondas, num ponto de surgimento perto das paredes do mapa.
+- ~~Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).~~ (substituído no M3 pelas ondas, ver "Ondas") Os zumbis chegam em ondas, ~~num ponto de surgimento perto das paredes do mapa~~ (revisto na rodada 26, W9-A) do lado de fora, e entram pelas janelas e buracos das paredes (veja "Entradas e barricadas").
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
-- **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s.
+- **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s. Enquanto ainda está lá fora, entrando, não persegue ninguém (Z30-A).
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
@@ -113,8 +113,8 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 |---|---|---|
 | Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
 | Velocidade | 4 m/s em todas as ondas (a Bia anda a 5 m/s) | Z9-B, Z27-A |
-| Pontos de surgimento | 4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta (veja "Portas pagas") | Z6-A, Z29-A |
-| Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A, Z28-A |
+| Pontos de surgimento | ~~4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta~~ (substituído na rodada 26) Os pátios das 6 entradas, do lado de fora; os das salas só valem com a sala aberta (veja "Entradas e barricadas") | ~~Z6-A~~, Z29-A, W9-A |
+| Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe. Desde a PES-28, vale o mesmo para os pátios | Z7-A, Z28-A |
 | Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
 | Distância em que para | ~1 m do alvo | Z12-A |
 | Dano do golpe | 25 (4 golpes zeram a vida da Bia) | Z16-A |
@@ -235,7 +235,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 - **O mapa cinza é ampliado** (W4-A): o galpão vira a sala inicial, e salas novas ficam atrás de **portas pagas** (RF-23). Abrir uma porta é um toque no E perto dela (K5-A), e a porta abre para todos.
 - As paredes de fora ganham **janelas com barricadas** (RF-24). Os zumbis passam a surgir do lado de fora e quebram a barricada antes de entrar. O jogador reconstrói segurando o E (K5-A).
-- As janelas, os tempos e os textos das barricadas ficam para a rodada da PES-28.
+- ~~As janelas, os tempos e os textos das barricadas ficam para a rodada da PES-28.~~ (decididos na rodada 26, ver "Entradas e barricadas")
 
 ### Portas pagas (PES-27)
 
@@ -243,7 +243,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 - **A Sprint fica na Sala 1** (W7-B), na parede do fundo, de frente para a P1: quem olha pela porta aberta vê a arma.
 - **Abrir** (K7-A, N18-A): um toque no E a até 2 m do meio da porta, sem precisar olhar, só em pé. Uma colega caída ao alcance tem prioridade: o E reanima. Quem abre paga, e a porta abre para todos. Quem decide é o servidor (L15-A).
 - **Como a porta é e como abre** (X14-B): uma placa marrom-madeira de 3 × 3 m. Ao abrir, a passagem libera na hora, e a porta sobe por dentro da parede em 0,5 s. Quem entra no meio da partida já encontra as portas abertas, sem a subida.
-- **Zumbis nas salas** (Z29-A): cada sala tem 1 ponto de surgimento, no canto oposto à porta, que só vale depois que ela abre. Os zumbis do galpão também passam pelas portas abertas. Na PES-28, esses pontos viram janelas.
+- **Zumbis nas salas** (Z29-A): cada sala tem ~~1 ponto de surgimento, no canto oposto à porta,~~ (revisto na rodada 26, W9-A) 1 entrada na parede de fora, que só vale depois que ela abre. Os zumbis do galpão também passam pelas portas abertas.
 - **Nova partida** (N32-A): no fim de jogo, as portas fecham de novo. Num servidor dedicado, elas também fecham quando o último jogador sai, porque a próxima partida começa do zero.
 
 #### Valores iniciais das portas (proposto, a ajustar jogando; rodada 25)
@@ -256,7 +256,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 | Tamanho da porta | 3 × 3 m | X14-B |
 | Subida da porta | 0,5 s | X14-B |
 | Distância para abrir | Até 2 m do meio da porta | K7-A |
-| Ponto de surgimento | Sala 1 em (34, −18); Sala 2 em (34, 18) | Z29-A |
+| Ponto de surgimento | ~~Sala 1 em (34, −18); Sala 2 em (34, 18)~~ (revisto na rodada 26) A entrada da Sala 1 é a janela norte, em (29, −20); a da Sala 2, o buraco leste, em (37, 10) | Z29-A, W9-A |
 
 | Quando | Texto, no centro de baixo da tela |
 |---|---|
@@ -265,11 +265,44 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 
+### Entradas e barricadas (PES-28)
+
+- **Entradas** (W8-A, X15-A): os zumbis entram por aberturas nas paredes de fora. Todas seguem a mesma regra; só o visual muda. A **janela** tem 1,6 m de largura e uma moldura cinza-escura; o **buraco na parede** tem 1,4 m e não tem moldura. As duas têm 2,2 m de altura, a partir do chão.
+- **Onde ficam** (W9-A): 6 entradas. No galpão, uma janela norte, uma janela sul, um buraco oeste e um buraco sul; na Sala 1, uma janela norte; na Sala 2, um buraco leste. As das salas só valem depois que a porta abre (Z29-A). Os pontos de surgimento de dentro do galpão saíram (veja o desenho em "Mapa cinza").
+- **O pátio** (W10-A): do lado de fora de cada entrada, um pátio de 4 × 4 m com chão escuro e sem paredes. O zumbi surge nele, a 3 m da parede.
+- **Como o zumbi entra** (Z30-A): anda em linha reta até a frente da abertura e passa por ela. Enquanto está lá fora, não persegue ninguém; do lado de dentro, persegue o jogador mais perto, como sempre.
+- **Só os zumbis passam** (W10-A): uma barreira invisível na abertura segura as Bias, em pé ou caídas. Os tiros passam pela abertura, nos dois sentidos.
+- **Barricadas** (G17-A, Z30-A, Z31-A, N33-A): cada entrada tem uma barricada de 5 tábuas. O zumbi para na frente e arranca 1 tábua a cada 1,5 s; ele só arranca, sem golpear quem está do outro lado. Cada zumbi arranca no seu ritmo, então 2 zumbis na mesma entrada arrancam mais rápido. O zumbi só passa quando não sobra tábua. O tiro atravessa as tábuas.
+- **Reconstruir** (K8-A, G18-A): segurando o E a até 1,5 m da entrada, do lado de dentro e em pé, a Bia recoloca 1 tábua a cada 1 s. Uma colega caída ao alcance tem prioridade: o E reanima. Cada tábua dá R$ 10, até R$ 100 por onda para cada jogador.
+- **Nova partida** (N34-A): as barricadas voltam inteiras.
+- **Em duas partes** (D8-B): o primeiro PR traz as entradas e os zumbis vindo de fora, com as aberturas livres; o segundo traz as tábuas, a reconstrução e o dinheiro.
+
+#### Valores iniciais das entradas e barricadas (proposto, a ajustar jogando; rodada 26)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Entradas | 6: 4 no galpão e 1 em cada sala | W9-A |
+| Posições | Galpão: janela N (6, −20), janela S (8, 20), buraco O (−20, −8) e buraco S (−14, 20). Sala 1: janela N (29, −20). Sala 2: buraco L (37, 10) | W9-A |
+| Janela | 1,6 × 2,2 m, com moldura | W8-A, X15-A |
+| Buraco na parede | 1,4 × 2,2 m, sem moldura | W8-A, X15-A |
+| Pátio | 4 × 4 m; o zumbi surge a 3 m da parede | W10-A |
+| Tábuas | 5 por barricada | G17-A |
+| Arrancar | 1 tábua a cada 1,5 s, por zumbi | G17-A, Z31-A |
+| Reconstruir | 1 tábua a cada 1 s | G17-A |
+| Distância para reconstruir | Até 1,5 m da entrada, do lado de dentro | K8-A |
+| Dinheiro | R$ 10 por tábua, até R$ 100 por onda para cada jogador | G18-A |
+
+| Quando | Texto, no centro de baixo da tela |
+|---|---|
+| Perto de uma barricada incompleta, do lado de dentro | "Segure E para reconstruir · 2/5" (H16-A) |
+
+As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
+
 ## Cair e reanimar (M2)
 
 - Com a vida zerada, o jogador **cai**: fica no chão e ainda pode atirar com uma pistola (N6-A).
 - **O que a caída faz** (N12-A): fica parada no chão. Gira a câmera, atira, mira e recarrega como de pé, mas não anda, não pula e não agacha.
-- **Como ela aparece** (X12-A): para os colegas, a cápsula fica deitada, e o nome fica vermelho, com "(caída)", visível através das paredes. A câmera dela desce para 0,4 m. Ela não esbarra em zumbis nem em colegas, só no mapa.
+- **Como ela aparece** (X12-A): para os colegas, a cápsula fica deitada, e o nome fica vermelho, com "(caída)", visível através das paredes. A câmera dela desce para 0,4 m. Ela não esbarra em zumbis nem em colegas, só no mapa (e, desde a PES-28, na barreira das entradas).
 - Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok). **Como** (N14-A): segurando E a até 2 m, sem precisar mirar. Quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso. Ela volta de pé, com metade da vida (B4-B), e pode cair de novo quantas vezes acontecer.
 - **Tempo no chão** (N13-B): 30 s, com o relógio parado enquanto alguém a reanima.
 - Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A), com as suas armas e toda a munição cheia (N31-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
@@ -401,25 +434,27 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 Desde a PES-27, o galpão é a sala inicial, e duas salas novas ficam a leste, atrás de portas pagas (W6-A):
 
 ```
- z=−20 ┌────────────────────────────┬────────────┐
+ z=−20 ┌──────────────────J─────────┬──────J─────┐
        │ N1                     N2  │   Sala 1   │
-       │                            ▯P1  Sprint ▮│
+       B                            ▯P1  Sprint ▮│
        │      Galpão (40 × 40)      │  16 × 20   │
        │      sala inicial          ├─────▯──────┤ z=0
        │                            │     P2     │
-       │                            │   Sala 2   │
+       │                            │   Sala 2   B
        │ N3                     N4  │  16 × 20   │
- z=20  └────────────────────────────┴────────────┘
+ z=20  └────B──────────────J────────┴────────────┘
       x=−20                       x=21         x=37
 ```
+
+Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** é uma janela e **B** é um buraco na parede, cada uma com um pátio de 4 × 4 m do lado de fora (veja "Entradas e barricadas").
 
 - Sem teto, com paredes de 6 m. A caixa de 1,5 m não dá para subir pulando, de propósito: testa o limite do pulo (X3-Ok).
 - Cada jogador nasce no ponto da sua vaga (N1 a N4), olhando para o centro.
 - Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
-- Desde o M2, o mapa também tem os 4 pontos de surgimento dos zumbis (Z6-A) e o mapa de caminhos deles (Z4-A). Veja "Zumbis de teste".
-- No M3, o mapa ganha salas atrás de portas pagas e janelas com barricadas, e os zumbis passam a surgir do lado de fora delas (W4-A). Veja "Portas e barricadas". As salas e as portas chegaram na PES-27; as janelas chegam na PES-28.
+- Desde o M2, o mapa também tem ~~os 4 pontos de surgimento dos zumbis (Z6-A)~~ (substituídos pelas entradas na PES-28) o mapa de caminhos dos zumbis (Z4-A). Veja "Zumbis de teste".
+- No M3, o mapa ganha salas atrás de portas pagas e janelas com barricadas, e os zumbis passam a surgir do lado de fora delas (W4-A). Veja "Portas e barricadas". As salas e as portas chegaram na PES-27; as entradas, na PES-28.
 - Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
 ## A decidir nas próximas rodadas
 
-Os números do M3 (na rodada da PES-28): barricadas; armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

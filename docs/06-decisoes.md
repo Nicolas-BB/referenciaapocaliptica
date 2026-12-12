@@ -366,3 +366,22 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H15-A | "E: abrir porta · R$ 750", em vermelho sem dinheiro; aberta, sem texto |
 | N32-A | No fim de jogo, as portas fecham de novo |
 | F15-A | A porta cuida de si (`game/world/door.tscn`, `Door`): texto e pedido no PC do jogador, conferência e abertura no servidor, carteiro com "aberta"; o diretor refaz o mapa de caminhos e liga o ponto da sala; contas em `game/core/door_rules.gd`; preço como valor de cada porta no mapa |
+
+## Rodada 26 · PES-28, barricadas nas janelas (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| D8-B | A PES-28 em 2 PRs: o primeiro com as entradas e os zumbis vindo de fora, pelas aberturas livres; o segundo com as tábuas, a reconstrução e o dinheiro |
+| W8-A | Uma regra só para todas as entradas, com 2 visuais: a janela (com moldura) e o buraco na parede (sem moldura) |
+| W9-A | 6 entradas: no galpão, janela N (6, −20), janela S (8, 20), buraco O (−20, −8) e buraco S (−14, 20); na Sala 1, janela N (29, −20); na Sala 2, buraco L (37, 10). As das salas só valem com a porta aberta. Os 4 pontos de dentro saem: substitui a Z6-A e o ponto das salas da Z29-A |
+| W10-A | Do lado de fora, um pátio de 4 × 4 m de chão escuro; o zumbi surge a 3 m da parede; uma barreira invisível na abertura segura os jogadores |
+| Z30-A | O zumbi anda até a barricada e só arranca tábuas, sem golpear quem está do outro lado; passa quando não sobra tábua |
+| Z31-A | Cada zumbi arranca no seu ritmo: 2 na mesma entrada arrancam mais rápido |
+| G17-A | 5 tábuas; o zumbi arranca 1 a cada 1,5 s; a Bia reconstrói 1 a cada 1 s (proposto) |
+| N33-A | O tiro atravessa as tábuas |
+| K8-A | Reconstruir segurando o E a até 1,5 m, do lado de dentro, só em pé; uma colega caída ao alcance tem prioridade, e o E reanima (proposto) |
+| G18-A | R$ 10 por tábua, até R$ 100 por onda para cada jogador (proposto) |
+| H16-A | "Segure E para reconstruir · 2/5" |
+| N34-A | Na partida nova, as barricadas voltam inteiras |
+| X15-A | Janela de 1,6 × 2,2 m com moldura; buraco de 1,4 × 2,2 m sem moldura (proposto) |
+| F16-A | A entrada cuida de si (`game/world/barricade.tscn`, `Barricade`); o zumbi ganha o estado "lá fora"; a reconstrução usa o "segurando E" (`reviving`) que já é enviado; camadas novas de física para as barricadas e para a barreira das Bias; contas em `game/core/barricade_rules.gd` |

@@ -7,9 +7,10 @@ extends Node
 ## of the next wave starts. It also picks the spawn point (Z7-A, Z28-A) and the target of
 ## each zombie (Z10-A). Since the doors (F15-A), it closes them at a new match (N32-A),
 ## builds the navigation map again when one opens or closes, and spawns zombies only in the
-## rooms that are open (Z29-A). The spawner creates each zombie on every PC, the ones that
-## join later included, and the Synchronizer node sends the wave and the pause to every PC when
-## they change.
+## rooms that are open (Z29-A). Since the entries (F16-A), each zombie appears outside one of
+## them and walks in with no target; it gets one once inside (Z30-A). The spawner creates each
+## zombie on every PC, the ones that join later included, and the Synchronizer node sends the
+## wave and the pause to every PC when they change.
 
 signal wave_changed(wave: int)
 
@@ -18,7 +19,6 @@ const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
 @export var players: Node3D
 @export var zombies: Node3D
 @export var spawner: MultiplayerSpawner
-@export var spawn_points: Node3D
 @export var player_spawn_points: Node3D
 @export var navigation: NavigationRegion3D
 
@@ -163,29 +163,38 @@ func _alive_zombies() -> Array[Node3D]:
 	return alive
 
 
-## Picks a free spawn point (Z28-A) away from the players (Z7-A) and spawns a zombie there.
-## The point of a room behind a closed door does not count (Z29-A).
-## False when every point is taken: the horde tries again in the next frame.
+## Picks an entry with its yard free (Z28-A), away from the players (Z7-A), and spawns a zombie
+## in the yard, to come in through it (Z30-A). The entry of a room behind a closed door does
+## not count (Z29-A). False when every yard is taken: the horde tries again in the next frame.
 func _spawn_zombie(alive: Array[Node3D]) -> bool:
-	var locked: Array[Node3D] = []
+	var locked: Array[Barricade] = []
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
-		if not door.opened and door.spawn_point != null:
-			locked.append(door.spawn_point)
+		if not door.opened and door.entry != null:
+			locked.append(door.entry)
+	var entries: Array[Barricade] = []
 	var points: Array[Vector3] = []
-	for point: Node3D in spawn_points.get_children():
-		if not (point in locked):
-			points.append(point.global_position)
+	for entry: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
+		if not (entry in locked):
+			entries.append(entry)
+			points.append(entry.spawn_position())
 	var zombie_positions: Array[Vector3] = []
 	for zombie in alive:
 		zombie_positions.append(zombie.global_position)
+	var free_entries: Array[Barricade] = []
 	var free_points: Array[Vector3] = []
 	for index in WaveRules.free_points(points, zombie_positions):
+		free_entries.append(entries[index])
 		free_points.append(points[index])
 	var choices := ZombieRules.spawn_choices(free_points, _player_positions())
 	if choices.is_empty():
 		return false
-	var at := free_points[choices.pick_random()]
-	spawner.spawn({"position": at, "health": WaveRules.zombie_health(wave)})
+	var choice: int = choices.pick_random()
+	var data := {
+		"position": free_points[choice],
+		"health": WaveRules.zombie_health(wave),
+		"entry": free_entries[choice].get_path(),
+	}
+	spawner.spawn(data)
 	return true
 
 
@@ -194,10 +203,13 @@ func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.position = data.position
 	zombie.health = data.health  # only the server uses it (Z26-A)
+	if multiplayer.is_server():
+		zombie.entry = get_node(data.entry) as Barricade  # it walks in first (Z30-A)
 	return zombie
 
 
-## Only the players standing are targets: the ones down are left alone (Z18-A).
+## Only the players standing are targets: the ones down are left alone (Z18-A). A zombie still
+## outside has none: it is coming in through its entry (Z30-A).
 func _retarget() -> void:
 	var standing: Array[Player] = []
 	var positions: Array[Vector3] = []
@@ -207,7 +219,7 @@ func _retarget() -> void:
 			positions.append(player.global_position)
 	for zombie: Zombie in zombies.get_children():
 		var index := ZombieRules.nearest_target(zombie.global_position, positions)
-		zombie.target = standing[index] if index != -1 else null
+		zombie.target = standing[index] if index != -1 and zombie.entry == null else null
 
 
 func _player_positions() -> Array[Vector3]:
