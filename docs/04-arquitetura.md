@@ -52,7 +52,7 @@ game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
-game/world/barricade.tscn   uma entrada dos zumbis: o pátio de fora, a moldura da janela e a barreira das Bias
+game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas
@@ -110,7 +110,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ### Pistola e tiro (M2)
 
-- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A).
+- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A). E a camada **5 `barricades`** guarda as tábuas: só os zumbis esbarram nela, então as Bias e os tiros não a veem (N33-A).
 - **Como sai um tiro** (L10-A, L12-A):
   1. O PC do dono confere munição, cadência e recarga (`WeaponRules`) e sorteia a direção dentro do cone da precisão.
   2. Na hora, ele traça a linha nos zumbis que vê e mostra o recuo, o clarão e o "x" de acerto. Esse "x" sai da conta do próprio PC.
@@ -177,10 +177,18 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **As peças da entrada:**
   - `Yard`: o pátio de fora, um bloco escuro na camada 1. Ele tem 5 m de fundo, e o primeiro metro fica embaixo da parede, para o zumbi não cair no vão sem chão da abertura;
   - `Blocker`: a barreira invisível, na camada 4, do tamanho da abertura;
-  - `Frame`: a moldura, só visual, que só aparece na janela.
+  - `Frame`: a moldura, só visual, que só aparece na janela;
+  - `Boards`: as 5 tábuas, só visuais, perto da face de fora da parede;
+  - `BoardsBody`: o corpo das tábuas, na camada 5, do tamanho da abertura. Fica ligado enquanto sobra uma tábua;
+  - `Hud/Prompt`: o texto "Segure E para reconstruir", como o das portas.
 - **Onde o zumbi surge:** o diretor (`Horde`) sorteia entre as entradas livres (sem a de uma sala fechada) e manda no pacotinho da fábrica o ponto do pátio e o caminho da entrada (`entry`). No servidor, o zumbi guarda essa entrada.
 - **Como ele entra** (Z30-A): enquanto tem uma entrada, o zumbi (só no servidor) anda em linha reta, sem o mapa de caminhos, até a frente da abertura (`outside_position`) e depois até 1 m para dentro (`inside_position`). Lá, ele esquece a entrada, e o diretor passa a dar o alvo dele na próxima escolha. Enquanto ele está lá fora, o diretor não dá alvo.
-- As tábuas, a reconstrução (com o "segurando E" que já é enviado) e o dinheiro chegam no segundo PR da PES-28 (D8-B).
+- **As tábuas são do servidor** (L15-A): o número (`boards`) vai do servidor para todos pelo carteiro da entrada (`Barricade/Synchronizer`), **só quando muda**. Quem entra com a partida rolando já recebe o valor atual. Cada PC mostra as tábuas que restam e liga ou desliga o corpo delas.
+- **Arrancar** (Z30-A, Z31-A): lá fora, o zumbi anda até a frente da abertura e, a até 1,5 m dela, conta o próprio tempo e chama `Barricade.tear_off` a cada 1,5 s. Sem tábua, ele passa, como antes. Lá fora, ele não tem alvo, então não golpeia.
+- **Reconstruir** (K8-A): sem recado novo. A cada quadro de física, o servidor olha cada Bia: se está em pé, segurando E (`reviving`, que já vai do dono para todos), do lado de dentro, a até 1,5 m, e sem colega caída ao alcance, o tempo dela naquela entrada sobe; a cada 1 s entra uma tábua. Antes, ele confere se há um zumbi na abertura, com uma consulta de física na forma do corpo das tábuas; se há, espera ele sair.
+- **O texto** é calculado no PC de cada jogador, com as mesmas regras (`BarricadeRules.can_rebuild`), como nas portas.
+- **O dinheiro** (G18-A): a entrada avisa o diretor com o sinal `rebuilt(player)`, e o diretor paga pela `Wallet`. Ele guarda quanto cada jogador já ganhou reconstruindo na onda e zera essa conta quando a onda muda (`BarricadeRules.pay`).
+- **Nova partida** (N34-A): no começo de cada partida, o diretor devolve as tábuas de todas as entradas (`Barricade.restore`), junto com o fechar das portas.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

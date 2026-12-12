@@ -8,7 +8,9 @@ extends Node
 ## each zombie (Z10-A). Since the doors (F15-A), it closes them at a new match (N32-A),
 ## builds the navigation map again when one opens or closes, and spawns zombies only in the
 ## rooms that are open (Z29-A). Since the entries (F16-A), each zombie appears outside one of
-## them and walks in with no target; it gets one once inside (Z30-A). The spawner creates each
+## them and walks in with no target; it gets one once inside (Z30-A). It pays the boards put
+## back, up to a limit in each wave (G18-A), and makes every barricade whole again at a new
+## match (N34-A). The spawner creates each
 ## zombie on every PC, the ones that join later included, and the Synchronizer node sends the
 ## wave and the pause to every PC when they change.
 
@@ -36,6 +38,7 @@ var _pause_left := 0.0
 var _to_spawn := 0  # zombies of the wave still to appear
 var _spawn_wait := 0.0  # s until the next zombie may appear
 var _time_to_retarget := 0.0
+var _rebuild_earned := {}  # peer id -> money earned rebuilding in this wave (G18-A)
 
 
 func _ready() -> void:
@@ -44,13 +47,16 @@ func _ready() -> void:
 
 
 ## Server only, when the match opens: builds the navigation map from the map (Z4-A), and
-## builds it again whenever a door opens or closes (F15-A). The waves start with the first
-## player.
+## builds it again whenever a door opens or closes (F15-A). It also listens to the boards
+## put back, to pay them (G18-A). The waves start with the first player.
 func open() -> void:
 	navigation.bake_navigation_mesh(false)
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
 		if not door.opened_changed.is_connected(_on_door_changed):
 			door.opened_changed.connect(_on_door_changed)
+	for barricade: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
+		if not barricade.rebuilt.is_connected(_on_board_rebuilt):
+			barricade.rebuilt.connect(_on_board_rebuilt)
 	set_physics_process(true)
 
 
@@ -92,7 +98,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
-## closed (N32-A).
+## closed (N32-A), and every barricade whole (N34-A).
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -100,6 +106,8 @@ func _start() -> void:
 	_begin_pause()
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
 		door.close()
+	for barricade: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
+		barricade.restore()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match
@@ -234,8 +242,21 @@ func _on_door_changed() -> void:
 	navigation.bake_navigation_mesh(false)
 
 
+## Server only: [param player] put a board back; she earns for it, up to the limit of the wave
+## (G18-A).
+func _on_board_rebuilt(player: Player) -> void:
+	var id := player.name.to_int()
+	var earned: int = _rebuild_earned.get(id, 0)
+	var amount := BarricadeRules.pay(earned)
+	if amount > 0:
+		player.wallet.earn(amount)
+		_rebuild_earned[id] = earned + amount
+
+
+## A new wave, or a new match: the limit of the money for rebuilding starts over (G18-A).
 func _set_wave(value: int) -> void:
 	if value == wave:
 		return
 	wave = value
+	_rebuild_earned.clear()
 	wave_changed.emit(wave)

@@ -7,7 +7,9 @@ extends CharacterBody3D
 ## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
 ## Within reach of its target, it hits it (Z16-A, Z17-A) and leans its body forward (X11-A).
 ## It appears outside, in the yard of an entry, and first walks in through it in a straight
-## line, with no target (Z30-A); once inside, the horde gives it the nearest player.
+## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
+## the entry has boards, it stops in front of it and tears them off, one at a time, at its own
+## pace (Z30-A, Z31-A); it never hits from outside.
 
 const LUNGE_TIME := 0.2  # s of the lean of a hit (X11-A)
 const LUNGE_DEGREES := 25.0
@@ -25,6 +27,7 @@ var attacks := 0:
 var entry: Barricade = null
 
 var _at_opening := false  # server only: reached the front of its entry, outside
+var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off the next board
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
 var _lunge_left := 0.0
@@ -67,7 +70,7 @@ func is_alive() -> bool:
 func _physics_process(delta: float) -> void:
 	var walk := Vector3.ZERO
 	if entry != null:
-		walk = _come_in()
+		walk = _come_in(delta)
 	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
 	velocity.x = walk.x
@@ -134,8 +137,18 @@ func _walk_towards(goal: Vector3) -> Vector3:
 
 
 ## Server only, outside: straight to the front of the entry, then through the opening to the
-## inside, where it starts to chase (Z30-A). Returns the velocity, facing where it walks.
-func _come_in() -> Vector3:
+## inside, where it starts to chase (Z30-A). While the entry has boards, it keeps going to the
+## front and, within [constant BarricadeRules.TEAR_REACH] of it, tears one off every
+## [constant BarricadeRules.TEAR_TIME]; a zombie stuck behind another one tears too (Z31-A).
+## Returns the velocity, facing where it walks.
+func _come_in(delta: float) -> Vector3:
+	if entry.boards > 0:
+		_at_opening = false
+		_tear(delta)
+		if BarricadeRules.arrived(global_position, entry.outside_position()):
+			_face(entry.inside_position() - global_position)
+			return Vector3.ZERO
+		return _walk_straight(entry.outside_position())
 	var point := entry.inside_position() if _at_opening else entry.outside_position()
 	if BarricadeRules.arrived(global_position, point):
 		if _at_opening:
@@ -143,6 +156,22 @@ func _come_in() -> Vector3:
 			return Vector3.ZERO
 		_at_opening = true
 		point = entry.inside_position()
+	return _walk_straight(point)
+
+
+## Server only: the time to the next board runs only within reach of the front of the entry.
+func _tear(delta: float) -> void:
+	if not BarricadeRules.can_tear(global_position, entry.outside_position()):
+		_tear_wait = BarricadeRules.TEAR_TIME
+		return
+	_tear_wait -= delta
+	if _tear_wait <= 0.0:
+		_tear_wait += BarricadeRules.TEAR_TIME
+		entry.tear_off()
+
+
+## The velocity straight to [param point], on the floor, facing it.
+func _walk_straight(point: Vector3) -> Vector3:
 	var to_point := point - global_position
 	to_point.y = 0.0
 	_face(to_point)

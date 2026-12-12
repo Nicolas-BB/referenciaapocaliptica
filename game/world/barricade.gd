@@ -7,19 +7,46 @@ extends Node3D
 ## collide with, so they never leave. The origin of the node is on the floor, in the middle of
 ## the opening, on the inner face of the wall, and +Z points inside.
 ## The horde draws the entry of each zombie, which walks in through it (Z30-A).
+##
+## The barricade has 5 brown boards (G17-A, X15-A). While there is one, a body on the
+## "barricades" physics layer keeps the zombies out; the players and the shots do not see it
+## (N33-A). The zombies tear the boards off (Z30-A, Z31-A). On the PC of each player: the text
+## by the barricade (H16-A). On the server: a standing player holding E on the inside puts a
+## board back every second, unless a colleague down is within reach to revive (K8-A), and the
+## horde pays her (G18-A). The Synchronizer node sends the boards from the server to every PC
+## when they change, the ones that join later included.
+
+## Server only: a player put a board back; the horde pays her (G18-A).
+signal rebuilt(player: Player)
 
 const GROUP := &"barricades"
+const ZOMBIE_LAYER := 4  # physics layer 3: a zombie in the opening takes the place of a board
 
 ## A window or a hole in the wall: the same rules, another look (W8-A).
 @export var kind := BarricadeRules.Kind.WINDOW
 
+## The boards still in place, from 0 to [constant BarricadeRules.BOARDS]. Set by the server.
+var boards := BarricadeRules.BOARDS:
+	set = _set_boards
+
+var _progress := {}  # server only: peer id -> s holding E at this barricade
+
 @onready var _blocker_shape: BoxShape3D = ($Blocker/Shape as CollisionShape3D).shape
+@onready var _boards_body: StaticBody3D = $BoardsBody
+@onready var _boards_shape: CollisionShape3D = $BoardsBody/Shape
+@onready var _boards: Node3D = $Boards
 @onready var _frame: Node3D = $Frame
+@onready var _prompt: Label = $Hud/Prompt
 
 
 func _ready() -> void:
+	var width := BarricadeRules.width(kind)
 	_frame.visible = kind == BarricadeRules.Kind.WINDOW
-	_blocker_shape.size.x = BarricadeRules.width(kind)
+	_blocker_shape.size.x = width
+	(_boards_shape.shape as BoxShape3D).size.x = width
+	_boards.scale.x = width / BarricadeRules.width(BarricadeRules.Kind.WINDOW)
+	_prompt.visible = false
+	_apply()
 
 
 ## Where a zombie of this entry appears, in the yard (W10-A).
@@ -35,3 +62,103 @@ func outside_position() -> Vector3:
 ## Through the opening, inside: from here on, the zombie chases the players.
 func inside_position() -> Vector3:
 	return to_global(BarricadeRules.INSIDE_POINT)
+
+
+## Server only: a zombie tore off one board (Z30-A).
+func tear_off() -> void:
+	if boards > 0:
+		boards -= 1
+
+
+## Server only, at a new match: whole again (N34-A).
+func restore() -> void:
+	boards = BarricadeRules.BOARDS
+	_progress.clear()
+
+
+func _physics_process(delta: float) -> void:
+	_show_prompt()
+	if multiplayer.is_server():
+		_rebuild(delta)
+
+
+## On the PC of each player: the text while she may rebuild (H16-A, K8-A).
+func _show_prompt() -> void:
+	var player := _local_player()
+	var near := (
+		player != null
+		and Player.controls_enabled
+		and player.revive_target == null  # a colleague down comes first (K8-A)
+		and _may_rebuild(player)
+	)
+	_prompt.visible = near
+	if near:
+		_prompt.text = BarricadeRules.prompt(boards)
+
+
+## Server only: each player holding E here puts a board back every
+## [constant BarricadeRules.REBUILD_TIME], at her own pace; letting go starts over (G17-A).
+## A board never goes in while a zombie is passing through the opening.
+func _rebuild(delta: float) -> void:
+	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
+		var id := player.name.to_int()
+		if not player.reviving or not _may_rebuild(player) or _down_within_reach(player):
+			_progress.erase(id)
+			continue
+		var held: float = _progress.get(id, 0.0) + delta
+		if held >= BarricadeRules.REBUILD_TIME and _zombie_in_opening():
+			held = BarricadeRules.REBUILD_TIME  # goes in as soon as the opening is free
+		elif held >= BarricadeRules.REBUILD_TIME:
+			held -= BarricadeRules.REBUILD_TIME
+			boards += 1
+			rebuilt.emit(player)
+		_progress[id] = held
+
+
+## True while [param player] stands on the inside, within reach, and a board is missing.
+func _may_rebuild(player: Player) -> bool:
+	return (
+		boards < BarricadeRules.BOARDS
+		and player.health.is_standing()
+		and BarricadeRules.can_rebuild(to_local(player.global_position))
+	)
+
+
+## True when a colleague down is within reach of [param player]: E revives her (K8-A).
+func _down_within_reach(player: Player) -> bool:
+	for other: Player in get_tree().get_nodes_in_group(Player.GROUP):
+		if other == player or other.health.state != DownRules.State.DOWN:
+			continue
+		if DownRules.can_revive(player.global_position, other.global_position):
+			return true
+	return false
+
+
+func _zombie_in_opening() -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _boards_shape.shape
+	query.transform = _boards_body.global_transform
+	query.collision_mask = ZOMBIE_LAYER
+	return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func _local_player() -> Player:
+	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
+		if player.is_multiplayer_authority():
+			return player
+	return null
+
+
+func _set_boards(value: int) -> void:
+	if value == boards:
+		return
+	boards = value
+	if is_node_ready():
+		_apply()
+
+
+## The boards in place show, from the bottom up; with none left, the zombies pass (X15-A).
+func _apply() -> void:
+	for index in _boards.get_child_count():
+		(_boards.get_child(index) as Node3D).visible = index < boards
+	_boards_shape.set_deferred("disabled", boards == 0)
