@@ -16,7 +16,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Recarregar (M2) | **R** | K4-Ok |
 | Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
 | Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** (para os dois lados, alterna) | G9-A, N30-A |
-| Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A |
+| Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A, K7-A |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
@@ -113,7 +113,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 |---|---|---|
 | Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
 | Velocidade | 4 m/s em todas as ondas (a Bia anda a 5 m/s) | Z9-B, Z27-A |
-| Pontos de surgimento | 4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8) | Z6-A |
+| Pontos de surgimento | 4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta (veja "Portas pagas") | Z6-A, Z29-A |
 | Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe | Z7-A, Z28-A |
 | Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
 | Distância em que para | ~1 m do alvo | Z12-A |
@@ -203,7 +203,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 - **Bolinhas da Daily** (N29-A): cada tiro solta 8 bolinhas. Cada zumbi atingido paga uma vez por tiro (o acerto, ou o abate no lugar dele), na cabeça se alguma bolinha pegou na cabeça.
 - **Comprar** (K5-A, K6-A): um toque no E a até 1,5 m da placa, sem precisar olhar para ela. Uma colega caída ao alcance tem prioridade: o E reanima. Caída, não dá para comprar. Quem decide a compra é o servidor (L15-A).
 - **Quando as armas voltam ao começo** (N31-A): a caída fica com a arma da mão; o espectador volta no fim da onda com as suas armas e toda a munição cheia; no fim de jogo, e para quem entra no meio da partida, só a pistola.
-- **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo de caixas da arma, a Daily na parede norte e a Sprint na parede leste.
+- **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo de caixas da arma, a Daily na parede norte e a Sprint ~~na parede leste~~ (revisto na rodada 25, W7-B) na parede do fundo da Sala 1, de frente para a porta P1 (veja "Portas e barricadas").
 
 ### Valores iniciais das armas (proposto, a ajustar jogando; rodada 24)
 
@@ -216,7 +216,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 | Precisão sem mirar / mirando | 1,5° / exata | 6° / 4° | 2,5° / exata | G7-A, G12-A, G13-A |
 | Preço da arma | — | R$ 750 | R$ 1.250 | G14-A |
 | Preço da munição | — | R$ 300 | R$ 500 | G14-A |
-| Onde fica | Na mão, desde o começo | Parede norte, em (−10, −20) | Parede leste, em (20, 8) | W5-A |
+| Onde fica | Na mão, desde o começo | Parede norte, em (−10, −20) | ~~Parede leste, em (20, 8)~~ Sala 1, parede do fundo, em (37, −10) | W5-A, W7-B |
 
 A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A).
 
@@ -235,7 +235,35 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 - **O mapa cinza é ampliado** (W4-A): o galpão vira a sala inicial, e salas novas ficam atrás de **portas pagas** (RF-23). Abrir uma porta é um toque no E perto dela (K5-A), e a porta abre para todos.
 - As paredes de fora ganham **janelas com barricadas** (RF-24). Os zumbis passam a surgir do lado de fora e quebram a barricada antes de entrar. O jogador reconstrói segurando o E (K5-A).
-- A planta, os preços e os tempos ficam para as rodadas da PES-27 (portas) e da PES-28 (barricadas).
+- As janelas, os tempos e os textos das barricadas ficam para a rodada da PES-28.
+
+### Portas pagas (PES-27)
+
+- **Duas salas em sequência** (W6-A): a **Sala 1**, a leste do galpão, abre pela porta **P1**; a **Sala 2**, ao sul da Sala 1, abre pela porta **P2**, que fica entre as duas. Só se chega à Sala 2 passando pela Sala 1. As salas são vazias, com paredes de 6 m, no mesmo cinza (veja o desenho em "Mapa cinza").
+- **A Sprint fica na Sala 1** (W7-B), na parede do fundo, de frente para a P1: quem olha pela porta aberta vê a arma.
+- **Abrir** (K7-A, N18-A): um toque no E a até 2 m do meio da porta, sem precisar olhar, só em pé. Uma colega caída ao alcance tem prioridade: o E reanima. Quem abre paga, e a porta abre para todos. Quem decide é o servidor (L15-A).
+- **Como a porta é e como abre** (X14-B): uma placa marrom-madeira de 3 × 3 m. Ao abrir, a passagem libera na hora, e a porta sobe por dentro da parede em 0,5 s. Quem entra no meio da partida já encontra as portas abertas, sem a subida.
+- **Zumbis nas salas** (Z29-A): cada sala tem 1 ponto de surgimento, no canto oposto à porta, que só vale depois que ela abre. Os zumbis do galpão também passam pelas portas abertas. Na PES-28, esses pontos viram janelas.
+- **Nova partida** (N32-A): no fim de jogo, as portas fecham de novo. Num servidor dedicado, elas também fecham quando o último jogador sai, porque a próxima partida começa do zero.
+
+#### Valores iniciais das portas (proposto, a ajustar jogando; rodada 25)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Preço da P1 (galpão → Sala 1) | R$ 750 | G16-A |
+| Preço da P2 (Sala 1 → Sala 2) | R$ 1.000 | G16-A |
+| Tamanho das salas | 16 × 20 m cada, menos a parede de 1 m entre elas (16 × 19,5 m de espaço livre) | W6-A |
+| Tamanho da porta | 3 × 3 m | X14-B |
+| Subida da porta | 0,5 s | X14-B |
+| Distância para abrir | Até 2 m do meio da porta | K7-A |
+| Ponto de surgimento | Sala 1 em (34, −18); Sala 2 em (34, 18) | Z29-A |
+
+| Quando | Texto, no centro de baixo da tela |
+|---|---|
+| Perto de uma porta fechada | "E: abrir porta · R$ 750", em vermelho sem dinheiro (H15-A) |
+| Porta aberta | Nenhum |
+
+As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 
 ## Cair e reanimar (M2)
 
@@ -247,7 +275,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 - Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A), com as suas armas e toda a munição cheia (N31-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
 - **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
-- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A). Ninguém se desconecta.
+- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A), e desde a PES-27 as portas fecham de novo (N32-A). Ninguém se desconecta.
 - Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
 
 ### Textos da tela (H6-A)
@@ -370,13 +398,28 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 └──────────────────────────────────────┘
 ```
 
+Desde a PES-27, o galpão é a sala inicial, e duas salas novas ficam a leste, atrás de portas pagas (W6-A):
+
+```
+ z=−20 ┌────────────────────────────┬────────────┐
+       │ N1                     N2  │   Sala 1   │
+       │                            ▯P1  Sprint ▮│
+       │      Galpão (40 × 40)      │  16 × 20   │
+       │      sala inicial          ├─────▯──────┤ z=0
+       │                            │     P2     │
+       │                            │   Sala 2   │
+       │ N3                     N4  │  16 × 20   │
+ z=20  └────────────────────────────┴────────────┘
+      x=−20                       x=21         x=37
+```
+
 - Sem teto, com paredes de 6 m. A caixa de 1,5 m não dá para subir pulando, de propósito: testa o limite do pulo (X3-Ok).
 - Cada jogador nasce no ponto da sua vaga (N1 a N4), olhando para o centro.
 - Montado com **CSG**, as formas simples do Godot com colisão embutida (X1-A), em `game/world/test_map.tscn`.
 - Desde o M2, o mapa também tem os 4 pontos de surgimento dos zumbis (Z6-A) e o mapa de caminhos deles (Z4-A). Veja "Zumbis de teste".
-- No M3, o mapa ganha salas atrás de portas pagas e janelas com barricadas, e os zumbis passam a surgir do lado de fora delas (W4-A). Veja "Portas e barricadas".
+- No M3, o mapa ganha salas atrás de portas pagas e janelas com barricadas, e os zumbis passam a surgir do lado de fora delas (W4-A). Veja "Portas e barricadas". As salas e as portas chegaram na PES-27; as janelas chegam na PES-28.
 - Um "sol" sem sombras, luz ambiente suave e 3 tons de cinza: chão, paredes e obstáculos (X2-A).
 
 ## A decidir nas próximas rodadas
 
-Os números do M3 (na rodada de cada issue, PES-27 e PES-28): portas e barricadas; armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do M3 (na rodada da PES-28): barricadas; armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

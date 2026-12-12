@@ -15,6 +15,7 @@ extends CharacterBody3D
 ## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name and the
 ## slot come once, in the package the server sends to create the player.
 
+const GROUP := &"players"  # every player, on every PC: the doors find them by it (F15-A)
 const NAME_TAG_GAP := 0.35  # m between the top of the capsule and the name
 const DOWN_TAG_COLOR := Color(1.0, 0.3, 0.3)  # the name of a player who is down (X12-A)
 const SPECTATOR_LOOK_HEIGHT := 1.2  # m above the feet of the followed colleague
@@ -66,6 +67,7 @@ var _headroom := CylinderShape3D.new()
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
+	add_to_group(GROUP)
 
 
 func _ready() -> void:

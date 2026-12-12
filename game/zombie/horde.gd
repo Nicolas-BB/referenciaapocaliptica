@@ -5,8 +5,11 @@ extends Node
 ## (N20-A), then the zombies of the wave appear one by one up to the limit alive (Z25-A), and
 ## the wave ends when the last one dies. Then the spectators come back (N22-A), and the pause
 ## of the next wave starts. It also picks the spawn point (Z7-A, Z28-A) and the target of
-## each zombie (Z10-A). The spawner creates each zombie on every PC, the ones that join later
-## included, and the Synchronizer node sends the wave and the pause to every PC when they change.
+## each zombie (Z10-A). Since the doors (F15-A), it closes them at a new match (N32-A),
+## builds the navigation map again when one opens or closes, and spawns zombies only in the
+## rooms that are open (Z29-A). The spawner creates each zombie on every PC, the ones that
+## join later included, and the Synchronizer node sends the wave and the pause to every PC when
+## they change.
 
 signal wave_changed(wave: int)
 
@@ -40,10 +43,14 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
-## Server only, when the match opens: builds the navigation map from the map (Z4-A).
-## The waves start with the first player.
+## Server only, when the match opens: builds the navigation map from the map (Z4-A), and
+## builds it again whenever a door opens or closes (F15-A). The waves start with the first
+## player.
 func open() -> void:
 	navigation.bake_navigation_mesh(false)
+	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
+		if not door.opened_changed.is_connected(_on_door_changed):
+			door.opened_changed.connect(_on_door_changed)
 	set_physics_process(true)
 
 
@@ -84,11 +91,15 @@ func _physics_process(delta: float) -> void:
 		_retarget()
 
 
+## A new match: the first player came in, or the end screen is over. Every door starts
+## closed (N32-A).
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
 	wave = 1
 	_begin_pause()
+	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
+		door.close()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match
@@ -153,11 +164,17 @@ func _alive_zombies() -> Array[Node3D]:
 
 
 ## Picks a free spawn point (Z28-A) away from the players (Z7-A) and spawns a zombie there.
+## The point of a room behind a closed door does not count (Z29-A).
 ## False when every point is taken: the horde tries again in the next frame.
 func _spawn_zombie(alive: Array[Node3D]) -> bool:
+	var locked: Array[Node3D] = []
+	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
+		if not door.opened and door.spawn_point != null:
+			locked.append(door.spawn_point)
 	var points: Array[Vector3] = []
 	for point: Node3D in spawn_points.get_children():
-		points.append(point.global_position)
+		if not (point in locked):
+			points.append(point.global_position)
 	var zombie_positions: Array[Vector3] = []
 	for zombie in alive:
 		zombie_positions.append(zombie.global_position)
@@ -198,6 +215,11 @@ func _player_positions() -> Array[Vector3]:
 	for player: Node3D in players.get_children():
 		positions.append(player.global_position)
 	return positions
+
+
+## A door opened or closed: the zombies may now walk through it, or no longer (F15-A).
+func _on_door_changed() -> void:
+	navigation.bake_navigation_mesh(false)
 
 
 func _set_wave(value: int) -> void:
