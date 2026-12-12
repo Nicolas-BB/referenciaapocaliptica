@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
-## closed (N32-A), and every barricade whole (N34-A).
+## closed (N32-A), every barricade whole (N34-A), and the mystery box free.
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -108,6 +108,8 @@ func _start() -> void:
 		door.close()
 	for barricade: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
 		barricade.restore()
+	for box: MysteryBox in get_tree().get_nodes_in_group(MysteryBox.GROUP):
+		box.clear()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match

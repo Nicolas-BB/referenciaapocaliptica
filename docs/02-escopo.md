@@ -97,6 +97,9 @@ Decisões gerais do M4 (rodada 28):
 - modelos 3D gerados por IA, com a ferramenta escolhida no teste de arte (X16); o mapa é montado em blocos a partir de um croqui do escritório, com móveis gerados por IA (W11-A);
 - os colegas passam a ver a arma na mão dos outros (X21-A).
 
+Decisões do M4 na rodada 29:
+- ao pegar uma arma nova com as duas vagas cheias, na parede ou na caixa, a arma da mão passa a cair no chão, numa issue própria, a PES-39 (N39, N40-A).
+
 ## M5 · Variedade (v0.5.0)
 
 | ID | Requisito | Origem |

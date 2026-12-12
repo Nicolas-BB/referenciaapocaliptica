@@ -416,3 +416,22 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | N36-B | 5 power-ups, que valem para o grupo todo: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro e abate com 1 tiro, esses dois por alguns segundos. Nomes próprios, sem nada do Call of Duty |
 | L16-Ok | O servidor decide o sorteio da caixa, a queda dos power-ups e quem pega cada um (como a L15-A); as animações são escolhidas em cada PC a partir do que já chega pela rede |
 | X21-A | Os colegas veem a arma na mão dos outros; a arma da mão passa a ir pela rede, só quando muda. Vale a partir do M4; a X8-A e a X13-A valeram para o M2 e o M3 |
+
+## Rodada 29 · Caixa misteriosa, PES-32 (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| N37-A | A caixa custa R$ 950, entre a Daily (R$ 750) e a Sprint (R$ 1.250) |
+| N38-B | O sorteio é sempre entre a Daily e a Sprint; se sair uma arma que quem pega já tem, ela enche a munição dessa arma |
+| N39 | Com as duas vagas cheias, a arma nova substitui a da mão, e a da mão cai no chão |
+| N40-A | Soltar a arma no chão vira uma issue própria no M4 (PES-39), para a parede e a caixa juntas. Até lá, a arma da mão some, como na parede (G9-A). O M4 passa a ter 9 issues |
+| K9-B | Dois toques: um toque no E paga e começa o sorteio; depois, outro toque no E pega a arma que flutua sobre a caixa. Até 1,5 m, como na parede; uma colega caída ao alcance tem prioridade; uma compra por vez |
+| K10-A | O sorteio dura 3 s, e a arma fica 8 s esperando quem a pegue |
+| K11-B | Qualquer jogador pode pegar a arma sorteada, não só quem pagou |
+| K12-A | Se ninguém pegar em 8 s, a arma some, o dinheiro não volta e a caixa fica livre |
+| H17-Ok | Visual provisório: uma caixa de blocos escuros; no sorteio, a Daily e a Sprint se alternam acima dela, cada vez mais devagar, e param na que saiu. Cada PC anima; o servidor só avisa o começo, quem pagou e a arma |
+| H18-Ok | Textos: "E: caixa misteriosa · R$ 950" (vermelho sem dinheiro); durante o sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros |
+| H19-Ok | Com a arma esperando: "E: pegar Sprint" (ou Daily); "E: munição da Daily" para quem já tem a arma; sem contagem na tela, a arma pisca nos últimos 2 s (respondido "A") |
+| W12-A | No mapa cinza, a caixa fica na Sala 2, encostada no meio da parede sul |
+| W13-A | A caixa não muda de lugar no M4; a ideia volta no mapa de verdade (PES-37) |
+| F17-Ok | Regras em `game/core/box_rules.gd`, com testes; a caixa em `game/world/mystery_box.tscn`; a compra e o pegar na `Gun` (`gun.gd`), que já guarda as armas de cada jogador |

@@ -17,6 +17,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
 | Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** (para os dois lados, alterna) | G9-A, N30-A |
 | Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A, K7-A |
+| Caixa misteriosa (M4) | Um toque no **E** para sortear; outro para pegar a arma | K9-B |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
@@ -302,9 +303,25 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 
 ## Caixa misteriosa e power-ups (M4)
 
-- **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Armas novas chegam no M5 (RF-29). Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.
+- **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Armas novas chegam no M5 (RF-29). ~~Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.~~ (decidido na rodada 29, veja "Caixa misteriosa (PES-32)" abaixo)
 - **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Os nomes são próprios, sem nada do Call of Duty. Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.
 - **Quem decide é o servidor** (L16-Ok): o sorteio da caixa, a queda dos power-ups e quem pega cada um, como nas compras do M3 (L15-A).
+
+### Caixa misteriosa (PES-32)
+
+- **Preço** (N37-A): R$ 950, entre a Daily (R$ 750) e a Sprint (R$ 1.250). Às vezes sai no lucro, às vezes no prejuízo.
+- **Dois toques** (K9-B): a até 1,5 m da caixa, em pé, um toque no E paga e começa o sorteio. No fim, a arma fica flutuando sobre a caixa, e outro toque no E a pega. Uma colega caída ao alcance tem prioridade: o E reanima. A caixa atende uma compra por vez.
+- **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
+- **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
+- **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
+- **O que sai** (N38-B): a Daily ou a Sprint, com a mesma chance, mesmo que você já tenha uma delas. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.
+- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, a Daily e a Sprint se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
+- **Textos** (H18-Ok, H19-Ok): "E: caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros; depois, "E: pegar Sprint" (ou Daily), "E: munição da Daily" para quem já tem a arma, ou "Munição cheia".
+- **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
+- **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
+
+As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 
 ## Cair e reanimar (M2)
 
@@ -450,9 +467,12 @@ Desde a PES-27, o galpão é a sala inicial, e duas salas novas ficam a leste, a
        │                            │     P2     │
        │                            │   Sala 2   B
        │ N3                     N4  │  16 × 20   │
+       │                            │  ▮ Caixa   │
  z=20  └────B──────────────J────────┴────────────┘
       x=−20                       x=21         x=37
 ```
+
+Desde a PES-32, a caixa misteriosa fica na Sala 2, encostada no meio da parede sul (W12-A).
 
 Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** é uma janela e **B** é um buraco na parede, cada uma com um pátio de 4 × 4 m do lado de fora (veja "Entradas e barricadas").
 
@@ -465,4 +485,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, os detalhes da caixa misteriosa (PES-32), dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), soltar a arma no chão (PES-39), os detalhes dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

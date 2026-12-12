@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/world/mystery_box.gd" id="1_box"]
+[ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
+[ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="3_sprint"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+material = SubResource("StandardMaterial3D_box")
+size = Vector3(1.2, 0.8, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_box"]
+size = Vector3(1.2, 0.8, 0.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_box"]
+properties/0/path = NodePath(".:prize")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:buyer")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:state")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="MysteryBox" type="Node3D" groups=["mystery_boxes"]]
+script = ExtResource("1_box")
+
+[node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body"]
+mesh = SubResource("BoxMesh_box")
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BoxShape3D_box")
+
+[node name="Daily" parent="." instance=ExtResource("2_daily")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.2, 0.3)
+visible = false
+
+[node name="Sprint" parent="." instance=ExtResource("3_sprint")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.2, 0.3)
+visible = false
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_box")
