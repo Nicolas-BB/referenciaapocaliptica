@@ -331,3 +331,23 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H11-A | Ao ganhar, "+50" ao lado do valor por 1 s |
 | H12-A | No M3, cada um vê só o seu dinheiro; o painel do servidor dedicado não muda |
 | F13-A | Peça `Wallet` da Bia (`game/player/wallet.tscn`), do servidor, com carteiro próprio que envia o valor quando muda; contas em `game/core/money_rules.gd`, com testes; o `take_damage` do zumbi responde se matou |
+
+## Rodada 24 · PES-26, armas compradas na parede (2026-12-11)
+
+| Código | Decisão |
+|---|---|
+| D6-A | A PES-26 em 2 PRs: primeiro renomear a pistola para `Gun` (só nomes), depois as armas |
+| G12-A | Daily, espingarda: 8 bolinhas de 15 (cabeça 30), 0,8 s entre tiros, pente 6, reserva 30, recarga 2,5 s, precisão de 6° sem mirar e 4° mirando (proposto) |
+| G13-A | Sprint, fuzil automático: 30 (cabeça 60), 0,1 s entre tiros segurando o botão, pente 30, reserva 120, recarga 2,0 s, precisão de 2,5° sem mirar e exata mirando (proposto) |
+| N28-A | A reserva da pistola continua infinita |
+| G14-A | Daily a R$ 750 (munição R$ 300); Sprint a R$ 1.250 (munição R$ 500); comprar munição enche o pente e a reserva; com tudo cheio, o E não faz nada (proposto) |
+| N29-A | Cada zumbi paga uma vez por tiro, mesmo atingido por várias bolinhas; conta como cabeça se alguma bolinha pegou na cabeça |
+| N30-A | 1 e 2 escolhem a vaga, e a roda do mouse alterna; a troca leva 0,4 s, sem atirar, e cancela a recarga (proposto) |
+| N31-A | A caída fica com a arma da mão; o espectador volta com as suas armas e toda a munição cheia; no fim de jogo e para quem entra no meio, só a pistola |
+| W5-A | Daily na parede norte, em (−10, −20); Sprint na parede leste, em (20, 8) |
+| X13-A | Placa escura de 1,2 × 0,6 m com o modelo de caixas da arma; os colegas não veem a arma na mão (como a X8-A) |
+| K6-A | Compra a até 1,5 m da placa, sem precisar olhar; uma colega caída ao alcance tem prioridade, e o E reanima (proposto) |
+| H13-A | "E: comprar Daily · R$ 750" e "E: munição da Daily · R$ 300", em vermelho sem dinheiro; "Munição cheia" com tudo cheio |
+| H14-A | "Daily · 6 / 30" e "Pistola · 12 / ∞" no canto inferior direito, com a reserva em vermelho quando zera |
+| F14-A | A peça `Gun` cuida de todas as armas, com os valores num dicionário em `game/core/weapon_rules.gd`; modelos 3D em `game/player/models/`; a placa em `game/world/wall_weapon.tscn`; o servidor guarda as armas de cada jogador e vende pela `Wallet` |
+| G15-A | A arma que acumula tarefas no zumbi até ele explodir e as próximas ideias do time ficam na issue de Backlog PES-30, "Armas temáticas (ideias do time)" |

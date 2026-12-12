@@ -1,26 +1,109 @@
 class_name WeaponRules
 extends RefCounted
-## Pure rules for the pistol and the zombie health of M2 (Z3-Ok).
-## The PC that shoots counts ammo, rate and spread; the server only applies the damage (L12-A).
+## Pure rules for the guns and the zombie health (Z3-Ok, F14-A): the pistol of M2 and the two
+## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A).
+## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
+enum Weapon { PISTOL, DAILY, SPRINT }
+
 const ZOMBIE_HEALTH := 100  # G3-B
-const DAMAGE := 25  # per shot: 4 to the body, 2 to the head (G3-B)
+const DAMAGE := 25  # the pistol, per shot: 4 to the body, 2 to the head (G3-B)
 const HEADSHOT_MULTIPLIER := 2  # G4-A
 const HEAD_HEIGHT := 1.5  # m above the feet: the top 30 cm of the capsule is the head (G4-A)
-const SHOT_INTERVAL := 0.15  # s, the shortest time between two shots, one per click (G5-A)
-const MAGAZINE := 12  # shots; the reserve is endless in M2 (G6-A)
-const RELOAD_TIME := 1.5  # s (G6-A)
-const HIP_SPREAD_DEG := 1.5  # degrees around the crosshair when not aiming; 0 aiming (G7-A)
+const SHOT_INTERVAL := 0.15  # s, the pistol: the shortest time between two shots (G5-A)
+const MAGAZINE := 12  # shots of the pistol (G6-A)
+const RELOAD_TIME := 1.5  # s, the pistol (G6-A)
+const HIP_SPREAD_DEG := 1.5  # degrees around the crosshair, the pistol not aiming (G7-A)
 const RANGE := 100.0  # m, more than the whole grey map
 const AIM_FOV := 60.0  # degrees, vertical, while aiming (G8-A)
 const AIM_TIME := 0.15  # s to go into the aim and out of it (G8-A, X10-A)
 const AIM_SENSITIVITY := 0.8  # the mouse turns slower while aiming, like the zoom (G8-A)
+const INFINITE := -1  # a reserve that never ends: the pistol (N28-A)
+const MAX_WEAPONS := 2  # the pistol and one more (G9-A)
+const SWITCH_TIME := 0.4  # s to put a gun down and bring the other up (N30-A)
+const BUY_DISTANCE := 1.5  # m from the wall gun, measured from the feet (K6-A)
+
+## The values of each gun. "pellets" is how many lines one shot traces (the Daily spreads 8);
+## "damage" is per line. An automatic gun fires while the button is held.
+const STATS := {
+	Weapon.PISTOL:
+	{
+		"name": "Pistola",
+		"damage": DAMAGE,
+		"pellets": 1,
+		"interval": SHOT_INTERVAL,
+		"automatic": false,
+		"magazine": MAGAZINE,
+		"reserve": INFINITE,
+		"reload": RELOAD_TIME,
+		"hip_spread": HIP_SPREAD_DEG,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.DAILY:
+	{
+		"name": "Daily",
+		"damage": 15,
+		"pellets": 8,
+		"interval": 0.8,
+		"automatic": false,
+		"magazine": 6,
+		"reserve": 30,
+		"reload": 2.5,
+		"hip_spread": 6.0,
+		"aim_spread": 4.0,
+		"price": 750,
+		"ammo_price": 300,
+	},
+	Weapon.SPRINT:
+	{
+		"name": "Sprint",
+		"damage": 30,
+		"pellets": 1,
+		"interval": 0.1,
+		"automatic": true,
+		"magazine": 30,
+		"reserve": 120,
+		"reload": 2.0,
+		"hip_spread": 2.5,
+		"aim_spread": 0.0,
+		"price": 1250,
+		"ammo_price": 500,
+	},
+}
 
 
-## The damage of one shot: double on the head (G3-B, G4-A).
-static func damage(headshot: bool) -> int:
-	return DAMAGE * HEADSHOT_MULTIPLIER if headshot else DAMAGE
+static func weapon_name(weapon: int) -> String:
+	return STATS[weapon].name
+
+
+static func pellets(weapon: int) -> int:
+	return STATS[weapon].pellets
+
+
+static func is_automatic(weapon: int) -> bool:
+	return STATS[weapon].automatic
+
+
+static func magazine(weapon: int) -> int:
+	return STATS[weapon].magazine
+
+
+## The reserve of a full gun, or [constant INFINITE].
+static func max_reserve(weapon: int) -> int:
+	return STATS[weapon].reserve
+
+
+static func reload_time(weapon: int) -> float:
+	return STATS[weapon].reload
+
+
+## The damage of one line of a shot: double on the head (G3-B, G4-A).
+static func damage(headshot: bool, weapon := Weapon.PISTOL) -> int:
+	var amount: int = STATS[weapon].damage
+	return amount * HEADSHOT_MULTIPLIER if headshot else amount
 
 
 ## True when the shot hit [param height] metres above the feet of a zombie or more (G4-A).
@@ -28,24 +111,44 @@ static func is_headshot(height: float) -> bool:
 	return height >= HEAD_HEIGHT
 
 
-## True when the pistol fires on a click: loaded, not reloading and not too soon (G5-A, G6-A).
-static func can_shoot(ammo: int, reloading: bool, time_since_shot: float) -> bool:
-	return ammo > 0 and not reloading and time_since_shot >= SHOT_INTERVAL
+## True when the gun fires: loaded, not reloading and not too soon (G5-A, G6-A).
+static func can_shoot(
+	ammo: int, reloading: bool, time_since_shot: float, weapon := Weapon.PISTOL
+) -> bool:
+	return ammo > 0 and not reloading and time_since_shot >= STATS[weapon].interval
 
 
-## True when R reloads: only with a magazine that is not full (G6-A).
-static func can_reload(ammo: int, reloading: bool) -> bool:
-	return ammo < MAGAZINE and not reloading
+## True when R reloads: a magazine that is not full, with something in the reserve (G6-A).
+static func can_reload(
+	ammo: int, reloading: bool, reserve := INFINITE, weapon := Weapon.PISTOL
+) -> bool:
+	return ammo < magazine(weapon) and reserve != 0 and not reloading
 
 
 ## True when a click on an empty magazine starts the reload by itself (G6-A).
-static func reloads_on_click(ammo: int, reloading: bool) -> bool:
-	return ammo <= 0 and not reloading
+static func reloads_on_click(ammo: int, reloading: bool, reserve := INFINITE) -> bool:
+	return ammo <= 0 and not reloading and reserve != 0
 
 
-## The cone of the shot, in degrees: exact while aiming (G7-A).
-static func spread_degrees(aiming: bool) -> float:
-	return 0.0 if aiming else HIP_SPREAD_DEG
+## The magazine and the reserve after a reload: the magazine fills from the reserve, which
+## never ends on the pistol (N28-A). Returns (magazine, reserve).
+static func after_reload(ammo: int, reserve: int, weapon: int) -> Vector2i:
+	var missing := magazine(weapon) - ammo
+	if reserve == INFINITE:
+		return Vector2i(magazine(weapon), INFINITE)
+	var taken := mini(missing, reserve)
+	return Vector2i(ammo + taken, reserve - taken)
+
+
+## True when the magazine and the reserve are full: buying ammo does nothing (G14-A).
+static func ammo_full(ammo: int, reserve: int, weapon: int) -> bool:
+	var full_reserve := reserve == INFINITE or reserve >= max_reserve(weapon)
+	return ammo >= magazine(weapon) and full_reserve
+
+
+## The cone of the shot, in degrees (G7-A, G12-A, G13-A).
+static func spread_degrees(aiming: bool, weapon := Weapon.PISTOL) -> float:
+	return STATS[weapon].aim_spread if aiming else STATS[weapon].hip_spread
 
 
 ## A direction inside a cone of [param spread_deg] degrees around [param forward].
@@ -65,3 +168,45 @@ static func spread_direction(
 		side = axis.cross(Vector3.RIGHT)  # looking straight up or down
 	side = side.normalized().rotated(axis, roll_b * TAU)
 	return axis.rotated(side, angle)
+
+
+## True when the feet of the player are close enough to the wall gun to buy it (K6-A).
+## The server adds a little [param slack], since the position it knows comes from the owner.
+static func can_buy(wall: Vector3, player: Vector3, slack := 0.0) -> bool:
+	return wall.distance_to(player) <= BUY_DISTANCE + slack
+
+
+## What the wall asks for [param weapon]: the gun, or its ammo when the player has it (G14-A).
+static func price(weapon: int, owned: Array[int]) -> int:
+	return STATS[weapon].ammo_price if weapon in owned else STATS[weapon].price
+
+
+## The guns after buying [param weapon]: a free slot takes it; with both slots full, it takes
+## the place of the gun in the hand, [param hand] (G9-A). Buying a gun she has changes nothing.
+static func after_buying(owned: Array[int], hand: int, weapon: int) -> Array[int]:
+	var result: Array[int] = []
+	result.assign(owned)
+	if weapon in result:
+		return result
+	if result.size() < MAX_WEAPONS:
+		result.append(weapon)
+	else:
+		result[hand] = weapon
+	return result
+
+
+## The text by the wall gun (H13-A): buy the gun, buy its ammo, or "Munição cheia".
+static func buy_prompt(weapon: int, owned: bool, full: bool) -> String:
+	if owned and full:
+		return "Munição cheia"
+	if owned:
+		return (
+			"E: munição da %s · %s"
+			% [weapon_name(weapon), MoneyRules.format(STATS[weapon].ammo_price)]
+		)
+	return "E: comprar %s · %s" % [weapon_name(weapon), MoneyRules.format(STATS[weapon].price)]
+
+
+## The reserve on the screen: "∞" on the pistol (H14-A).
+static func reserve_text(reserve: int) -> String:
+	return "∞" if reserve == INFINITE else str(reserve)

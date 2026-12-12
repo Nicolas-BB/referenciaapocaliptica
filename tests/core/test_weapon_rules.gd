@@ -1,5 +1,6 @@
 extends GutTest
-## Tests for the pistol rules in game/core/weapon_rules.gd (G3-B to G8-A).
+## Tests for the pistol rules in game/core/weapon_rules.gd (G3-B to G8-A, N28-A).
+## The guns of the wall are in test_wall_gun_rules.gd.
 
 
 func test_body_shot_damage() -> void:
@@ -62,6 +63,13 @@ func test_click_on_empty_magazine_reloads() -> void:
 	assert_false(WeaponRules.reloads_on_click(0, true))
 
 
+func test_the_pistol_reserve_never_ends() -> void:
+	var pistol := WeaponRules.Weapon.PISTOL
+	assert_eq(WeaponRules.max_reserve(pistol), WeaponRules.INFINITE)
+	assert_eq(WeaponRules.after_reload(0, WeaponRules.INFINITE, pistol), Vector2i(12, -1))
+	assert_eq(WeaponRules.reserve_text(WeaponRules.INFINITE), "∞")
+
+
 func test_spread_is_zero_while_aiming() -> void:
 	assert_eq(WeaponRules.spread_degrees(true), 0.0)
 	assert_eq(WeaponRules.spread_degrees(false), 1.5)
@@ -92,8 +100,5 @@ func test_spread_stays_inside_the_cone() -> void:
 		var shot := WeaponRules.spread_direction(forward, 1.5, roll, roll)
 		assert_lte(rad_to_deg(shot.angle_to(forward)), 1.5 + 0.001)
 		assert_almost_eq(shot.length(), 1.0, 0.0001)
-
-
-func test_spread_works_looking_straight_up() -> void:
-	var shot := WeaponRules.spread_direction(Vector3.UP, 1.5, 1.0, 0.0)
-	assert_almost_eq(rad_to_deg(shot.angle_to(Vector3.UP)), 1.5, 0.001)
+	var shot_up := WeaponRules.spread_direction(Vector3.UP, 1.5, 1.0, 0.0)
+	assert_almost_eq(rad_to_deg(shot_up.angle_to(Vector3.UP)), 1.5, 0.001)  # straight up
