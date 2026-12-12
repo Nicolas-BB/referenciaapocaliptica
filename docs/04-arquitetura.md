@@ -45,13 +45,15 @@ game/main.tscn              a partida, com o menu por cima
   ├─ ServerPanel            o painel do servidor dedicado (game/ui/server_panel.tscn)
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
-game/player/gun.tscn        a arma (por enquanto, só a pistola), presa à câmera da Bia: botões, munição, modelo 3D e a mira na tela
+game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à câmera: botões, troca, munição, compra, modelos 3D e a mira na tela
+game/player/models/         os modelos 3D de caixas de cada arma (pistola, Daily, Sprint), usados na mão e na parede
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
+game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, pistola, vida, cair e reanimar, ondas, dinheiro
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -119,7 +121,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 ### Ondas, dinheiro e compras (M3)
 
 - **O servidor decide** (L15-A): as ondas, o dinheiro de cada jogador, as compras, as portas e as barricadas. O PC de quem compra só pede ("quero comprar esta arma"); o servidor confere o dinheiro, aplica a compra e avisa todos.
-- **O servidor guarda quais armas cada jogador tem**, porque o dano do tiro depende da arma: ao receber o recado do tiro, ele usa o dano da arma que aquele jogador tem na mão.
+- **O servidor guarda quais armas cada jogador tem**, porque o dano do tiro depende da arma. ~~Ao receber o recado do tiro, ele usa o dano da arma que aquele jogador tem na mão.~~ (ajustado na PES-26) O recado do tiro diz com qual arma ela atirou, e o servidor confere se ela tem essa arma antes de usar o dano dela (veja "Armas").
 - **Munição e ritmo de tiro continuam no PC de quem atira**, como na pistola (L12-A).
 - **As contas ficam em `game/core/`** (F11-A), com testes no GUT, como no M2 (Z3-Ok): por exemplo, `wave_rules.gd` para as ondas e `money_rules.gd` para o dinheiro.
 - Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-24 a PES-28).
@@ -136,10 +138,24 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 #### Dinheiro (PES-25, F13-A)
 
 - **O dinheiro é uma peça da Bia**, a "carteira": `game/player/wallet.tscn`, no nó `Wallet`. Como a `Health`, ela devolve a si mesma ao servidor ao entrar na cena (L13-A). O carteiro dela manda o valor (`money`) do servidor para todos, **só quando muda**. As contas ficam em `game/core/money_rules.gd`.
-- **Quem paga é o tiro, no servidor:** ao traçar o tiro (`_apply_shot`, na pistola), o servidor aplica o dano. O `take_damage` do zumbi responde se aquele tiro matou, e o servidor paga o acerto ou o abate na carteira de quem atirou (`Wallet.earn`). Um zumbi que já morreu e só espera ser apagado (`Zombie.is_alive`) não paga nada.
+- **Quem paga é o tiro, no servidor:** ao traçar o tiro (`_apply_shot`, na peça `Gun`), o servidor aplica o dano. O `take_damage` do zumbi responde se aquele tiro matou, e o servidor paga o acerto ou o abate na carteira de quem atirou (`Wallet.earn`). Um zumbi que já morreu e só espera ser apagado (`Zombie.is_alive`) não paga nada.
 - **No recomeço do fim de jogo**, o servidor devolve cada carteira ao dinheiro inicial (`Wallet.reset`), junto com a vida.
 - **A tela do dinheiro** ("R$ 1.250" e o "+50") fica dentro da peça, só para o dono, numa camada de desenho abaixo dos menus, como a barra de vida. O "+50" é calculado no PC do dono, quando o valor sobe.
-- As compras da PES-26 e da PES-27 vão tirar dinheiro dessa mesma carteira.
+- As compras tiram dinheiro dessa mesma carteira (`Wallet.spend`, desde a PES-26), que recusa um valor maior que o saldo. As portas da PES-27 vão usar a mesma função.
+
+#### Armas (PES-26, F14-A)
+
+- **Uma peça cuida de todas as armas:** a `Gun` (`Camera3D/Gun`), que antes era só a pistola. Ela guarda as vagas (`slots`, até 2), a vaga da mão (`hand`) e, no PC do dono, o pente e a reserva de cada vaga. Os valores de cada arma ficam num dicionário em `game/core/weapon_rules.gd` (`WeaponRules.STATS`), com testes.
+- **Os modelos 3D** ficam em `game/player/models/`, uma cena por arma. A `Gun` mostra o da mão; a placa da parede usa a mesma cena.
+- **O tiro diz a arma:** o recado `_report_shot` leva a origem, as direções de cada bolinha e a arma. O servidor confere se o recado veio do dono, se ela tem essa arma (a lista `_owned`, que só o servidor guarda) e se o número de bolinhas não passa do da arma. Depois soma o dano de cada zumbi e paga uma vez por zumbi (N29-A).
+- **Trocar de arma** é só no PC do dono: o servidor não precisa saber qual está na mão, porque o tiro já diz.
+- **A arma na parede** (`game/world/wall_weapon.tscn`, a classe `WallWeapon`) fica no grupo `wall_weapons` e diz qual arma vende. Não tem script de rede: existe igual em todos os PCs, porque faz parte do mapa.
+- **Como sai uma compra** (L15-A):
+  1. O PC do dono procura a placa mais perto a até 1,5 m (`WeaponRules.can_buy`), mostra o texto e, com um toque no E, pede ao servidor: "quero esta arma; a da minha mão está nesta vaga" (`_request_buy`, uma RPC). No anfitrião, não há recado.
+  2. O servidor confere se o pedido veio do dono, se ela está em pé, a distância (com 0,5 m de folga, porque a posição chega do dono a cada quadro) e o dinheiro (`Wallet.spend`).
+  3. Ele atualiza a lista `_owned` e pede ao dono "pegue esta arma nesta vaga" (`_take_from_server`) ou "encha a munição desta arma" (`_fill_from_server`).
+- **No recomeço do fim de jogo**, o servidor devolve cada jogador só à pistola (`Gun.reset`, com o recado `_reset_from_server`), antes do recado "volte para a sua vaga". Esse recado enche toda a munição de todas as vagas (`Gun.refill`), no fim de jogo e na volta do espectador.
+- **Teclas novas** no `project.godot`: `weapon_1` (1), `weapon_2` (2) e `switch_weapon` (roda do mouse para cima e para baixo). A troca é lida em `_unhandled_input`, porque a roda manda só um "apertou e soltou" no mesmo quadro, que a leitura por quadro pode perder.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

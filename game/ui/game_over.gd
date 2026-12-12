@@ -3,8 +3,8 @@ extends CanvasLayer
 ## The end of the match (N6-A, N10-A, F10-A). On the server: when there are players and none
 ## of them is standing, the zombies go away at once, the end screen shows for
 ## [constant DownRules.GAME_OVER_TIME] s, and then everybody goes back standing to their
-## slot, with full health, a full magazine and the money of the start, and the waves start
-## again from wave 1 (N17-A, N25-A).
+## slot, with full health, only the pistol, full ammo and the money of the start, and the
+## waves start again from wave 1 (N17-A, N25-A, N31-A).
 ## On the other PCs: only the screen, "FIM DE JOGO", "Vocês chegaram à onda 7" and
 ## "Recomeçando em 5" (N16-A, H9-A).
 
@@ -57,6 +57,7 @@ func _restart() -> void:
 	for player: Player in players.get_children():
 		player.health.reset()
 		player.wallet.reset()  # N25-A
+		player.gun.reset()  # only the pistol (N31-A), before the respawn fills its ammo
 		player.respawn((spawn_points.get_child(player.slot) as Node3D).global_transform)
 	horde.resume()
 	_hide.rpc()

@@ -1,10 +1,13 @@
 class_name Gun
 extends Node3D
-## The gun of a player, held by the camera (F8-A, F14-A); for now, only the pistol.
-## On the PC that owns the player: the buttons, the ammo, the reload, the 3D pistol of boxes
-## and the 2D crosshair, hit mark and ammo count (X10-A). Hits show right away from a local
-## check, and the server, told "I shot from here, this way", decides the damage and the
-## money (L10-A, L12-A, G10-A).
+## The guns of a player, held by the camera (F8-A, F14-A): the pistol of the start and one gun
+## bought on the wall, Daily or Sprint (G9-A, G12-A, G13-A).
+## On the PC that owns the player: the buttons, the switch with 1, 2 and the mouse wheel
+## (N30-A), the magazine and the reserve, the reload, the 3D guns of boxes, the 2D crosshair,
+## hit mark and ammo count (X10-A, H14-A), and the text to buy by a wall gun (K6-A, H13-A).
+## Hits show right away from a local check, and the server, told "I shot from here, this way,
+## with this gun", decides the damage and the money (L10-A, L12-A, G10-A, N29-A).
+## The server keeps the guns each player has: it sells them and checks each shot (L15-A).
 ## The shot only sees the map and the zombies, so it goes through the other players (N8-A).
 
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
@@ -14,17 +17,29 @@ const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
 const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
-const RELOAD_DROP := 0.35  # m the pistol goes down while reloading
+const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
+const EMPTY_COLOR := "#ff5a5a"  # the reserve at 0 (H14-A)
+const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
+const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
+const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
 
 ## True while the own player holds the aim button: the player zooms, turns slower and does
 ## not run (G8-A).
 var aiming := false
+## Owner: the guns in the slots, as [enum WeaponRules.Weapon], and the slot in the hand.
+var slots: Array[int] = [WeaponRules.Weapon.PISTOL]
+var hand := 0
 
-var _ammo := WeaponRules.MAGAZINE
+var _ammo: Array[int] = [WeaponRules.MAGAZINE]  # owner, by slot
+var _reserve: Array[int] = [WeaponRules.INFINITE]  # owner, by slot
+var _owned: Array[int] = [WeaponRules.Weapon.PISTOL]  # server only: the guns she has
 var _reload_left := 0.0  # s; more than 0 while reloading
-var _time_since_shot := WeaponRules.SHOT_INTERVAL
+var _switch_left := 0.0  # s; more than 0 while one gun goes down and the other comes up
+var _previous := WeaponRules.Weapon.PISTOL  # the gun going down in a switch
+var _time_since_shot := 10.0
+var _buy_wait := 0.0
 var _aim_amount := 0.0  # 0 at the hip, 1 aiming
 var _recoil := 0.0  # 1 right after a shot, back to 0 in RECOIL_TIME
 var _flash_left := 0.0
@@ -34,105 +49,189 @@ var _rng := RandomNumberGenerator.new()
 @onready var _camera: Camera3D = get_parent()
 @onready var _player: Player = _camera.get_parent()
 @onready var _model: Node3D = $Model
-@onready var _flash: Node3D = $Model/Flash
+## The 3D gun of each [enum WeaponRules.Weapon], in the order of the enum.
+@onready var _models: Array[Node3D] = [$Model/Pistol, $Model/Daily, $Model/Sprint]
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Label = $Hud/HitMark
-@onready var _ammo_label: Label = $Hud/Ammo
+@onready var _ammo_label: RichTextLabel = $Hud/Ammo
+@onready var _prompt: Label = $Hud/Prompt
 
 
 func _ready() -> void:
 	var is_mine := is_multiplayer_authority()
-	_model.visible = is_mine  # the others see no pistol in M2 (X8-A)
+	_model.visible = is_mine  # the others see no gun until the models of M4 (X8-A, X13-A)
 	_hud.visible = is_mine
-	_flash.visible = false
 	_hit_mark.visible = false
+	_prompt.visible = false
 	set_physics_process(is_mine)
+	set_process_unhandled_input(is_mine)
 	_show_ammo()
 
 
-## On the PC of the owner, at the start of a new match: a full magazine (N17-A).
+## On the PC of the owner, back to her slot: every gun with a full magazine and reserve, at a
+## new match or back from spectator at the end of a wave (N17-A, N22-A, N31-A).
 func refill() -> void:
-	_ammo = WeaponRules.MAGAZINE
+	for slot in slots.size():
+		_ammo[slot] = WeaponRules.magazine(slots[slot])
+		_reserve[slot] = WeaponRules.max_reserve(slots[slot])
 	_reload_left = 0.0
 	_show_ammo()
 
 
+## Server only, at a new match: only the pistol again, here and on the PC of the owner (N31-A).
+func reset() -> void:
+	_owned = [WeaponRules.Weapon.PISTOL]
+	if is_multiplayer_authority():
+		_keep_only_the_pistol()
+	else:
+		_reset_from_server.rpc_id(get_multiplayer_authority())
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not Player.controls_enabled or _player.health.state == DownRules.State.SPECTATOR:
+		return
+	if event.is_action_pressed("weapon_1"):
+		_switch_to(0)
+	elif event.is_action_pressed("weapon_2"):
+		_switch_to(1)
+	elif event.is_action_pressed("switch_weapon"):
+		_switch_to(1 - hand)
+
+
 func _physics_process(delta: float) -> void:
-	# A spectator has no pistol, and the click picks the colleague to follow (N15-A).
+	# A spectator has no gun, and the click picks the colleague to follow (N15-A).
 	var watching := _player.health.state == DownRules.State.SPECTATOR
 	_model.visible = not watching
 	_hud.visible = not watching
 	var playing := Player.controls_enabled and not watching
 	aiming = playing and Input.is_action_pressed("aim")
 	_time_since_shot += delta
-	if _reload_left > 0.0:
-		_reload_left -= delta
-		if _reload_left <= 0.0:
-			_ammo = WeaponRules.MAGAZINE
-			_show_ammo()
+	_buy_wait -= delta
+	_switch_left = maxf(0.0, _switch_left - delta)
+	_update_reload(delta)
+	var weapon := slots[hand]
 	var reloading := _reload_left > 0.0
-	if playing and Input.is_action_just_pressed("reload"):
-		if WeaponRules.can_reload(_ammo, reloading):
+	var in_hand := _switch_left <= 0.0  # no shot or reload while switching (N30-A)
+	if playing and in_hand and Input.is_action_just_pressed("reload"):
+		if WeaponRules.can_reload(_ammo[hand], reloading, _reserve[hand], weapon):
 			_start_reload()
-	elif playing and Input.is_action_just_pressed("shoot"):
-		if WeaponRules.can_shoot(_ammo, reloading, _time_since_shot):
+	elif playing and in_hand and _trigger(weapon):
+		if WeaponRules.can_shoot(_ammo[hand], reloading, _time_since_shot, weapon):
 			_shoot()
-		elif WeaponRules.reloads_on_click(_ammo, reloading):
+		elif (
+			Input.is_action_just_pressed("shoot")
+			and WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand])
+		):
 			_start_reload()
+	_update_wall(playing)
 	_update_view(delta)
 
 
+## An automatic gun fires while the button is held; the others, once per click (G5-A, G13-A).
+func _trigger(weapon: int) -> bool:
+	if WeaponRules.is_automatic(weapon):
+		return Input.is_action_pressed("shoot")
+	return Input.is_action_just_pressed("shoot")
+
+
+func _update_reload(delta: float) -> void:
+	if _reload_left <= 0.0:
+		return
+	_reload_left -= delta
+	if _reload_left <= 0.0:
+		var after := WeaponRules.after_reload(_ammo[hand], _reserve[hand], slots[hand])
+		_ammo[hand] = after.x
+		_reserve[hand] = after.y
+		_show_ammo()
+
+
 func _start_reload() -> void:
-	_reload_left = WeaponRules.RELOAD_TIME
+	_reload_left = WeaponRules.reload_time(slots[hand])
 	_show_ammo()
 
 
-## Fires one shot from the middle of the screen, inside the cone of the spread (G7-A).
+## Takes the gun in [param slot]: the one in the hand goes down and the other comes up in
+## [constant WeaponRules.SWITCH_TIME], and a reload stops (N30-A).
+func _switch_to(slot: int, again := false) -> void:
+	if slot < 0 or slot >= slots.size() or (slot == hand and not again):
+		return
+	_previous = slots[hand]
+	hand = slot
+	_reload_left = 0.0
+	_switch_left = WeaponRules.SWITCH_TIME
+	_show_ammo()
+
+
+## Fires one shot from the middle of the screen: each pellet inside the cone of the spread
+## (G7-A, G12-A).
 func _shoot() -> void:
-	_ammo -= 1
+	var weapon := slots[hand]
+	_ammo[hand] -= 1
 	_time_since_shot = 0.0
 	_recoil = 1.0
 	_flash_left = FLASH_TIME
 	_show_ammo()
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
-	var spread := WeaponRules.spread_degrees(aiming)
-	var direction := WeaponRules.spread_direction(forward, spread, _rng.randf(), _rng.randf())
-	var hit := _cast(origin, direction)
-	if hit.collider is Zombie:
-		_show_hit_mark(_is_head(hit))
+	var spread := WeaponRules.spread_degrees(aiming, weapon)
+	var directions := PackedVector3Array()
+	for pellet in WeaponRules.pellets(weapon):
+		directions.append(WeaponRules.spread_direction(forward, spread, _rng.randf(), _rng.randf()))
+	var hit_any := false
+	var head_any := false
+	for direction in directions:
+		var hit := _cast(origin, direction)
+		if hit.collider is Zombie:
+			hit_any = true
+			head_any = head_any or _is_head(hit)
+	if hit_any:
+		_show_hit_mark(head_any)
 	if multiplayer.is_server():
-		_apply_shot(origin, direction)
+		_apply_shot(origin, directions, weapon)
 	else:
-		_report_shot.rpc_id(1, origin, direction)
+		_report_shot.rpc_id(1, origin, directions, weapon)
 
 
-## Sent by the PC of the player to the server: "I shot from here, this way" (L10-A).
-## The server only checks that it came from the owner of this player (L12-A).
+## Sent by the PC of the player to the server: "I shot from here, this way, with this gun"
+## (L10-A). The server checks that it came from the owner of this player (L12-A) and that she
+## has the gun (L15-A).
 @rpc("any_peer", "call_remote", "reliable")
-func _report_shot(origin: Vector3, direction: Vector3) -> void:
+func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	if not multiplayer.is_server():
 		return
 	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
 		return
-	if not (origin.is_finite() and direction.is_finite()) or direction.is_zero_approx():
+	if not (weapon in _owned) or not origin.is_finite():
 		return
-	_apply_shot(origin, direction.normalized())
+	if directions.is_empty() or directions.size() > WeaponRules.pellets(weapon):
+		return
+	var clean := PackedVector3Array()
+	for direction in directions:
+		if not direction.is_finite() or direction.is_zero_approx():
+			return
+		clean.append(direction.normalized())
+	_apply_shot(origin, clean, weapon)
 
 
-## Server only: traces the shot on its own zombies, applies the damage (G3-B, G4-A) and pays
-## this player: the hit, or the kill in its place (G10-A, N23-A). Down, she earns the same
-## (N24-A).
-func _apply_shot(origin: Vector3, direction: Vector3) -> void:
-	var hit := _cast(origin, direction)
-	if not (hit.collider is Zombie):
-		return
-	var zombie := hit.collider as Zombie
-	if not zombie.is_alive():
-		return  # already dead, waiting to be removed: no money
-	var headshot := _is_head(hit)
-	var killed := zombie.take_damage(WeaponRules.damage(headshot))
-	_player.wallet.earn(MoneyRules.reward(killed, headshot))
+## Server only: traces each pellet on its own zombies and applies the damage (G3-B, G4-A).
+## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
+## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
+func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
+	var damage := {}  # Zombie -> the damage of all its pellets
+	var head := {}  # Zombie -> true if a pellet hit the head
+	for direction in directions:
+		var hit := _cast(origin, direction)
+		if not (hit.collider is Zombie):
+			continue
+		var zombie := hit.collider as Zombie
+		if not zombie.is_alive():
+			continue  # already dead, waiting to be removed: no money
+		var headshot := _is_head(hit)
+		damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
+		head[zombie] = head.get(zombie, false) or headshot
+	for zombie: Zombie in damage:
+		var killed := zombie.take_damage(damage[zombie])
+		_player.wallet.earn(MoneyRules.reward(killed, head[zombie]))
 
 
 ## The first wall or zombie on the line of the shot, or an empty answer.
@@ -150,26 +249,178 @@ func _is_head(hit: Dictionary) -> bool:
 	return WeaponRules.is_headshot(hit.position.y - zombie.global_position.y)
 
 
+## Owner: the text by the closest wall gun within reach, and a tap on E to buy (K6-A, H13-A).
+## Only standing; a colleague down within reach comes first, and E revives her.
+func _update_wall(playing: bool) -> void:
+	var wall: WallWeapon = null
+	if playing and _player.health.is_standing() and _player.revive_target == null:
+		wall = _closest_wall()
+	_prompt.visible = wall != null
+	if wall == null:
+		return
+	var weapon := wall.weapon
+	var slot := slots.find(weapon)
+	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], weapon)
+	var affordable := _player.wallet.money >= WeaponRules.price(weapon, slots)
+	_prompt.text = WeaponRules.buy_prompt(weapon, slot >= 0, full)
+	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
+	if Input.is_action_just_pressed("interact") and affordable and not full and _buy_wait <= 0:
+		_buy_wait = BUY_WAIT
+		if multiplayer.is_server():
+			_buy(weapon, hand)
+		else:
+			_request_buy.rpc_id(1, weapon, hand)
+
+
+func _closest_wall() -> WallWeapon:
+	var best: WallWeapon = null
+	var best_distance := INF
+	for wall: WallWeapon in get_tree().get_nodes_in_group(WallWeapon.GROUP):
+		var distance := wall.global_position.distance_to(_player.global_position)
+		if WeaponRules.can_buy(wall.global_position, _player.global_position):
+			if distance < best_distance:
+				best = wall
+				best_distance = distance
+	return best
+
+
+## Sent by the PC of the player to the server: "I want to buy this gun, or its ammo; the gun in
+## my hand is in this slot" (L15-A).
+@rpc("any_peer", "call_remote", "reliable")
+func _request_buy(weapon: int, slot: int) -> void:
+	if (
+		multiplayer.is_server()
+		and multiplayer.get_remote_sender_id() == get_multiplayer_authority()
+	):
+		_buy(weapon, slot)
+
+
+## Server only: sells [param weapon], or its ammo when she has it, if she stands by its wall
+## with the money (G14-A, K6-A). With both slots full, a new gun takes the place of the one in
+## [param slot], the hand (G9-A). The PC of the owner then takes the gun or the ammo.
+func _buy(weapon: int, slot: int) -> void:
+	var wall := _wall_of(weapon)
+	if wall == null or not _player.health.is_standing():
+		return
+	if not WeaponRules.can_buy(wall.global_position, _player.global_position, BUY_SLACK):
+		return
+	var has_it := weapon in _owned
+	if not _player.wallet.spend(WeaponRules.price(weapon, _owned)):
+		return
+	if has_it:
+		if is_multiplayer_authority():
+			_fill(weapon)
+		else:
+			_fill_from_server.rpc_id(get_multiplayer_authority(), weapon)
+		return
+	_owned = WeaponRules.after_buying(_owned, clampi(slot, 0, _owned.size() - 1), weapon)
+	var new_slot := _owned.find(weapon)
+	if is_multiplayer_authority():
+		_take(weapon, new_slot)
+	else:
+		_take_from_server.rpc_id(get_multiplayer_authority(), weapon, new_slot)
+
+
+func _wall_of(weapon: int) -> WallWeapon:
+	for wall: WallWeapon in get_tree().get_nodes_in_group(WallWeapon.GROUP):
+		if wall.weapon == weapon:
+			return wall
+	return null
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _take_from_server(weapon: int, slot: int) -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		_take(weapon, slot)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _fill_from_server(weapon: int) -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		_fill(weapon)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _reset_from_server() -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		_keep_only_the_pistol()
+
+
+## Owner: the new gun goes into [param slot], full, and comes to the hand (G9-A).
+func _take(weapon: int, slot: int) -> void:
+	if slot < 0 or slot > slots.size() or slot >= WeaponRules.MAX_WEAPONS:
+		return
+	if slot == slots.size():
+		slots.append(weapon)
+		_ammo.append(0)
+		_reserve.append(0)
+	else:
+		slots[slot] = weapon
+	_ammo[slot] = WeaponRules.magazine(weapon)
+	_reserve[slot] = WeaponRules.max_reserve(weapon)
+	_switch_to(slot, true)
+
+
+## Owner: the ammo of [param weapon] bought on the wall: a full magazine and reserve (G14-A).
+func _fill(weapon: int) -> void:
+	var slot := slots.find(weapon)
+	if slot < 0:
+		return
+	_ammo[slot] = WeaponRules.magazine(weapon)
+	_reserve[slot] = WeaponRules.max_reserve(weapon)
+	if slot == hand:
+		_reload_left = 0.0
+	_show_ammo()
+
+
+func _keep_only_the_pistol() -> void:
+	slots = [WeaponRules.Weapon.PISTOL]
+	_ammo = [WeaponRules.MAGAZINE]
+	_reserve = [WeaponRules.INFINITE]
+	hand = 0
+	_previous = WeaponRules.Weapon.PISTOL
+	_reload_left = 0.0
+	_switch_left = 0.0
+	_show_ammo()
+
+
 func _show_hit_mark(headshot: bool) -> void:
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
 
 
+## "Daily · 6 / 30", with the reserve in red at 0; "Pistola · 12 / ∞" (H14-A).
 func _show_ammo() -> void:
-	_ammo_label.text = "Recarregando" if _reload_left > 0.0 else str(_ammo)
+	var weapon_name := WeaponRules.weapon_name(slots[hand])
+	if _reload_left > 0.0:
+		_ammo_label.text = "[right]%s · Recarregando[/right]" % weapon_name
+		return
+	var reserve := WeaponRules.reserve_text(_reserve[hand])
+	if _reserve[hand] == 0:
+		reserve = "[color=%s]%s[/color]" % [EMPTY_COLOR, reserve]
+	_ammo_label.text = "[right]%s · %d / %s[/right]" % [weapon_name, _ammo[hand], reserve]
 
 
-## The 3D pistol slides to the center while aiming, kicks up on a shot and goes down and
-## back while reloading; the flash and the hit mark show for a moment (X10-A).
+## The 3D gun slides to the center while aiming, kicks up on a shot and goes down and back
+## while reloading or switching; the flash and the hit mark show for a moment (X10-A, N30-A).
 func _update_view(delta: float) -> void:
 	_aim_amount = move_toward(_aim_amount, 1.0 if aiming else 0.0, delta / WeaponRules.AIM_TIME)
 	_recoil = move_toward(_recoil, 0.0, delta / RECOIL_TIME)
 	_flash_left -= delta
 	_mark_left -= delta
 	var drop := 0.0
-	if _reload_left > 0.0:
-		drop = RELOAD_DROP * sin(PI * (1.0 - _reload_left / WeaponRules.RELOAD_TIME))
+	var shown := slots[hand]
+	if _switch_left > 0.0:
+		var progress := 1.0 - _switch_left / WeaponRules.SWITCH_TIME
+		drop = RELOAD_DROP * sin(PI * progress)
+		if progress < 0.5:
+			shown = _previous  # the old gun goes down, then the new one comes up
+	elif _reload_left > 0.0:
+		var progress := 1.0 - _reload_left / WeaponRules.reload_time(slots[hand])
+		drop = RELOAD_DROP * sin(PI * progress)
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(RECOIL_DEG) * _recoil
-	_flash.visible = _flash_left > 0.0
+	for weapon in _models.size():
+		_models[weapon].visible = weapon == shown
+		_models[weapon].get_node("Flash").visible = weapon == shown and _flash_left > 0.0
 	_hit_mark.visible = _mark_left > 0.0

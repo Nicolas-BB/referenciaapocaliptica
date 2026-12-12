@@ -40,6 +40,15 @@ func earn(amount: int) -> void:
 	money += amount
 
 
+## Server only: pays [param amount] for something bought, if there is enough money; true when
+## it paid (G14-A).
+func spend(amount: int) -> bool:
+	if amount < 0 or amount > money:
+		return false
+	money -= amount
+	return true
+
+
 ## Server only: the start of a new match, back to the money of the start (N25-A).
 func reset() -> void:
 	money = MoneyRules.START

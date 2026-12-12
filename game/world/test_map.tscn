@@ -1,4 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 
 [sub_resource type="Environment" id="Environment_grey"]
 background_mode = 1
@@ -131,3 +133,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 8)
 
 [node name="East" type="Marker3D" parent="ZombieSpawnPoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -8)
+
+[node name="WallWeapons" type="Node3D" parent="."]
+
+[node name="Daily" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
+weapon = 1
+
+[node name="Sprint" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20, 0, 8)
+weapon = 2

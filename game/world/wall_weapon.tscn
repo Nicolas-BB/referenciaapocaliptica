@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/world/wall_weapon.gd" id="1_wall"]
+[ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
+[ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="3_sprint"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.15, 0.15, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_board")
+size = Vector3(1.2, 0.6, 0.05)
+
+[node name="WallWeapon" type="Node3D" groups=["wall_weapons"]]
+script = ExtResource("1_wall")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.025)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Daily" parent="." instance=ExtResource("2_daily")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.4, 0.08)
+
+[node name="Sprint" parent="." instance=ExtResource("3_sprint")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.4, 0.08)

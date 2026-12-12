@@ -15,8 +15,8 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Mirar (M2) | Segurar o **botão direito** do mouse | K4-Ok |
 | Recarregar (M2) | **R** | K4-Ok |
 | Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
-| Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** | G9-A |
-| Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A |
+| Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** (para os dois lados, alterna) | G9-A, N30-A |
+| Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
@@ -71,10 +71,10 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - **Quem decide o acerto é o servidor** (L10-A): o PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele. O efeito do tiro (clarão e marca de acerto) aparece na hora em quem atirou; só o dano espera a resposta.
 - **Sem fogo amigo** (N8-A): o tiro atravessa os colegas, sem dano, e acerta o que estiver atrás.
 - **Tiro na cabeça** (G4-A): o tiro que pega acima de 1,5 m da cápsula do zumbi (os 30 cm do topo) dá dano em dobro.
-- **Um tiro por clique** (G5-A): segurar o botão não dispara de novo.
-- **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3).
+- **Um tiro por clique** (G5-A): segurar o botão não dispara de novo. A Sprint, do M3, é a exceção: atira enquanto o botão estiver apertado (G13-A).
+- **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3). A da pistola continua infinita no M3 (N28-A); a das armas da parede acaba (veja "Armas na parede").
 - **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
-- **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4.
+- **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4. O mesmo vale para as armas da parede, no M3 (X13-A).
 
 ### Valores iniciais da pistola (proposto, a ajustar jogando; rodada 16)
 
@@ -196,11 +196,40 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 
 ## Armas na parede (M3)
 
-- **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão. As teclas **1** e **2** e a roda do mouse trocam de arma.
-- **2 armas novas na parede** (G9-A), por exemplo uma espingarda e um fuzil automático, com visual provisório de caixas, como a pistola.
-- **A munição de reserva passa a acabar** (G9-A) e é comprada na mesma parede da arma.
-- **Comprar** (K5-A): um toque no E perto da arma, com um texto como "E: comprar Espingarda · 500".
-- Os nomes, os valores das armas e os preços ficam para a rodada da PES-26.
+- **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão.
+- **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Daily**, uma espingarda, e a **Sprint**, um fuzil automático. Os nomes brincam com a rotina do time. Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A).
+- **Trocar de arma** (N30-A): o **1** pega a primeira vaga, o **2** a segunda, e a roda do mouse alterna. A troca leva 0,4 s: uma arma desce e a outra sobe, e nesse tempo não dá para atirar. Trocar cancela a recarga.
+- **A munição de reserva das armas da parede acaba** (G9-A); a da pistola, não (N28-A). A munição é comprada na mesma parede da arma e enche o pente e a reserva. Com tudo cheio, o E não faz nada (G14-A).
+- **Bolinhas da Daily** (N29-A): cada tiro solta 8 bolinhas. Cada zumbi atingido paga uma vez por tiro (o acerto, ou o abate no lugar dele), na cabeça se alguma bolinha pegou na cabeça.
+- **Comprar** (K5-A, K6-A): um toque no E a até 1,5 m da placa, sem precisar olhar para ela. Uma colega caída ao alcance tem prioridade: o E reanima. Caída, não dá para comprar. Quem decide a compra é o servidor (L15-A).
+- **Quando as armas voltam ao começo** (N31-A): a caída fica com a arma da mão; o espectador volta no fim da onda com as suas armas e toda a munição cheia; no fim de jogo, e para quem entra no meio da partida, só a pistola.
+- **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo de caixas da arma, a Daily na parede norte e a Sprint na parede leste.
+
+### Valores iniciais das armas (proposto, a ajustar jogando; rodada 24)
+
+| O quê | Pistola | Daily (espingarda) | Sprint (fuzil automático) | Decisão |
+|---|---|---|---|---|
+| Dano | 25 (cabeça 50) | 8 bolinhas de 15 (cabeça 30) | 30 (cabeça 60) | G3-B, G12-A, G13-A |
+| Intervalo entre tiros | 0,15 s, um por clique | 0,8 s, um por clique | 0,1 s, segurando | G5-A, G12-A, G13-A |
+| Pente / reserva | 12 / infinita | 6 / 30 | 30 / 120 | G6-A, N28-A, G12-A, G13-A |
+| Recarga | 1,5 s | 2,5 s | 2,0 s | G6-A, G12-A, G13-A |
+| Precisão sem mirar / mirando | 1,5° / exata | 6° / 4° | 2,5° / exata | G7-A, G12-A, G13-A |
+| Preço da arma | — | R$ 750 | R$ 1.250 | G14-A |
+| Preço da munição | — | R$ 300 | R$ 500 | G14-A |
+| Onde fica | Na mão, desde o começo | Parede norte, em (−10, −20) | Parede leste, em (20, 8) | W5-A |
+
+A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A).
+
+### Textos da tela (H13-A, H14-A)
+
+| Quando | Texto |
+|---|---|
+| Perto de uma arma que não tem (centro de baixo) | "E: comprar Daily · R$ 750", em vermelho sem dinheiro |
+| Perto de uma arma que já tem | "E: munição da Daily · R$ 300", em vermelho sem dinheiro |
+| Perto, com a munição cheia | "Munição cheia" |
+| Munição (canto inferior direito) | "Daily · 6 / 30" ou "Pistola · 12 / ∞", com a reserva em vermelho quando zera; "Daily · Recarregando" durante a recarga |
+
+As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 ## Portas e barricadas (M3)
 
@@ -215,10 +244,10 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 - **Como ela aparece** (X12-A): para os colegas, a cápsula fica deitada, e o nome fica vermelho, com "(caída)", visível através das paredes. A câmera dela desce para 0,4 m. Ela não esbarra em zumbis nem em colegas, só no mapa.
 - Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok). **Como** (N14-A): segurando E a até 2 m, sem precisar mirar. Quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso. Ela volta de pé, com metade da vida (B4-B), e pode cair de novo quantas vezes acontecer.
 - **Tempo no chão** (N13-B): 30 s, com o relógio parado enquanto alguém a reanima.
-- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
+- Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A), com as suas armas e toda a munição cheia (N31-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
 - **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
-- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Ninguém se desconecta.
+- **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A). Ninguém se desconecta.
 - Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
 
 ### Textos da tela (H6-A)
@@ -350,4 +379,4 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 
 ## A decidir nas próximas rodadas
 
-Os números do M3 (na rodada de cada issue, da PES-26 à PES-28): armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do M3 (na rodada de cada issue, PES-27 e PES-28): portas e barricadas; armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Each PC moves its own player and the others only show it (L1-A).
 ## The node name is the peer id of the PC that owns this player (1 = server).
 ## The steepest slope she walks up is the CharacterBody3D default, 45° (P1-Ok).
-## She holds the pistol; while aiming she zooms, turns slower and does not run (G8-A).
+## She holds up to two guns; while aiming she zooms, turns slower and does not run (G8-A).
 ## She is on physics layer 2 (players), the one the shots do not see (N8-A).
 ## Her Health node, which belongs to the server, says if she is standing, down or a
 ## spectator. Down, she lies on the floor and only turns, shoots and reloads (N12-A, X12-A);
@@ -55,12 +55,13 @@ var _headroom := CylinderShape3D.new()
 @onready var health: Health = $Health
 ## Her money. Belongs to the server, like the health (F13-A).
 @onready var wallet: Wallet = $Wallet
+## Her guns, held by the camera (F14-A).
+@onready var gun: Gun = $Camera3D/Gun
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
 @onready var _name_tag: Label3D = $NameTag
 @onready var _standing_shape: CollisionShape3D = $StandingShape
 @onready var _crouching_shape: CollisionShape3D = $CrouchingShape
-@onready var _gun: Gun = $Camera3D/Gun
 
 
 func _enter_tree() -> void:
@@ -83,8 +84,9 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-## Server only: back to [param at], standing, with a full magazine, at the start of a new
-## match (N17-A). Each PC moves its own player (L1-A), so the server asks the owner.
+## Server only: back to [param at], standing, with full ammo, at the start of a new match or
+## back from spectator (N17-A, N22-A, N31-A). Each PC moves its own player (L1-A), so the
+## server asks the owner.
 func respawn(at: Transform3D) -> void:
 	if _is_mine:
 		_go_to(at)
@@ -104,7 +106,7 @@ func _go_to(at: Transform3D) -> void:
 	_end_slide()
 	crouched = false
 	_camera.rotation.x = 0.0
-	_gun.refill()
+	gun.refill()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -112,7 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var watching := health.state == DownRules.State.SPECTATOR  # the camera follows a colleague
 	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
 		var motion := (event as InputEventMouseMotion).relative
-		if _gun.aiming:
+		if gun.aiming:
 			motion *= WeaponRules.AIM_SENSITIVITY
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
 		rotation.y = look.x
@@ -134,7 +136,7 @@ func _physics_process(delta: float) -> void:
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var sprint_held := playing and Input.is_action_pressed("sprint") and not _gun.aiming
+	var sprint_held := playing and Input.is_action_pressed("sprint") and not gun.aiming
 	var crouch_held := playing and Input.is_action_pressed("crouch")
 	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
 	var jump_pressed := playing and Input.is_action_just_pressed("jump")
@@ -246,9 +248,9 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 		_fast_view = _sliding or running_fast
 	var fov_rate := (Movement.FAST_FOV - Movement.FOV) / Movement.FOV_CHANGE_TIME
 	var target_fov := Movement.FAST_FOV if _fast_view else Movement.FOV
-	if _gun.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
+	if gun.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
 		fov_rate = (Movement.FOV - WeaponRules.AIM_FOV) / WeaponRules.AIM_TIME
-	if _gun.aiming:
+	if gun.aiming:
 		target_fov = WeaponRules.AIM_FOV
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (
