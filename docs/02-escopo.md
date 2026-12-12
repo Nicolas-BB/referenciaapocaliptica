@@ -89,6 +89,14 @@ Decisões gerais do M3 (rodada 21):
 | RF-26 | Caixa misteriosa (arma aleatória por um preço) | E1-A |
 | RF-27 | Power-ups que caem dos zumbis (ex.: explosão que mata todos, conserto das barricadas, munição cheia) | E1-A |
 
+Decisões gerais do M4 (rodada 28):
+- 8 issues, com as mecânicas primeiro, no mapa cinza, e a arte depois (D9-A);
+- a caixa misteriosa sorteia entre as armas que já existem, a Daily e a Sprint; armas novas chegam no M5 (N35-B, RF-29);
+- 5 power-ups, que valem para o grupo todo: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro e abate com 1 tiro, esses dois por alguns segundos (N36-B);
+- 4 personagens: a Bia e mais 3 colegas do time, escolhidos no menu (X19-B, X22-A, X23-B);
+- modelos 3D gerados por IA, com a ferramenta escolhida no teste de arte (X16); o mapa é montado em blocos a partir de um croqui do escritório, com móveis gerados por IA (W11-A);
+- os colegas passam a ver a arma na mão dos outros (X21-A).
+
 ## M5 · Variedade (v0.5.0)
 
 | ID | Requisito | Origem |

@@ -12,7 +12,7 @@ A protagonista é a **Bia**. O jogo começa na **Referência Digital**: a cada z
 
 Para a **equipe interna da Referência Digital**. O jogo é uma brincadeira interna, feita para um desafio da empresa: ver quem faz o melhor jogo.
 
-As pessoas reais que aparecem no jogo (Bia e Fabiano) sabem e toparam. As piadas internas, como os "zumbis lipedêmicos", são parte da brincadeira da equipe.
+As pessoas reais que aparecem no jogo (Bia, Fabiano e, desde o M4, 3 colegas que viram personagens jogáveis) sabem e toparam (X24). As piadas internas, como os "zumbis lipedêmicos", são parte da brincadeira da equipe.
 
 ## O desafio
 

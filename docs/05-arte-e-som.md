@@ -6,7 +6,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 - **Personagens, zumbis, armas, objetos e cenário são modelos 3D.** Um modelo 3D já mostra o lado certo sozinho, porque gira de verdade: não precisa de um desenho para cada lado.
 - **Modelos leves:** poucos polígonos e texturas pequenas, para rodar nos PCs fracos da empresa (RNF-01).
-- A **arma** é um modelo 3D preso à câmera, no canto de baixo da tela. Mirando, ela desliza para o centro (X10-A).
+- A **arma** é um modelo 3D preso à câmera, no canto de baixo da tela. Mirando, ela desliza para o centro (X10-A). Desde o M4, os colegas veem a arma na mão de cada personagem (X21-A).
 - **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
 - **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A).
 
@@ -14,6 +14,41 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, arte e som vão precisar de outra ferramenta de IA.
 
-- **Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.
-- **Risco a avaliar nessa rodada:** um modelo 3D de personagem ou zumbi precisa de um "esqueleto" e de animações (andar, atacar, cair). Gerar isso por IA costuma ser mais difícil do que gerar imagens (X9-A).
+- ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
+- **Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).
+- **Como um modelo entra no jogo** (X17-A):
+  1. o agente escreve a descrição do modelo (o *prompt*);
+  2. o usuário gera o modelo no site da ferramenta e baixa o `.glb`;
+  3. o usuário salva o arquivo em `assets/`, com o nome combinado (ex.: `assets/zombie/zombie.glb`);
+  4. o agente importa no Godot e liga no jogo.
+- Os `.glb` vão direto no git, com **até 5 MB cada** (X17-A). A citação pedida pela licença entra nas notas da release e no README.
+- **Esqueleto e animações:** um modelo 3D de personagem ou zumbi precisa de um "esqueleto" e de animações (andar, atacar, cair). Gerar isso por IA costuma ser mais difícil do que gerar imagens (X9-A). O teste de arte (PES-34) confere se a ferramenta faz os dois.
 - **Até o M4**, o jogo usa blocos e formas simples, sem arte final (mapa cinza).
+
+### Peso dos modelos (proposto, a ajustar no teste de arte; X18-Ok)
+
+| Modelo | Triângulos | Textura |
+|---|---|---|
+| Personagem ou zumbi | Até 10 mil | 1024 px |
+| Arma ou móvel | Até 3 mil | 512 px |
+
+Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto menos, mais leve para os PCs fracos (RNF-01).
+
+## Personagens (X19-B, X22-A, X23-B, X24)
+
+- **4 personagens diferentes:** a Bia e mais 3 colegas do time, que concordaram em aparecer. Os 3 colegas e a descrição de cada um entram na PES-35.
+- Cada jogador **escolhe o seu no menu**, antes de entrar.
+
+## Fotos e pessoas reais (X20-A)
+
+O repositório é público, então:
+
+- **fotos nunca entram no repositório** nem nos docs;
+- os personagens são gerados a partir de **descrições em texto**, num estilo de desenho, sem enviar fotos à ferramenta. Foto, só com o OK da pessoa;
+- as fotos do escritório servem só para descrever o espaço.
+
+## Mapa da Referência Digital (W11-A)
+
+- **Paredes e chão em blocos** (CSG), como no mapa cinza, a partir de um croqui do escritório feito pelo usuário, com as cores do escritório. Assim, a colisão, as portas, as barricadas e o mapa de caminhos dos zumbis continuam funcionando.
+- **Móveis** (mesas, cadeiras, computadores) como modelos gerados por IA, repetidos pelo mapa.
+- Textura nas paredes fica para depois. A planta fica para a PES-37.

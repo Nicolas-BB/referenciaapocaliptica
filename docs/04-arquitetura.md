@@ -190,6 +190,15 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O dinheiro** (G18-A): a entrada avisa o diretor com o sinal `rebuilt(player)`, e o diretor paga pela `Wallet`. Ele guarda quanto cada jogador já ganhou reconstruindo na onda e zera essa conta quando a onda muda (`BarricadeRules.pay`).
 - **Nova partida** (N34-A): no começo de cada partida, o diretor devolve as tábuas de todas as entradas (`Barricade.restore`), junto com o fechar das portas.
 
+### Caixa, power-ups e modelos 3D (M4)
+
+- **O servidor decide** (L16-Ok): o sorteio da caixa misteriosa, a queda de cada power-up e quem pega cada um, como nas compras do M3 (L15-A). O PC do jogador só pede.
+- **A arma da mão vai pela rede** (X21-A): para os colegas verem o modelo certo, a arma que cada jogador tem na mão passa a ir a todos, só quando muda. Até o M3, só o PC do dono sabia qual estava na mão.
+- **Animações sem rede nova** (L16-Ok): cada PC escolhe a animação de cada personagem e de cada zumbi a partir do que já chega: a posição (andando ou parado), o agachado, os golpes (`attacks`) e o estado (em pé, caída).
+- **O personagem escolhido no menu** (X23-B) vai a todos; o como fica para a PES-35.
+- **Os modelos 3D** ficam em `assets/`, em `.glb`, com até 5 MB cada, direto no git (X17-A). O usuário gera cada modelo no site da ferramenta (X16), com o prompt escrito pelo agente, e o agente importa no Godot.
+- Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-32 a PES-37).
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
