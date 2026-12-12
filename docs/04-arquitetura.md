@@ -53,9 +53,10 @@ game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
+game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima e o envio do estado do sorteio
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -198,6 +199,20 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O personagem escolhido no menu** (X23-B) vai a todos; o como fica para a PES-35.
 - **Os modelos 3D** ficam em `assets/`, em `.glb`, com até 5 MB cada, direto no git (X17-A). O usuário gera cada modelo no site da ferramenta (X16), com o prompt escrito pelo agente, e o agente importa no Godot.
 - Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-32 a PES-37).
+
+#### Caixa misteriosa (PES-32, F17-Ok)
+
+- **A caixa cuida do estado:** `game/world/mystery_box.tscn`, a classe `MysteryBox`, no grupo `mystery_boxes`. A origem fica no chão, encostada na parede, e a caixa fica virada para +Z. As contas (preço, sorteio, tempos, a vez de cada arma na animação e os textos) ficam em `game/core/box_rules.gd`, com testes.
+- **Três estados** (`BoxRules.State`): livre (`IDLE`), sorteando (`ROLLING`) e esperando quem pegue (`READY`). Só o servidor muda o estado e conta o tempo: 3 s de sorteio, depois 8 s de espera, e a caixa volta a ficar livre se ninguém pegar.
+- **O carteiro da caixa** (`MysteryBox/Synchronizer`) manda do servidor para todos, **só quando muda**: a arma sorteada (`prize`), quem pagou (`buyer`) e o estado (`state`), nessa ordem, para a arma já ter chegado quando o estado muda. Quem entra com a partida rolando já recebe os valores atuais.
+- **A animação é de cada PC** (L16-Ok): quando o estado muda, cada PC zera o próprio relógio e mostra, a cada quadro, a arma da vez (`BoxRules.shown_weapon`). As viradas ficam cada vez mais devagar e param na arma sorteada um pouco antes do fim. Na espera, a arma pisca nos últimos 2 s (`BoxRules.shows_waiting_gun`). Sem recado novo para a animação.
+- **A compra e o pegar ficam na `Gun`** (F17-Ok), que já guarda as armas de cada jogador:
+  1. O PC do dono procura a caixa mais perto a até 1,5 m (`BoxRules.can_use`), sem uma placa de arma mais perto, e mostra o texto no mesmo lugar do texto da parede.
+  2. Com a caixa livre, um toque no E pede ao servidor: "quero sortear" (`_request_box_buy`). O servidor confere se o pedido veio do dono, se ela está em pé, a distância (com 0,5 m de folga), se a caixa está livre e o dinheiro (`Wallet.spend`). Depois sorteia (`BoxRules.pick`) e começa o sorteio (`MysteryBox.start`).
+  3. Com a arma esperando, um toque no E pede: "quero pegar; a arma da minha mão está nesta vaga" (`_request_box_take`). O servidor confere a mesma coisa, libera a caixa (`MysteryBox.clear`) e entrega a arma, ou enche a munição dela, pelo mesmo caminho da parede (`_give`, com `_take_from_server` ou `_fill_from_server`).
+  4. No anfitrião, não há recado. Se dois jogadores pedem ao mesmo tempo, o primeiro pedido que chega ao servidor leva, e o outro não faz nada.
+- **O corpo da caixa** (`Body`) fica na camada 1, como o mapa: segura as Bias, os zumbis e os tiros. Ele está no grupo do mapa de caminhos (`navigation_mesh_source_group`), então os zumbis o contornam. As armas por cima ficam fora desse grupo.
+- **Nova partida:** o diretor (`Horde`) libera a caixa (`MysteryBox.clear`), junto com o fechar das portas e as tábuas de volta.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
