@@ -385,3 +385,12 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | N34-A | Na partida nova, as barricadas voltam inteiras |
 | X15-A | Janela de 1,6 × 2,2 m com moldura; buraco de 1,4 × 2,2 m sem moldura (proposto) |
 | F16-A | A entrada cuida de si (`game/world/barricade.tscn`, `Barricade`); o zumbi ganha o estado "lá fora"; a reconstrução usa o "segurando E" (`reviving`) que já é enviado; camadas novas de física para as barricadas e para a barreira das Bias; contas em `game/core/barricade_rules.gd` |
+
+## Rodada 27 · PES-29, teste das ondas e release v0.3.0 (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| Y7-A | Mesma ordem da v0.2.0: PR das notas, release v0.3.0, teste em grupo com o `.exe` da release (problema achado vira uma v0.3.1) e PR de fechamento do M3 |
+| R7-A | As notas "Como jogar" ganham a seção "Sobreviver" reescrita (zumbis vindo de fora, espectador voltando na onda seguinte, onda no fim de jogo), uma seção "Ondas e dinheiro" e os controles de trocar de arma, comprar e reconstruir. Sem preços: eles aparecem na tela e mudam com o equilíbrio do jogo |
+| Y8-Ok | O roteiro do teste em grupo fica na issue PES-29, com o notebook como servidor dedicado; cobre também o teste com janela das PES-24 a PES-28 |
+| Y9-A | O PR que fecha o M3 vem depois do teste em grupo (M3 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M4); os itens "Teste com janela" das PES-24 a PES-28 são marcados pelo resultado do teste |
