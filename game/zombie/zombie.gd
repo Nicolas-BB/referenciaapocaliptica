@@ -42,12 +42,20 @@ func _process(delta: float) -> void:
 
 ## Server only. With no health left, the zombie goes away at once, on every PC (Z15-A).
 ## The horde brings the next one of the wave, if there is one (Z25-A).
-func take_damage(amount: int) -> void:
-	if health <= 0:
-		return  # already dead, waiting to be removed
+## Returns true when this hit killed it, for the money of the shot (G10-A).
+func take_damage(amount: int) -> bool:
+	if not is_alive():
+		return false  # already dead, waiting to be removed
 	health -= amount
 	if health <= 0:
 		queue_free()
+		return true
+	return false
+
+
+## Server only: false once its health is over, while it waits to be removed.
+func is_alive() -> bool:
+	return health > 0
 
 
 func _physics_process(delta: float) -> void:

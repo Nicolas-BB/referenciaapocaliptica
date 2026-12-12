@@ -174,9 +174,25 @@ As contas ficam em `game/core/wave_rules.gd`, com testes no GUT (F11-A).
 ## Dinheiro (M3)
 
 - **Cada jogador tem o seu** (N18-A): ganha ao acertar e ao derrubar zumbis (RF-21). Quem abre uma porta paga por ela.
-- O valor aparece na tela, num texto simples (H7-A).
-- Quem decide é o servidor (L15-A).
-- Os valores ficam para a rodada da PES-25. As contas vão para `game/core/money_rules.gd`, com testes no GUT (F11-A).
+- **Quem decide é o servidor** (L15-A): ele traça o tiro e paga quem atirou.
+- **Acerto e abate** (G10-A, N23-A): cada tiro que acerta um zumbi paga um valor. O tiro que mata paga o abate no lugar do acerto, e o abate vai só para quem deu esse tiro. Um tiro num zumbi que já morreu não paga nada.
+- **A caída também ganha** (N24-A): ela atira como em pé (N12-A), e o tiro vale igual. Cair não custa dinheiro (N27-A).
+- **Nas ondas altas, cada zumbi rende mais:** ele tem mais vida (Z26-A), leva mais tiros, e cada tiro paga o acerto.
+- **Começo e recomeço** (G11-A, N25-A, N26-A): todos começam com o dinheiro inicial. No fim de jogo, todos voltam a ele. Quem entra no meio da partida também começa com ele, e quem sai e volta recomeça do inicial.
+- **Na tela, só para o dono** (H10-A, H11-A, H12-A): "R$ 1.250", com ponto nos milhares, no canto inferior esquerdo, logo acima da barra de vida, verde-claro com contorno. Ao ganhar, "+50" aparece ao lado por 1 s; ganhos seguidos nesse tempo se somam ("+80" depois de 3 acertos e o abate). No M3, cada um vê só o seu dinheiro, e o painel do servidor dedicado não muda.
+
+### Valores iniciais do dinheiro (proposto, a ajustar jogando; rodada 23)
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Dinheiro inicial | 500 | G11-A |
+| Acerto (tiro que não mata) | 10 | G10-A |
+| Abate no corpo | 50, no lugar do acerto | G10-A |
+| Abate com tiro na cabeça | 80, no lugar do acerto | G10-A |
+| Zumbi da onda 1, no corpo (3 acertos e o abate) | 80 | G10-A |
+| Zumbi da onda 10, no corpo (280 de vida: 11 acertos e o abate) | 160 | G10-A, Z26-A |
+
+As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 
 ## Armas na parede (M3)
 
@@ -334,4 +350,4 @@ Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e 
 
 ## A decidir nas próximas rodadas
 
-Os números do M3 (na rodada de cada issue, da PES-25 à PES-28): dinheiro, armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Os números do M3 (na rodada de cada issue, da PES-26 à PES-28): armas e preços, portas e barricadas; caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
