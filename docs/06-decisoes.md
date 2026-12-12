@@ -396,3 +396,23 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | Y9-A | O PR que fecha o M3 vem depois do teste em grupo (M3 "Concluída" no README, resultado do teste no 06, fase atual do `CLAUDE.md` passando para o M4); os itens "Teste com janela" das PES-24 a PES-28 são marcados pelo resultado do teste |
 
 **Fechamento do M3 (2026-12-12):** a release v0.3.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.3.0 e o roteiro da PES-29, tudo estava ok: ondas, dinheiro, armas na parede, portas, barricadas e entrar no meio.
+
+## Rodada 28 · M4, Referência Digital (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| D9-A | O M4 em 8 issues, cada uma com seu PR: docs (PES-31) → caixa misteriosa (PES-32) → power-ups (PES-33) → teste da ferramenta de arte, com um zumbi animado no jogo (PES-34) → personagens e zumbis (PES-35) → armas em 3D (PES-36) → mapa da Referência Digital (PES-37) → teste e release v0.4.0 (PES-38). As mecânicas vêm primeiro, no mapa cinza |
+| X16 | A ferramenta de IA dos modelos 3D fica a decidir |
+| X16b-Ok | A ferramenta é escolhida no começo do teste de arte: o usuário gera o mesmo zumbi na Meshy e na Tripo, e o resultado é comparado no jogo |
+| X17-A | O usuário gera os modelos no site da ferramenta, com prompts escritos pelo agente, e salva o `.glb` em `assets/`; o agente importa e liga no jogo. Os `.glb` vão direto no git, até 5 MB cada; a citação pedida pela licença entra nas notas da release e no README |
+| X18-Ok | Personagem ou zumbi com até 10 mil triângulos e textura de 1024 px; arma ou móvel com até 3 mil triângulos e textura de 512 px (proposto) |
+| X19-B | 4 personagens diferentes, colegas do time. Resolve a pendência dos personagens do M1 |
+| X22-A | A Bia é um dos 4, com mais 3 colegas |
+| X23-B | Cada jogador escolhe o personagem no menu, antes de entrar; a regra para dois jogadores com o mesmo personagem fica para a PES-35 |
+| X24 | O usuário confirma que todos os colegas estão de acordo em aparecer no jogo; os 3 nomes entram na PES-35 |
+| X20-A | Fotos nunca entram no repositório nem nos docs; os personagens são gerados a partir de descrições em texto, num estilo de desenho, sem enviar fotos à ferramenta (foto só com o OK da pessoa); as fotos do escritório servem só para descrever o espaço |
+| W11-A | O mapa é montado em blocos, como o mapa cinza, a partir de um croqui do escritório feito pelo usuário, com as cores do escritório; os móveis são modelos gerados por IA, repetidos; textura nas paredes fica para depois |
+| N35-B | A caixa misteriosa sorteia entre as armas que já existem (Daily e Sprint); armas novas chegam no M5 (RF-29) |
+| N36-B | 5 power-ups, que valem para o grupo todo: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro e abate com 1 tiro, esses dois por alguns segundos. Nomes próprios, sem nada do Call of Duty |
+| L16-Ok | O servidor decide o sorteio da caixa, a queda dos power-ups e quem pega cada um (como a L15-A); as animações são escolhidas em cada PC a partir do que já chega pela rede |
+| X21-A | Os colegas veem a arma na mão dos outros; a arma da mão passa a ir pela rede, só quando muda. Vale a partir do M4; a X8-A e a X13-A valeram para o M2 e o M3 |

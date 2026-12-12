@@ -74,7 +74,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - **Um tiro por clique** (G5-A): segurar o botão não dispara de novo. A Sprint, do M3, é a exceção: atira enquanto o botão estiver apertado (G13-A).
 - **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3). A da pistola continua infinita no M3 (N28-A); a das armas da parede acaba (veja "Armas na parede").
 - **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
-- **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4. O mesmo vale para as armas da parede, no M3 (X13-A).
+- **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4. O mesmo vale para as armas da parede, no M3 (X13-A). **Desde o M4** (X21-A), os colegas passam a ver a arma na mão de cada personagem, com os modelos da PES-36.
 
 ### Valores iniciais da pistola (proposto, a ajustar jogando; rodada 16)
 
@@ -300,6 +300,12 @@ As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 
 As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 
+## Caixa misteriosa e power-ups (M4)
+
+- **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Armas novas chegam no M5 (RF-29). Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.
+- **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Os nomes são próprios, sem nada do Call of Duty. Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.
+- **Quem decide é o servidor** (L16-Ok): o sorteio da caixa, a queda dos power-ups e quem pega cada um, como nas compras do M3 (L15-A).
+
 ## Cair e reanimar (M2)
 
 - Com a vida zerada, o jogador **cai**: fica no chão e ainda pode atirar com uma pistola (N6-A).
@@ -348,14 +354,14 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 - Jogar sozinho é "hospedar sem ninguém conectado" (E6-A).
 - Cada jogador escolhe um **nome** no menu. O jogo lembra o nome da última vez, e ele aparece flutuando sobre a cabeça de cada um (U1-Ok), **inclusive através das paredes**, para achar o grupo (O3-A).
 - **Regras do nome** (O1-Ok): de 1 a 16 caracteres, sem espaços nas pontas e sem caracteres invisíveis; vazio vira "Jogador"; nomes repetidos são permitidos. O servidor também confere o nome que chega.
-- No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.
+- No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. ~~Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.~~ (decidido na rodada 28) **No M4**, são 4 personagens diferentes: a Bia e mais 3 colegas do time, que concordaram em aparecer (X19-B, X22-A, X24). Cada jogador escolhe o seu no menu, antes de entrar (X23-B). A regra para dois jogadores com o mesmo personagem fica para a PES-35.
 - **Vagas** (O2-Ok): cada vaga tem um ponto de nascimento e uma cor: **N1 vermelho, N2 azul, N3 verde, N4 amarelo**. O servidor dá a menor vaga livre: quem hospeda fica com a 1, e a vaga de quem sai é reaproveitada. No servidor dedicado, que não é jogador, as 4 vagas são dos colegas, e o primeiro a entrar fica com a 1 (A3-Ok).
 - Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0." (L4-Ok). O jogo sem número de versão (pelo editor, antes de uma release) é a **"versão de desenvolvimento"**, e dois jogos de desenvolvimento se conectam (L7-Ok).
 - **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha (Fechar servidor, o anfitrião sai ou o PC dele cai), todos voltam ao menu com o aviso "A conexão com o servidor caiu" (A4-Ok). Se o PC do servidor cai de repente, sem fechar o jogo, os colegas levam alguns segundos para perceber.
 
 ## Tela e menus (M1)
 
-- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5:
+- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M4, ganha a escolha do personagem (X23-B), detalhada na PES-35:
 
   ```
           REFERÊNCIA APOCALÍPTICA
@@ -418,7 +424,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 ## Mapa cinza (M1)
 
-Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e a rede: caixas para pular, um corredor estreito, uma rampa, uma ladeira para testar o slide e 4 pontos de nascimento espalhados (W1-Ok). O mapa de verdade, a Referência Digital, chega no M4, a partir de fotos do escritório.
+Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e a rede: caixas para pular, um corredor estreito, uma rampa, uma ladeira para testar o slide e 4 pontos de nascimento espalhados (W1-Ok). O mapa de verdade, a Referência Digital, chega no M4 (PES-37), montado em blocos a partir de um croqui do escritório feito pelo usuário, com móveis gerados por IA (W11-A). As fotos do escritório ficam fora do repositório (X20-A).
 
 ```
 ┌──────────────────────────────────────┐
@@ -459,4 +465,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); caixa misteriosa e power-ups (M4); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, os detalhes da caixa misteriosa (PES-32), dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
