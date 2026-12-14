@@ -486,3 +486,35 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | G25-A | O V interrompe a recarga; durante a troca de arma, o V não faz nada |
 | G26-Ok | O acerto é decidido na hora do aperto; com a faca na mão, um golpe por clique, sem mira e sem R; no golpe rápido, a mira sai |
 | H21-Ok | O acerto mostra a mesma marca do tiro, sempre branca |
+
+## Rodada 33 · Power-ups, PES-33 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| N52-A | 4% de chance por abate, no máximo 2 power-ups por onda |
+| N53-A | Os 5 power-ups têm a mesma chance |
+| W17-A | Um zumbi morto antes de entrar (no pátio) não deixa power-up |
+| N54-Ok | Os zumbis mortos pela explosão não deixam power-up; os mortos por tiro e faca podem deixar |
+| K16-A | Pega passando por cima, a até 1 m, sem apertar nada; só quem está em pé |
+| N55-B | 30 s no chão, piscando nos últimos 3 s, igual à arma do chão |
+| G27-A | Explosão: mata na hora todos os zumbis vivos, inclusive os do pátio; os que faltam na onda continuam vindo; cada jogador ganha R$ 400 |
+| G28-B | Conserto: todas as barricadas inteiras; cada jogador ganha R$ 200 |
+| G29-Ok | Munição cheia: pente e reserva de todas as armas de todos os jogadores, inclusive os caídos |
+| G30-A | O dinheiro em dobro e o abate com 1 tiro duram 30 s; pegar de novo reinicia o tempo, sem somar |
+| G31-A | O dinheiro em dobro dobra o dinheiro dos zumbis (acerto e abate, por tiro ou faca) e o das tábuas |
+| G32-Ok | Abate com 1 tiro: qualquer acerto mata (bala, bolinha da Daily, faca), pagando como abate |
+| N56-Ok | Nova partida: os power-ups do chão somem e os efeitos acabam; a conta de 2 por onda zera a cada onda |
+| X26-A | Nomes: Formatar (explosão), Hotfix (conserto), Backup (munição), PLR em Dobro (dinheiro) e Overclock (abate com 1 tiro) |
+| X27-Ok | Um cubo aceso de 0,35 m, a 1 m do chão, girando, com o nome em cima; cores vermelho, laranja, amarelo, verde e roxo; no Formatar, a tela pisca branco por 0,3 s |
+| H22-A | Ao pegar, o nome aparece grande no alto, no meio, por 2 s, para todos; enquanto um efeito com tempo vale, um contador fica no canto de baixo à esquerda ("PLR em Dobro · 23 s") |
+
+## Rodada 34 · Rede e detalhes dos power-ups, PES-33 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| G33-A | O teto das tábuas continua R$ 100 por onda, contando o valor já dobrado: com a PLR, ele só é alcançado mais rápido (o usuário respondeu "AB" e esclareceu depois) |
+| G34-A | Os prêmios do Formatar (R$ 400) e do Hotfix (R$ 200) não dobram com a PLR |
+| L19-A | Como as armas do chão: o servidor sorteia no abate e cria o cubo por uma fábrica nova; conta os 30 s e apaga; confere a cada quadro quem, em pé, está a até 1 m e aplica o efeito; um recado a todos mostra o aviso |
+| L20-A | O servidor guarda quanto falta da PLR e do Overclock, e um carteiro manda os segundos inteiros a todos, só quando mudam |
+| F21-A | Regras em `game/core/power_up_rules.gd`, com testes; o cubo em `game/world/power_up.tscn`; a fábrica e os efeitos em `game/world/power_ups.gd`, com os nós `PowerUps` e `PowerUpSpawner` na partida; a tela em `game/ui/power_up_hud.tscn`; ligações no `gun.gd` e no `horde.gd` |
+| H23-Ok | O texto grande fica um pouco abaixo do "Próxima onda em 10" e diz quem pegou ("Ana pegou: PLR em Dobro!"); os contadores ficam no canto de baixo à esquerda, acima do dinheiro |

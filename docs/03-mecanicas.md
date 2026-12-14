@@ -307,7 +307,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 ## Caixa misteriosa e power-ups (M4)
 
 - **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Armas novas chegam no M5 (RF-29). ~~Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.~~ (decidido na rodada 29, veja "Caixa misteriosa (PES-32)" abaixo)
-- **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Os nomes são próprios, sem nada do Call of Duty. Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.
+- **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Os nomes são próprios, sem nada do Call of Duty. ~~Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.~~ (decidido nas rodadas 33 e 34, veja "Power-ups (PES-33)" abaixo)
 - **Quem decide é o servidor** (L16-Ok): o sorteio da caixa, a queda dos power-ups e quem pega cada um, como nas compras do M3 (L15-A).
 
 ### Caixa misteriosa (PES-32)
@@ -356,6 +356,29 @@ As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 - **Textos** (X25-Ok, H21-Ok): com a faca na mão, o contador mostra "Faca", sem números. O acerto mostra a mesma marca do tiro, sempre branca.
 
 As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
+
+### Power-ups (PES-33)
+
+| Nome (X26-A) | Cor (X27-Ok) | O que faz |
+|---|---|---|
+| **Formatar** | Vermelho | Mata na hora todos os zumbis vivos, inclusive os do pátio. Os que ainda faltam na onda continuam vindo. Cada jogador ganha R$ 400 (G27-A) |
+| **Hotfix** | Laranja | Todas as barricadas ficam inteiras. Cada jogador ganha R$ 200 (G28-B) |
+| **Backup** | Amarelo | Enche o pente e a reserva de todas as armas de todos os jogadores, inclusive dos caídos (G29-Ok) |
+| **PLR em Dobro** | Verde | Por 30 s, o dinheiro dos zumbis (acerto e abate, por tiro ou faca) e o das tábuas vale o dobro (G30-A, G31-A) |
+| **Overclock** | Roxo | Por 30 s, qualquer acerto mata: cada bala, cada bolinha da Daily e a faca. Paga como abate (G30-A, G32-Ok) |
+
+- **Quando cai** (N52-A, N53-A): cada zumbi morto por tiro ou faca tem 4% de chance de deixar um power-up, no máximo 2 por onda. Os 5 têm a mesma chance.
+- **O que não deixa** (W17-A, N54-Ok): um zumbi morto no pátio, antes de entrar, porque ninguém alcança o pátio; e os zumbis mortos pelo Formatar.
+- **Pegar** (K16-A): passando por cima, a até 1 m, sem apertar nada. Só quem está em pé.
+- **Tempo no chão** (N55-B): 30 s, piscando nos últimos 3 s; depois, ele some.
+- **Pegar de novo** (G30-A): pegar a PLR ou o Overclock enquanto ainda valem reinicia os 30 s, sem somar.
+- **Dinheiro em dobro e o teto das tábuas** (G33-A): o teto continua R$ 100 por onda, contando o valor já dobrado. Com a PLR, ele só é alcançado mais rápido.
+- **Prêmios que não dobram** (G34-A): os R$ 400 do Formatar e os R$ 200 do Hotfix.
+- **Nova partida** (N56-Ok): os power-ups do chão somem e os efeitos acabam. A conta de "2 por onda" zera a cada onda.
+- **Visual provisório** (X27-Ok): um cubo aceso de 0,35 m, flutuando a 1 m do chão e girando, com o nome em cima, na cor do power-up. No Formatar, a tela pisca branco por 0,3 s para todos.
+- **Textos** (H22-A, H23-Ok): quem pega aparece para todos, grande, no alto, por 2 s: "Ana pegou: PLR em Dobro!". Enquanto a PLR ou o Overclock valem, um contador fica no canto de baixo à esquerda, acima do dinheiro: "PLR em Dobro · 23 s".
+
+As contas ficam em `game/core/power_up_rules.gd`, com testes no GUT (F21-A).
 
 ## Cair e reanimar (M2)
 
@@ -519,4 +542,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), os detalhes dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), os detalhes dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

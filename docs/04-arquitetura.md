@@ -236,6 +236,20 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Teclas novas** no `project.godot`: `weapon_3` (3) e `melee` (V). O 3 e a roda são lidos em `_unhandled_input`, como o 1 e o 2. O V e o clique com a faca são lidos a cada quadro, como o tiro.
 - **Caída** (N51-A): se a caída está com a faca na mão, a `Gun` volta sozinha para a última arma; o servidor também recusa o golpe de quem não está em pé.
 
+#### Power-ups (PES-33, F21-A, L19-A, L20-A)
+
+- **A fábrica dos power-ups:** o nó `PowerUps` (`game/world/power_ups.gd`, no grupo `power_ups`) e o `PowerUpSpawner`, na partida, funcionam como a fábrica das armas do chão. O servidor manda a todos os PCs um pacotinho com o tipo e o lugar, e cada PC monta o cubo (`game/world/power_up.tscn`, a classe `PowerUp`, no grupo `power_ups_on_floor`). O giro e o piscar são de cada PC. O tempo de 30 s é contado só no servidor, que apaga o cubo no fim. As contas (chance, limite por onda, sorteio, distância, pagamento, dano, piscar e textos) ficam em `game/core/power_up_rules.gd` (`PowerUpRules`), com testes.
+- **Quando cai:** quem mata um zumbi com tiro ou faca é a `Gun`, no servidor (`_hit`). Depois de um abate, ela avisa o `PowerUps.on_kill`, que sorteia se cai e qual. Um zumbi que ainda tem entrada (`Zombie.entry`) está no pátio e não deixa nada (W17-A). O `PowerUps` conta quantos caíram na onda e zera a conta quando o diretor avisa que a onda mudou (`Horde.wave_changed`).
+- **Pegar** (K16-A): a cada quadro, o servidor confere se algum jogador em pé está a até 1 m de um cubo, pela posição que já chega do dono. O PC não pede nada. O primeiro que o servidor encontrar leva.
+- **Os efeitos** são aplicados pelo servidor:
+  - **Formatar:** dá aos zumbis vivos um dano igual à vida deles. Esse dano não passa pela `Gun`, então não paga abate nem deixa power-up.
+  - **Hotfix:** usa o `Barricade.restore` de cada barricada.
+  - **Backup:** a `Gun` de cada jogador manda ao dono o recado "encha as armas" (`fill_up`, com `_refill_from_server`), porque a munição fica no PC do dono (L12-A).
+  - **PLR em Dobro e Overclock:** o servidor guarda quanto falta de cada um. A `Gun` pergunta antes de cada acerto (`PowerUps.doubled` e `PowerUps.overclock`), e o diretor pergunta antes de pagar uma tábua.
+- **O carteiro dos contadores** (`PowerUps/Synchronizer`, L20-A) manda do servidor para todos, só quando mudam, os segundos inteiros que faltam (`double_seconds` e `overclock_seconds`). Quem entra no meio da partida já recebe os valores.
+- **O aviso:** quando alguém pega, o servidor manda a todos o recado `_announce` com o nome de quem pegou e o tipo. A tela dos power-ups (`game/ui/power_up_hud.tscn`) mostra o texto grande, o piscar branco do Formatar e os contadores. Ela fica abaixo dos menus e não aparece no servidor dedicado.
+- **Nova partida** (N56-Ok): o diretor (`Horde`) limpa os power-ups (`PowerUps.clear`), junto com a caixa, as portas, as tábuas e as armas do chão.
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).

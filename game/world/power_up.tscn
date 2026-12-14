@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/world/power_up.gd" id="1_power_up"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+size = Vector3(0.35, 0.35, 0.35)
+
+[node name="PowerUp" type="Node3D" groups=["power_ups_on_floor"]]
+script = ExtResource("1_power_up")
+
+[node name="Spinner" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Cube" type="MeshInstance3D" parent="Spinner"]
+mesh = SubResource("BoxMesh_cube")
+
+[node name="Name" type="Label3D" parent="Spinner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+billboard = 1
+font_size = 48
+outline_size = 12
+text = "Formatar"
