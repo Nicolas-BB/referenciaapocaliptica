@@ -654,3 +654,10 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 |---|---|
 | X76-A | A calça e os sapatos do João, que não aparecem na foto de referência: calça jeans azul reta e tênis branco simples |
 | X77-Ok | O prompt do João foi aprovado como estava e usado na geração; o colar e o relógio ficam |
+
+## Rodada 47 · Modelo do Coronel, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X78-A | A calça e os sapatos do Coronel, que não aparecem na foto de referência: calça jeans azul-escura reta e tênis preto |
+| X79-Ok | O prompt do Coronel foi aprovado como estava e usado na geração; a corrente prateada fica |

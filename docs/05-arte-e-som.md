@@ -54,7 +54,8 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **O Jobis** (N61-Ok, N62-A, X72-A), o primeiro a chegar (N64-A): 1,80 m, 10 mil triângulos e 4,6 MB. Clipes: parado, andar (também para os lados, X70-Ok e X70b-A, e para trás, tocado ao contrário), correr, pulo, caída, andar agachado e, para o agachado parado, um quadro do andar agachado, congelado.
 - **A Bia** (X73-A, X74-A, X75-Ok), a segunda: 1,64 m, 10 mil triângulos e 2,6 MB, com roupa esportiva e o rabo de cavalo caindo pelas costas (o modelo não tem física de cabelo). Os mesmos clipes do Jobis, e só eles, para o arquivo ficar menor.
 - **O João** (X76-A, X77-Ok), o terceiro: 1,70 m, 10 mil triângulos e 2,5 MB, de camiseta branca, calça jeans e tênis branco (a calça e os sapatos não apareciam na foto de referência). Os mesmos clipes da Bia.
-- **A altura no código** (N67-A): a altura de cada personagem fica escrita junto do modelo. O jogo já mostra a diferença de altura, então o número não revela mais nada. O Coronel segue como cápsula até o modelo, num PR pequeno.
+- **O Coronel** (X78-A, X79-Ok), o quarto: 1,84 m, 10 mil triângulos e 2,5 MB, de cabeça raspada, camiseta vinho sem logo, calça jeans escura e tênis preto (a calça e os sapatos não apareciam na foto de referência). Os mesmos clipes da Bia. O apelido não entra no prompt, e o negative prompt evita farda.
+- **A altura no código** (N67-A): a altura de cada personagem fica escrita junto do modelo. O jogo já mostra a diferença de altura, então o número não revela mais nada.
 - **Os clipes aceleram** até o passo do jogo, no máximo 2,5× (N63-C): andando e correndo, os pés escorregam um pouco.
 - ~~**O próprio corpo** (X63-B): o jogador vê as próprias pernas e o tronco ao olhar para baixo. Se não ficar bom, volta a ver só a arma.~~ (revisto no teste da PES-35) **O próprio corpo** (X63-A): o jogador não vê o próprio corpo, só a arma.
 
