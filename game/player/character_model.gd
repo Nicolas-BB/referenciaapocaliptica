@@ -24,6 +24,13 @@ const MODELS := {
 		"file_height": 1.68,
 		"clip_names": {},
 	},
+	2:
+	{
+		"scene": preload("res://assets/characters/joao.glb"),
+		"height": 1.7,
+		"file_height": 1.67,
+		"clip_names": {CharacterRules.Clip.IDLE: "Idle"},
+	},
 }
 ## The names of the clips in the files of Meshy. Walking back is the forward walk played
 ## backwards (X72-A): the clip of the library walks back crouched.

@@ -647,3 +647,10 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X73-A | A roupa da Bia é a da foto de referência (roupa esportiva) |
 | X74-A | O rabo de cavalo cai pelas costas, não sobre o ombro (o modelo não tem física de cabelo) |
 | X75-Ok | O prompt da Bia foi usado como estava no rascunho (o prompt fica na issue PES-35, X61-A) |
+
+## Rodada 46 · Modelo do João, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X76-A | A calça e os sapatos do João, que não aparecem na foto de referência: calça jeans azul reta e tênis branco simples |
+| X77-Ok | O prompt do João foi aprovado como estava e usado na geração; o colar e o relógio ficam |
