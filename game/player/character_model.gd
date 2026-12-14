@@ -111,9 +111,10 @@ func _play(clip: CharacterRules.Clip) -> void:
 	_clips.speed_scale = 1.0
 	match clip:
 		CharacterRules.Clip.CROUCH_IDLE:
-			_clips.play(clip_name, BLEND)
+			# Playing at speed 0, not paused: a paused clip stops the blend too, and the body
+			# would keep the pose it had before crouching.
+			_clips.play(clip_name, BLEND, 0.0)
 			_clips.seek(CROUCH_IDLE_TIME, true)
-			_clips.pause()
 		CharacterRules.Clip.WALK_BACK:
 			_clips.play_backwards(clip_name, BLEND)
 		CharacterRules.Clip.JUMP:
