@@ -15,7 +15,9 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Mirar (M2) | Segurar o **botão direito** do mouse | K4-Ok |
 | Recarregar (M2) | **R** | K4-Ok |
 | Interagir: reanimar (M2) | Segurar **E** | K4-Ok |
-| Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** (para os dois lados, alterna) | G9-A, N30-A |
+| Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** ~~(para os dois lados, alterna)~~ (desde a PES-40) para os dois lados, na ordem vaga 1 → vaga 2 → faca | G9-A, N30-A, N50-A |
+| Faca na mão (M4) | **3**; com ela na mão, o **botão esquerdo** golpeia | K15-A |
+| Golpe rápido com a faca (M4) | **V**, com qualquer arma na mão | K14-A |
 | Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A, K7-A |
 | Caixa misteriosa (M4) | Um toque no **E** para sortear; outro para pegar a arma | K9-B |
 | Pegar arma do chão (M4) | Um toque no **E**, perto dela | K13-Ok |
@@ -337,6 +339,23 @@ As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 - **Textos** (H20-Ok, N45-A): "E: pegar Daily · 6 / 30" (a pistola com "12 / ∞") e "Você já tem a Daily".
 
 As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
+
+### Faca e golpe corpo a corpo (PES-40)
+
+- **A faca** (RF-45, K15-A, N49-A): todo jogador tem, numa terceira posição da mão, fora das 2 vagas de arma. Ela nunca cai, nunca é trocada numa compra e não tem munição.
+- **Dois jeitos de golpear** (K14-A, K15-A): o **V** dá uma facada rápida com qualquer arma na mão, que volta logo depois; o **3** (ou a roda do mouse) põe a faca na mão, e o clique esquerdo golpeia. Um golpe por clique: segurar não repete (G26-Ok).
+- **Onde acerta** (G20-A, G22-A, G23-A): o zumbi mais perto a até 1,5 m (de pé a pé) e num cone de 45° à frente, 22,5° para cada lado da mira. As contas são feitas no plano do chão: olhar para cima ou para baixo não muda nada.
+- **Paredes** (G24-A): uma parede do mapa no caminho bloqueia o golpe; uma barricada não, como no tiro. Dá para esfaquear o zumbi que está na janela.
+- **Dano e dinheiro** (G19-B, G21-A): 150 de dano, que mata com 1 golpe até a onda 3, sem bônus na cabeça. Paga como o tiro: R$ 10 pelo acerto, R$ 50 pelo abate.
+- **Ritmo** (G20-A): um golpe a cada 0,6 s. Durante o golpe não dá para atirar, recarregar nem trocar de arma.
+- **Com a recarga e a troca** (G25-A): o V interrompe a recarga; durante a troca de arma, o V não faz nada.
+- **Mira** (G26-Ok): com a faca na mão, o botão direito não mira e o R não faz nada; no golpe rápido, a mira sai.
+- **Comprar com a faca na mão** (N47-A, N49-A): com as duas vagas cheias, a arma nova (da parede, da caixa ou do chão) troca a última arma que estava na mão antes da faca, que cai no chão.
+- **Caída** (N48-A, N51-A): a caída não usa a faca, só atira. Quem cai com a faca na mão volta sozinha para a última arma, e o 3 e a roda não põem a faca na mão.
+- **Visual provisório** (X25-Ok): uma faca de caixas cinza, embaixo à direita. No golpe rápido, a arma desce, a faca sobe, faz uma estocada e volta, em 0,6 s. Os colegas ainda não veem a faca, como as armas (X8-A).
+- **Textos** (X25-Ok, H21-Ok): com a faca na mão, o contador mostra "Faca", sem números. O acerto mostra a mesma marca do tiro, sempre branca.
+
+As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
 
 ## Cair e reanimar (M2)
 

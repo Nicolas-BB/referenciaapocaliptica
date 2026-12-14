@@ -453,3 +453,36 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | H20-Ok | O modelo de caixas da arma, deitado no chão e girando devagar; "E: pegar Daily · 6 / 30" (a pistola com "12 / ∞"); "Você já tem a Daily" |
 | L17-Ok | O servidor cria a arma caída por uma fábrica nova (`MultiplayerSpawner`), com a arma, o lugar e a munição; pegar é um pedido ao servidor, que apaga a arma para todos e entrega com a munição dela; o tempo é contado no servidor, e o piscar em cada PC |
 | F18-Ok | Regras em `game/core/drop_rules.gd`, com testes; a arma em `game/world/dropped_weapon.tscn`; a fábrica e o soltar em `game/world/drops.gd`, com os nós `Drops` e `DropSpawner` na partida; a munição no pedido de compra e o pedido de pegar no `gun.gd` |
+
+## Rodada 31 · Faca e golpe corpo a corpo, PES-40 (2026-12-14)
+
+Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser solta, numa terceira posição.
+
+| Código | Decisão |
+|---|---|
+| D10-A | Issue nova no M4 (PES-40), antes dos power-ups, no mapa cinza; o modelo 3D da faca entra com as outras armas (PES-36). O M4 passa a ter 10 issues |
+| K14-A | O golpe rápido é no V |
+| K15-A | O V dá uma facada rápida com qualquer arma na mão, que volta logo depois; o 3 (e a roda do mouse) põe a faca na mão, e o clique esquerdo golpeia. A faca nunca cai, nunca é trocada numa compra e não tem munição |
+| N47-A | Comprar com a faca na mão e as duas vagas cheias troca a última arma que estava na mão antes da faca, que cai no chão |
+| G19-B | 150 de dano (mata com 1 golpe até a onda 3), sem bônus na cabeça |
+| G20-A | Alcance de 1,5 m, no zumbi mais perto num cone de 45° à frente; um golpe a cada 0,6 s; sem atirar durante o golpe |
+| G21-A | Dinheiro igual ao do tiro: acerto R$ 10, abate R$ 50 |
+| N48-A | A caída não usa a faca, só atira |
+| X25-Ok | Faca provisória de caixas cinza; no golpe rápido, a arma desce, a faca faz uma estocada e volta, em 0,6 s; com a faca na mão, o contador mostra "Faca", sem números |
+
+## Rodada 32 · Rede e detalhes da faca, PES-40 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| L18-A | O golpe vai pela rede como o tiro: o PC manda "golpeei daqui, nesta direção"; o servidor procura o zumbi mais perto no cone, aplica o dano e paga. Confere se veio do dono, se ela está em pé e se os números são válidos; não confere o ritmo. A marca de acerto aparece logo, por uma conta local |
+| F19-A | Regras em `game/core/knife_rules.gd` (`KnifeRules`), com testes; a faca fica fora do `WeaponRules` |
+| F20-A | O código da faca fica no `gun.gd`; o modelo em `game/player/models/knife_model.tscn` |
+| N49-A | As vagas (`slots`) continuam só com armas, até 2, e o servidor não sabe da faca; a mão ganha o valor 2 para a faca, e a `Gun` guarda a última vaga de arma. A N47-A vale também para pegar da caixa e do chão |
+| N50-A | A roda do mouse, nos dois sentidos, segue a ordem vaga 1 → vaga 2 → faca → vaga 1 |
+| N51-A | Quem cai com a faca na mão volta sozinha para a última arma (troca de 0,4 s); caída, o 3 e a roda não põem a faca na mão |
+| G22-A | O cone de 45° é no total: 22,5° para cada lado da mira |
+| G23-A | Alcance e ângulo medidos só no plano do chão, de pé a pé |
+| G24-A | Uma parede do mapa entre ela e o zumbi bloqueia o golpe; uma barricada não, como no tiro |
+| G25-A | O V interrompe a recarga; durante a troca de arma, o V não faz nada |
+| G26-Ok | O acerto é decidido na hora do aperto; com a faca na mão, um golpe por clique, sem mira e sem R; no golpe rápido, a mira sai |
+| H21-Ok | O acerto mostra a mesma marca do tiro, sempre branca |

@@ -12,8 +12,16 @@ extends Node3D
 ## both slots full, the gun in the hand falls to the floor, with the ammo her PC says (N39,
 ## N43-A).
 ## The shot only sees the map and the zombies, so it goes through the other players (N8-A).
+## The knife is always there, in the third place of the hand (key 3 or the wheel), and strikes on
+## a click; V strikes quickly with any gun in the hand (K14-A, K15-A, N49-A, N50-A). As on a
+## shot, the PC says "I struck from here, this way" and the server decides (L18-A).
 
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
+const ZOMBIE_MASK := 4  # physics layer 3 (zombies): who the knife looks for
+const WALL_MASK := 1  # physics layer 1 (world): a wall of the map stops the knife (G24-A)
+const KNIFE_MODEL := 3  # the knife among what the hand shows, after the guns of the enum
+const KNIFE_POSITION := Vector3(0.15, -0.2, -0.4)  # bottom right, a little inside the guns
+const STAB_DISTANCE := 0.25  # m the knife goes forward in a strike (X25-Ok)
 const HIP_POSITION := Vector3(0.22, -0.2, -0.45)  # bottom right of the screen
 const AIM_POSITION := Vector3(0.0, -0.12, -0.35)  # bottom center
 const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
@@ -31,7 +39,8 @@ const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner'
 ## True while the own player holds the aim button: the player zooms, turns slower and does
 ## not run (G8-A).
 var aiming := false
-## Owner: the guns in the slots, as [enum WeaponRules.Weapon], and the slot in the hand.
+## Owner: the guns in the slots, as [enum WeaponRules.Weapon], and the slot in the hand, or
+## [constant KnifeRules.HAND] with the knife (N49-A).
 var slots: Array[int] = [WeaponRules.Weapon.PISTOL]
 var hand := 0
 
@@ -40,7 +49,11 @@ var _reserve: Array[int] = [WeaponRules.INFINITE]  # owner, by slot
 var _owned: Array[int] = [WeaponRules.Weapon.PISTOL]  # server only: the guns she has
 var _reload_left := 0.0  # s; more than 0 while reloading
 var _switch_left := 0.0  # s; more than 0 while one gun goes down and the other comes up
-var _previous := WeaponRules.Weapon.PISTOL  # the gun going down in a switch
+var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch: gun or KNIFE_MODEL
+var _gun_hand := 0  # owner: the slot of the last gun in the hand, the one a new gun takes (N47-A)
+var _strike_left := 0.0  # s; more than 0 while the knife strikes (G20-A)
+var _quick := false  # the strike going on came from V, with a gun in the hand (K15-A)
+var _knife_shape := SphereShape3D.new()
 var _time_since_shot := 10.0
 var _buy_wait := 0.0
 var _aim_amount := 0.0  # 0 at the hip, 1 aiming
@@ -54,6 +67,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _model: Node3D = $Model
 ## The 3D gun of each [enum WeaponRules.Weapon], in the order of the enum.
 @onready var _models: Array[Node3D] = [$Model/Pistol, $Model/Daily, $Model/Sprint]
+@onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Label = $Hud/HitMark
 @onready var _ammo_label: RichTextLabel = $Hud/Ammo
@@ -66,6 +80,8 @@ func _ready() -> void:
 	_hud.visible = is_mine
 	_hit_mark.visible = false
 	_prompt.visible = false
+	_knife.visible = false
+	_knife_shape.radius = KnifeRules.RANGE
 	set_physics_process(is_mine)
 	set_process_unhandled_input(is_mine)
 	_show_ammo()
@@ -93,12 +109,17 @@ func reset() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not Player.controls_enabled or _player.health.state == DownRules.State.SPECTATOR:
 		return
+	if _strike_left > 0.0:
+		return  # no switch in the middle of a strike
+	var standing := _player.health.is_standing()  # down, no knife (N51-A)
 	if event.is_action_pressed("weapon_1"):
 		_switch_to(0)
 	elif event.is_action_pressed("weapon_2"):
 		_switch_to(1)
+	elif event.is_action_pressed("weapon_3") and standing:
+		_switch_to(KnifeRules.HAND)
 	elif event.is_action_pressed("switch_weapon"):
-		_switch_to(1 - hand)
+		_switch_to(KnifeRules.next_hand(hand, slots.size(), standing))
 
 
 func _physics_process(delta: float) -> void:
@@ -107,18 +128,34 @@ func _physics_process(delta: float) -> void:
 	_model.visible = not watching
 	_hud.visible = not watching
 	var playing := Player.controls_enabled and not watching
-	aiming = playing and Input.is_action_pressed("aim")
+	var knife := hand == KnifeRules.HAND
+	# No aim with the knife, nor in a quick strike (G26-Ok).
+	aiming = playing and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
 	_time_since_shot += delta
 	_buy_wait -= delta
 	_switch_left = maxf(0.0, _switch_left - delta)
+	_strike_left = maxf(0.0, _strike_left - delta)
+	if knife and _player.health.state == DownRules.State.DOWN:
+		_switch_to(_gun_hand)  # down, she only shoots: the last gun comes back (N48-A, N51-A)
 	_update_reload(delta)
+	# No shot, reload or strike while switching or striking (N30-A, G20-A, G25-A).
+	var can_act := playing and _switch_left <= 0.0 and _strike_left <= 0.0
+	if can_act and _player.health.is_standing() and _strikes(knife):
+		_strike(not knife)
+	elif can_act and not knife:
+		_use_gun()
+	_update_prompt(playing)
+	_update_view(delta)
+
+
+## Owner, with a gun in the hand: R reloads, and the trigger shoots, or reloads an empty gun.
+func _use_gun() -> void:
 	var weapon := slots[hand]
 	var reloading := _reload_left > 0.0
-	var in_hand := _switch_left <= 0.0  # no shot or reload while switching (N30-A)
-	if playing and in_hand and Input.is_action_just_pressed("reload"):
+	if Input.is_action_just_pressed("reload"):
 		if WeaponRules.can_reload(_ammo[hand], reloading, _reserve[hand], weapon):
 			_start_reload()
-	elif playing and in_hand and _trigger(weapon):
+	elif _trigger(weapon):
 		if WeaponRules.can_shoot(_ammo[hand], reloading, _time_since_shot, weapon):
 			_shoot()
 		elif (
@@ -126,8 +163,13 @@ func _physics_process(delta: float) -> void:
 			and WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand])
 		):
 			_start_reload()
-	_update_prompt(playing)
-	_update_view(delta)
+
+
+## True on V, or on a click with the knife in the hand: once per press (K15-A, G26-Ok).
+func _strikes(knife: bool) -> bool:
+	if Input.is_action_just_pressed("melee"):
+		return true
+	return knife and Input.is_action_just_pressed("shoot")
 
 
 ## An automatic gun fires while the button is held; the others, once per click (G5-A, G13-A).
@@ -153,13 +195,17 @@ func _start_reload() -> void:
 	_show_ammo()
 
 
-## Takes the gun in [param slot]: the one in the hand goes down and the other comes up in
-## [constant WeaponRules.SWITCH_TIME], and a reload stops (N30-A).
+## Takes the gun in [param slot], or the knife with [constant KnifeRules.HAND]: the one in the
+## hand goes down and the other comes up in [constant WeaponRules.SWITCH_TIME], and a reload
+## stops (N30-A, N49-A).
 func _switch_to(slot: int, again := false) -> void:
-	if slot < 0 or slot >= slots.size() or (slot == hand and not again):
+	var valid := (slot >= 0 and slot < slots.size()) or slot == KnifeRules.HAND
+	if not valid or (slot == hand and not again):
 		return
-	_previous = slots[hand]
+	_previous = _held()
 	hand = slot
+	if slot != KnifeRules.HAND:
+		_gun_hand = slot
 	_reload_left = 0.0
 	_switch_left = WeaponRules.SWITCH_TIME
 	_show_ammo()
@@ -237,6 +283,77 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 		_player.wallet.earn(MoneyRules.reward(killed, head[zombie]))
 
 
+## Owner: one strike of the knife, with the knife in the hand or quick on V (K15-A). The hit
+## shows right away from a local check, and the server decides it from the same press
+## (L18-A, G26-Ok).
+func _strike(quick: bool) -> void:
+	_strike_left = KnifeRules.STRIKE_TIME
+	_quick = quick
+	_reload_left = 0.0  # V stops a reload (G25-A)
+	_show_ammo()
+	var origin := _player.global_position
+	var forward := -_camera.global_basis.z
+	if _knife_target(origin, forward) != null:
+		_show_hit_mark(false)  # always white: no bonus on the head (H21-Ok)
+	if multiplayer.is_server():
+		_apply_strike(origin, forward)
+	else:
+		_report_strike.rpc_id(1, origin, forward)
+
+
+## Sent by the PC of the player to the server: "I struck from here, this way" (L18-A). The
+## server checks that it came from the owner of this player.
+@rpc("any_peer", "call_remote", "reliable")
+func _report_strike(origin: Vector3, forward: Vector3) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return
+	if origin.is_finite() and forward.is_finite() and not forward.is_zero_approx():
+		_apply_strike(origin, forward.normalized())
+
+
+## Server only: the closest zombie within reach takes the damage, and she earns as on a shot:
+## the hit, or the kill in its place (G19-B, G21-A). Down, she only shoots (N48-A).
+func _apply_strike(origin: Vector3, forward: Vector3) -> void:
+	if not _player.health.is_standing():
+		return
+	var zombie := _knife_target(origin, forward)
+	if zombie == null:
+		return
+	var killed := zombie.take_damage(KnifeRules.DAMAGE)
+	_player.wallet.earn(MoneyRules.reward(killed, false))
+
+
+## The closest living zombie within reach of the knife of a player with the feet at
+## [param origin], with no wall of the map in the way, or null (G20-A, G22-A, G23-A, G24-A).
+func _knife_target(origin: Vector3, forward: Vector3) -> Zombie:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _knife_shape
+	query.transform = Transform3D(Basis.IDENTITY, origin + Vector3.UP * KnifeRules.REACH_HEIGHT)
+	query.collision_mask = ZOMBIE_MASK
+	var zombies: Array[Zombie] = []
+	var feet: Array[Vector3] = []
+	for hit in get_world_3d().direct_space_state.intersect_shape(query):
+		var zombie := hit.collider as Zombie
+		if zombie == null or not zombie.is_alive() or zombie in zombies:
+			continue
+		if _wall_between(origin, zombie.global_position):
+			continue
+		zombies.append(zombie)
+		feet.append(zombie.global_position)
+	var index := KnifeRules.pick(origin, forward, feet)
+	return zombies[index] if index >= 0 else null
+
+
+## True when a wall of the map cuts the line between the two feet, at
+## [constant KnifeRules.REACH_HEIGHT]; a barricade does not, as on a shot (G24-A).
+func _wall_between(feet: Vector3, zombie: Vector3) -> bool:
+	var lift := Vector3.UP * KnifeRules.REACH_HEIGHT
+	var query := PhysicsRayQueryParameters3D.create(feet + lift, zombie + lift, WALL_MASK)
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
 ## The first wall or zombie on the line of the shot, or an empty answer.
 func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
 	var target := origin + direction * WeaponRules.RANGE
@@ -292,10 +409,11 @@ func _update_wall(wall: WallWeapon) -> void:
 	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and not full and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
+		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A)
 		if multiplayer.is_server():
-			_buy(weapon, hand, _ammo[hand], _reserve[hand])
+			_buy(weapon, slot_out, _ammo[slot_out], _reserve[slot_out])
 		else:
-			_request_buy.rpc_id(1, weapon, hand, _ammo[hand], _reserve[hand])
+			_request_buy.rpc_id(1, weapon, slot_out, _ammo[slot_out], _reserve[slot_out])
 
 
 func _closest_wall() -> WallWeapon:
@@ -331,10 +449,11 @@ func _update_box(box: MysteryBox) -> void:
 			_request_box_buy.rpc_id(1)
 	elif box.state == BoxRules.State.READY and not full:
 		_buy_wait = BUY_WAIT
+		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A, N49-A)
 		if multiplayer.is_server():
-			_take_box(hand, _ammo[hand], _reserve[hand])
+			_take_box(slot_out, _ammo[slot_out], _reserve[slot_out])
 		else:
-			_request_box_take.rpc_id(1, hand, _ammo[hand], _reserve[hand])
+			_request_box_take.rpc_id(1, slot_out, _ammo[slot_out], _reserve[slot_out])
 
 
 ## The closest mystery box within reach. The server passes its [param slack].
@@ -400,10 +519,11 @@ func _update_drop(drop: DroppedWeapon) -> void:
 	_prompt.modulate = Color.WHITE
 	if Input.is_action_just_pressed("interact") and not owned and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
+		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A, N49-A)
 		if multiplayer.is_server():
-			_pick(drop.name, hand, _ammo[hand], _reserve[hand])
+			_pick(drop.name, slot_out, _ammo[slot_out], _reserve[slot_out])
 		else:
-			_request_pick.rpc_id(1, drop.name, hand, _ammo[hand], _reserve[hand])
+			_request_pick.rpc_id(1, drop.name, slot_out, _ammo[slot_out], _reserve[slot_out])
 
 
 ## The closest gun on the floor within reach. The server passes its [param slack].
@@ -479,8 +599,9 @@ func _give_full(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> vo
 
 ## Server only: gives [param weapon] with [param ammo] (magazine, reserve), or fills its ammo
 ## when she has it (G14-A, N38-B). With both slots full, the new gun takes the place of the one
-## in [param slot], the hand (G9-A), which falls to the floor with the ammo her PC said it had
-## (N39, N43-A, N44-A). The PC of the owner then takes the gun or the ammo.
+## in [param slot], the hand (G9-A), or the last gun held with the knife in the hand (N47-A),
+## which falls to the floor with the ammo her PC said it had (N39, N43-A, N44-A). The PC of the
+## owner then takes the gun or the ammo.
 func _give(weapon: int, slot: int, ammo: Vector2i, hand_ammo: int, hand_reserve: int) -> void:
 	if weapon in _owned:
 		if is_multiplayer_authority():
@@ -566,9 +687,11 @@ func _keep_only_the_pistol() -> void:
 	_ammo = [WeaponRules.MAGAZINE]
 	_reserve = [WeaponRules.INFINITE]
 	hand = 0
+	_gun_hand = 0
 	_previous = WeaponRules.Weapon.PISTOL
 	_reload_left = 0.0
 	_switch_left = 0.0
+	_strike_left = 0.0
 	_show_ammo()
 
 
@@ -577,8 +700,11 @@ func _show_hit_mark(headshot: bool) -> void:
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
 
 
-## "Daily · 6 / 30", with the reserve in red at 0; "Pistola · 12 / ∞" (H14-A).
+## "Daily · 6 / 30", with the reserve in red at 0; "Pistola · 12 / ∞" (H14-A); "Faca" (X25-Ok).
 func _show_ammo() -> void:
+	if hand == KnifeRules.HAND:
+		_ammo_label.text = "[right]%s[/right]" % KnifeRules.NAME
+		return
 	var weapon_name := WeaponRules.weapon_name(slots[hand])
 	if _reload_left > 0.0:
 		_ammo_label.text = "[right]%s · Recarregando[/right]" % weapon_name
@@ -589,16 +715,27 @@ func _show_ammo() -> void:
 	_ammo_label.text = "[right]%s · %d / %s[/right]" % [weapon_name, _ammo[hand], reserve]
 
 
+## What the hand holds: a gun of [enum WeaponRules.Weapon], or [constant KNIFE_MODEL].
+func _held() -> int:
+	return KNIFE_MODEL if hand == KnifeRules.HAND else slots[hand]
+
+
 ## The 3D gun slides to the center while aiming, kicks up on a shot and goes down and back
 ## while reloading or switching; the flash and the hit mark show for a moment (X10-A, N30-A).
+## The knife stabs forward and back; on V, the gun goes down while it comes up and stabs
+## (X25-Ok).
 func _update_view(delta: float) -> void:
 	_aim_amount = move_toward(_aim_amount, 1.0 if aiming else 0.0, delta / WeaponRules.AIM_TIME)
 	_recoil = move_toward(_recoil, 0.0, delta / RECOIL_TIME)
 	_flash_left -= delta
 	_mark_left -= delta
 	var drop := 0.0
-	var shown := slots[hand]
-	if _switch_left > 0.0:
+	var shown := _held()
+	var stab := KnifeRules.stab(_strike_left) if _strike_left > 0.0 else 0.0
+	var quick := _quick and _strike_left > 0.0
+	if quick:
+		drop = RELOAD_DROP * stab
+	elif _switch_left > 0.0:
 		var progress := 1.0 - _switch_left / WeaponRules.SWITCH_TIME
 		drop = RELOAD_DROP * sin(PI * progress)
 		if progress < 0.5:
@@ -611,4 +748,10 @@ func _update_view(delta: float) -> void:
 	for weapon in _models.size():
 		_models[weapon].visible = weapon == shown
 		_models[weapon].get_node("Flash").visible = weapon == shown and _flash_left > 0.0
+	# In a quick strike, the knife comes up from below as the gun goes down.
+	var knife_drop := RELOAD_DROP * (1.0 - stab) if quick else drop
+	_knife.visible = _model.visible and (shown == KNIFE_MODEL or quick)
+	_knife.position = (
+		KNIFE_POSITION + Vector3.DOWN * knife_drop + Vector3.FORWARD * STAB_DISTANCE * stab
+	)
 	_hit_mark.visible = _mark_left > 0.0

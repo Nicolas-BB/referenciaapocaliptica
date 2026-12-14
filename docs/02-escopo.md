@@ -88,6 +88,7 @@ Decisões gerais do M3 (rodada 21):
 | RF-25 | ~~Mapa da Referência Digital, com as salas abrindo conforme o grupo avança, e arte 2D~~ (revisto em 2026-12-11, ver X9-A) Mapa da Referência Digital, com as salas abrindo conforme o grupo avança, e arte em modelos 3D | E1-A, X9-A |
 | RF-26 | Caixa misteriosa (arma aleatória por um preço) | E1-A |
 | RF-27 | Power-ups que caem dos zumbis (ex.: explosão que mata todos, conserto das barricadas, munição cheia) | E1-A |
+| RF-45 | Faca fixa numa terceira posição da mão (tecla 3), que nunca cai nem tem munição, e golpe corpo a corpo rápido no V com qualquer arma | K14-A, K15-A |
 
 Decisões gerais do M4 (rodada 28):
 - 8 issues, com as mecânicas primeiro, no mapa cinza, e a arte depois (D9-A);
@@ -99,6 +100,9 @@ Decisões gerais do M4 (rodada 28):
 
 Decisões do M4 na rodada 29:
 - ao pegar uma arma nova com as duas vagas cheias, na parede ou na caixa, a arma da mão passa a cair no chão, numa issue própria, a PES-39 (N39, N40-A).
+
+Decisões do M4 na rodada 31:
+- a faca e o golpe corpo a corpo entram no M4 numa issue própria, a PES-40, antes dos power-ups (RF-45, D10-A). O M4 passa a ter 10 issues.
 
 ## M5 · Variedade (v0.5.0)
 
