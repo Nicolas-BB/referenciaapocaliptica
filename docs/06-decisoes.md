@@ -408,9 +408,9 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | X18-Ok | Personagem ou zumbi com até 10 mil triângulos e textura de 1024 px; arma ou móvel com até 3 mil triângulos e textura de 512 px (proposto) |
 | X19-B | 4 personagens diferentes, colegas do time. Resolve a pendência dos personagens do M1 |
 | X22-A | A Bia é um dos 4, com mais 3 colegas |
-| X23-B | Cada jogador escolhe o personagem no menu, antes de entrar; a regra para dois jogadores com o mesmo personagem fica para a PES-35 |
-| X24 | O usuário confirma que todos os colegas estão de acordo em aparecer no jogo; os 3 nomes entram na PES-35 |
-| X20-A | Fotos nunca entram no repositório nem nos docs; os personagens são gerados a partir de descrições em texto, num estilo de desenho, sem enviar fotos à ferramenta (foto só com o OK da pessoa); as fotos do escritório servem só para descrever o espaço |
+| X23-B | Cada jogador escolhe o personagem no menu, antes de entrar; a regra para dois jogadores com o mesmo personagem fica para a PES-35 (decidida em 2026-12-14, ver N60-A) |
+| X24 | O usuário confirma que todos os colegas estão de acordo em aparecer no jogo; os 3 nomes entram na PES-35 (ver U9-A) |
+| X20-A | Fotos nunca entram no repositório nem nos docs; os personagens são gerados a partir de descrições em texto, ~~num estilo de desenho~~ (revisto em 2026-12-14, ver X62-B), sem enviar fotos à ferramenta (foto só com o OK da pessoa); as fotos do escritório servem só para descrever o espaço |
 | W11-A | O mapa é montado em blocos, como o mapa cinza, a partir de um croqui do escritório feito pelo usuário, com as cores do escritório; os móveis são modelos gerados por IA, repetidos; textura nas paredes fica para depois |
 | N35-B | A caixa misteriosa sorteia entre as armas que já existem (Daily e Sprint); armas novas chegam no M5 (RF-29) |
 | N36-B | 5 power-ups, que valem para o grupo todo: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro e abate com 1 tiro, esses dois por alguns segundos. Nomes próprios, sem nada do Call of Duty |
@@ -582,3 +582,28 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X58-B | Dos arquivos da comparação (X35-Ok), fica só o original do zumbi, com as texturas de 4096 px, para reduzir de novo se preciso; o resto foi apagado |
 | X58b-A | Um arquivo vazio `.gdignore` em `assets/zombie/meshy/` faz o Godot não importar o original (nem extrair as texturas grandes) |
 | X59-A | O andar ainda tinha um corte: o clipe leva o corpo 19 cm para frente (*root motion*), e cada repetição voltava de uma vez. O código tira esse avanço do quadril, só no sentido do chão |
+
+## Rodada 40 · Personagens, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X60-A | Uma ficha em texto por personagem (a Bia incluída): nome no jogo, altura, cabelo, roupa típica e um detalhe marcante. A altura muda o tamanho do modelo; a câmera fica a 1,6 m para todos |
+| X61-A | No repositório (público), só os nomes; as fichas e os prompts ficam na issue PES-35, no Linear |
+| X62-B | Personagens semirrealistas, como o zumbi. Revê o "estilo de desenho" da X20-A |
+| X63-B | O próprio jogador vê o próprio corpo (pernas e tronco ao olhar para baixo); se o resultado não ficar bom, volta a ver só a arma |
+| X64-A | Cada personagem vem da Meshy com os seus clipes, como o zumbi |
+| X65-A | Clipes "segurando arma" da biblioteca da Meshy, se existirem, para a arma da PES-36 |
+| N59-B | Animações dos personagens: parado, andar, correr, agachado e caída, mais andar agachado, pulo e andar para os lados; a lista exata sai da biblioteca da Meshy |
+| N60-A | Dois jogadores podem ter o mesmo personagem; o nome sobre a cabeça diferencia |
+| U8-A | No menu, uma lista com os 4 personagens abaixo do nome, lembrada da última vez |
+| L22-A | O personagem vai junto do nome e da vaga, no pacote de criação do jogador; não muda no meio da partida |
+| X66-A | A PES-35 sai em dois PRs: o primeiro com a escolha no menu e na rede, ainda com as cápsulas; o segundo com os modelos e as animações |
+
+## Rodada 41 · Escolha do personagem, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| U9-A | Os 4 personagens, nesta ordem: Bia, Jobis, João e Coronel |
+| U10-A | A linha "Personagem" fica logo abaixo do nome, com uma lista que abre ao clicar; quem nunca escolheu começa com a Bia; o servidor dedicado ignora a linha |
+| U11-A | Até os modelos, a etiqueta sobre a cabeça mostra "Nome · Personagem" (caída: "Nome · Personagem (caída)"); o painel do servidor dedicado mostra "N1 · Nome (Personagem)", de vez |
+| L23-A | O servidor não confia no personagem que chega: um número fora da lista vira a Bia |

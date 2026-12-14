@@ -44,15 +44,19 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 
 ## Personagens (X19-B, X22-A, X23-B, X24)
 
-- **4 personagens diferentes:** a Bia e mais 3 colegas do time, que concordaram em aparecer. Os 3 colegas e a descrição de cada um entram na PES-35.
+- **4 personagens diferentes:** a Bia e mais 3 colegas do time, que concordaram em aparecer. ~~Os 3 colegas e a descrição de cada um entram na PES-35.~~ (decidido na PES-35) **Bia, Jobis, João e Coronel** (U9-A).
 - Cada jogador **escolhe o seu no menu**, antes de entrar.
+- **Fichas fora do repositório** (X60-A, X61-A): cada personagem tem uma ficha em texto (nome, altura, cabelo, roupa típica e um detalhe marcante). Como o repositório é público, aqui ficam só os nomes; as fichas e os prompts ficam na issue PES-35, no Linear.
+- **Semirrealistas, como o zumbi** (X62-B), gerados na Meshy (X16-Ok). Cada um no tamanho da ficha; a câmera fica a 1,6 m para todos (X60-A).
+- **Clipes** (X64-A, X65-A, N59-B): cada personagem vem da Meshy com os seus, "segurando arma" se a biblioteca tiver: parado, andar, correr, agachado, caída, andar agachado, pulo e andar para os lados. A lista exata sai da biblioteca da Meshy.
+- **O próprio corpo** (X63-B): o jogador vê as próprias pernas e o tronco ao olhar para baixo. Se não ficar bom, volta a ver só a arma.
 
 ## Fotos e pessoas reais (X20-A)
 
 O repositório é público, então:
 
 - **fotos nunca entram no repositório** nem nos docs;
-- os personagens são gerados a partir de **descrições em texto**, num estilo de desenho, sem enviar fotos à ferramenta. Foto, só com o OK da pessoa;
+- os personagens são gerados a partir de **descrições em texto**, ~~num estilo de desenho~~ (revisto na PES-35: semirrealistas, X62-B), sem enviar fotos à ferramenta. Foto, só com o OK da pessoa;
 - as fotos do escritório servem só para descrever o espaço.
 
 ## Mapa da Referência Digital (W11-A)

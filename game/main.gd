@@ -59,8 +59,10 @@ func _show_host_address() -> void:
 
 ## Server only. The spawner sends this small package to every PC, the ones that join later
 ## included, and each PC builds the player from it with _create_player.
-func _spawn_player(peer_id: int, player_name: String, slot: int) -> void:
-	_spawner.spawn({"peer_id": peer_id, "player_name": player_name, "slot": slot})
+func _spawn_player(peer_id: int, player_name: String, slot: int, character: int) -> void:
+	_spawner.spawn(
+		{"peer_id": peer_id, "player_name": player_name, "slot": slot, "character": character}
+	)
 
 
 ## Runs on every PC: builds a player from the package the server sent (O2-Ok).
@@ -69,6 +71,7 @@ func _create_player(data: Dictionary) -> Node:
 	player.name = str(data.peer_id)  # the player script reads its owner from the name
 	player.player_name = data.player_name
 	player.slot = data.slot
+	player.character = data.character  # L22-A
 	player.transform = (_spawn_points.get_child(data.slot) as Node3D).global_transform
 	return player
 
