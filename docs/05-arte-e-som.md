@@ -49,7 +49,11 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Fichas fora do repositório** (X60-A, X61-A): cada personagem tem uma ficha em texto (nome, altura, cabelo, roupa típica e um detalhe marcante). Como o repositório é público, aqui ficam só os nomes; as fichas e os prompts ficam na issue PES-35, no Linear.
 - **Semirrealistas, como o zumbi** (X62-B), gerados na Meshy (X16-Ok). Cada um no tamanho da ficha; a câmera fica a 1,6 m para todos (X60-A).
 - **Clipes** (X64-A, X65-A, N59-B): cada personagem vem da Meshy com os seus, "segurando arma" se a biblioteca tiver: parado, andar, correr, agachado, caída, andar agachado, pulo e andar para os lados. A lista exata sai da biblioteca da Meshy.
-- **O próprio corpo** (X63-B): o jogador vê as próprias pernas e o tronco ao olhar para baixo. Se não ficar bom, volta a ver só a arma.
+- **Fotos para as fichas** (X67-A): com o OK de cada colega, o usuário pode mandar fotos ao agente, só para escrever a ficha e o prompt. As fotos ficam fora da pasta do projeto e não vão para o repositório, os docs, o Linear nem a Meshy; o modelo continua saindo do texto (X31-A).
+- **Os arquivos** (X68-A): como o zumbi, a cópia reduzida (texturas de 1024 px em WebP) em `assets/characters/`, no git, e o original em `assets/characters/meshy/`, fora do git.
+- **O Jobis** (N61-Ok, N62-A, X72-A), o primeiro a chegar (N64-A): 1,80 m, 10 mil triângulos e 4,6 MB. Clipes: parado, andar (também para os lados, X70-Ok e X70b-A, e para trás, tocado ao contrário), correr, pulo, caída, andar agachado e, para o agachado parado, um quadro do andar agachado, congelado. A Bia, o João e o Coronel seguem como cápsulas até os modelos, cada um num PR pequeno.
+- **Os clipes aceleram** até o passo do jogo, no máximo 2,5× (N63-C): andando e correndo, os pés escorregam um pouco.
+- ~~**O próprio corpo** (X63-B): o jogador vê as próprias pernas e o tronco ao olhar para baixo. Se não ficar bom, volta a ver só a arma.~~ (revisto no teste da PES-35) **O próprio corpo** (X63-A): o jogador não vê o próprio corpo, só a arma.
 
 ## Fotos e pessoas reais (X20-A)
 

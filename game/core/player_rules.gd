@@ -10,9 +10,10 @@ const DEFAULT_NAME := "Jogador"
 ## a character as its index in this list; two players may pick the same one (N60-A).
 const CHARACTERS: Array[String] = ["Bia", "Jobis", "João", "Coronel"]
 const DEFAULT_CHARACTER := 0  # Bia, for who never picked one (U10-A)
-## One color per slot, in slot order: N1 red, N2 blue, N3 green, N4 yellow.
+## One color per slot, in slot order: N1 purple, N2 blue, N3 green, N4 yellow. N1 is not red
+## (N69-A): the name of a player who is down is red.
 const SLOT_COLORS: Array[Color] = [
-	Color(0.85, 0.2, 0.2),
+	Color(0.65, 0.45, 0.95),
 	Color(0.2, 0.4, 0.9),
 	Color(0.2, 0.7, 0.3),
 	Color(0.95, 0.8, 0.2),
@@ -36,10 +37,13 @@ static func clean_character(raw: int) -> int:
 	return raw if raw >= 0 and raw < CHARACTERS.size() else DEFAULT_CHARACTER
 
 
-## The text over the head, like "Nícolas · Bia", or "Nícolas · Bia (caída)" when down
-## (U11-A, X12-A). Shows the character only while the players are capsules (PR 2 of PES-35).
-static func name_tag(player_name: String, character: int, down: bool) -> String:
-	var text := "%s · %s" % [player_name, CHARACTERS[clean_character(character)]]
+## The text over the head, like "Nícolas", or "Nícolas (caída)" when down (U11-A, X12-A).
+## A character with no 3D body yet ([param has_model] false) shows it too, as in
+## "Nícolas · Bia": the capsule does not say who it is (N68-A).
+static func name_tag(player_name: String, character: int, down: bool, has_model: bool) -> String:
+	var text := player_name
+	if not has_model:
+		text += " · %s" % CHARACTERS[clean_character(character)]
 	return text + (" (caída)" if down else "")
 
 

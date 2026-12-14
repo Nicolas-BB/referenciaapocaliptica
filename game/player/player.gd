@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody3D
 ## Bia: first-person body, camera and movement: walk, run, crouch, slide and jump.
+## Her look is the 3D model of the character picked in the menu, in the Character node, or a
+## capsule in the color of her slot while that character has no model yet (N64-A).
 ## Each PC moves its own player and the others only show it (L1-A).
 ## The node name is the peer id of the PC that owns this player (1 = server).
 ## The steepest slope she walks up is the CharacterBody3D default, 45° (P1-Ok).
@@ -50,6 +52,7 @@ var revive_target: Player = null
 var followed_name := ""
 
 var _is_mine := false
+var _has_model := false  # the character has a 3D body; the others keep the capsule (N64-A)
 var _followed_id := -1  # as a spectator: the peer id of the followed colleague
 var _sliding := false
 var _slide_direction := Vector3.ZERO
@@ -67,6 +70,7 @@ var _headroom := CylinderShape3D.new()
 @onready var gun: Gun = $Camera3D/Gun
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
+@onready var _character: CharacterModel = $Character
 @onready var _name_tag: Label3D = $NameTag
 @onready var _standing_shape: CollisionShape3D = $StandingShape
 @onready var _crouching_shape: CollisionShape3D = $CrouchingShape
@@ -83,6 +87,9 @@ func _ready() -> void:
 	var color := StandardMaterial3D.new()
 	color.albedo_color = PlayerRules.SLOT_COLORS[slot]
 	_body.material_override = color
+	_has_model = CharacterModel.has_model(character)
+	if _has_model and not _is_mine:
+		_character.build(self, character)
 	_headroom.radius = HEADROOM_RADIUS
 	_headroom.height = HEADROOM_TOP - HEADROOM_BOTTOM
 	health.state_changed.connect(_apply_state)
@@ -313,15 +320,18 @@ func _watch() -> void:
 ## On every PC, when the state changes: lying on the floor while down, gone as a spectator
 ## (X12-A, N15-A). Down, she only collides with the map; as a spectator, with nothing.
 ## The blockers of the entries keep her inside in both standing and down (W10-A).
+## The 3D body and the capsule show only to the others: on the own PC they would block the
+## camera (X63-A). The name over the head takes the color of the slot (N66-A).
 func _apply_state() -> void:
 	var down := health.state == DownRules.State.DOWN
 	var watching := health.state == DownRules.State.SPECTATOR
 	collision_layer = 2 if health.is_standing() else 0
 	collision_mask = STANDING_MASK if health.is_standing() else (DOWN_MASK if down else 0)
-	_body.visible = not _is_mine and not watching  # the own body would only block the camera
+	_body.visible = not _has_model and not _is_mine and not watching
+	_character.visible = _has_model and not _is_mine and not watching
 	_name_tag.visible = not _is_mine and not watching
-	_name_tag.text = PlayerRules.name_tag(player_name, character, down)
-	_name_tag.modulate = DOWN_TAG_COLOR if down else Color.WHITE
+	_name_tag.text = PlayerRules.name_tag(player_name, character, down, _has_model)
+	_name_tag.modulate = DOWN_TAG_COLOR if down else PlayerRules.SLOT_COLORS[slot]
 	if _is_mine and _camera.top_level != watching:
 		_camera.top_level = watching
 		if not watching:  # back from watching: the camera goes back to her head

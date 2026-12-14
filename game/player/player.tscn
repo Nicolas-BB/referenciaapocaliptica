@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
 [ext_resource type="PackedScene" path="res://game/player/health.tscn" id="3_health"]
 [ext_resource type="PackedScene" path="res://game/player/wallet.tscn" id="4_wallet"]
+[ext_resource type="Script" path="res://game/player/character_model.gd" id="5_character"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -48,6 +49,9 @@ disabled = true
 [node name="Body" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_body")
+
+[node name="Character" type="Node3D" parent="."]
+script = ExtResource("5_character")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)

@@ -124,7 +124,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | H2-Ok | Mensagens do menu (tabela no [03-mecanicas.md](03-mecanicas.md)) |
 | H3-A | O jogo lembra o nome e o último IP digitado |
 | O1-Ok | Nome de 1 a 16 caracteres, sem espaços nas pontas; vazio vira "Jogador"; repetidos permitidos; o servidor também confere |
-| O2-Ok | Vagas com ponto e cor: N1 vermelho, N2 azul, N3 verde, N4 amarelo; o servidor dá a menor vaga livre |
+| O2-Ok | Vagas com ponto e cor: N1 ~~vermelho~~ roxo (revisto em 2026-12-14, ver N69-A), N2 azul, N3 verde, N4 amarelo; o servidor dá a menor vaga livre |
 | O3-A | O nome sobre a cabeça aparece através das paredes |
 | O4-Ok | Quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo, só com endereços de rede local |
 | Z1-Ok | Tela cheia e Alt+Enter no autoload `WindowMode` (`game/ui/window_mode.gd`), valendo em todas as telas |
@@ -590,7 +590,7 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X60-A | Uma ficha em texto por personagem (a Bia incluída): nome no jogo, altura, cabelo, roupa típica e um detalhe marcante. A altura muda o tamanho do modelo; a câmera fica a 1,6 m para todos |
 | X61-A | No repositório (público), só os nomes; as fichas e os prompts ficam na issue PES-35, no Linear |
 | X62-B | Personagens semirrealistas, como o zumbi. Revê o "estilo de desenho" da X20-A |
-| X63-B | O próprio jogador vê o próprio corpo (pernas e tronco ao olhar para baixo); se o resultado não ficar bom, volta a ver só a arma |
+| X63-B | ~~O próprio jogador vê o próprio corpo (pernas e tronco ao olhar para baixo); se o resultado não ficar bom, volta a ver só a arma~~ (revisto em 2026-12-14, ver X63-A na rodada 44) |
 | X64-A | Cada personagem vem da Meshy com os seus clipes, como o zumbi |
 | X65-A | Clipes "segurando arma" da biblioteca da Meshy, se existirem, para a arma da PES-36 |
 | N59-B | Animações dos personagens: parado, andar, correr, agachado e caída, mais andar agachado, pulo e andar para os lados; a lista exata sai da biblioteca da Meshy |
@@ -607,3 +607,34 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | U10-A | A linha "Personagem" fica logo abaixo do nome, com uma lista que abre ao clicar; quem nunca escolheu começa com a Bia; o servidor dedicado ignora a linha |
 | U11-A | Até os modelos, a etiqueta sobre a cabeça mostra "Nome · Personagem" (caída: "Nome · Personagem (caída)"); o painel do servidor dedicado mostra "N1 · Nome (Personagem)", de vez |
 | L23-A | O servidor não confia no personagem que chega: um número fora da lista vira a Bia |
+
+## Rodada 42 · Modelos dos personagens, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X67-A | O usuário pode mandar fotos dos colegas ao agente, com o OK de cada um, só para escrever as fichas e os prompts. As fotos ficam fora da pasta do projeto e não vão para o repositório, os docs, o Linear nem a Meshy; a geração continua a partir do texto (X31-A). A altura vem por escrito |
+| X70-Ok | Andar para os lados reaproveita os clipes de andar para frente e para trás (não há clipe próprio para os lados); o usuário adiciona na Meshy os clipes que faltam (pulo, caída, agachado parado e andar agachado) |
+| X70b-A | Andar só para o lado, sem ir para frente nem para trás, usa o clipe de andar para frente; nas diagonais, frente usa o de frente e trás usa o de trás |
+| X68-A | Como o zumbi: a cópia reduzida (texturas de 1024 px em WebP) em `assets/characters/jobis.glb`, no git; o original em `assets/characters/meshy/jobis.glb`, fora do git e com `.gdignore` |
+| X69-A | Antes de escolher os clipes, o agente mostra cada um numa janela do Godot, com um script fora do repositório |
+| N61-Ok | Clipes do Jobis: parado `Idle_02`; andar (frente e lados) `Walking`; trás ~~`Walk_Backward_with_Gun`~~ (revisto em 2026-12-14, ver X72-A); correr `Running`; pulo `Jump_Over_Obstacle_2`; caída um trecho de `SideLying_Reach_Help`; andar agachado `Cautious_Crouch_Walk_Forward` |
+| N62-A | Agachado parado: um quadro do andar agachado, congelado (sem clipe próprio) |
+
+## Rodada 43 · Animação dos personagens, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| N63-C | Os clipes aceleram até o passo do jogo, no máximo 2,5× (andar e trás ficam com um pouco de escorregão) |
+| N64-A | O PR 2 da PES-35 sai com o sistema e o Jobis; a Bia, o João e o Coronel continuam cápsulas até os modelos, cada modelo num PR pequeno |
+| N65-A | Pulo dos outros: cada PC olha a altura que já chega pela rede, sem dado novo |
+| X71-A | ~~Próprio corpo: a cabeça e os braços encolhem a zero só no próprio PC; vê-se o tronco e as pernas, e a arma de primeira pessoa continua~~ (deixou de valer em 2026-12-14, com a X63-A) |
+
+## Rodada 44 · Teste do PR 2, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X63-A | O próprio jogador não vê o próprio corpo, só a arma: o PC dele nem monta o modelo. Volta da X63-B, como previsto, depois do teste com janela |
+| N66-A | A etiqueta sobre a cabeça usa a cor da vaga; caída, continua vermelha (X12-A) |
+| N68-A | Com modelo 3D, a etiqueta mostra só o nome (caída: "Nome (caída)"); com cápsula, continua "Nome · Personagem" |
+| X72-A | Andar para trás é o clipe de andar para frente tocado ao contrário (o `Walk_Backward_with_Gun` anda agachado) |
+| N69-A | A cor do N1 passa de vermelho para roxo claro, para não confundir com o nome vermelho de quem está caída (revê a O2-Ok) |
