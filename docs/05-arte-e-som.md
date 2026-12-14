@@ -8,21 +8,22 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 - **Modelos leves:** poucos polígonos e texturas pequenas, para rodar nos PCs fracos da empresa (RNF-01).
 - A **arma** é um modelo 3D preso à câmera, no canto de baixo da tela. Mirando, ela desliza para o centro (X10-A). Desde o M4, os colegas veem a arma na mão de cada personagem (X21-A).
 - **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
-- **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A).
+- **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi").
 
 ## Geração por IA
 
 A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, arte e som vão precisar de outra ferramenta de IA.
 
 - ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
-- **Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).
+- ~~**Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).~~ (decidido na PES-34) **Ferramenta: Meshy** (X16-Ok, X38-Ok). O zumbi da Meshy passou nos critérios do teste (X32-Ok), e a Tripo nem precisou entrar. O usuário usa o **plano pago** (revê a X33-A). Um zumbi de outra ferramenta (triverse.ai) ficou de fora: veio comprimido num formato que o Godot não lê, com 50 mil triângulos e sem esqueleto (X37-C).
 - **Como um modelo entra no jogo** (X17-A):
   1. o agente escreve a descrição do modelo (o *prompt*);
   2. o usuário gera o modelo no site da ferramenta e baixa o `.glb`;
   3. o usuário salva o arquivo em `assets/`, com o nome combinado (ex.: `assets/zombie/zombie.glb`);
   4. o agente importa no Godot e liga no jogo.
-- Os `.glb` vão direto no git, com **até 5 MB cada** (X17-A). A citação pedida pela licença entra nas notas da release e no README.
-- **Esqueleto e animações:** um modelo 3D de personagem ou zumbi precisa de um "esqueleto" e de animações (andar, atacar, cair). Gerar isso por IA costuma ser mais difícil do que gerar imagens (X9-A). O teste de arte (PES-34) confere se a ferramenta faz os dois.
+- Os `.glb` vão direto no git, com **até 5 MB cada** (X17-A). A citação pedida pela licença entra nas notas da release e no README. No plano pago da Meshy, citar deixa de ser obrigatório, mas a citação continua, como crédito (X57-A): uma seção "Créditos" no README e uma linha nas notas da release.
+- **Texturas reduzidas** (X40-A): a Meshy entrega texturas de 4096 px (cerca de 42 MB). O agente faz uma cópia com texturas de 1024 px em WebP, com o `gltf-transform` (via `npx`), sem mexer no original; o zumbi caiu para 1,6 MB.
+- **Esqueleto e animações:** um modelo 3D de personagem ou zumbi precisa de um "esqueleto" e de animações (andar, atacar, cair). Gerar isso por IA costuma ser mais difícil do que gerar imagens (X9-A). O teste de arte (PES-34) confere se a ferramenta faz os dois. **Resultado:** a Meshy põe o esqueleto no padrão Unity Humanoid (X39-A), e os clipes vêm da biblioteca de animações dela, pedidos com prompts curtos em inglês (X48-Ok). Ela não respeitou os tempos pedidos (os clipes vieram com 2 a 3 s), então o jogo usa só um trecho de cada clipe (X45-B, X49). Ela também deixou o andar levando o corpo para frente, mesmo com o pedido de andar no lugar (X48-Ok); o código tira esse avanço (X59-A). Os detalhes ficam no 03, em "Zumbi em 3D".
 - **Até o M4**, o jogo usa blocos e formas simples, sem arte final (mapa cinza).
 
 ### Peso dos modelos (proposto, a ajustar no teste de arte; X18-Ok)
@@ -33,6 +34,13 @@ A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, q
 | Arma ou móvel | Até 3 mil | 512 px |
 
 Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto menos, mais leve para os PCs fracos (RNF-01).
+
+## Zumbi (PES-34)
+
+- **Semirrealista** (X28-B), dentro do limite de peso da X18-Ok: um zumbi genérico, de roupa rasgada (X29-B), **sem sangue**, com pele esverdeada e olheiras (X30-A).
+- **Gerado em duas etapas** (X31-A, X34-Ok): o prompt em inglês, aprovado pelo usuário, gera uma imagem de conceito na Meshy; a imagem escolhida vira o modelo 3D em pose de T (braços abertos), com esqueleto.
+- **No jogo:** 10 mil triângulos, texturas de 1024 px e 1,8 m de altura (X42-A; o arquivo vem com 1,70 m).
+- **Animações** (N57-B): andar, parado, golpear e morrer. Os tipos novos de zumbi (rápido, explosivo, tanque e rastejante) ficam para a PES-41 (X55-A).
 
 ## Personagens (X19-B, X22-A, X23-B, X24)
 

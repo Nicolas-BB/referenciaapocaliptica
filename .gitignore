@@ -4,3 +4,6 @@
 
 # Exportações locais do .exe
 /build/
+
+# Modelos gerados para comparação; só o escolhido entra no git (X35-Ok)
+/assets/zombie/meshy/

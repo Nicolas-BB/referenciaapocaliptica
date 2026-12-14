@@ -1,12 +1,20 @@
 class_name ZombieRules
 extends RefCounted
-## Pure rules for the zombies (Z3-Ok). Only the server applies them (L10-A).
+## Pure rules for the zombies (Z3-Ok). Only the server applies them (L10-A), except the clip
+## shown and the speed seen, which every PC works out from what reaches it (L21-Ok).
 ## The values are proposed, to be tuned by playing. How many come is in [WaveRules].
 
-const SPEED := 4.0  # m/s in every wave; Bia walks at 5 (Z9-B, Z27-A)
+## What a zombie shows on each PC (N57-B, L21-Ok).
+enum Clip { IDLE, WALK, ATTACK, DEATH }
+
+const SPEED := 0.4  # m/s in every wave: the pace of the walk clip (X49; was 4, Z9-B, Z27-A)
 const STOP_DISTANCE := 1.0  # m: stops this close to the target, facing it (Z12-A)
 const TARGET_INTERVAL := 0.5  # s between two choices of the nearest player (Z10-A)
 const SAFE_SPAWN_DISTANCE := 10.0  # m: spawn points closer to a player are avoided (Z7-A)
+const DEATH_TIME := 3.0  # s the dead zombie stays: it falls, lies, then goes (N57-B, X46-B, X51-A)
+const ATTACK_TIME := 1.0  # s of the attack shown at each hit and each board torn (X45-B, N58-A)
+const MOVING_SPEED := 0.1  # m/s: above it, the zombie shows the walk; below, it stands (L21-Ok)
+const SPEED_WINDOW := 0.2  # s: each PC averages the speed it sees over about this (L21-Ok)
 
 
 ## The index of the target in [param targets] nearest to [param from], in a straight line
@@ -39,6 +47,35 @@ static func spawn_choices(points: Array[Vector3], players: Array[Vector3]) -> Ar
 	if choices.is_empty() and farthest != -1:
 		choices.append(farthest)
 	return choices
+
+
+## The clip a zombie shows (N57-B, L21-Ok): dead, it falls and lies; then a hit or a board
+## plays the attack to its end ([param attack_left] s still to go); else it walks while the
+## speed seen by this PC is over [constant MOVING_SPEED], and stands below it.
+static func clip(dead: bool, attack_left: float, speed: float) -> Clip:
+	if dead:
+		return Clip.DEATH
+	if attack_left > 0.0:
+		return Clip.ATTACK
+	return Clip.WALK if speed > MOVING_SPEED else Clip.IDLE
+
+
+## The speed seen by this PC, averaged over about [constant SPEED_WINDOW] (L21-Ok): each
+## frame moves [param average] towards [param measured], the distance of the frame over its
+## time. One late update of the position does not flip the clip.
+static func average_speed(average: float, measured: float, delta: float) -> float:
+	return lerpf(average, measured, minf(1.0, delta / SPEED_WINDOW))
+
+
+## How much of the [param drift] of the walk clip (the hips going forward from
+## [param start] to [param end]) comes off the hips at [param time] (X59-A): none at the
+## start, all at the end, growing evenly, so the repeat no longer jumps back. Only the part
+## along the floor comes off: the clip keeps the up and down of the step ([param up]).
+static func walk_drift(
+	drift: Vector3, up: Vector3, time: float, start: float, end: float
+) -> Vector3:
+	var along_floor := drift - up * drift.dot(up)
+	return along_floor * (time - start) / (end - start)
 
 
 static func _distance_to_nearest(point: Vector3, players: Array[Vector3]) -> float:

@@ -196,7 +196,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | Código | Decisão |
 |---|---|
 | Z4-A | Mapa de caminhos (navmesh) calculado pelo servidor quando a partida abre; cada zumbi tem um guia de caminho. O zumbi não pula nem escala |
-| Z9-B | Velocidade do zumbi: 4 m/s (proposto) |
+| Z9-B | ~~Velocidade do zumbi: 4 m/s (proposto)~~ (revisto em 2026-12-14, ver X49) |
 | Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
 | Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 (feito na rodada 17) |
 | Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
@@ -221,12 +221,12 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 | X8-A | Os colegas não veem a sua pistola no M2 |
 | D3-A | A troca para 3D é registrada no PR da PES-18 |
 | G3-B | Zumbi com 100 de vida; pistola com 25 de dano (4 tiros no corpo, 2 na cabeça) |
-| G4-A | Cabeça: o tiro pegou acima de 1,5 m da cápsula; dano em dobro |
+| G4-A | Cabeça: ~~o tiro pegou acima de 1,5 m da cápsula~~ (revisto em 2026-12-14, ver X52-A: o tiro pegou na esfera da cabeça); dano em dobro |
 | G5-A | Um tiro por clique, com intervalo mínimo de 0,15 s |
 | G6-A | Pente de 12, reserva infinita no M2, recarga de 1,5 s. Clicar com o pente vazio recarrega; R com o pente cheio não faz nada; não atira durante a recarga |
 | G7-A | Sem mirar, cone de 1,5°; mirando, exato no centro. Andar e pular não mudam a precisão |
 | G8-A | Mirar leva o campo de visão de 75° a 60° em 0,15 s, deixa o mouse ×0,8 e impede correr (anda a 5 m/s) |
-| Z15-A | O zumbi some na hora ao morrer; ~~outro surge em 3 s~~ (revisto em 2026-12-11, ver Z25-A) |
+| Z15-A | ~~O zumbi some na hora ao morrer~~ (revisto em 2026-12-14, ver N57-B); ~~outro surge em 3 s~~ (revisto em 2026-12-11, ver Z25-A) |
 | L12-A | O servidor só confere se o tiro veio do dono da Bia; munição, cadência e precisão ficam no PC de quem atira |
 | F8-A | Regras em `game/core/weapon_rules.gd`; pistola em `game/player/pistol.tscn`, presa à câmera; vida no zumbi; teclas `shoot`, `aim` e `reload`; camadas de física `world`, `players` e `zombies` |
 
@@ -236,7 +236,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 |---|---|
 | Z16-A | Golpe de 25 de dano, a cada 1 s; o primeiro sai 0,5 s depois de o zumbi chegar ao alcance (proposto) |
 | Z17-A | Alcance de até 1,5 m na horizontal e até 1,2 m de diferença de altura; o zumbi golpeia só o alvo que persegue |
-| X11-A | Ao golpear, a cápsula do zumbi inclina para a frente e volta em 0,2 s, para todos |
+| X11-A | ~~Ao golpear, a cápsula do zumbi inclina para a frente e volta em 0,2 s, para todos~~ (substituído em 2026-12-14 pela animação de golpe, ver N57-B) |
 | B3-A | Vida da Bia: 100; depois de 4 s sem levar dano, recupera 25 por segundo até 100 (proposto) |
 | H4-A | Barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro |
 | H5-A | Ao levar dano, a tela inteira pisca num vermelho transparente que some em 0,3 s |
@@ -307,7 +307,7 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | Z24-A | Limite de vivos: 6, mais 2 por jogador a mais (12 com 4) (proposto). Revê a Z5-B |
 | Z25-A | Um zumbi por segundo, quando há vaga; sai a espera de 3 s depois de uma morte. Revê a Z8-B |
 | Z26-A | Vida do zumbi: 100 na onda 1, mais 20 a cada onda (proposto) |
-| Z27-A | Velocidade fixa de 4 m/s em todas as ondas (Z9-B) |
+| Z27-A | Velocidade fixa ~~de 4 m/s~~ em todas as ondas (Z9-B; o valor foi revisto em 2026-12-14, ver X49) |
 | N20-A | Pausa de 10 s entre as ondas e também antes da onda 1 (proposto) |
 | N21-A | Quem está caído no fim da onda continua caído, com o relógio correndo |
 | N22-A | O espectador volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga |
@@ -402,8 +402,8 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | Código | Decisão |
 |---|---|
 | D9-A | O M4 em 8 issues, cada uma com seu PR: docs (PES-31) → caixa misteriosa (PES-32) → power-ups (PES-33) → teste da ferramenta de arte, com um zumbi animado no jogo (PES-34) → personagens e zumbis (PES-35) → armas em 3D (PES-36) → mapa da Referência Digital (PES-37) → teste e release v0.4.0 (PES-38). As mecânicas vêm primeiro, no mapa cinza |
-| X16 | A ferramenta de IA dos modelos 3D fica a decidir |
-| X16b-Ok | A ferramenta é escolhida no começo do teste de arte: o usuário gera o mesmo zumbi na Meshy e na Tripo, e o resultado é comparado no jogo |
+| X16 | ~~A ferramenta de IA dos modelos 3D fica a decidir~~ (decidido em 2026-12-14, ver X16-Ok) |
+| X16b-Ok | A ferramenta é escolhida no começo do teste de arte: ~~o usuário gera o mesmo zumbi na Meshy e na Tripo, e o resultado é comparado no jogo~~ (revisto em 2026-12-14, ver X38-Ok) |
 | X17-A | O usuário gera os modelos no site da ferramenta, com prompts escritos pelo agente, e salva o `.glb` em `assets/`; o agente importa e liga no jogo. Os `.glb` vão direto no git, até 5 MB cada; a citação pedida pela licença entra nas notas da release e no README |
 | X18-Ok | Personagem ou zumbi com até 10 mil triângulos e textura de 1024 px; arma ou móvel com até 3 mil triângulos e textura de 512 px (proposto) |
 | X19-B | 4 personagens diferentes, colegas do time. Resolve a pendência dos personagens do M1 |
@@ -414,7 +414,7 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | W11-A | O mapa é montado em blocos, como o mapa cinza, a partir de um croqui do escritório feito pelo usuário, com as cores do escritório; os móveis são modelos gerados por IA, repetidos; textura nas paredes fica para depois |
 | N35-B | A caixa misteriosa sorteia entre as armas que já existem (Daily e Sprint); armas novas chegam no M5 (RF-29) |
 | N36-B | 5 power-ups, que valem para o grupo todo: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro e abate com 1 tiro, esses dois por alguns segundos. Nomes próprios, sem nada do Call of Duty |
-| L16-Ok | O servidor decide o sorteio da caixa, a queda dos power-ups e quem pega cada um (como a L15-A); as animações são escolhidas em cada PC a partir do que já chega pela rede |
+| L16-Ok | O servidor decide o sorteio da caixa, a queda dos power-ups e quem pega cada um (como a L15-A); as animações são escolhidas em cada PC a partir do que já chega pela rede (o zumbi ganhou o valor "morto", ver L21-Ok) |
 | X21-A | Os colegas veem a arma na mão dos outros; a arma da mão passa a ir pela rede, só quando muda. Vale a partir do M4; a X8-A e a X13-A valeram para o M2 e o M3 |
 
 ## Rodada 29 · Caixa misteriosa, PES-32 (2026-12-12)
@@ -518,3 +518,67 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | L20-A | O servidor guarda quanto falta da PLR e do Overclock, e um carteiro manda os segundos inteiros a todos, só quando mudam |
 | F21-A | Regras em `game/core/power_up_rules.gd`, com testes; o cubo em `game/world/power_up.tscn`; a fábrica e os efeitos em `game/world/power_ups.gd`, com os nós `PowerUps` e `PowerUpSpawner` na partida; a tela em `game/ui/power_up_hud.tscn`; ligações no `gun.gd` e no `horde.gd` |
 | H23-Ok | O texto grande fica um pouco abaixo do "Próxima onda em 10" e diz quem pegou ("Ana pegou: PLR em Dobro!"); os contadores ficam no canto de baixo à esquerda, acima do dinheiro |
+
+## Rodada 35 · Teste da ferramenta de arte, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X28-B | Estilo semirrealista, dentro do limite da X18-Ok |
+| X29-B | Um zumbi genérico, de roupa rasgada |
+| X30-A | Sem sangue: pele esverdeada, olheiras e roupa rasgada |
+| X31-A | Duas etapas: o prompt gera uma imagem de conceito na ferramenta, o usuário escolhe, e a imagem vira o 3D em pose de T; o prompt é em inglês, aprovado antes |
+| N57-B | Animações: andar, parado, golpear e morrer. O zumbi morto cai, fica no chão sem colisão, sem levar tiro e sem contar como vivo, e some (revê a Z15-A) |
+| N58-A | Arrancar tábua usa a animação de golpe: o servidor conta cada tábua como um golpe |
+| L21-Ok | Andar ou parado: cada PC compara a posição (média de 0,2 s); golpe: quando `attacks` muda; morrer: valor novo "morto" na rede, só quando muda (ajuste pequeno na L16-Ok) |
+| X32-Ok | Critérios da comparação: visual, triângulos e textura (X18-Ok), até 5 MB (X17-A), esqueleto e animações no Godot e licença. Só o escolhido entra no git, em `assets/zombie/zombie.glb`; a cápsula de colisão continua; o modelo sai com 1,8 m |
+| X33-A | ~~Começar no plano grátis das duas ferramentas e só pagar se travar~~ (revisto em 2026-12-14: o usuário usa o plano pago da Meshy, ver X16-Ok) |
+| X34-Ok | O prompt em inglês aprovado: imagem de conceito, prompt negativo, pose de T, cerca de 10 mil triângulos, textura de 1024 px, 1,8 m; clipes andar, parado, golpear e morrer |
+| X35-Ok | Os `.glb` da comparação ficam em `assets/zombie/meshy/` e `assets/zombie/tripo/`, fora do git |
+| X36-A | ~~O zumbi que o usuário já tinha, feito por outra ferramenta, entra como terceiro candidato~~ (revisto em 2026-12-14, ver X37-C) |
+| X37-C | O zumbi do triverse.ai fica de fora: veio com compressão Draco (que o Godot não lê), 50 mil triângulos, sem esqueleto e sem animações |
+| X38-Ok | O teste segue só com a Meshy (revê a X16b-Ok): se o zumbi dela passar nos critérios da X32-Ok, a Meshy vira a ferramenta (X16) |
+| X39-A | Esqueleto humanoide com os nomes do padrão Unity Humanoid, os mesmos do perfil humanoide do Godot |
+| X40-A | O agente faz uma cópia com texturas de 1024 px em WebP, com o `gltf-transform` (via `npx`), sem mexer no original de 42 MB |
+| X41-Ok | O usuário procura os clipes que faltavam (parado, golpear e morrer) na biblioteca da Meshy |
+| X42-A | O modelo vem com 1,70 m; o Godot aumenta a escala para 1,8 m |
+| X43-A | Antes de decidir os tempos, o agente mostra os clipes numa janela do Godot, com um script fora do repositório |
+
+## Rodada 36 · Tempos dos clipes, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X44-A | O zumbi usa o andar de zumbi, e o zumbi fica mais lento |
+| X44b-B | ~~O zumbi anda a 2 m/s (era 4 m/s)~~ (revisto em 2026-12-14, ver X49) |
+| X45-B | O golpe mostra só o trecho de 1 s do clipe em que os braços descem, recomeçando a cada golpe |
+| X46-B | O zumbi morto fica 3 s na tela: a queda e o tempo no chão |
+| X47-A | Gerar de novo os clipes que não serviam (o andar "teleportava" ao recomeçar; o golpe tinha 3 s); ampliada pela X48-Ok |
+| X48-Ok | Gerar os 4 clipes de novo, com prompts em inglês de até 400 caracteres: no lugar, sem *root motion* (o deslocamento embutido no clipe), último quadro igual ao primeiro, nos tempos do jogo |
+
+## Rodada 37 · Clipes novos e velocidade, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X49 | O zumbi anda na velocidade do próprio clipe: 0,4 m/s, repetindo só o trecho de 0,23 a 1,80 s, em que o fim bate com o começo. Aprovado no teste de jogo; o mapa real é mais apertado. Revê a Z9-B, a Z27-A e a X44b-B |
+| X50-A | Cada troca de clipe, e cada golpe novo, mistura as poses por 0,1 s |
+| X51-A | A morte fica como a Meshy entregou: cai em cerca de 0,5 s e fica no chão até completar os 3 s da X46-B |
+
+## Rodada 38 · Cabeça e escolha da ferramenta, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X52-A | A cabeça acompanha a animação: uma esfera presa à cabeça do esqueleto, em cada PC; tiro na esfera vale cabeça, na cápsula vale corpo; quem decide é o servidor, com a animação dele. Revê a G4-A |
+| X53-A | A esfera da cabeça tem 15 cm de raio |
+| X54 | O campo de visão (FOV) continua como está |
+| X55-A | Os tipos novos de zumbi (rápido, explosivo, tanque e rastejante) ficam fora do escopo atual (RF-16) e viram a PES-41, no backlog |
+| X56-A | A cápsula do corpo vai do chão até 1,45 m (os ombros no andar); no golpe, o tronco inclinado pode sair dela |
+| X16-Ok | A Meshy é a ferramenta de arte do projeto, também para os personagens (PES-35); o usuário usa o plano pago (revê a X33-A) |
+
+## Rodada 39 · Créditos, arquivos e o corte do andar, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X57-A | A Meshy é citada como crédito, mesmo sem ser obrigatório no plano pago: uma seção "Créditos" no README e uma linha nas notas da release |
+| X57b-Ok | O texto do crédito: "O modelo e as animações do zumbi foram gerados com a Meshy", com link para o site |
+| X58-B | Dos arquivos da comparação (X35-Ok), fica só o original do zumbi, com as texturas de 4096 px, para reduzir de novo se preciso; o resto foi apagado |
+| X58b-A | Um arquivo vazio `.gdignore` em `assets/zombie/meshy/` faz o Godot não importar o original (nem extrair as texturas grandes) |
+| X59-A | O andar ainda tinha um corte: o clipe leva o corpo 19 cm para frente (*root motion*), e cada repetição voltava de uma vez. O código tira esse avanço do quadril, só no sentido do chão |

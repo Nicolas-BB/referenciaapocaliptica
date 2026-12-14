@@ -9,8 +9,7 @@ enum Weapon { PISTOL, DAILY, SPRINT }
 
 const ZOMBIE_HEALTH := 100  # G3-B
 const DAMAGE := 25  # the pistol, per shot: 4 to the body, 2 to the head (G3-B)
-const HEADSHOT_MULTIPLIER := 2  # G4-A
-const HEAD_HEIGHT := 1.5  # m above the feet: the top 30 cm of the capsule is the head (G4-A)
+const HEADSHOT_MULTIPLIER := 2  # G4-A; the head is a ball that follows the animation (X52-A)
 const SHOT_INTERVAL := 0.15  # s, the pistol: the shortest time between two shots (G5-A)
 const MAGAZINE := 12  # shots of the pistol (G6-A)
 const RELOAD_TIME := 1.5  # s, the pistol (G6-A)
@@ -104,11 +103,6 @@ static func reload_time(weapon: int) -> float:
 static func damage(headshot: bool, weapon := Weapon.PISTOL) -> int:
 	var amount: int = STATS[weapon].damage
 	return amount * HEADSHOT_MULTIPLIER if headshot else amount
-
-
-## True when the shot hit [param height] metres above the feet of a zombie or more (G4-A).
-static func is_headshot(height: float) -> bool:
-	return height >= HEAD_HEIGHT
 
 
 ## True when the gun fires: loaded, not reloading and not too soon (G5-A, G6-A).
