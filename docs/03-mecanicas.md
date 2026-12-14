@@ -135,7 +135,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - **andar ou parado:** pela velocidade que o PC vê, numa média de cerca de 0,2 s; acima de 0,1 m/s, anda;
   - **golpear:** quando o número de golpes muda; o golpe mostra só o primeiro 1 s do clipe, em que os braços descem (X45-B);
   - **morrer:** quando o servidor avisa que o zumbi morreu.
-- **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s); a troca de uma animação para outra mistura as duas por 0,1 s.
+- **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por 0,1 s.
 - **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; zumbis rápidos, de outros tipos, ficam para a PES-41 (X55-A).
 - **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
 

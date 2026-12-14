@@ -572,3 +572,13 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X55-A | Os tipos novos de zumbi (rápido, explosivo, tanque e rastejante) ficam fora do escopo atual (RF-16) e viram a PES-41, no backlog |
 | X56-A | A cápsula do corpo vai do chão até 1,45 m (os ombros no andar); no golpe, o tronco inclinado pode sair dela |
 | X16-Ok | A Meshy é a ferramenta de arte do projeto, também para os personagens (PES-35); o usuário usa o plano pago (revê a X33-A) |
+
+## Rodada 39 · Créditos, arquivos e o corte do andar, PES-34 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X57-A | A Meshy é citada como crédito, mesmo sem ser obrigatório no plano pago: uma seção "Créditos" no README e uma linha nas notas da release |
+| X57b-Ok | O texto do crédito: "O modelo e as animações do zumbi foram gerados com a Meshy", com link para o site |
+| X58-B | Dos arquivos da comparação (X35-Ok), fica só o original do zumbi, com as texturas de 4096 px, para reduzir de novo se preciso; o resto foi apagado |
+| X58b-A | Um arquivo vazio `.gdignore` em `assets/zombie/meshy/` faz o Godot não importar o original (nem extrair as texturas grandes) |
+| X59-A | O andar ainda tinha um corte: o clipe leva o corpo 19 cm para frente (*root motion*), e cada repetição voltava de uma vez. O código tira esse avanço do quadril, só no sentido do chão |

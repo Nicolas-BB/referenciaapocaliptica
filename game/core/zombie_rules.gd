@@ -67,6 +67,17 @@ static func average_speed(average: float, measured: float, delta: float) -> floa
 	return lerpf(average, measured, minf(1.0, delta / SPEED_WINDOW))
 
 
+## How much of the [param drift] of the walk clip (the hips going forward from
+## [param start] to [param end]) comes off the hips at [param time] (X59-A): none at the
+## start, all at the end, growing evenly, so the repeat no longer jumps back. Only the part
+## along the floor comes off: the clip keeps the up and down of the step ([param up]).
+static func walk_drift(
+	drift: Vector3, up: Vector3, time: float, start: float, end: float
+) -> Vector3:
+	var along_floor := drift - up * drift.dot(up)
+	return along_floor * (time - start) / (end - start)
+
+
 static func _distance_to_nearest(point: Vector3, players: Array[Vector3]) -> float:
 	var nearest := INF
 	for player in players:

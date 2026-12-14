@@ -24,6 +24,7 @@ const CLIP_NAMES := {
 }
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
+const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from the model
 const BLEND := 0.1  # s of the mix from one clip into the next (X50-A)
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
@@ -64,6 +65,7 @@ func _ready() -> void:
 	set_physics_process(multiplayer.is_server())
 	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK]).loop_mode = Animation.LOOP_LINEAR
 	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.IDLE]).loop_mode = Animation.LOOP_LINEAR
+	_walk_in_place()
 	_head_bone = _skeleton.find_bone("Head")
 	_head_top_bone = _skeleton.find_bone("head_end")
 	_last_position = global_position
@@ -201,6 +203,27 @@ func _play(clip: ZombieRules.Clip) -> void:
 		_:
 			_clips.play(clip_name, BLEND)
 	_shown = clip
+
+
+## The walk clip carries the whole body forward (19 cm in its slice), so each repeat jumped
+## back (X59-A). Takes that drift off the hips, along the floor, so the zombie walks in
+## place and only the server moves it. The clip is the same for every zombie: the first one
+## fixes it, and the next ones find no drift left.
+func _walk_in_place() -> void:
+	var walk := _clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK])
+	var track := walk.find_track(HIPS_TRACK, Animation.TYPE_POSITION_3D)
+	if track == -1:
+		return
+	var drift := (
+		walk.position_track_interpolate(track, WALK_END)
+		- walk.position_track_interpolate(track, WALK_START)
+	)
+	var up := (_skeleton.global_basis.inverse() * global_basis.y).normalized()  # in the skeleton
+	for key in walk.track_get_key_count(track):
+		var time := walk.track_get_key_time(track, key)
+		var hips: Vector3 = walk.track_get_key_value(track, key)
+		hips -= ZombieRules.walk_drift(drift, up, time, WALK_START, WALK_END)
+		walk.track_set_key_value(track, key, hips)
 
 
 ## Moves the ball of the head to the middle of the head of the animation, on every PC: the
