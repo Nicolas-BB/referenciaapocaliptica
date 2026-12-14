@@ -5,23 +5,39 @@ extends CharacterBody3D
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
 ## It collides with the walls, the players and the other zombies (Z11-A), and it neither
 ## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
-## Within reach of its target, it hits it (Z16-A, Z17-A) and leans its body forward (X11-A).
+## Within reach of its target, it hits it (Z16-A, Z17-A).
 ## It appears outside, in the yard of an entry, and first walks in through it in a straight
 ## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
 ## the entry has boards, it stops in front of it and tears them off, one at a time, at its own
 ## pace (Z30-A, Z31-A); it never hits from outside.
+## It looks like the model of [code]assets/zombie/zombie.glb[/code], made with Meshy (X16-Ok),
+## at 1.8 m (X42-A). Every PC picks the clip from what reaches it (L21-Ok): the walk or the
+## stand by the speed it sees, the attack when [member attacks] changes, and the fall when
+## [member dead] turns true. A shot sees the body up to 1.45 m (X56-A) and, apart, a ball on
+## the head that follows the animation (X52-A, X53-A).
 
-const LUNGE_TIME := 0.2  # s of the lean of a hit (X11-A)
-const LUNGE_DEGREES := 25.0
+const CLIP_NAMES := {
+	ZombieRules.Clip.IDLE: "Zombie_idle",
+	ZombieRules.Clip.WALK: "Zombie_walking",
+	ZombieRules.Clip.ATTACK: "Zombie_attack",
+	ZombieRules.Clip.DEATH: "Zombie_death",
+}
+const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
+const WALK_END := 1.80
+const BLEND := 0.1  # s of the mix from one clip into the next (X50-A)
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
 ## Server only (G3-B). The horde sets it by the wave (Z26-A); the others never need it.
 var health := WeaponRules.ZOMBIE_HEALTH
-## How many hits it gave. The server counts them, the Synchronizer node sends each change,
-## and every PC leans the body when it changes (X11-A).
+## How many hits it gave and boards it tore off (N58-A). The server counts them, the
+## Synchronizer node sends each change, and every PC plays the attack when it changes.
 var attacks := 0:
 	set = _set_attacks
+## True from the hit that killed it: it falls and lies, with no collision, and the server
+## removes it after [constant ZombieRules.DEATH_TIME] (N57-B). Sent like [member attacks].
+var dead := false:
+	set = _set_dead
 ## Server only: the entry it comes in through, while it is still outside (Z30-A); null once
 ## inside. Set by the horde.
 var entry: Barricade = null
@@ -30,44 +46,84 @@ var _at_opening := false  # server only: reached the front of its entry, outside
 var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off the next board
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
-var _lunge_left := 0.0
+var _dead_left := 0.0  # server only: s until a dead zombie is removed
+var _attack_left := 0.0  # s of the attack still to show
+var _last_position := Vector3.ZERO
+var _speed := 0.0  # m/s seen by this PC, averaged (L21-Ok)
+var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one from its start
+var _head_bone := -1
+var _head_top_bone := -1
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
-@onready var _pivot: Node3D = $Pivot
+@onready var _clips := $Model/AnimationPlayer as AnimationPlayer
+@onready var _skeleton := $Model/Armature/Skeleton3D as Skeleton3D
+@onready var _head: Area3D = $Head
 
 
 func _ready() -> void:
 	set_physics_process(multiplayer.is_server())
+	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK]).loop_mode = Animation.LOOP_LINEAR
+	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.IDLE]).loop_mode = Animation.LOOP_LINEAR
+	_head_bone = _skeleton.find_bone("Head")
+	_head_top_bone = _skeleton.find_bone("head_end")
+	_last_position = global_position
+	if dead:
+		_lie_down()
 
 
 func _process(delta: float) -> void:
-	if _lunge_left <= 0.0:
-		return
-	_lunge_left = maxf(0.0, _lunge_left - delta)
-	var progress := 1.0 - _lunge_left / LUNGE_TIME
-	# A negative angle on X leans the top towards -Z, the front of the zombie.
-	_pivot.rotation.x = -deg_to_rad(LUNGE_DEGREES) * sin(PI * progress)
+	var moved := global_position - _last_position
+	moved.y = 0.0
+	_last_position = global_position
+	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
+	_attack_left = maxf(0.0, _attack_left - delta)
+	var clip := ZombieRules.clip(dead, _attack_left, _speed)
+	if clip != _shown:
+		_play(clip)
+	_follow_head()
 
 
-## Server only. With no health left, the zombie goes away at once, on every PC (Z15-A).
-## The horde brings the next one of the wave, if there is one (Z25-A).
+## Server only. With no health left, the zombie falls on every PC, and the server removes it
+## after [constant ZombieRules.DEATH_TIME] (N57-B; was at once, Z15-A). The horde brings the
+## next one of the wave, if there is one (Z25-A).
 ## Returns true when this hit killed it, for the money of the shot (G10-A).
 func take_damage(amount: int) -> bool:
 	if not is_alive():
-		return false  # already dead, waiting to be removed
+		return false  # already dead, lying on the floor
 	health -= amount
 	if health <= 0:
-		queue_free()
+		dead = true
+		_dead_left = ZombieRules.DEATH_TIME
 		return true
 	return false
 
 
-## Server only: false once its health is over, while it waits to be removed.
+## Server only: false once its health is over, while it lies on the floor. A dead zombie
+## does not count as alive for the wave (N57-B).
 func is_alive() -> bool:
 	return health > 0
 
 
+## The zombie a line of a shot hit, through its body or the ball of its head, or null.
+static func hit_by(collider: Object) -> Zombie:
+	if collider is Zombie:
+		return collider
+	if collider is Area3D and (collider as Node).get_parent() is Zombie:
+		return (collider as Node).get_parent()
+	return null
+
+
+## True when a line of a shot hit the ball of the head of a zombie (X52-A).
+static func is_head(collider: Object) -> bool:
+	return collider is Area3D and (collider as Node).get_parent() is Zombie
+
+
 func _physics_process(delta: float) -> void:
+	if dead:
+		_dead_left -= delta
+		if _dead_left <= 0.0:
+			queue_free()
+		return
 	var walk := Vector3.ZERO
 	if entry != null:
 		walk = _come_in(delta)
@@ -115,7 +171,44 @@ func _set_attacks(value: int) -> void:
 	if value == attacks:
 		return
 	attacks = value
-	_lunge_left = LUNGE_TIME
+	_attack_left = ZombieRules.ATTACK_TIME
+	_shown = -1  # a hit while the last attack still shows plays it from the start
+
+
+func _set_dead(value: bool) -> void:
+	if value == dead:
+		return
+	dead = value
+	if dead and is_node_ready():
+		_lie_down()
+
+
+## Dead: nothing collides with it and no shot sees it, on every PC (N57-B).
+func _lie_down() -> void:
+	$Shape.set_deferred("disabled", true)
+	$Head/Shape.set_deferred("disabled", true)
+
+
+func _play(clip: ZombieRules.Clip) -> void:
+	var clip_name: String = CLIP_NAMES[clip]
+	match clip:
+		ZombieRules.Clip.WALK:
+			_clips.play_section(clip_name, WALK_START, WALK_END, BLEND)
+		ZombieRules.Clip.ATTACK:
+			# Only the first part of the clip, where the arms come down (X45-B).
+			_clips.play_section(clip_name, 0.0, ZombieRules.ATTACK_TIME, BLEND)
+			_clips.seek(0.0, true)  # from the start, also when the last attack still shows
+		_:
+			_clips.play(clip_name, BLEND)
+	_shown = clip
+
+
+## Moves the ball of the head to the middle of the head of the animation, on every PC: the
+## server decides the shots with its own (X52-A).
+func _follow_head() -> void:
+	var bottom := _skeleton.get_bone_global_pose(_head_bone).origin
+	var top := _skeleton.get_bone_global_pose(_head_top_bone).origin
+	_head.global_position = _skeleton.global_transform * ((bottom + top) / 2.0)
 
 
 ## Until it is [constant ZombieRules.STOP_DISTANCE] away from the target, returns the
@@ -160,6 +253,7 @@ func _come_in(delta: float) -> Vector3:
 
 
 ## Server only: the time to the next board runs only within reach of the front of the entry.
+## Each board torn off counts as a hit, for the attack on the screen (N58-A).
 func _tear(delta: float) -> void:
 	if not BarricadeRules.can_tear(global_position, entry.outside_position()):
 		_tear_wait = BarricadeRules.TEAR_TIME
@@ -168,6 +262,7 @@ func _tear(delta: float) -> void:
 	if _tear_wait <= 0.0:
 		_tear_wait += BarricadeRules.TEAR_TIME
 		entry.tear_off()
+		attacks += 1
 
 
 ## The velocity straight to [param point], on the floor, facing it.

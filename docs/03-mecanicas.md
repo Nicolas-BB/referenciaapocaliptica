@@ -74,7 +74,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - **Tiro instantâneo (hitscan):** no clique, o jogo traça uma linha reta invisível a partir da mira, e o primeiro alvo tocado leva o dano. Armas especiais, como um lança-granadas, podem usar projéteis que viajam pelo mapa (N4-A).
 - **Quem decide o acerto é o servidor** (L10-A): o PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele. O efeito do tiro (clarão e marca de acerto) aparece na hora em quem atirou; só o dano espera a resposta.
 - **Sem fogo amigo** (N8-A): o tiro atravessa os colegas, sem dano, e acerta o que estiver atrás.
-- **Tiro na cabeça** (G4-A): o tiro que pega acima de 1,5 m da cápsula do zumbi (os 30 cm do topo) dá dano em dobro.
+- **Tiro na cabeça** (G4-A): ~~o tiro que pega acima de 1,5 m da cápsula do zumbi (os 30 cm do topo) dá dano em dobro.~~ (revisto na rodada 38, X52-A) o tiro que pega na **cabeça do zumbi** dá dano em dobro. A cabeça é uma esfera invisível de 15 cm de raio que acompanha a animação: curvado, golpeando ou andando, ela fica onde a cabeça aparece (X52-A, X53-A). O corpo vai do chão até 1,45 m (X56-A).
 - **Um tiro por clique** (G5-A): segurar o botão não dispara de novo. A Sprint, do M3, é a exceção: atira enquanto o botão estiver apertado (G13-A).
 - **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3). A da pistola continua infinita no M3 (N28-A); a das armas da parede acaba (veja "Armas na parede").
 - **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
@@ -106,17 +106,17 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
 - **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
-- **O golpe é visível** (X11-A): ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.
+- **O golpe é visível** (X11-A): ~~ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.~~ (revisto na PES-34) ao golpear, o zumbi faz a animação de golpe, para todos. Arrancar uma tábua também mostra o golpe (N58-A).
 - **Só com jogadores** (A5-A): no servidor dedicado, as ondas começam quando entra o primeiro jogador; quando o último sai, os zumbis somem todos, e a contagem volta à onda 1.
-- **Vida** (G3-B, Z15-A, Z26-A): 100 na onda 1, e mais a cada onda. Com a vida zerada, o zumbi some na hora.
-- **Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).
+- **Vida** (G3-B, Z15-A, Z26-A): 100 na onda 1, e mais a cada onda. ~~Com a vida zerada, o zumbi some na hora.~~ (revisto na rodada 35, N57-B) Com a vida zerada, o zumbi **cai** e fica no chão; 3 s depois do golpe fatal, some. Caído, não colide, não leva tiro e não conta como vivo para a onda (N57-B, X46-B, X51-A).
+- ~~**Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).~~ (substituído na PES-34) **Visual** (X16-Ok, X42-A): um zumbi 3D animado, gerado na Meshy, com 1,8 m. Veja "Zumbi em 3D".
 
 ### Valores iniciais dos zumbis (proposto, a ajustar jogando; rodada 15)
 
 | O quê | Valor | Decisão |
 |---|---|---|
 | Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
-| Velocidade | 4 m/s em todas as ondas (a Bia anda a 5 m/s) | Z9-B, Z27-A |
+| Velocidade | ~~4 m/s em todas as ondas~~ (revisto na rodada 37) 0,4 m/s em todas as ondas, o passo da animação de andar (a Bia anda a 5 m/s) | ~~Z9-B, Z27-A~~ X49 |
 | Pontos de surgimento | ~~4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta~~ (substituído na rodada 26) Os pátios das 6 entradas, do lado de fora; os das salas só valem com a sala aberta (veja "Entradas e barricadas") | ~~Z6-A~~, Z29-A, W9-A |
 | Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe. Desde a PES-28, vale o mesmo para os pátios | Z7-A, Z28-A |
 | Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
@@ -124,9 +124,30 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 | Dano do golpe | 25 (4 golpes zeram a vida da Bia) | Z16-A |
 | Ritmo do golpe | O primeiro 0,5 s depois de chegar ao alcance; depois, um a cada 1 s | Z16-A |
 | Alcance do golpe | Até 1,5 m na horizontal e até 1,2 m de diferença de altura | Z17-A |
-| Inclinação do golpe | Até 25° para a frente, ida e volta em 0,2 s | X11-A |
+| Inclinação do golpe | ~~Até 25° para a frente, ida e volta em 0,2 s~~ (substituída pela animação de golpe na PES-34) | ~~X11-A~~ |
 
 As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
+
+### Zumbi em 3D (PES-34)
+
+- **O modelo** (X16-Ok, X28-B, X29-B, X30-A): um zumbi semirrealista de roupa rasgada, sem sangue, gerado na Meshy. Tem 10 mil triângulos e texturas de 1024 px (X18-Ok, X40-A), com 1,8 m de altura (X42-A).
+- **Quatro animações** (N57-B): andar, parado, golpear e morrer. Cada PC escolhe a dele a partir do que já chega pela rede (L21-Ok):
+  - **andar ou parado:** pela velocidade que o PC vê, numa média de cerca de 0,2 s; acima de 0,1 m/s, anda;
+  - **golpear:** quando o número de golpes muda; o golpe mostra só o primeiro 1 s do clipe, em que os braços descem (X45-B);
+  - **morrer:** quando o servidor avisa que o zumbi morreu.
+- **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s); a troca de uma animação para outra mistura as duas por 0,1 s.
+- **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; zumbis rápidos, de outros tipos, ficam para a PES-41 (X55-A).
+- **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Altura | 1,8 m | X42-A |
+| Velocidade | 0,4 m/s | X49 |
+| Corpo que leva tiro | Do chão até 1,45 m | X56-A |
+| Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
+| Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
+| Mistura entre animações | 0,1 s | X50-A |
+| Morto na tela | 3 s | X46-B, X51-A |
 
 ## Vida da Bia (M2)
 
@@ -162,7 +183,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 | Zumbis vivos ao mesmo tempo | 6 com 1 jogador, mais 2 por jogador a mais (12 com 4) | Z24-A |
 | Ritmo de surgimento | Um por segundo | Z25-A |
 | Vida do zumbi | 100 na onda 1, mais 20 a cada onda (onda 10: 280) | Z26-A |
-| Velocidade | 4 m/s em todas as ondas | Z27-A |
+| Velocidade | ~~4 m/s em todas as ondas~~ (revisto na rodada 37) 0,4 m/s em todas as ondas | ~~Z27-A~~ X49 |
 | Pausa | 10 s entre as ondas e antes da onda 1 | N20-A |
 | Ponto ocupado | Um zumbi a menos de 1 m | Z28-A |
 

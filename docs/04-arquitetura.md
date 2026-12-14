@@ -51,7 +51,7 @@ game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à 
 game/player/models/         os modelos 3D de caixas de cada arma (pistola, Daily, Sprint), usados na mão e na parede
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
-game/zombie/zombie.tscn     um zumbi: corpo (cápsula), guia de caminho, golpe e envio da posição e dos golpes
+game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte e envio da posição, dos golpes e do "morto"
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
@@ -83,9 +83,9 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Curvas do zumbi** (Z20-A): o guia de caminho passa para o próximo ponto da rota quando o zumbi chega a **0,3 m** dele (`path_desired_distance` no `zombie.tscn`; o padrão do Godot é 1 m). Com 1 m, o zumbi cortava a curva perto da lateral da ladeira, encostava num degrau de ~0,12 m e empacava (PES-22). Baixar o degrau máximo para 0,05 m (Z19-A) também resolvia, mas quebrava o caminho pela rampa até a plataforma.
 - Ao calcular, o Godot avisa que ler as formas do mapa pelo desenho é lento. Num mapa deste tamanho leva poucos milésimos, e só uma vez por partida, então o aviso fica.
 - **Só com jogadores** (A5-A): o diretor começa quando entra o primeiro jogador e apaga todos os zumbis quando o último sai; a contagem volta à onda 1.
-- **Vida** (G3-B): fica só no servidor, no próprio zumbi. Com a vida zerada, o servidor apaga o zumbi, e a fábrica o apaga em todos os PCs (Z15-A).
+- **Vida** (G3-B): fica só no servidor, no próprio zumbi. ~~Com a vida zerada, o servidor apaga o zumbi, e a fábrica o apaga em todos os PCs (Z15-A).~~ (revisto na PES-34, N57-B) Com a vida zerada, o servidor marca o zumbi como morto (`dead`), para de movê-lo e o apaga 3 s depois (`ZombieRules.DEATH_TIME`); a fábrica o apaga em todos os PCs. O diretor só conta como vivo quem tem vida (`is_alive`), então um morto no chão não segura a onda.
 - **Golpe** (Z16-A, Z17-A): também só no servidor. A cada quadro de física, o zumbi confere se o alvo está ao alcance (`HealthRules.can_reach`); se está, conta o tempo até o golpe e chama `take_damage` na peça `Health` do alvo.
-- **Inclinação do golpe** (X11-A): o zumbi conta os golpes que deu (`attacks`), e o `MultiplayerSynchronizer` dele manda esse número **só quando muda**. Em cada PC, a mudança faz o corpo inclinar e voltar. O corpo fica num nó `Pivot` nos pés, para inclinar a partir do chão; a forma de colisão não inclina.
+- ~~**Inclinação do golpe** (X11-A): o zumbi conta os golpes que deu (attacks), e o MultiplayerSynchronizer dele manda esse número **só quando muda**. Em cada PC, a mudança faz o corpo inclinar e voltar. O corpo fica num nó Pivot nos pés, para inclinar a partir do chão; a forma de colisão não inclina.~~ (substituído na PES-34; veja "Zumbi animado")
 
 ### Vida da Bia (M2)
 
@@ -114,7 +114,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 ### Pistola e tiro (M2)
 
-- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A). E a camada **5 `barricades`** guarda as tábuas: só os zumbis esbarram nela, então as Bias e os tiros não a veem (N33-A).
+- **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias e os zumbis esbarram em tudo, mas o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-34, a cabeça do zumbi também fica na camada 3, como uma área (veja "Zumbi animado"). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A). E a camada **5 `barricades`** guarda as tábuas: só os zumbis esbarram nela, então as Bias e os tiros não a veem (N33-A).
 - **Como sai um tiro** (L10-A, L12-A):
   1. O PC do dono confere munição, cadência e recarga (`WeaponRules`) e sorteia a direção dentro do cone da precisão.
   2. Na hora, ele traça a linha nos zumbis que vê e mostra o recuo, o clarão e o "x" de acerto. Esse "x" sai da conta do próprio PC.
@@ -198,7 +198,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 - **O servidor decide** (L16-Ok): o sorteio da caixa misteriosa, a queda de cada power-up e quem pega cada um, como nas compras do M3 (L15-A). O PC do jogador só pede.
 - **A arma da mão vai pela rede** (X21-A): para os colegas verem o modelo certo, a arma que cada jogador tem na mão passa a ir a todos, só quando muda. Até o M3, só o PC do dono sabia qual estava na mão.
-- **Animações sem rede nova** (L16-Ok): cada PC escolhe a animação de cada personagem e de cada zumbi a partir do que já chega: a posição (andando ou parado), o agachado, os golpes (`attacks`) e o estado (em pé, caída).
+- **Animações sem rede nova** (L16-Ok): cada PC escolhe a animação de cada personagem e de cada zumbi a partir do que já chega: a posição (andando ou parado), o agachado, os golpes (`attacks`) e o estado (em pé, caída). O zumbi ganhou um único valor novo, o "morto" (L21-Ok; veja "Zumbi animado").
 - **O personagem escolhido no menu** (X23-B) vai a todos; o como fica para a PES-35.
 - **Os modelos 3D** ficam em `assets/`, em `.glb`, com até 5 MB cada, direto no git (X17-A). O usuário gera cada modelo no site da ferramenta (X16), com o prompt escrito pelo agente, e o agente importa no Godot.
 - Os nós, os carteiros (`MultiplayerSynchronizer`) e os recados (RPCs) de cada parte entram nesta seção junto com a issue dela (PES-32 a PES-37).
@@ -250,6 +250,17 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O aviso:** quando alguém pega, o servidor manda a todos o recado `_announce` com o nome de quem pegou e o tipo. A tela dos power-ups (`game/ui/power_up_hud.tscn`) mostra o texto grande, o piscar branco do Formatar e os contadores. Ela fica abaixo dos menus e não aparece no servidor dedicado.
 - **Nova partida** (N56-Ok): o diretor (`Horde`) limpa os power-ups (`PowerUps.clear`), junto com a caixa, as portas, as tábuas e as armas do chão.
 
+#### Zumbi animado (PES-34, X16-Ok, L21-Ok)
+
+- **O arquivo** (X17-A, X35-Ok, X40-A): `assets/zombie/zombie.glb`, gerado na Meshy e reduzido pelo agente (texturas de 1024 px em WebP, 1,6 MB). O Godot extrai as texturas ao importar (`zombie_Image_*.webp`); os `.import` vão junto no git. Os arquivos da comparação ficam em `assets/zombie/meshy/`, fora do git (`.gitignore`).
+- **A cena** (`game/zombie/zombie.tscn`): o modelo (`Model`) entra no lugar da cápsula verde, virado 180° (o arquivo vem olhando para +Z, e a frente de um nó do Godot é −Z) e na escala de 1,8 m (X42-A). O nó `Pivot` da inclinação antiga saiu.
+- **A animação é de cada PC** (L21-Ok): a cada quadro, o zumbi calcula a velocidade que vê (`ZombieRules.average_speed`) e pergunta qual clipe mostrar (`ZombieRules.clip`): morto, golpe (por 1 s depois de `attacks` mudar), andar ou parado. Só troca o clipe quando a resposta muda, com mistura de 0,1 s (X50-A). O andar repete só o trecho de 0,23 a 1,80 s (`play_section`), em que o fim bate com o começo (X49); o golpe, só de 0 a 1 s (X45-B). As regras têm testes.
+- **Arrancar tábua conta como golpe** (N58-A): a cada tábua, o zumbi soma 1 em `attacks`, e todos os PCs mostram o golpe.
+- **O "morto" na rede** (N57-B, L21-Ok): o carteiro do zumbi manda `dead` **só quando muda**, como os golpes. Em cada PC, o morto desliga as formas do corpo e da cabeça (nada esbarra nele e nenhum tiro o vê) e mostra a queda.
+- **A cabeça que leva tiro** (X52-A, X53-A): um nó `Head` (uma `Area3D`, uma "área" que não empurra nada) com uma esfera de 15 cm, na camada 3 (zumbis). A cada quadro, cada PC a põe no meio da cabeça da animação, entre os ossos `Head` e `head_end`. O tiro passa a enxergar áreas (`collide_with_areas`): acertar a área vale cabeça, acertar o corpo vale corpo (`Zombie.hit_by` e `Zombie.is_head`). O servidor decide com a animação dele; a do PC de quem atira só desenha o "x". A decisão falava num `BoneAttachment3D` (um nó preso ao osso), mas o esqueleto do arquivo tem escala de 0,01, e uma forma de colisão dentro dele encolheria junto; por isso o código copia a posição do osso.
+- **O corpo que leva tiro** (X56-A): a cápsula vai do chão até 1,45 m. É a mesma forma que esbarra nas paredes e nas Bias.
+- A faca continua achando o zumbi pela cápsula do corpo, sem a cabeça (G19-B: sem bônus na cabeça).
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
@@ -277,7 +288,7 @@ game/
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD
-assets/      arte e som gerados por IA (a partir do M4)
+assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/
 tests/       testes do GUT (arquivos test_*.gd)
 addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
 ```

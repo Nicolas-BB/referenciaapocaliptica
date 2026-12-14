@@ -1,5 +1,5 @@
 extends GutTest
-## Tests for the zombie rules in game/core/zombie_rules.gd (Z7-A, Z10-A).
+## Tests for the zombie rules in game/core/zombie_rules.gd (Z7-A, Z10-A, N57-B, L21-Ok).
 
 ## The 4 spawn points of the grey map (Z6-A).
 var points: Array[Vector3] = [
@@ -52,3 +52,39 @@ func test_uses_the_farthest_point_when_all_are_near() -> void:
 func test_no_choice_without_points() -> void:
 	var players: Array[Vector3] = [Vector3.ZERO]
 	assert_eq(ZombieRules.spawn_choices([], players), [])
+
+
+func test_walks_when_moving_and_stands_when_not() -> void:
+	assert_eq(ZombieRules.clip(false, 0.0, ZombieRules.SPEED), ZombieRules.Clip.WALK)
+	assert_eq(ZombieRules.clip(false, 0.0, 0.05), ZombieRules.Clip.IDLE)
+	assert_eq(ZombieRules.clip(false, 0.0, ZombieRules.MOVING_SPEED), ZombieRules.Clip.IDLE)
+
+
+func test_the_attack_plays_to_its_end_even_walking() -> void:
+	assert_eq(ZombieRules.clip(false, 0.5, ZombieRules.SPEED), ZombieRules.Clip.ATTACK)
+	assert_eq(ZombieRules.clip(false, 0.5, 0.0), ZombieRules.Clip.ATTACK)
+
+
+func test_death_comes_before_everything() -> void:
+	assert_eq(ZombieRules.clip(true, 0.5, ZombieRules.SPEED), ZombieRules.Clip.DEATH)
+	assert_eq(ZombieRules.clip(true, 0.0, 0.0), ZombieRules.Clip.DEATH)
+
+
+func test_the_average_speed_reaches_a_steady_walk() -> void:
+	var average := 0.0
+	for frame in 60:  # 1 s at 60 frames per second
+		average = ZombieRules.average_speed(average, ZombieRules.SPEED, 1.0 / 60.0)
+	assert_almost_eq(average, ZombieRules.SPEED, 0.01)
+
+
+func test_one_small_jump_does_not_start_the_walk() -> void:
+	# Standing still, one frame sees a jump of 1.7 cm, as a late update of the position.
+	var average := ZombieRules.average_speed(0.0, 1.0, 1.0 / 60.0)
+	assert_eq(ZombieRules.clip(false, 0.0, average), ZombieRules.Clip.IDLE)
+
+
+func test_the_walk_starts_within_the_window() -> void:
+	var average := 0.0
+	for frame in 12:  # 0.2 s at 60 frames per second
+		average = ZombieRules.average_speed(average, ZombieRules.SPEED, 1.0 / 60.0)
+	assert_eq(ZombieRules.clip(false, 0.0, average), ZombieRules.Clip.WALK)

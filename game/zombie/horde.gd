@@ -169,11 +169,12 @@ func _end_wave() -> void:
 			player.respawn((player_spawn_points.get_child(player.slot) as Node3D).global_transform)
 
 
-## The zombies still alive: a dead one stays in the tree until the end of the frame.
+## The zombies still alive: a dead one lies on the floor for a while, and does not count
+## (N57-B).
 func _alive_zombies() -> Array[Node3D]:
 	var alive: Array[Node3D] = []
-	for zombie: Node3D in zombies.get_children():
-		if not zombie.is_queued_for_deletion():
+	for zombie: Zombie in zombies.get_children():
+		if zombie.is_alive() and not zombie.is_queued_for_deletion():
 			alive.append(zombie)
 	return alive
 

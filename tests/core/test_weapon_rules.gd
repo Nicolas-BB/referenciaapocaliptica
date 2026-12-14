@@ -21,13 +21,6 @@ func test_two_headshots_kill_a_zombie() -> void:
 	assert_gte(WeaponRules.damage(true) * 2, WeaponRules.ZOMBIE_HEALTH)
 
 
-func test_head_is_from_1_5_m_up() -> void:
-	assert_true(WeaponRules.is_headshot(1.5))
-	assert_true(WeaponRules.is_headshot(1.75))
-	assert_false(WeaponRules.is_headshot(1.49))
-	assert_false(WeaponRules.is_headshot(0.9))
-
-
 func test_shoots_when_loaded_and_ready() -> void:
 	assert_true(WeaponRules.can_shoot(12, false, 0.15))
 

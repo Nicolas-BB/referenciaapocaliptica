@@ -238,9 +238,9 @@ func _shoot() -> void:
 	var head_any := false
 	for direction in directions:
 		var hit := _cast(origin, direction)
-		if hit.collider is Zombie:
+		if Zombie.hit_by(hit.collider) != null:
 			hit_any = true
-			head_any = head_any or _is_head(hit)
+			head_any = head_any or Zombie.is_head(hit.collider)
 	if hit_any:
 		_show_hit_mark(head_any)
 	if multiplayer.is_server():
@@ -271,6 +271,7 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 
 
 ## Server only: traces each pellet on its own zombies and applies the damage (G3-B, G4-A).
+## The head is the ball that follows the animation of the server (X52-A).
 ## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
@@ -278,12 +279,12 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 	var head := {}  # Zombie -> true if a pellet hit the head
 	for direction in directions:
 		var hit := _cast(origin, direction)
-		if not (hit.collider is Zombie):
+		var zombie := Zombie.hit_by(hit.collider)
+		if zombie == null:
 			continue
-		var zombie := hit.collider as Zombie
 		if not zombie.is_alive():
-			continue  # already dead, waiting to be removed: no money
-		var headshot := _is_head(hit)
+			continue  # already dead, lying on the floor: no money
+		var headshot := Zombie.is_head(hit.collider)
 		damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
 		head[zombie] = head.get(zombie, false) or headshot
 	for zombie: Zombie in damage:
@@ -372,19 +373,16 @@ func _wall_between(feet: Vector3, zombie: Vector3) -> bool:
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
-## The first wall or zombie on the line of the shot, or an empty answer.
+## The first wall, zombie body or zombie head on the line of the shot, or an empty answer. The
+## head is an area, so the line looks for areas too (X52-A).
 func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
 	var target := origin + direction * WeaponRules.RANGE
 	var query := PhysicsRayQueryParameters3D.create(origin, target, SHOT_MASK)
+	query.collide_with_areas = true
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		hit.collider = null
 	return hit
-
-
-func _is_head(hit: Dictionary) -> bool:
-	var zombie := hit.collider as Node3D
-	return WeaponRules.is_headshot(hit.position.y - zombie.global_position.y)
 
 
 ## Owner: the text by the closest wall gun, mystery box or gun on the floor within reach, and a
