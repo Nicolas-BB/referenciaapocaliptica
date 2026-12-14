@@ -18,6 +18,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Trocar de arma (M3) | **1** e **2**, ou a **roda do mouse** (para os dois lados, alterna) | G9-A, N30-A |
 | Comprar arma, munição ou porta (M3) | Um toque no **E**, perto dela | K5-A, K6-A, K7-A |
 | Caixa misteriosa (M4) | Um toque no **E** para sortear; outro para pegar a arma | K9-B |
+| Pegar arma do chão (M4) | Um toque no **E**, perto dela | K13-Ok |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
@@ -197,7 +198,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 
 ## Armas na parede (M3)
 
-- **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão.
+- **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão. Desde a PES-39, a arma da mão cai no chão, com a munição que tinha (N39, N43-A; veja "Armas no chão").
 - **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Daily**, uma espingarda, e a **Sprint**, um fuzil automático. Os nomes brincam com a rotina do time. Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A).
 - **Trocar de arma** (N30-A): o **1** pega a primeira vaga, o **2** a segunda, e a roda do mouse alterna. A troca leva 0,4 s: uma arma desce e a outra sobe, e nesse tempo não dá para atirar. Trocar cancela a recarga.
 - **A munição de reserva das armas da parede acaba** (G9-A); a da pistola, não (N28-A). A munição é comprada na mesma parede da arma e enche o pente e a reserva. Com tudo cheio, o E não faz nada (G14-A).
@@ -315,13 +316,27 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
 - **O que sai** (N38-B): a Daily ou a Sprint, com a mesma chance, mesmo que você já tenha uma delas. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
-- **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.
+- **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, a Daily e a Sprint se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok): "E: caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros; depois, "E: pegar Sprint" (ou Daily), "E: munição da Daily" para quem já tem a arma, ou "Munição cheia".
 - **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
 - **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
 
 As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
+
+### Armas no chão (PES-39)
+
+- **Quando uma arma cai** (N39, N44-A): ao pegar uma arma nova com as duas vagas cheias, na parede, na caixa ou do chão, a arma da mão cai. A pistola também.
+- **O arremesso** (W14, W15-A, W16-Ok): a arma sai da altura do peito e cai 1 m à frente, num arco de 0,4 s, para onde a pessoa olha (só no plano). Ela nunca atravessa paredes: com uma parede, uma porta fechada, a caixa ou a barreira de uma entrada no caminho, cai a 0,3 m antes.
+- **A munição vai junto** (N43-A): a arma caída guarda o pente e a reserva que tinha. A pistola continua com a reserva infinita.
+- **Quem pega** (N41-A, K13-Ok): qualquer jogador, com um toque no E a até 1,5 m, em pé. Uma colega caída ao alcance tem prioridade: o E reanima. Se uma placa de arma, a caixa e uma arma caída estiverem ao alcance, vale a mais perto.
+- **Arma que você já tem** (N45-A): não dá para pegar.
+- **Com as duas vagas cheias** (N46-A): a arma do chão vai para a mão, e a da mão cai no lugar dela.
+- **Tempo no chão** (N42-A): 30 s, piscando nos últimos 3 s; depois, ela some. Numa partida nova, as armas do chão somem.
+- **Visual** (H20-Ok): o modelo de caixas da arma, deitado no chão, girando devagar.
+- **Textos** (H20-Ok, N45-A): "E: pegar Daily · 6 / 30" (a pistola com "12 / ∞") e "Você já tem a Daily".
+
+As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
 ## Cair e reanimar (M2)
 
@@ -485,4 +500,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), soltar a arma no chão (PES-39), os detalhes dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), os detalhes dos power-ups (PES-33), dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

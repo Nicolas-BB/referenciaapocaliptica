@@ -37,6 +37,8 @@ game/main.tscn              a partida, com o menu por cima
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ Zombies                onde os zumbis aparecem
   ├─ ZombieSpawner          "fábrica" que cria cada zumbi em todos os PCs
+  ├─ Drops                  onde ficam as armas do chão: o arremesso e a limpeza, no servidor (game/world/drops.gd)
+  ├─ DropSpawner            "fábrica" que cria cada arma do chão em todos os PCs
   ├─ Horde                  o "diretor" dos zumbis e das ondas, que decide no servidor (game/zombie/horde.gd)
   ├─ WaveHud                "Onda 3" e "Próxima onda em 10" na tela (game/ui/wave_hud.tscn)
   ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
@@ -54,9 +56,10 @@ game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, co
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
 game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima e o envio do estado do sorteio
+game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -213,6 +216,16 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   4. No anfitrião, não há recado. Se dois jogadores pedem ao mesmo tempo, o primeiro pedido que chega ao servidor leva, e o outro não faz nada.
 - **O corpo da caixa** (`Body`) fica na camada 1, como o mapa: segura as Bias, os zumbis e os tiros. Ele está no grupo do mapa de caminhos (`navigation_mesh_source_group`), então os zumbis o contornam. As armas por cima ficam fora desse grupo.
 - **Nova partida:** o diretor (`Horde`) libera a caixa (`MysteryBox.clear`), junto com o fechar das portas e as tábuas de volta.
+
+#### Armas no chão (PES-39, F18-Ok, L17-Ok)
+
+- **A fábrica das armas do chão:** o nó `Drops` (`game/world/drops.gd`, no grupo `drops`) e o `DropSpawner`, na partida, funcionam como a fábrica dos zumbis. O servidor manda a todos os PCs um pacotinho com a arma, o pente, a reserva, o ponto de saída (o peito) e o ponto de queda. Cada PC monta a arma (`game/world/dropped_weapon.tscn`, a classe `DroppedWeapon`, no grupo `dropped_weapons`). Quem entra com a partida rolando recebe as armas que já estão no chão. Quando o servidor apaga uma arma, a fábrica a apaga em todos.
+- **A munição vem do dono** (N43-A): o servidor só sabe quais armas cada um tem; o pente e a reserva ficam no PC do dono (L12-A). Por isso os pedidos de compra na parede (`_request_buy`), de pegar da caixa (`_request_box_take`) e de pegar do chão (`_request_pick`) levam também a munição da arma da mão. O servidor confere se ela cabe na arma (`DropRules.clean_ammo`), como confia no tiro.
+- **Onde a arma cai** (W15-A, W16-Ok): o servidor usa a posição e a rotação da Bia, que já chegam do dono. Ele traça duas linhas invisíveis para a frente, uma no peito (1,2 m) e outra a 0,5 m do chão, nas camadas 1 (mapa, portas, caixa) e 4 (barreiras das entradas). A arma para 0,3 m antes do primeiro obstáculo. Depois, uma linha para baixo acha o chão, inclusive numa rampa ou fora de uma plataforma.
+- **O arco e o piscar são de cada PC:** o nó fica no ponto de queda, e o modelo (`Spinner`) faz o arco de 0,4 s a partir do peito (`DropRules.arc_position`), gira e pisca nos últimos 3 s com o relógio do próprio PC. O tempo de 30 s é contado só no servidor, que apaga a arma no fim.
+- **Pegar** (K13-Ok): o PC do dono acha a placa, a caixa ou a arma caída mais perto ao alcance e mostra o texto dela. Com o E, pede ao servidor "quero esta arma do chão" pelo nome do nó, que é o mesmo em todos os PCs. O servidor confere se o pedido veio do dono, se ela está em pé, a distância (com 0,5 m de folga), se a arma ainda está lá e se ela não tem essa arma. Então apaga a arma do chão e a entrega com a munição dela. Se dois pedem ao mesmo tempo, o primeiro leva.
+- **Entregar uma arma** (`_give`, no servidor): com as duas vagas cheias, a arma da vaga da mão vai para o `Drops.drop`, com a munição informada. O recado ao dono (`_take_from_server`) passa a levar o pente e a reserva da arma nova: cheios da parede e da caixa, como estavam do chão.
+- **Nova partida** (N42-A): o diretor (`Horde`) limpa o chão (`Drops.clear`), junto com a caixa, as portas e as tábuas.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

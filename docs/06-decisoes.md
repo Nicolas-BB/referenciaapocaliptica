@@ -291,7 +291,7 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | W4-A | O mapa cinza é ampliado: o galpão vira a sala inicial, salas novas ficam atrás de portas pagas, e as paredes de fora ganham janelas com barricadas, com os zumbis surgindo do lado de fora. A planta fica para as issues de portas e de barricadas |
 | N18-A | Cada jogador tem o seu dinheiro; quem acerta ganha, e quem abre a porta paga |
 | N19-A | Cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo; acaba quando o último morre; depois, uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida |
-| G9-A | Até 2 armas por jogador (a pistola do começo + 1 comprada); comprar com as duas cheias troca a arma da mão; 1, 2 e a roda do mouse trocam de arma; 2 armas novas na parede (ex.: espingarda e fuzil automático), com visual provisório de caixas; a munição de reserva passa a acabar e é comprada na mesma parede |
+| G9-A | Até 2 armas por jogador (a pistola do começo + 1 comprada); comprar com as duas cheias troca a arma da mão (complementado em 2026-12-12 pela N39 e pela rodada 30: a arma da mão cai no chão); 1, 2 e a roda do mouse trocam de arma; 2 armas novas na parede (ex.: espingarda e fuzil automático), com visual provisório de caixas; a munição de reserva passa a acabar e é comprada na mesma parede |
 | K5-A | Comprar com um toque no E, perto da arma ou da porta, com um texto como "E: comprar Espingarda · 500"; segurar o E continua para reanimar e reconstruir |
 | L15-A | O servidor decide o dinheiro, as compras, as portas e as barricadas e guarda quais armas cada jogador tem (o dano depende da arma); munição e ritmo de tiro continuam no PC de quem atira (L12-A) |
 | H7-A | Textos simples na tela, no estilo atual (dinheiro, "Onda N", texto de compra); a tela final continua no M5 (RF-31) |
@@ -435,3 +435,21 @@ Consequências apresentadas ao usuário, sem objeção: caída e espectador não
 | W12-A | No mapa cinza, a caixa fica na Sala 2, encostada no meio da parede sul |
 | W13-A | A caixa não muda de lugar no M4; a ideia volta no mapa de verdade (PES-37) |
 | F17-Ok | Regras em `game/core/box_rules.gd`, com testes; a caixa em `game/world/mystery_box.tscn`; a compra e o pegar na `Gun` (`gun.gd`), que já guarda as armas de cada jogador |
+
+## Rodada 30 · Soltar a arma no chão, PES-39 (2026-12-12)
+
+| Código | Decisão |
+|---|---|
+| N41-A | Qualquer jogador pode pegar a arma do chão |
+| N42-A | A arma fica 30 s no chão, piscando nos últimos 3 s, e some; numa partida nova, as armas do chão somem |
+| N43-A | A arma caída guarda o pente e a reserva que tinha; o PC do dono informa a munição da arma da mão no pedido de compra |
+| N44-A | A pistola cai como qualquer arma, com a reserva infinita |
+| N45-A | Não dá para pegar do chão uma arma que você já tem: "Você já tem a Daily" |
+| N46-A | Pegar do chão com as duas vagas cheias troca: a arma do chão vai para a mão, e a da mão cai |
+| K13-Ok | Pegar com um toque no E a até 1,5 m, em pé; uma colega caída ao alcance tem prioridade; entre placa, caixa e arma caída ao alcance, vale a mais perto |
+| W14 | A arma é arremessada levemente à frente de quem soltou (resposta livre do usuário) |
+| W15-A | O arremesso sai da altura do peito e cai 1 m à frente, num arco de 0,4 s, na direção para onde a pessoa olha (só no plano); cada PC desenha o arco, e o servidor decide onde cai |
+| W16-Ok | A arma nunca atravessa paredes: com parede, porta fechada ou a caixa no caminho, cai a 0,3 m antes |
+| H20-Ok | O modelo de caixas da arma, deitado no chão e girando devagar; "E: pegar Daily · 6 / 30" (a pistola com "12 / ∞"); "Você já tem a Daily" |
+| L17-Ok | O servidor cria a arma caída por uma fábrica nova (`MultiplayerSpawner`), com a arma, o lugar e a munição; pegar é um pedido ao servidor, que apaga a arma para todos e entrega com a munição dela; o tempo é contado no servidor, e o piscar em cada PC |
+| F18-Ok | Regras em `game/core/drop_rules.gd`, com testes; a arma em `game/world/dropped_weapon.tscn`; a fábrica e o soltar em `game/world/drops.gd`, com os nós `Drops` e `DropSpawner` na partida; a munição no pedido de compra e o pedido de pegar no `gun.gd` |
