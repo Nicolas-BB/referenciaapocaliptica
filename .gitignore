@@ -7,3 +7,5 @@
 
 # Modelos gerados para comparação; só o escolhido entra no git (X35-Ok)
 /assets/zombie/meshy/
+# Originais dos personagens, com texturas de 4096 px; no git fica a cópia reduzida (X68-A)
+/assets/characters/meshy/

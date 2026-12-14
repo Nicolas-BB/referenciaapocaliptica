@@ -81,11 +81,3 @@ func test_a_character_out_of_the_list_becomes_bia() -> void:
 	assert_eq(PlayerRules.clean_character(4), PlayerRules.DEFAULT_CHARACTER)
 	assert_eq(PlayerRules.clean_character(99), PlayerRules.DEFAULT_CHARACTER)
 	assert_eq(PlayerRules.clean_character(-1), PlayerRules.DEFAULT_CHARACTER)
-
-
-func test_name_tag_shows_the_character() -> void:
-	assert_eq(PlayerRules.name_tag("Nícolas", 1, false), "Nícolas · Jobis")
-
-
-func test_name_tag_of_a_player_who_is_down() -> void:
-	assert_eq(PlayerRules.name_tag("Nícolas", 2, true), "Nícolas · João (caída)")

@@ -100,7 +100,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O estado fica na peça `Health`** (L14-A): "em pé", "caída" ou "espectador" (`DownRules.State`), mais os segundos que faltam no chão, o progresso da reanimação e quem está reanimando. Tudo é decidido pelo servidor e vai a todos pelo carteiro da peça, só quando muda. As contas ficam em `game/core/down_rules.gd` (F10-A).
 - **"Segurando E"** (`reviving`) vai pelo carteiro da própria Bia, do dono para todos, só quando muda, como o "agachado". A cada quadro de física, o servidor olha, para cada caída, se algum colega em pé está segurando E a até 2 m e avança o progresso.
 - **Cada PC aplica o estado na Bia** quando ele muda (sinal `state_changed`):
-  - caída: cápsula deitada, nome vermelho e colisão só com o mapa (e, desde a PES-28, com as barreiras das entradas);
+  - caída: cápsula deitada (com modelo 3D, o clipe da caída, desde a PES-35), nome vermelho e colisão só com o mapa (e, desde a PES-28, com as barreiras das entradas);
   - espectador: cápsula escondida e sem colisão.
   - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega.
 - **Os zumbis só veem quem está em pé:** o diretor escolhe os alvos entre os em pé, e o golpe confere o estado do alvo antes de bater (Z18-A).
@@ -262,6 +262,18 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O corpo que leva tiro** (X56-A): a cápsula vai do chão até 1,45 m. É a mesma forma que esbarra nas paredes e nas Bias.
 - A faca continua achando o zumbi pela cápsula do corpo, sem a cabeça (G19-B: sem bônus na cabeça).
 
+#### Personagens 3D (PES-35, X16-Ok, L16-Ok)
+
+- **Os arquivos** (X68-A): como o zumbi, cada personagem tem a cópia reduzida em `assets/characters/<nome>.glb` (texturas de 1024 px em WebP), no git, e o original em `assets/characters/meshy/`, fora do git e com `.gdignore`. Por enquanto, só o Jobis (`jobis.glb`, 4,6 MB); a Bia, o João e o Coronel continuam cápsulas até os modelos chegarem, cada um num PR pequeno (N64-A).
+- **O corpo é um nó da Bia** (`Character`, a classe `CharacterModel` em `game/player/character_model.gd`). A lista `CharacterModel.MODELS` diz quais personagens já têm modelo, pelo número da lista `PlayerRules.CHARACTERS`. Quem tem modelo perde a cápsula; quem não tem fica com a cápsula da cor da vaga.
+- **Só os outros veem o corpo** (X63-A): o PC do dono nem monta o modelo, e o dono continua vendo só a arma da câmera.
+- **O modelo na cena:** virado 180° (o arquivo olha para +Z) e na escala de 1,8 m (o arquivo vem com 1,68 m).
+- **A animação é de cada PC** (L16-Ok, N65-A), sem nada novo na rede: a cada quadro, o corpo calcula o movimento que vê pela posição, tira a média (`CharacterRules.average`: 0,2 s no chão, 0,05 s para cima e para baixo, senão o pulo nunca chegaria ao limite) e pergunta qual clipe mostrar (`CharacterRules.clip`). A ordem é: caída; pulo (subindo ou descendo a mais de 4 m/s, e até o clipe acabar); agachado, parado ou andando; parado; andar para trás; correr (para a frente, a mais de 6,5 m/s); andar. Andar para os lados usa o andar para a frente (X70b-A). As regras têm testes.
+- **Os clipes do Jobis** (N61-Ok): parado `Idle_02`; andar `Walking`; andar para trás o mesmo `Walking`, tocado ao contrário (X72-A); correr `Running`; pulo `Jump_Over_Obstacle_2`; caída `SideLying_Reach_Help`, inteiro e repetindo; andar agachado `Cautious_Crouch_Walk_Forward`; agachado parado o primeiro quadro dele, congelado (N62-A). A troca de clipe mistura os dois por 0,15 s.
+- **Velocidade dos clipes** (N63-C): os clipes de andar, correr e andar agachado aceleram até o passo do jogo (`CharacterRules.play_speed`), entre 0,5× e 2,5×. Acima disso, os pés escorregam um pouco. O pulo toca inteiro no tempo de um pulo do chão (0,66 s).
+- **Andar no lugar** (X59-A, como o zumbi): o andar agachado leva o quadril para frente no clipe, e o pulo o leva 3,1 m para frente e 0,4 m para cima. Ao montar o corpo, o código desconta esse avanço do quadril (`CharacterRules.clip_drift`) e, no pulo, também a subida (`CharacterRules.clip_rise`): o jogador já sobe sozinho, e só as pernas dobram.
+- **A etiqueta sobre a cabeça** (N66-A, N68-A): na cor da vaga e vermelha na caída. Com modelo, mostra só o nome; com cápsula, "Nome · Personagem".
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
@@ -289,7 +301,8 @@ game/
   zombie/    os zumbis e o diretor deles
   world/     mapas (começa com o mapa cinza)
   ui/        menus e HUD
-assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/
+assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
+             os personagens em assets/characters/
 tests/       testes do GUT (arquivos test_*.gd)
 addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
 ```
