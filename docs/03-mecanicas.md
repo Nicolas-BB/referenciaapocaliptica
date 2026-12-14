@@ -449,19 +449,22 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 - Jogar sozinho é "hospedar sem ninguém conectado" (E6-A).
 - Cada jogador escolhe um **nome** no menu. O jogo lembra o nome da última vez, e ele aparece flutuando sobre a cabeça de cada um (U1-Ok), **inclusive através das paredes**, para achar o grupo (O3-A).
 - **Regras do nome** (O1-Ok): de 1 a 16 caracteres, sem espaços nas pontas e sem caracteres invisíveis; vazio vira "Jogador"; nomes repetidos são permitidos. O servidor também confere o nome que chega.
-- No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. ~~Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.~~ (decidido na rodada 28) **No M4**, são 4 personagens diferentes: a Bia e mais 3 colegas do time, que concordaram em aparecer (X19-B, X22-A, X24). Cada jogador escolhe o seu no menu, antes de entrar (X23-B). A regra para dois jogadores com o mesmo personagem fica para a PES-35.
+- No M1, todos os jogadores são **cápsulas coloridas** com o nome em cima. ~~Se os quatro são a Bia ou personagens diferentes fica para a rodada de arte do M4.~~ (decidido na rodada 28) **No M4**, são 4 personagens diferentes: a Bia e mais 3 colegas do time, que concordaram em aparecer (X19-B, X22-A, X24). Cada jogador escolhe o seu no menu, antes de entrar (X23-B). ~~A regra para dois jogadores com o mesmo personagem fica para a PES-35.~~ (decidido na PES-35)
+- **Personagens** (U9-A, N60-A, L22-A, L23-A): **Bia, Jobis, João e Coronel**, nessa ordem na lista do menu. Dois jogadores podem escolher o mesmo; o nome sobre a cabeça diferencia. O personagem não muda no meio da partida, e o servidor confere o que chega: um personagem fora da lista vira a Bia.
+- **Até os modelos chegarem** (U11-A, PR 2 da PES-35), os jogadores continuam cápsulas, e a etiqueta sobre a cabeça mostra o nome e o personagem: "Nícolas · Bia" (caída: "Nícolas · Bia (caída)").
 - **Vagas** (O2-Ok): cada vaga tem um ponto de nascimento e uma cor: **N1 vermelho, N2 azul, N3 verde, N4 amarelo**. O servidor dá a menor vaga livre: quem hospeda fica com a 1, e a vaga de quem sai é reaproveitada. No servidor dedicado, que não é jogador, as 4 vagas são dos colegas, e o primeiro a entrar fica com a 1 (A3-Ok).
 - Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0." (L4-Ok). O jogo sem número de versão (pelo editor, antes de uma release) é a **"versão de desenvolvimento"**, e dois jogos de desenvolvimento se conectam (L7-Ok).
 - **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha (Fechar servidor, o anfitrião sai ou o PC dele cai), todos voltam ao menu com o aviso "A conexão com o servidor caiu" (A4-Ok). Se o PC do servidor cai de repente, sem fechar o jogo, os colegas levam alguns segundos para perceber.
 
 ## Tela e menus (M1)
 
-- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M4, ganha a escolha do personagem (X23-B), detalhada na PES-35:
+- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
 
   ```
           REFERÊNCIA APOCALÍPTICA
 
-     Seu nome  [ Bia______________ ]
+     Seu nome    [ Nícolas__________ ]
+     Personagem  [ Bia             ▾ ]
 
           [   Hospedar e jogar   ]
           [  Servidor dedicado   ]
@@ -486,7 +489,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   | O servidor fechou ou caiu | "A conexão com o servidor caiu" |
 
   Partida cheia (o 5º jogador) cai na mensagem de "não foi possível conectar". Quem sai pelo menu do Esc volta ao menu sem mensagem (L8-A).
-- **Painel do servidor dedicado** (A1-Ok): o botão Servidor dedicado troca o mapa por este painel. O mapa continua carregado por baixo, sem ser desenhado, para os zumbis (A2-A).
+- **Painel do servidor dedicado** (A1-Ok): o botão Servidor dedicado troca o mapa por este painel. Desde a PES-35, cada linha mostra também o personagem (U11-A). O mapa continua carregado por baixo, sem ser desenhado, para os zumbis (A2-A).
 
   ```
                SERVIDOR DEDICADO
@@ -495,8 +498,8 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
      Versão 0.1.0
 
      Jogadores (2 de 4)
-       N1 · Bia
-       N2 · Carlos
+       N1 · Nícolas (Bia)
+       N2 · Carlos (Coronel)
 
             [  Fechar servidor  ]
   ```

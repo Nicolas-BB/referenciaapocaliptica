@@ -5,7 +5,7 @@ extends Control
 
 @export var horde: Horde
 
-var _players := {}  # peer id -> {"slot": int, "name": String}
+var _players := {}  # peer id -> {"slot": int, "name": String, "character": int}
 
 @onready var _address: Label = %Address
 @onready var _version: Label = %Version
@@ -40,10 +40,10 @@ func _on_close_pressed() -> void:
 	Network.leave_match()
 
 
-func _on_player_registered(peer_id: int, player_name: String, slot: int) -> void:
+func _on_player_registered(peer_id: int, player_name: String, slot: int, character: int) -> void:
 	if not Network.dedicated:
 		return
-	_players[peer_id] = {"slot": slot, "name": player_name}
+	_players[peer_id] = {"slot": slot, "name": player_name, "character": character}
 	print("Entrou: %s (N%d)" % [player_name, slot + 1])
 	_refresh()
 
@@ -68,6 +68,6 @@ func _refresh() -> void:
 	players.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.slot < b.slot)
 	var lines := PackedStringArray()
 	for player: Dictionary in players:
-		lines.append(PlayerRules.player_line(player.slot, player.name))
+		lines.append(PlayerRules.player_line(player.slot, player.name, player.character))
 	_players_title.text = PlayerRules.players_title(players.size())
 	_players_list.text = "\n".join(lines)

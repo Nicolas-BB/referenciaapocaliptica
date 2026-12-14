@@ -12,8 +12,9 @@ extends CharacterBody3D
 ## also belongs to the server, keeps her money (F13-A).
 ##
 ## The Synchronizer node sends position and rotation from the owner to the others every frame
-## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name and the
-## slot come once, in the package the server sends to create the player.
+## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name, the
+## slot and the character come once, in the package the server sends to create the player
+## (L22-A).
 
 const GROUP := &"players"  # every player, on every PC: the doors find them by it (F15-A)
 const NAME_TAG_GAP := 0.35  # m between the top of the capsule and the name
@@ -35,6 +36,9 @@ static var controls_enabled := true
 var player_name := PlayerRules.DEFAULT_NAME
 ## 0 to 3 (N1 to N4): picks the color of the capsule (O2-Ok).
 var slot := 0
+## The character picked in the menu (U8-A), as an index of [constant PlayerRules.CHARACTERS].
+## Until the models come (PR 2 of PES-35), it only shows in the name tag (U11-A).
+var character := PlayerRules.DEFAULT_CHARACTER
 ## Crouched or sliding: lower capsule, camera and name (Q2-Ok, Q7-Ok).
 var crouched := false:
 	set = _set_crouched
@@ -316,7 +320,7 @@ func _apply_state() -> void:
 	collision_mask = STANDING_MASK if health.is_standing() else (DOWN_MASK if down else 0)
 	_body.visible = not _is_mine and not watching  # the own body would only block the camera
 	_name_tag.visible = not _is_mine and not watching
-	_name_tag.text = player_name + (" (caída)" if down else "")
+	_name_tag.text = PlayerRules.name_tag(player_name, character, down)
 	_name_tag.modulate = DOWN_TAG_COLOR if down else Color.WHITE
 	if _is_mine and _camera.top_level != watching:
 		_camera.top_level = watching

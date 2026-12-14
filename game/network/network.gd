@@ -4,15 +4,15 @@ extends Node
 ##
 ## Joining order (F3-Ok, F6-A, L6-A): connect → both PCs swap their versions (Godot's
 ## authentication step, before entering the match) → the menu hides → tell the server our
-## name → the server gives us the lowest free slot and the spawner creates our player on
-## every PC.
+## name and character (L22-A) → the server gives us the lowest free slot and the spawner
+## creates our player on every PC.
 
 ## This PC is now in a match, as the host, the dedicated server or a player that joined.
 signal match_started
 ## Joining did not work. The menu shows [param message].
 signal join_failed(message: String)
 ## Server only: a player got a slot. The match creates the player.
-signal player_registered(peer_id: int, player_name: String, slot: int)
+signal player_registered(peer_id: int, player_name: String, slot: int, character: int)
 ## Server only: a player left. The match removes the player (F4-A).
 signal player_left(peer_id: int)
 
@@ -22,6 +22,9 @@ const SERVER_DOWN_MESSAGE := "A conexão com o servidor caiu"  # L5-Ok
 
 ## The name of this PC's player, already cleaned.
 var local_name := PlayerRules.DEFAULT_NAME
+## The character of this PC's player, picked in the menu (U8-A), as an index of
+## [constant PlayerRules.CHARACTERS].
+var local_character := PlayerRules.DEFAULT_CHARACTER
 ## True on the dedicated server: it hosts and has no player of its own (E7-A, A3-Ok).
 var dedicated := false
 
@@ -44,12 +47,13 @@ func _ready() -> void:
 
 
 ## Opens the match on this PC, which is also a player. Returns an error message, or "".
-func host(player_name: String) -> String:
+func host(player_name: String, character: int) -> String:
 	local_name = PlayerRules.clean_name(player_name)
+	local_character = PlayerRules.clean_character(character)
 	var error := _open_server(PlayerRules.MAX_PLAYERS - 1)
 	if error.is_empty():
 		match_started.emit()
-		_add_player(multiplayer.get_unique_id(), local_name)
+		_add_player(multiplayer.get_unique_id(), local_name, local_character)
 	return error
 
 
@@ -65,8 +69,9 @@ func host_dedicated() -> String:
 
 ## Starts joining the match at [param address]. Returns an error message, or "" while it
 ## connects; the result comes later as [signal match_started] or [signal join_failed].
-func join(player_name: String, address: String) -> String:
+func join(player_name: String, character: int, address: String) -> String:
 	local_name = PlayerRules.clean_name(player_name)
+	local_character = PlayerRules.clean_character(character)
 	var clean_address := address.strip_edges()
 	if clean_address.is_empty():
 		return "Digite o IP do anfitrião."
@@ -145,7 +150,7 @@ func _on_peer_authentication_failed(_peer_id: int) -> void:
 func _on_connected_to_server() -> void:
 	_joining_address = ""
 	match_started.emit()
-	_register.rpc_id(1, local_name)
+	_register.rpc_id(1, local_name, local_character)
 
 
 func _on_connect_timeout(peer: ENetMultiplayerPeer) -> void:
@@ -177,12 +182,13 @@ func _on_server_disconnected() -> void:
 
 ## Sent by a PC that just joined, once its match is ready, to ask for a player.
 @rpc("any_peer", "call_remote", "reliable")
-func _register(player_name: String) -> void:
+func _register(player_name: String, character: int) -> void:
 	if multiplayer.is_server():
-		_add_player(multiplayer.get_remote_sender_id(), player_name)
+		_add_player(multiplayer.get_remote_sender_id(), player_name, character)
 
 
-func _add_player(peer_id: int, player_name: String) -> void:
+## The server cleans what a PC sent: the name, and the character (L23-A).
+func _add_player(peer_id: int, player_name: String, character: int) -> void:
 	if _slots.has(peer_id):
 		return
 	var slot := PlayerRules.first_free_slot(_slots.values())
@@ -190,7 +196,9 @@ func _add_player(peer_id: int, player_name: String) -> void:
 		multiplayer.multiplayer_peer.disconnect_peer(peer_id)
 		return
 	_slots[peer_id] = slot
-	player_registered.emit(peer_id, PlayerRules.clean_name(player_name), slot)
+	player_registered.emit(
+		peer_id, PlayerRules.clean_name(player_name), slot, PlayerRules.clean_character(character)
+	)
 
 
 func _on_peer_disconnected(peer_id: int) -> void:
