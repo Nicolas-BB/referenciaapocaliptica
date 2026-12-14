@@ -638,3 +638,12 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | N68-A | Com modelo 3D, a etiqueta mostra só o nome (caída: "Nome (caída)"); com cápsula, continua "Nome · Personagem" |
 | X72-A | Andar para trás é o clipe de andar para frente tocado ao contrário (o `Walk_Backward_with_Gun` anda agachado) |
 | N69-A | A cor do N1 passa de vermelho para roxo claro, para não confundir com o nome vermelho de quem está caída (revê a O2-Ok) |
+
+## Rodada 45 · Modelo da Bia, PES-35 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| N67-A | A altura de cada personagem fica escrita no código, junto do modelo (o jogo já mostra a diferença de altura). A cápsula de colisão e a câmera continuam iguais para todos |
+| X73-A | A roupa da Bia é a da foto de referência (roupa esportiva) |
+| X74-A | O rabo de cavalo cai pelas costas, não sobre o ombro (o modelo não tem física de cabelo) |
+| X75-Ok | O prompt da Bia foi usado como estava no rascunho (o prompt fica na issue PES-35, X61-A) |
