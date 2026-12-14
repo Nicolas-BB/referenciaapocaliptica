@@ -97,6 +97,14 @@ func refill() -> void:
 	_show_ammo()
 
 
+## Server only, on the backup: every gun full, on the PC of the owner (G29-Ok).
+func fill_up() -> void:
+	if is_multiplayer_authority():
+		refill()
+	else:
+		_refill_from_server.rpc_id(get_multiplayer_authority())
+
+
 ## Server only, at a new match: only the pistol again, here and on the PC of the owner (N31-A).
 func reset() -> void:
 	_owned = [WeaponRules.Weapon.PISTOL]
@@ -279,8 +287,7 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 		damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
 		head[zombie] = head.get(zombie, false) or headshot
 	for zombie: Zombie in damage:
-		var killed := zombie.take_damage(damage[zombie])
-		_player.wallet.earn(MoneyRules.reward(killed, head[zombie]))
+		_hit(zombie, damage[zombie], head[zombie])
 
 
 ## Owner: one strike of the knife, with the knife in the hand or quick on V (K15-A). The hit
@@ -319,10 +326,21 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 	if not _player.health.is_standing():
 		return
 	var zombie := _knife_target(origin, forward)
-	if zombie == null:
-		return
-	var killed := zombie.take_damage(KnifeRules.DAMAGE)
-	_player.wallet.earn(MoneyRules.reward(killed, false))
+	if zombie != null:
+		_hit(zombie, KnifeRules.DAMAGE, false)
+
+
+## Server only: [param zombie] takes [param amount], or dies with the one-shot kills (G32-Ok),
+## and she earns the hit or the kill, doubled while the double money lasts (G10-A, G31-A). A
+## kill may leave a power-up (N52-A).
+func _hit(zombie: Zombie, amount: int, headshot: bool) -> void:
+	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
+	var overclock := power_ups != null and power_ups.overclock()
+	var doubled := power_ups != null and power_ups.doubled()
+	var killed := zombie.take_damage(PowerUpRules.damage(amount, zombie.health, overclock))
+	_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
+	if killed and power_ups != null:
+		power_ups.on_kill(zombie)
 
 
 ## The closest living zombie within reach of the knife of a player with the feet at
@@ -645,6 +663,12 @@ func _take_from_server(weapon: int, slot: int, ammo: int, reserve: int) -> void:
 func _fill_from_server(weapon: int) -> void:
 	if multiplayer.get_remote_sender_id() == 1:
 		_fill(weapon)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _refill_from_server() -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		refill()
 
 
 @rpc("any_peer", "call_remote", "reliable")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/test_map.tscn" id="2_map"]
@@ -9,6 +9,16 @@
 [ext_resource type="PackedScene" path="res://game/ui/game_over.tscn" id="7_game_over"]
 [ext_resource type="PackedScene" path="res://game/ui/wave_hud.tscn" id="8_wave_hud"]
 [ext_resource type="Script" path="res://game/world/drops.gd" id="9_drops"]
+[ext_resource type="Script" path="res://game/world/power_ups.gd" id="10_power_ups"]
+[ext_resource type="PackedScene" path="res://game/ui/power_up_hud.tscn" id="11_power_up_hud"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
+properties/0/path = NodePath(".:double_seconds")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:overclock_seconds")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_horde"]
 properties/0/path = NodePath(".:wave")
@@ -40,6 +50,20 @@ spawner = NodePath("../DropSpawner")
 [node name="DropSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Drops")
 
+[node name="PowerUps" type="Node3D" parent="." node_paths=PackedStringArray("spawner", "players", "zombies", "horde") groups=["power_ups"]]
+script = ExtResource("10_power_ups")
+spawner = NodePath("../PowerUpSpawner")
+players = NodePath("../Players")
+zombies = NodePath("../Zombies")
+horde = NodePath("../Horde")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="PowerUps"]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_power_ups")
+
+[node name="PowerUpSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../PowerUps")
+
 [node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points", "navigation")]
 script = ExtResource("6_horde")
 players = NodePath("../Players")
@@ -54,6 +78,9 @@ replication_config = SubResource("SceneReplicationConfig_horde")
 
 [node name="WaveHud" parent="." node_paths=PackedStringArray("horde") instance=ExtResource("8_wave_hud")]
 horde = NodePath("../Horde")
+
+[node name="PowerUpHud" parent="." node_paths=PackedStringArray("power_ups") instance=ExtResource("11_power_up_hud")]
+power_ups = NodePath("../PowerUps")
 
 [node name="GameOver" parent="." node_paths=PackedStringArray("players", "horde", "spawn_points") instance=ExtResource("7_game_over")]
 players = NodePath("../Players")

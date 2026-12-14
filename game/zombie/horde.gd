@@ -98,8 +98,8 @@ func _physics_process(delta: float) -> void:
 
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
-## closed (N32-A), every barricade whole (N34-A), the mystery box free and no gun on the floor
-## (N42-A).
+## closed (N32-A), every barricade whole (N34-A), the mystery box free, no gun on the floor
+## (N42-A) and no power-up, on the floor or still lasting (N56-Ok).
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -113,6 +113,8 @@ func _start() -> void:
 		box.clear()
 	for drops: Drops in get_tree().get_nodes_in_group(Drops.GROUP):
 		drops.clear()
+	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):
+		power_ups.clear()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match
@@ -248,11 +250,12 @@ func _on_door_changed() -> void:
 
 
 ## Server only: [param player] put a board back; she earns for it, up to the limit of the wave
-## (G18-A).
+## (G18-A), twice as much while the double money lasts, under the same limit (G31-A, G33-A).
 func _on_board_rebuilt(player: Player) -> void:
 	var id := player.name.to_int()
 	var earned: int = _rebuild_earned.get(id, 0)
-	var amount := BarricadeRules.pay(earned)
+	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
+	var amount := BarricadeRules.pay(earned, power_ups != null and power_ups.doubled())
 	if amount > 0:
 		player.wallet.earn(amount)
 		_rebuild_earned[id] = earned + amount

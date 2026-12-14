@@ -45,9 +45,10 @@ static func can_rebuild(local_position: Vector3) -> bool:
 
 
 ## The money for one more board, for a player who already earned [param earned] rebuilding in
-## this wave: [constant BOARD_PAY], up to [constant WAVE_PAY_LIMIT] in the wave (G18-A).
-static func pay(earned: int) -> int:
-	return clampi(WAVE_PAY_LIMIT - earned, 0, BOARD_PAY)
+## this wave: [constant BOARD_PAY], up to [constant WAVE_PAY_LIMIT] in the wave (G18-A). With
+## the double money, twice as much, under the same limit (G31-A, G33-A).
+static func pay(earned: int, doubled := false) -> int:
+	return clampi(WAVE_PAY_LIMIT - earned, 0, PowerUpRules.money(BOARD_PAY, doubled))
 
 
 ## The text by a barricade that is not whole, e.g. "Segure E para reconstruir · 2/5" (H16-A).
