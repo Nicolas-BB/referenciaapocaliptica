@@ -6,11 +6,27 @@ extends Node3D
 ## and the state (down). A character with no model yet keeps the capsule of the player
 ## (N64-A). Only the others see the body: the own PC does not build it (X63-A).
 
-## The models, by index of [constant PlayerRules.CHARACTERS] (N64-A: Jobis first).
-const MODELS := {1: preload("res://assets/characters/jobis.glb")}
-const FILE_HEIGHT := 1.68  # m: the height of the models in their files
-## Walking back is the forward walk played backwards (X72-A): the clip of the file walks
-## back crouched.
+## The models, by index of [constant PlayerRules.CHARACTERS] (N64-A): the file, the height of
+## the character (X60-A, N67-A), the height of the model in the file, in m, and the names of
+## its clips that are not the ones in [constant CLIP_NAMES].
+const MODELS := {
+	0:
+	{
+		"scene": preload("res://assets/characters/bia.glb"),
+		"height": 1.64,
+		"file_height": 1.65,
+		"clip_names": {CharacterRules.Clip.IDLE: "Idle"},
+	},
+	1:
+	{
+		"scene": preload("res://assets/characters/jobis.glb"),
+		"height": 1.8,
+		"file_height": 1.68,
+		"clip_names": {},
+	},
+}
+## The names of the clips in the files of Meshy. Walking back is the forward walk played
+## backwards (X72-A): the clip of the library walks back crouched.
 const CLIP_NAMES := {
 	CharacterRules.Clip.IDLE: "Idle_02",
 	CharacterRules.Clip.WALK: "Walking",
@@ -21,8 +37,9 @@ const CLIP_NAMES := {
 	CharacterRules.Clip.JUMP: "Jump_Over_Obstacle_2",
 	CharacterRules.Clip.DOWN: "SideLying_Reach_Help",
 }
-## m/s the feet of each moving clip ask for, at 1.8 m (measured): the clips speed up to the
-## speed of the player (N63-C).
+## m/s the feet of each moving clip ask for, measured on the Jobis (1.8 m): the clips speed
+## up to the speed of the player (N63-C). The Bia (1.64 m) asks for ~4% less, which does not
+## show: walking, the clips already play at the top speed.
 const PACES := {
 	CharacterRules.Clip.WALK: 1.31,
 	CharacterRules.Clip.WALK_BACK: 1.31,
@@ -49,6 +66,7 @@ const BLEND := 0.15  # s of the mix from one clip into the next
 
 var _player: Player
 var _clips: AnimationPlayer
+var _clip_names := {}  # CLIP_NAMES, with the names of this model
 var _shown := -1  # the CharacterRules.Clip on the screen
 var _last_position := Vector3.ZERO
 var _motion := Vector3.ZERO  # m/s seen by this PC, averaged
@@ -67,8 +85,10 @@ static func has_model(character: int) -> bool:
 ## Builds the model of [param character], which [method has_model], for [param player].
 func build(player: Player, character: int) -> void:
 	_player = player
-	var model := (MODELS[character] as PackedScene).instantiate() as Node3D
-	model.scale = Vector3.ONE * Movement.STAND_HEIGHT / FILE_HEIGHT
+	var data: Dictionary = MODELS[character]
+	_clip_names = CLIP_NAMES.merged(data.clip_names, true)
+	var model := (data.scene as PackedScene).instantiate() as Node3D
+	model.scale = Vector3.ONE * data.height / data.file_height
 	model.rotation.y = PI  # the file faces +Z, and the front of a node is -Z
 	add_child(model)
 	_clips = model.get_node("AnimationPlayer") as AnimationPlayer
@@ -107,7 +127,7 @@ func _process(delta: float) -> void:
 
 
 func _play(clip: CharacterRules.Clip) -> void:
-	var clip_name: String = CLIP_NAMES[clip]
+	var clip_name: String = _clip_names[clip]
 	_clips.speed_scale = 1.0
 	match clip:
 		CharacterRules.Clip.CROUCH_IDLE:
@@ -126,7 +146,7 @@ func _play(clip: CharacterRules.Clip) -> void:
 
 
 func _animation(clip: CharacterRules.Clip) -> Animation:
-	return _clips.get_animation(CLIP_NAMES[clip])
+	return _clips.get_animation(_clip_names[clip])
 
 
 ## Takes off the hips the drift of a clip that carries the body away, along the floor, and
