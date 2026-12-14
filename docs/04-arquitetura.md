@@ -227,6 +227,15 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Entregar uma arma** (`_give`, no servidor): com as duas vagas cheias, a arma da vaga da mão vai para o `Drops.drop`, com a munição informada. O recado ao dono (`_take_from_server`) passa a levar o pente e a reserva da arma nova: cheios da parede e da caixa, como estavam do chão.
 - **Nova partida** (N42-A): o diretor (`Horde`) limpa o chão (`Drops.clear`), junto com a caixa, as portas e as tábuas.
 
+#### Faca e golpe corpo a corpo (PES-40, F19-A, F20-A, L18-A)
+
+- **A faca fica na `Gun`** (F20-A), que já cuida da mão, da troca, do modelo e do contador. As contas (dano, alcance, cone, ritmo, qual zumbi está ao alcance, a ordem da roda e a estocada) ficam em `game/core/knife_rules.gd` (`KnifeRules`), com testes. O modelo de caixas fica em `game/player/models/knife_model.tscn`, no nó `Gun/Knife`, fora do `Model` das armas, para a faca subir enquanto a arma desce no golpe rápido.
+- **A mão ganha um terceiro valor** (N49-A): `hand` vale 0 ou 1 para as vagas de arma e `KnifeRules.HAND` (2) para a faca. As vagas (`slots`) continuam só com armas, até 2, e o servidor (`_owned`) nem sabe da faca. A `Gun` guarda a última vaga de arma na mão (`_gun_hand`): é ela que vai nos pedidos de compra, da caixa e do chão, para a arma nova trocar a última arma segurada (N47-A).
+- **O golpe vai pela rede como o tiro** (L18-A): o PC do dono manda ao servidor "golpeei daqui (os pés), nesta direção" (`_report_strike`). O servidor confere se o recado veio do dono, se ela está em pé e se os números são válidos, e refaz a conta (`_apply_strike`): o zumbi mais perto ao alcance leva 150 de dano, e a carteira recebe o acerto ou o abate (`Wallet.earn`). Como no tiro, o servidor não confere o ritmo de 0,6 s. No anfitrião, não há recado. A marca de acerto aparece na hora, por uma conta feita no próprio PC.
+- **Como o zumbi é achado** (`_knife_target`): uma esfera invisível de 1,5 m, a 1 m dos pés, lista os zumbis por perto (camada 3). Para cada um, uma linha a 1 m do chão, só na camada 1 (o mapa), confere se há parede no caminho; as barricadas ficam em outra camada e não bloqueiam (G24-A). Entre os que sobram, `KnifeRules.pick` escolhe o mais perto, a até 1,5 m e no cone, no plano do chão (G22-A, G23-A).
+- **Teclas novas** no `project.godot`: `weapon_3` (3) e `melee` (V). O 3 e a roda são lidos em `_unhandled_input`, como o 1 e o 2. O V e o clique com a faca são lidos a cada quadro, como o tiro.
+- **Caída** (N51-A): se a caída está com a faca na mão, a `Gun` volta sozinha para a última arma; o servidor também recusa o golpe de quem não está em pé.
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
