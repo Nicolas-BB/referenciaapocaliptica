@@ -778,3 +778,13 @@ O usuário testou o mapa com o dobro do tamanho e pediu um alternativo, no taman
 | Código | Decisão |
 |---|---|
 | W24-B | O mapa fica no tamanho original do escritório (muda a W18-A). É a parte inicial do jogo, com zumbis lentos; uma parte maior, com o ônibus, é ideia para depois da v1.0 |
+
+## Rodada 61 · Ajustes depois do teste do mapa, PES-37 (2026-12-15)
+
+Pedidos do usuário depois de testar o PR das paredes. Saem num PR próprio, antes dos móveis (D11-A).
+
+| Código | Decisão |
+|---|---|
+| W25-Ok | Um vidro entre o salão e o escritório 1, na parede preta, com o lugar do letreiro acima dele |
+| W26-Ok | A escada da copa desce para a rua. É por ela que os jogadores vão sair do escritório no futuro, para pegar o ônibus. Por enquanto, é só visual |
+| W27-Ok | O escritório fica no segundo andar, e a varanda é fechada com a chapa preta furada, como no escritório de verdade |
