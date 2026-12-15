@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/workstation.tscn" id="1_workstation"]
 [ext_resource type="PackedScene" path="res://game/world/spotlight.tscn" id="2_spotlight"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://game/world/fern.tscn" id="5_fern"]
 [ext_resource type="PackedScene" path="res://game/world/extinguisher.tscn" id="6_extinguisher"]
 [ext_resource type="PackedScene" path="res://game/world/kitchen_chair.tscn" id="7_kitchen_chair"]
+[ext_resource type="PackedScene" path="res://assets/furniture/world_map.glb" id="8_world_map"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
 albedo_color = Color(0.3, 0.3, 0.3, 1)
@@ -54,6 +55,27 @@ depth = 0.04
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
 emission_enabled = true
 emission = Color(1, 0.98, 0.9, 1)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.3, 0.9, 0.15, 0.85, 0.3, 0.9, 0.15, 0.45, 0.3, 0.9, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_glow")
+
+[sub_resource type="QuadMesh" id="QuadMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(2.5, 1.6)
 
 [node name="OfficeFurniture" type="Node3D"]
 
@@ -598,6 +620,14 @@ transform = Transform3D(0.574, 0, 0.819, 0, 1, 0, -0.819, 0, 0.574, 4.9, -0.54, 
 
 [node name="KitchenChair2" parent="Props" instance=ExtResource("7_kitchen_chair")]
 transform = Transform3D(-0.985, 0, 0.174, 0, 1, 0, -0.174, 0, -0.985, 5.45, -0.54, -10.35)
+
+[node name="WorldMapGlow" type="MeshInstance3D" parent="."]
+editor_description = "A luz verde atrás do mapa-múndi: só uma imagem, não ilumina nada (PCs fracos)."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.99, 1.2, -5.1)
+mesh = SubResource("QuadMesh_glow")
+
+[node name="WorldMap" parent="." instance=ExtResource("8_world_map")]
+transform = Transform3D(0, 0, -6, 0, 2, 0, 2, 0, 0, 5.96, 1.2, -5.1)
 
 [node name="Sign" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.85, 0.02)
