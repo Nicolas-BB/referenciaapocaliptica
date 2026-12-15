@@ -662,3 +662,43 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X78-A | A calça e os sapatos do Coronel, que não aparecem na foto de referência: calça jeans azul-escura reta e tênis preto |
 | X79-Ok | O prompt do Coronel foi aprovado como estava e usado na geração; a corrente prateada fica |
 | X80-A | Nada mais dos zumbis fica na PES-35: ela fecha com o modelo do Coronel; melhorias de zumbi vão para a PES-41 (X55-A) ou para uma issue nova |
+
+## Rodada 48 · Armas em 3D, PES-36 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| R8-A | O próximo teste em grupo é só no fim do M4, com a v0.4.0 (PES-38), sem pré-release |
+| X81-C | A arma vai na mão direita, com o braço direito levantado por código, à frente do peito, por cima do clipe. Confirmada no teste com janela (2026-12-15) |
+| X82 | Armas bem boladas e criativas, sem cara de arma genérica (resposta livre do usuário). Só o visual muda |
+| X83-A | Original da Meshy em `assets/weapons/meshy/`, fora do git; cópia reduzida em `assets/weapons/`, no git; até 3 mil triângulos e textura de 512 px (X18-Ok); sem esqueleto |
+| X84-A | A faca também ganha modelo da Meshy e aparece na mão dos outros |
+| N70-A | No tiro, os colegas veem o clarão na ponta da arma |
+| N71-A | Na recarga, os colegas não veem nada: a arma fica parada na mão |
+| L24-B | O PC do dono avisa o servidor o que está na mão; o servidor confere se ela tem essa arma e repassa a todos, só quando muda |
+
+## Rodada 49 · Visual das armas, PES-36 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| X85-B | Pistola: um grampeador pesado de metal virado pistola |
+| X86 | Daily: uma lixeira que atira os 8 post-its (resposta livre do usuário) |
+| X87-C | Sprint: um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano |
+| X88-C | Faca: uma régua de metal com a ponta afiada |
+| N72-C | No tiro da Daily, saem 8 post-its coloridos, cada um na direção real da sua bolinha, que ficam grudados onde batem; sem clarão. Os colegas veem os mesmos. Só visual |
+| X89-Ok | Os prompts das 4 armas foram aprovados como estavam (ficam na issue PES-36); o da pistola foi refeito depois (ver X92-B) |
+
+## Rodada 50 · Post-its e PRs, PES-36 (2026-12-14)
+
+| Código | Decisão |
+|---|---|
+| N73-B | O post-it fica grudado 5 s, sumindo aos poucos no último meio segundo |
+| N74-A | O post-it gruda no zumbi e anda junto com ele (no zumbi como um todo, não no osso); se ele morre, fica no corpo até o tempo acabar ou o corpo sumir |
+| N75-A | No máximo 200 post-its em cada PC; passando disso, o mais antigo some |
+| X90-B | A PES-36 sai em dois PRs: o primeiro com a arma na mão dos colegas, o braço levantado e o clarão, ainda com as armas de caixas; o segundo com os modelos da Meshy e os post-its |
+
+## Rodada 51 · Primeiro modelo da pistola, PES-36 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| X91-B | Os modelos das armas passam pelo Remesh da Meshy, com 3.000 triângulos, sem separar em partes (o primeiro veio com cerca de 530 mil) |
+| X92-B | A primeira pistola, azul, parece uma pistola comum: o usuário gera outra, mais parecida com um grampeador, com um prompt novo |

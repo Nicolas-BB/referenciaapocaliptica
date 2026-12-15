@@ -59,6 +59,21 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Os clipes aceleram** até o passo do jogo, no máximo 2,5× (N63-C): andando e correndo, os pés escorregam um pouco.
 - ~~**O próprio corpo** (X63-B): o jogador vê as próprias pernas e o tronco ao olhar para baixo. Se não ficar bom, volta a ver só a arma.~~ (revisto no teste da PES-35) **O próprio corpo** (X63-A): o jogador não vê o próprio corpo, só a arma.
 
+## Armas (PES-36, X82)
+
+- **Criativas, com cara de escritório** (X82): nada de arma genérica. Só o visual muda; dano, ritmo e munição continuam os mesmos.
+
+| Arma | Visual | Decisão |
+|---|---|---|
+| Pistola | Um grampeador pesado de metal com cabo e gatilho | X85-B |
+| Daily | Uma lixeira de escritório que atira 8 post-its | X86 |
+| Sprint | Um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano | X87-C |
+| Faca | Uma régua de metal com a ponta afiada | X88-C |
+
+- **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
+- **Até os modelos chegarem**, as armas continuam de caixas (X90-B).
+- **Os post-its da Daily** (N72-C, N73-B, N74-A, N75-A) chegam junto com os modelos: cada bolinha vira um post-it colorido, que gruda onde bate (parede ou zumbi) por 5 s e some aos poucos no último meio segundo. No zumbi, anda junto com ele. No máximo 200 em cada PC. A Daily não mostra o clarão amarelo.
+
 ## Fotos e pessoas reais (X20-A)
 
 O repositório é público, então:
