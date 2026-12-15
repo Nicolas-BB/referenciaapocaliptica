@@ -15,7 +15,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.2, -0.45)
 [node name="Pistol" parent="Model" instance=ExtResource("2_pistol")]
 
 [node name="Daily" parent="Model" instance=ExtResource("3_daily")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.1)
 visible = false
 
 [node name="Sprint" parent="Model" instance=ExtResource("4_sprint")]
@@ -106,7 +106,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/normal_font_size = 28
 bbcode_enabled = true
-text = "[right]Pistola · 12 / ∞[/right]"
+text = "[right]Grampeador · 12 / ∞[/right]"
 scroll_active = false
 autowrap_mode = 0
 

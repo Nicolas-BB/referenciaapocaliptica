@@ -6,7 +6,7 @@ extends RefCounted
 
 const HAND := 2  # Gun.hand with the knife in the hand, after the slots 0 and 1 (N49-A)
 const HELD := 3  # the knife among what a hand holds, after the guns of WeaponRules.Weapon
-const NAME := "Faca"  # the ammo count shows only this (X25-Ok)
+const NAME := "Régua"  # the ammo count shows only this (X25-Ok, H24-A)
 const DAMAGE := 150  # one strike kills up to wave 3; no bonus on the head (G19-B)
 const RANGE := 1.5  # m from feet to feet, on the floor plane (G20-A, G23-A)
 const CONE_DEG := 45.0  # degrees in all: half to each side of the crosshair (G22-A)

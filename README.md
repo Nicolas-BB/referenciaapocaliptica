@@ -6,4 +6,4 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-O modelo e as animações do zumbi foram gerados com a [Meshy](https://www.meshy.ai).
+Os modelos e as animações do zumbi e dos personagens e os modelos do grampeador, da lixeira e da régua foram gerados com a [Meshy](https://www.meshy.ai).
