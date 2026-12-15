@@ -255,14 +255,15 @@ func _shoot() -> void:
 		_report_shot.rpc_id(1, origin, directions, weapon)
 
 
-## Owner: the flash of the gun, or the sticky note that leaves the block of the Sprint (N79-A).
+## Owner: the flash of the gun, or the papers that leave the Daily and the Sprint (N79-A,
+## X94-A).
 func _show_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
-	var post_its := get_tree().get_first_node_in_group(PostIts.GROUP) as PostIts
-	if not PostItRules.throws(weapon):
+	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
+	if not PaperRules.throws(weapon):
 		_flash_left = FLASH_TIME
-	elif post_its != null:
+	elif papers != null:
 		var mouth := _models[weapon].get_node("Flash") as Node3D
-		post_its.throw(mouth.global_position, origin, directions)
+		papers.throw(weapon, mouth.global_position, origin, directions)
 
 
 ## Sent by the PC of the player to the server: "I shot from here, this way, with this gun"
@@ -290,7 +291,7 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## The head is the ball that follows the animation of the server (X52-A).
 ## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
-## The others see the flash of the gun, or the sticky note of the Sprint (N70-A, N79-A).
+## The others see the flash of the gun, or its papers (N70-A, N79-A, X94-A).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	_player.hand.tell_shot(weapon, origin, directions)
 	var damage := {}  # Zombie -> the damage of all its pellets

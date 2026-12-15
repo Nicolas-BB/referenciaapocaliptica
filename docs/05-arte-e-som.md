@@ -73,7 +73,7 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
 - **Até os modelos chegarem**, as armas continuam de caixas (X90-B).
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
-- **Até as bolinhas de papel da Daily ficarem prontas** (X94-A), ela continua com o clarão amarelo.
+- **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
 
 ## Fotos e pessoas reais (X20-A)
 

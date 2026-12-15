@@ -722,3 +722,11 @@ Ideia do usuário depois de testar os post-its na Daily.
 | N80-A | O post-it voa girando como uma shuriken e gruda de chapa, com o papel aberto |
 | X95-A | O bloco fica na mão direita, e os post-its saem dele, com um tranco a cada tiro. O bloco é feito no próprio jogo, sem a Meshy |
 | N78-A | No zumbi, o post-it segue o osso mais próximo e cai junto com o corpo |
+
+## Rodada 54 · As bolinhas de papel da Daily, PES-36 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| N81-A | A bolinha de papel quica onde bate e cai no chão |
+| N82-Ok | Bolinhas brancas de 7 cm, a 80 m/s, sem clarão; ficam 3 s no chão e somem aos poucos; no máximo 200 em cada PC |
+| X96-Ok | O prompt novo da lixeira, com bolinhas de papel na boca, foi aprovado (fica na issue PES-36) |

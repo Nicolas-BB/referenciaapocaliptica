@@ -5,12 +5,12 @@ extends Node
 ## the PC of the owner says what came to the hand, the server checks that she has it, and the
 ## Synchronizer sends it to every PC when it changes, and to who joins later (L24-B).
 ## The server also tells the others of each shot, for the flash of the gun (N70-A) or the
-## sticky notes of the Sprint (N79-A).
+## papers of the Daily and of the Sprint (N79-A, X94-A).
 
 ## On every PC but the owner's, at each shot of this player that shows a flash (N70-A).
 signal shot_seen
-## On every PC but the owner's, at each shot of the Sprint: the line of its note (N79-A).
-signal post_its_seen(origin: Vector3, directions: PackedVector3Array)
+## On every PC but the owner's, at each shot that throws papers: their lines (N79-A, X94-A).
+signal papers_seen(weapon: int, origin: Vector3, directions: PackedVector3Array)
 
 ## A gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD]. Set by the server only.
 var held: int = WeaponRules.Weapon.PISTOL
@@ -42,23 +42,23 @@ func reset() -> void:
 	held = WeaponRules.Weapon.PISTOL
 
 
-## Server only: this player shot [param weapon]. The others see the flash, or the sticky notes
+## Server only: this player shot [param weapon]. The others see the flash, or the papers
 ## along the [param directions] from [param origin]; her own PC already showed them. A lost
 ## message only loses what one shot shows, so it does not wait for an answer (unreliable).
 func tell_shot(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
 	var owner_id := _player.get_multiplayer_authority()
-	var post_its := PostItRules.throws(weapon)
+	var papers := PaperRules.throws(weapon)
 	for peer_id in multiplayer.get_peers():
 		if peer_id == owner_id:
 			continue
-		if post_its:
-			_see_post_its.rpc_id(peer_id, origin, directions)
+		if papers:
+			_see_papers.rpc_id(peer_id, weapon, origin, directions)
 		else:
 			_see_shot.rpc_id(peer_id)
 	if owner_id == multiplayer.get_unique_id():
 		return
-	if post_its:
-		post_its_seen.emit(origin, directions)
+	if papers:
+		papers_seen.emit(weapon, origin, directions)
 	else:
 		shot_seen.emit()
 
@@ -84,5 +84,5 @@ func _see_shot() -> void:
 
 
 @rpc("authority", "call_remote", "unreliable")
-func _see_post_its(origin: Vector3, directions: PackedVector3Array) -> void:
-	post_its_seen.emit(origin, directions)
+func _see_papers(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
+	papers_seen.emit(weapon, origin, directions)

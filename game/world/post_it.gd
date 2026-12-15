@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 		return
 	var at := _anchor_transform() * _place
 	_time += delta
-	var way := PostItRules.flight(_time, _distance)
+	var way := PaperRules.flight(_time, _distance)
 	if way < 1.0:
 		var turned := PostItRules.spinning(_direction, _time)
 		global_transform = Transform3D(turned, _from.lerp(at.origin, way))
@@ -58,19 +58,7 @@ func _process(delta: float) -> void:
 	if not _sticks or _stuck >= PostItRules.STICK_TIME:
 		queue_free()
 		return
-	var opacity := PostItRules.opacity(_stuck)
-	if opacity < 1.0:
-		_fade(opacity)
-
-
-## The material is the same for every note of its color until this one starts to fade.
-func _fade(opacity: float) -> void:
-	var own := material_override as StandardMaterial3D
-	if own.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED:
-		own = own.duplicate()
-		own.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		material_override = own
-	own.albedo_color.a = opacity
+	Papers.fade(self, PaperRules.opacity(_stuck, PostItRules.STICK_TIME))
 
 
 func _anchor_transform() -> Transform3D:

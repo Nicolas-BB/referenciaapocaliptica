@@ -1,7 +1,7 @@
 class_name HeldGun
 extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
-## Hand node says, and the flash of each shot (N70-A) or the sticky notes of the Sprint (N79-A).
+## Hand node says, and the flash (N70-A) or the papers (N79-A, X94-A) of each shot.
 ## A reload shows nothing (N71-A).
 ## The clips of the characters have loose arms, so the right arm is raised over them, with the
 ## hand in front of the chest (X81-C): Godot folds the shoulder and the elbow for the hand to
@@ -54,7 +54,7 @@ func build(player: Player, skeleton: Skeleton3D, height: float) -> void:
 	# The bones only have the raised arm during this signal, after the clip and the arm.
 	skeleton.skeleton_updated.connect(_place_gun)
 	player.hand.shot_seen.connect(_flash)
-	player.hand.post_its_seen.connect(_throw_post_its)
+	player.hand.papers_seen.connect(_throw_papers)
 	visible = true
 	set_process(true)
 
@@ -95,9 +95,9 @@ func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
 
 
-## The notes leave the block in the hand (N79-A, X95-A).
-func _throw_post_its(origin: Vector3, directions: PackedVector3Array) -> void:
-	var post_its := get_tree().get_first_node_in_group(PostIts.GROUP) as PostIts
-	if post_its != null:
-		var mouth := _models.get_child(PostItRules.WEAPON).get_node("Flash") as Node3D
-		post_its.throw(mouth.global_position, origin, directions)
+## The papers leave the gun in the hand (X94-A, X95-A).
+func _throw_papers(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
+	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
+	if papers != null:
+		var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
+		papers.throw(weapon, mouth.global_position, origin, directions)
