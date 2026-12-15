@@ -788,3 +788,31 @@ Pedidos do usuário depois de testar o PR das paredes. Saem num PR próprio, ant
 | W25-Ok | Um vidro entre o salão e o escritório 1, na parede preta, com o lugar do letreiro acima dele |
 | W26-Ok | A escada da copa desce para a rua. É por ela que os jogadores vão sair do escritório no futuro, para pegar o ônibus. Por enquanto, é só visual |
 | W27-Ok | O escritório fica no segundo andar, e a varanda é fechada com a chapa preta furada, como no escritório de verdade |
+
+## Rodada 62 · Os móveis, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| W28-A | Entram os móveis essenciais e os enfeites de todas as salas |
+| X101-B | Misto: os móveis retos são montados em blocos; a cadeira de tela, a samambaia, o extintor, o mapa-múndi e a cadeirinha da copa são gerados na Meshy (muda a W11-A) |
+| W29-A | Só os móveis grandes bloqueiam jogadores, zumbis e tiros. As cadeiras e os enfeites podem ser empurrados, com física |
+| X102-A | O uso do letreiro e do logo está autorizado (confirmado pelo usuário) |
+| X103-Ok | Os 5 prompts da Meshy, guardados na PES-37 |
+
+## Rodada 63 · A física dos objetos, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| N85-B | O servidor calcula a física dos objetos e manda a posição para todos, só enquanto eles se mexem. Todos veem o mesmo |
+| N86-B | Jogadores, zumbis e tiros empurram os objetos. A bala atravessa, mas dá um tranco |
+| N87-A | Mexem-se as cadeiras de escritório, as cadeirinhas da copa, a samambaia e o extintor. Podem tombar e voltam ao lugar quando a partida recomeça |
+
+## Rodada 64 · Ajustes dos móveis, PES-37 (2026-12-15)
+
+Depois de ver os móveis no jogo, com mais fotos do escritório.
+
+| Código | Decisão |
+|---|---|
+| W30-A | A copa tem paredes cinza e chão claro, como nas fotos |
+| D12-A | Dois PRs para os móveis: primeiro os móveis em blocos e o letreiro; depois os objetos com física, os modelos da Meshy e o logo |
+| W31-Ok | A mesa do salão tem o mesmo tamanho da grade de luz, 2 × 10 m, com vários computadores de duas telas, e encosta na parede verde. A grade é um retângulo e fica meio metro para a frente. O salão em "U" foi testado e aprovado |

@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bulb"]
+emission_enabled = true
+emission = Color(1, 0.97, 0.88, 1)
+
+[node name="Spotlight" type="CSGCombiner3D"]
+
+[node name="Stem" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+size = Vector3(0.03, 0.18, 0.03)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Can" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, -0.03, -0.22, 0)
+radius = 0.075
+height = 0.24
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Bulb" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0.707, 0.707, 0, -0.707, 0.707, 0, 0, 0, 1, -0.1163, -0.3063, 0)
+radius = 0.06
+height = 0.01
+material = SubResource("StandardMaterial3D_bulb")

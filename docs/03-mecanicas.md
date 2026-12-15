@@ -539,27 +539,28 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
  │  N  ├─────▯─────┤PASSAGEM│
  │  D  │ ESCRIT. 1 ▯2,5 × 6 ▮ Sprint
  │  A  ├───────────┴─▯ P1 ──┤ 3 degraus
- │     E  N1 N2 N3 N4       │
- │  4  │                    ▮ Daily
- │     E      ┌────┐        │
- │  m  │      │mesa│ SALÃO  │
- │     │      └────┘ 6 × 12 ├─────────┐
- │     E                    E banheiro│
- └─────┴─── parede verde ───┴─────────┘
+ │     E  N1  N2  N3  N4    │
+ │  4  │      ┌──────┐      ▮ Daily
+ │     E      │ mesa │      │
+ │  m  │      │2 × 10│ SALÃO│
+ │     │      │      │6 × 12├─────────┐
+ │     E      │      │      E banheiro│
+ └─────┴──────┴──────┴──────┴─────────┘  parede verde
  E = entrada de zumbis    P1, P2 = portas pagas    ▯ = passagem
 ```
 
-- **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), de frente para a parede preta e para a P1.
+- **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), entre a parede preta e a mesa, de frente para o salão.
 - **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.
 - **Entradas dos zumbis:** 6, como no mapa cinza. São 3 portas de vidro da varanda e o banheiro, no salão; o escritório 2, pela varanda, só depois da P1; e a escada, na copa, só depois da P2.
 - **Só os zumbis** usam a varanda, o banheiro e a escada (W20-A). Dá para vê-los chegando pelo vidro da varanda.
-- **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas. A parede preta do salão tem um vidro grande para o escritório 1, e a faixa preta acima dele fica para o letreiro (W25-Ok).
+- **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas. A parede preta do salão tem um vidro grande para o escritório 1, com o letreiro "REFERÊNCIA DIGITAL" na faixa preta acima dele (W25-Ok, X102-A).
 - **Segundo andar** (W27-Ok): o escritório fica no segundo andar. A varanda é fechada do chão ao teto por uma chapa preta furada, e pelos furos dá para ver o céu, as copas das árvores e a rua lá embaixo.
 - **A escada** (W26-Ok) desce para a rua. Por enquanto é só visual: os zumbis sobem por ela. No futuro, é por ela que os jogadores vão sair do escritório, rumo à rua e ao ônibus (a fuga é do M6, e o ônibus fica para depois da v1.0).
 - **Degraus** (W22-A): do salão para a passagem descem 3 degraus pretos, 54 cm ao todo, com uma rampa invisível por baixo. Os jogadores e os zumbis sobem e descem sem pular.
 - **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
-- **A mesa** do salão é um bloco cinza provisório de 1,2 × 5 m, até o PR dos móveis. Dá para subir nela, mas ela é estreita o bastante para os zumbis alcançarem quem está em cima.
-- **Ainda falta** (D11-A): os móveis, o letreiro da parede preta e o logo, que só entra com a autorização de quem responde pela marca (X100-A).
+- **A mesa** do salão (W31-Ok) tem 2 × 10 m, o mesmo tamanho da grade de luz do teto, e encosta na parede verde. O salão vira um "U": não dá para dar a volta pelo fundo, e sobram 2 m de cada lado. Dá para pular para cima da mesa, e os zumbis contornam pela frente, mas alcançam quem está em qualquer ponto dela.
+- **O que bloqueia** (W29-A): só os móveis grandes seguram jogadores, zumbis e tiros: a mesa do salão, as mesas de vidro e os balcões dos escritórios, a bancada e a mesinha da copa. Computadores, frigobares, trilhos de luz, ar-condicionado e o pano do estúdio são só visuais.
+- **Ainda falta** (D12-A): o logo e os objetos que se mexem, com física: as cadeiras, a samambaia e o extintor (W29-A, N87-A). O mapa-múndi da passagem vem junto.
 
 | O quê | Valor | Decisão |
 |---|---|---|
