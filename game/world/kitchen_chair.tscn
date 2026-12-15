@@ -1,0 +1,108 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/world/prop.gd" id="1_prop"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_feet"]
+friction = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.7, 0.52, 0.34, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_seat"]
+material = SubResource("StandardMaterial3D_black")
+top_radius = 0.2
+bottom_radius = 0.15
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.16, 0.27, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.15, 0.2, 0.025)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_leg"]
+material = SubResource("StandardMaterial3D_wood")
+top_radius = 0.016
+bottom_radius = 0.011
+height = 0.344
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_legs"]
+size = Vector3(0.34, 0.36, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back"]
+size = Vector3(0.34, 0.24, 0.08)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_prop"]
+properties/0/path = NodePath(".:turn")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:place")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="KitchenChair" type="RigidBody3D" groups=["props"]]
+collision_layer = 32
+collision_mask = 41
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_feet")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.3, 0)
+linear_damp = 1.2
+angular_damp = 2.0
+script = ExtResource("1_prop")
+push_radius = 0.2
+push_height = 0.35
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, 0)
+mesh = SubResource("CylinderMesh_seat")
+
+[node name="BackMiddle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, -0.185)
+mesh = SubResource("BoxMesh_back")
+
+[node name="BackLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.743, 0, -0.669, 0, 1, 0, 0.669, 0, 0.743, 0.131, 0.44, -0.133)
+mesh = SubResource("BoxMesh_side")
+
+[node name="BackRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.743, 0, 0.669, 0, 1, 0, -0.669, 0, 0.743, -0.131, 0.44, -0.133)
+mesh = SubResource("BoxMesh_side")
+
+[node name="LegFrontLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9782, -0.2035, -0.0422, 0.2075, 0.9593, 0.1991, 0, -0.2035, 0.9806, 0.135, 0.165, 0.135)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="LegFrontRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9782, 0.2035, 0.0422, -0.2075, 0.9593, 0.1991, 0, -0.2035, 0.9806, -0.135, 0.165, 0.135)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="LegBackLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9782, -0.2035, 0.0422, 0.2075, 0.9593, -0.1991, 0, 0.2035, 0.9806, 0.135, 0.165, -0.135)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="LegBackRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9782, 0.2035, -0.0422, -0.2075, 0.9593, -0.1991, 0, 0.2035, 0.9806, -0.135, 0.165, -0.135)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="Legs" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_legs")
+
+[node name="Back" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.16)
+shape = SubResource("BoxShape3D_back")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+delta_interval = 0.05
+replication_config = SubResource("SceneReplicationConfig_prop")

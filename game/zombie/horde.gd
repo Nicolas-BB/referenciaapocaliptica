@@ -99,7 +99,8 @@ func _physics_process(delta: float) -> void:
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
 ## closed (N32-A), every barricade whole (N34-A), the mystery box free, no gun on the floor
-## (N42-A) and no power-up, on the floor or still lasting (N56-Ok).
+## (N42-A) and no power-up, on the floor or still lasting (N56-Ok). The chairs and the other
+## objects go back to their places (N87-A).
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -115,6 +116,8 @@ func _start() -> void:
 		drops.clear()
 	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):
 		power_ups.clear()
+	for prop: Prop in get_tree().get_nodes_in_group(Prop.GROUP):
+		prop.restore()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match

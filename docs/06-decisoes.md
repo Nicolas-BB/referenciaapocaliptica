@@ -816,3 +816,12 @@ Depois de ver os móveis no jogo, com mais fotos do escritório.
 | W30-A | A copa tem paredes cinza e chão claro, como nas fotos |
 | D12-A | Dois PRs para os móveis: primeiro os móveis em blocos e o letreiro; depois os objetos com física, os modelos da Meshy e o logo |
 | W31-Ok | A mesa do salão tem o mesmo tamanho da grade de luz, 2 × 10 m, com vários computadores de duas telas, e encosta na parede verde. A grade é um retângulo e fica meio metro para a frente. O salão em "U" foi testado e aprovado |
+
+## Rodada 65 · Os objetos que se mexem, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| W32-A | Uma cadeira de escritório por computador: 12 na mesa do salão e 2 nos escritórios |
+| N88-A | Os objetos reagem de forma realista: a cadeira desliza cerca de 1 m com um esbarrão, o tiro dá um tranco, e a samambaia e o extintor podem tombar |
+| X104-Ok | A Meshy fica só para os modelos complexos. A cadeirinha da copa é montada em blocos (muda a X101-B) |
+| D13-B | O segundo PR dos móveis espera o mapa-múndi e o logo, para sair tudo junto |

@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/world/prop.gd" id="1_prop"]
+[ext_resource type="PackedScene" path="res://assets/furniture/fern.glb" id="2_model"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_stand"]
+friction = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stand"]
+size = Vector3(0.34, 0.7, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_leaves"]
+size = Vector3(0.6, 0.7, 0.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_prop"]
+properties/0/path = NodePath(".:turn")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:place")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="Fern" type="RigidBody3D" groups=["props"]]
+collision_layer = 32
+collision_mask = 41
+mass = 8.0
+physics_material_override = SubResource("PhysicsMaterial_stand")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.6, 0)
+linear_damp = 0.8
+angular_damp = 1.5
+script = ExtResource("1_prop")
+push_radius = 0.2
+push_height = 0.9
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.8, 0)
+
+[node name="Stand" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_stand")
+
+[node name="Leaves" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_leaves")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+delta_interval = 0.05
+replication_config = SubResource("SceneReplicationConfig_prop")
