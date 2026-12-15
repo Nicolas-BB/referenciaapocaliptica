@@ -106,6 +106,11 @@ func is_alive() -> bool:
 	return health > 0
 
 
+## The bones of its body, for the sticky notes to go along with them (N78-A).
+func skeleton() -> Skeleton3D:
+	return _skeleton
+
+
 ## The zombie a line of a shot hit, through its body or the ball of its head, or null.
 static func hit_by(collider: Object) -> Zombie:
 	if collider is Zombie:

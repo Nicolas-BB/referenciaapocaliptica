@@ -681,10 +681,10 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | Código | Decisão |
 |---|---|
 | X85-B | Pistola: um grampeador pesado de metal virado pistola |
-| X86 | Daily: uma lixeira que atira os 8 post-its (resposta livre do usuário) |
-| X87-C | Sprint: um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano |
+| X86 | Daily: uma lixeira que atira ~~os 8 post-its~~ (resposta livre do usuário) (revisto em 2026-12-15, ver X94-A) |
+| X87-C | ~~Sprint: um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano~~ (revisto em 2026-12-15, ver N79-A) |
 | X88-C | Faca: uma régua de metal com a ponta afiada |
-| N72-C | No tiro da Daily, saem 8 post-its coloridos, cada um na direção real da sua bolinha, que ficam grudados onde batem; sem clarão. Os colegas veem os mesmos. Só visual |
+| N72-C | ~~No tiro da Daily, saem 8 post-its coloridos, cada um na direção real da sua bolinha, que ficam grudados onde batem; sem clarão. Os colegas veem os mesmos. Só visual~~ (revisto em 2026-12-15, ver N79-A e X94-A) |
 | X89-Ok | Os prompts das 4 armas foram aprovados como estavam (ficam na issue PES-36); o da pistola foi refeito depois (ver X92-B) |
 
 ## Rodada 50 · Post-its e PRs, PES-36 (2026-12-14)
@@ -692,9 +692,9 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | Código | Decisão |
 |---|---|
 | N73-B | O post-it fica grudado 5 s, sumindo aos poucos no último meio segundo |
-| N74-A | O post-it gruda no zumbi e anda junto com ele (no zumbi como um todo, não no osso); se ele morre, fica no corpo até o tempo acabar ou o corpo sumir |
+| N74-A | O post-it gruda no zumbi e anda junto com ele ~~(no zumbi como um todo, não no osso)~~ (revisto em 2026-12-15, ver N78-A); se ele morre, fica no corpo até o tempo acabar ou o corpo sumir |
 | N75-A | No máximo 200 post-its em cada PC; passando disso, o mais antigo some |
-| X90-B | A PES-36 sai em dois PRs: o primeiro com a arma na mão dos colegas, o braço levantado e o clarão, ainda com as armas de caixas; o segundo com os modelos da Meshy e os post-its |
+| X90-B | A PES-36 sai em dois PRs: o primeiro com a arma na mão dos colegas, o braço levantado e o clarão, ainda com as armas de caixas; ~~o segundo com os modelos da Meshy e os post-its~~ (revisto em 2026-12-15, ver X98-A) |
 
 ## Rodada 51 · Primeiro modelo da pistola, PES-36 (2026-12-15)
 
@@ -702,3 +702,39 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 |---|---|
 | X91-B | Os modelos das armas passam pelo Remesh da Meshy, com 3.000 triângulos, sem separar em partes (o primeiro veio com cerca de 530 mil) |
 | X92-B | A primeira pistola, azul, parece uma pistola comum: o usuário gera outra, mais parecida com um grampeador, com um prompt novo |
+| X93-A | O grampeador é vermelho, com a base de aço |
+
+## Rodada 52 · Tamanho e voo dos post-its, PES-36 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| N76-B | Cada post-it tem 12 cm, um pouco maior que o de verdade |
+| N77-B | O post-it voa a 80 m/s: dá para ver de relance |
+
+## Rodada 53 · O post-it vira shuriken, PES-36 (2026-12-15)
+
+Ideia do usuário depois de testar os post-its na Daily.
+
+| Código | Decisão |
+|---|---|
+| N79-A | A Sprint vira um bloco de post-its, atirados um por um na mesma cadência (10 por segundo). Nome, preço, dano e munição não mudam; sem clarão |
+| X94-A | A Daily continua escopeta, com o visual da lixeira, e passa a atirar 8 bolinhas de papel amassado |
+| N80-A | O post-it voa girando como uma shuriken e gruda de chapa, com o papel aberto |
+| X95-A | O bloco fica na mão direita, e os post-its saem dele, com um tranco a cada tiro. O bloco é feito no próprio jogo, sem a Meshy |
+| N78-A | No zumbi, o post-it segue o osso mais próximo e cai junto com o corpo |
+
+## Rodada 54 · As bolinhas de papel da Daily, PES-36 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| N81-A | A bolinha de papel quica onde bate e cai no chão |
+| N82-Ok | Bolinhas brancas de 7 cm, a 80 m/s, sem clarão; ficam 3 s no chão e somem aos poucos; no máximo 200 em cada PC |
+| X96-Ok | O prompt novo da lixeira, com bolinhas de papel na boca, foi aprovado (fica na issue PES-36) |
+
+## Rodada 55 · O tamanho do bloco e as armas novas, PES-36 e PES-30 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| X97-A | O bloco de post-its fica 2,5 vezes maior na parede, na caixa misteriosa e no chão; na mão, continua com 12 cm |
+| N83-A | As armas novas (o laser "Craudeeeee", o laser que enche uma barra no zumbi e as próximas ideias) entram no M5, como o escopo já previa. As ideias ficam na PES-30 |
+| X98-A | Os papéis dos tiros (post-its e bolinhas) saem num PR próprio, antes dos modelos da Meshy, que vêm em outro PR (muda a X90-B) |
