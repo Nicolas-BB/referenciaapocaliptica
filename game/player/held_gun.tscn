@@ -23,7 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.2)
 visible = false
 
 [node name="Sprint" parent="Models" instance=ExtResource("4_sprint")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.06)
 visible = false
 
 [node name="Knife" parent="Models" instance=ExtResource("5_knife")]

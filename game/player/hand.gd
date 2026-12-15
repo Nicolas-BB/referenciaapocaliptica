@@ -5,11 +5,11 @@ extends Node
 ## the PC of the owner says what came to the hand, the server checks that she has it, and the
 ## Synchronizer sends it to every PC when it changes, and to who joins later (L24-B).
 ## The server also tells the others of each shot, for the flash of the gun (N70-A) or the
-## sticky notes of the Daily (N72-C).
+## sticky notes of the Sprint (N79-A).
 
 ## On every PC but the owner's, at each shot of this player that shows a flash (N70-A).
 signal shot_seen
-## On every PC but the owner's, at each shot of the Daily: the lines of its pellets (N72-C).
+## On every PC but the owner's, at each shot of the Sprint: the line of its note (N79-A).
 signal post_its_seen(origin: Vector3, directions: PackedVector3Array)
 
 ## A gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD]. Set by the server only.

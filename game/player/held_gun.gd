@@ -1,7 +1,7 @@
 class_name HeldGun
 extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
-## Hand node says, and the flash of each shot (N70-A) or the sticky notes of the Daily (N72-C).
+## Hand node says, and the flash of each shot (N70-A) or the sticky notes of the Sprint (N79-A).
 ## A reload shows nothing (N71-A).
 ## The clips of the characters have loose arms, so the right arm is raised over them, with the
 ## hand in front of the chest (X81-C): Godot folds the shoulder and the elbow for the hand to
@@ -95,9 +95,9 @@ func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
 
 
-## The notes leave the mouth of the Daily in the hand (N72-C).
+## The notes leave the block in the hand (N79-A, X95-A).
 func _throw_post_its(origin: Vector3, directions: PackedVector3Array) -> void:
 	var post_its := get_tree().get_first_node_in_group(PostIts.GROUP) as PostIts
 	if post_its != null:
-		var mouth := _models.get_child(WeaponRules.Weapon.DAILY).get_node("Flash") as Node3D
+		var mouth := _models.get_child(PostItRules.WEAPON).get_node("Flash") as Node3D
 		post_its.throw(mouth.global_position, origin, directions)

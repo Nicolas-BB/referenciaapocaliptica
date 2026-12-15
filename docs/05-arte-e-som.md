@@ -66,13 +66,14 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 | Arma | Visual | Decisão |
 |---|---|---|
 | Pistola | Um grampeador pesado de metal, vermelho com a base de aço, com cabo e gatilho | X85-B, X93-A |
-| Daily | Uma lixeira de escritório que atira 8 post-its | X86 |
-| Sprint | Um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano | X87-C |
+| Daily | Uma lixeira de escritório que atira 8 bolinhas de papel amassado | X86, X94-A |
+| Sprint | Um bloco de post-its coloridos, atirados um por um (feito no próprio jogo, sem a Meshy) | N79-A, X95-A |
 | Faca | Uma régua de metal com a ponta afiada | X88-C |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
 - **Até os modelos chegarem**, as armas continuam de caixas (X90-B).
-- **Os post-its da Daily** (N72-C, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo, sem modelo da Meshy. A Daily não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
+- **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
+- **Até as bolinhas de papel da Daily ficarem prontas** (X94-A), ela continua com o clarão amarelo.
 
 ## Fotos e pessoas reais (X20-A)
 

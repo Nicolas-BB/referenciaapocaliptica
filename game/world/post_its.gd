@@ -1,14 +1,13 @@
 class_name PostIts
 extends Node3D
-## The sticky notes of the Daily on this PC (PES-36, N72-C). Each PC draws its own, from the
-## lines of each shot: its own shots at once, and the ones of the others when the server tells
+## The sticky notes of the Sprint on this PC (PES-36, N79-A). Each PC draws its own, from the
+## line of each shot: its own shots at once, and the ones of the others when the server tells
 ## them. The oldest go away past [constant PostItRules.MAX_COUNT] (N75-A).
 
 const GROUP := &"post_its"
 
 var _materials: Array[StandardMaterial3D] = []
 var _mesh := QuadMesh.new()
-var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -27,22 +26,21 @@ func _ready() -> void:
 func throw(muzzle: Vector3, origin: Vector3, directions: PackedVector3Array) -> void:
 	if Network.dedicated:
 		return  # nobody sees this screen
-	for index in directions.size():
-		var direction := directions[index]
+	for direction in directions:
+		var look := PostItRules.look(direction)
 		var target := origin + direction * WeaponRules.RANGE
 		var query := PhysicsRayQueryParameters3D.create(origin, target, Gun.SHOT_MASK)
 		query.collide_with_areas = true
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
 		var note := PostIt.new()
 		note.mesh = _mesh
-		note.material_override = _materials[index % _materials.size()]
+		note.material_override = _materials[int(look.x)]
 		note.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(note)
-		var roll := _rng.randf_range(-PI, PI)
 		if hit.is_empty():
-			note.throw(muzzle, target, -direction, roll, null)
+			note.throw(muzzle, target, -direction, look.y, null)
 		else:
-			note.throw(muzzle, hit.position, hit.normal, roll, hit.collider)
+			note.throw(muzzle, hit.position, hit.normal, look.y, hit.collider)
 	_remove_oldest()
 
 

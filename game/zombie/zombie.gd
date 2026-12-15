@@ -106,7 +106,7 @@ func is_alive() -> bool:
 	return health > 0
 
 
-## The bones of its body, for the sticky notes to go along with them (N74-A).
+## The bones of its body, for the sticky notes to go along with them (N78-A).
 func skeleton() -> Skeleton3D:
 	return _skeleton
 
