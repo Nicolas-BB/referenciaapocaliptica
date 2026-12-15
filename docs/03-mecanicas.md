@@ -409,7 +409,7 @@ As contas ficam em `game/core/power_up_rules.gd`, com testes no GUT (F21-A).
 - Um colega reanima segurando o botão de interação (**E**) perto dele por alguns segundos (N6-A, K4-Ok). **Como** (N14-A): segurando E a até 2 m, sem precisar mirar. Quem reanima pode girar e atirar; soltar o E ou se afastar zera o progresso. Ela volta de pé, com metade da vida (B4-B), e pode cair de novo quantas vezes acontecer.
 - **Tempo no chão** (N13-B): 30 s, com o relógio parado enquanto alguém a reanima.
 - Se ninguém reanimar a tempo, o jogador vira **espectador** até a próxima onda, quando volta ao jogo (N7). ~~**No M2, sem ondas,** fica espectador até o fim da partida, com a câmera seguindo um colega vivo; no M3, passa a voltar na próxima onda (N9-A).~~ (revisto em 2026-12-11) **Desde o M3**, volta no fim da onda, em pé, com vida 100 e pente cheio, na sua vaga (N22-A), com as suas armas e toda a munição cheia (N31-A). Quem ainda está caído quando a onda acaba continua caído (N21-A).
-- **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some.
+- **Espectador** (N15-A): a câmera fica atrás e acima de um colega em pé, e o clique esquerdo troca de colega. Para os outros, a cápsula do espectador some. Desde a PES-37, com uma parede atrás do colega, a câmera chega mais perto e para 20 cm antes dela (W23-A).
 - O jogo acaba quando **todos** caem. Jogando sozinho, cair é fim de jogo (N6-A). Vale também quando o último em pé sai da partida e só sobram caídos e espectadores.
 - **Depois do fim de jogo** (N10-A, N16-A, N17-A): os zumbis somem na hora, e aparece "FIM DE JOGO" com "Recomeçando em 5", com todos parados como estão. Depois, a partida recomeça no mesmo servidor: todos de pé nas suas vagas, com vida 100 e pente cheio, e as ondas recomeçam da onda 1 (H9-A). Desde a PES-26, todos voltam só com a pistola (N31-A), e desde a PES-27 as portas fecham de novo (N32-A), e desde a PES-28 as barricadas voltam inteiras (N34-A). Ninguém se desconecta.
 - Quem entra no meio da partida chega em pé, mesmo com os outros caídos.
@@ -434,7 +434,7 @@ As contas ficam em `game/core/power_up_rules.gd`, com testes no GUT (F21-A).
 | Distância para reanimar | Até 2 m | N14-A |
 | Vida ao voltar | 50 | B4-B |
 | Altura da câmera caída | 0,4 m | X12-A |
-| Câmera do espectador | 3 m atrás e 1,5 m acima do colega | N15-A |
+| Câmera do espectador | 3 m atrás e 1,5 m acima do colega, ou 20 cm antes da parede | N15-A, W23-A |
 | Tela de fim de jogo | 5 s | N17-A |
 
 As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
@@ -525,7 +525,54 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   - Com o menu aberto, o mouse fica solto e a Bia ignora teclado e mouse; a gravidade continua. Esc de novo é o mesmo que Voltar (U6-Ok).
   - Só para o anfitrião, abaixo dos botões: "Você é o anfitrião: sair fecha a partida para todos." (U7-A)
 
+## Mapa da Referência Digital (M4)
+
+Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referência Digital. Ele segue a disposição e o **tamanho aproximado do escritório** (W18, W24-B). Onde as seções acima falam de lugares do mapa cinza (armas, portas, entradas e caixa), vale esta seção.
+
+```
+ ┌─────┬────────────────────┐
+ │     │                    ├─────────┐
+ │  V  ▮ caixa    COPA      E  escada │  nicho verde
+ │  A  │         6 × 4,5 m  ├─────────┘
+ │  R  ├───────────┬─▯ P2 ──┤
+ │  A  E ESCRIT. 2 ▯        │
+ │  N  ├─────▯─────┤PASSAGEM│
+ │  D  │ ESCRIT. 1 ▯2,5 × 6 ▮ Sprint
+ │  A  ├───────────┴─▯ P1 ──┤ 3 degraus
+ │     E  N1 N2 N3 N4       │
+ │  4  │                    ▮ Daily
+ │     E      ┌────┐        │
+ │  m  │      │mesa│ SALÃO  │
+ │     │      └────┘ 6 × 12 ├─────────┐
+ │     E                    E banheiro│
+ └─────┴─── parede verde ───┴─────────┘
+ E = entrada de zumbis    P1, P2 = portas pagas    ▯ = passagem
+```
+
+- **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), de frente para a parede preta e para a P1.
+- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.
+- **Entradas dos zumbis:** 6, como no mapa cinza. São 3 portas de vidro da varanda e o banheiro, no salão; o escritório 2, pela varanda, só depois da P1; e a escada, na copa, só depois da P2.
+- **Só os zumbis** usam a varanda, o banheiro e a escada (W20-A). Dá para vê-los chegando pelo vidro da varanda.
+- **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas.
+- **Degraus** (W22-A): do salão para a passagem descem 3 degraus pretos, 54 cm ao todo, com uma rampa invisível por baixo. Os jogadores e os zumbis sobem e descem sem pular.
+- **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
+- **A mesa** do salão é um bloco cinza provisório de 1,2 × 5 m, até o PR dos móveis. Dá para subir nela, mas ela é estreita o bastante para os zumbis alcançarem quem está em cima.
+- **Ainda falta** (D11-A): os móveis, o letreiro da parede preta e o logo, que só entra com a autorização de quem responde pela marca (X100-A).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Salão | 6 × 12 m | W24-B |
+| Passagem | 2,5 × 6 m | W24-B |
+| Cada escritório | 3,3 × 2,9 m | W24-B |
+| Copa | 6 × 4,5 m | W24-B |
+| Varanda | 4 m de largura, para caber o pátio dos zumbis | W10-A |
+| Portas pagas | 2 × 3 m (no mapa cinza, 3 × 3 m) | PES-37 |
+
+**Por que o tamanho original** (W24-B): o mapa foi montado primeiro com cerca do dobro do tamanho (W18-A) e testado nos dois. Esta é a parte inicial do jogo, com zumbis lentos, e o espaço menor funcionou melhor. Uma parte maior do mapa, com o grupo circulando de ônibus, é uma ideia para depois da v1.0 (veja o [01-visao.md](01-visao.md)).
+
 ## Mapa cinza (M1)
+
+Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).
 
 Um galpão de **~40 × 40 m**, em blocos sem textura, para testar o movimento e a rede: caixas para pular, um corredor estreito, uma rampa, uma ladeira para testar o slide e 4 pontos de nascimento espalhados (W1-Ok). O mapa de verdade, a Referência Digital, chega no M4 (PES-37), montado em blocos a partir de um croqui do escritório feito pelo usuário, com móveis gerados por IA (W11-A). As fotos do escritório ficam fora do repositório (X20-A).
 
@@ -571,4 +618,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), os detalhes dos personagens (PES-35) e a planta do mapa (PES-37); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).

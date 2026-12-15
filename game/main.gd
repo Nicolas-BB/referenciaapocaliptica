@@ -1,5 +1,5 @@
 extends Node
-## The match: the grey map, the players, the spawner that creates each player on every PC,
+## The match: the office map, the players, the spawner that creates each player on every PC,
 ## the zombies with their horde (F7-A), and the main menu as a layer on top (F6-A).
 ## The menu hides when this PC enters a match.
 ## Leaving the match reloads this whole scene (L8-A).

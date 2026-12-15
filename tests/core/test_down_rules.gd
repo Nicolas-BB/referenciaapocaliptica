@@ -79,6 +79,16 @@ func test_the_spectator_follows_nobody_with_nobody_standing() -> void:
 	assert_eq(DownRules.next_followed(1, standing), -1)
 
 
+func test_the_spectator_stays_behind_the_colleague_with_no_wall() -> void:
+	assert_eq(DownRules.spectator_back(INF), DownRules.SPECTATOR_BACK)
+	assert_eq(DownRules.spectator_back(10.0), DownRules.SPECTATOR_BACK)
+
+
+func test_the_spectator_stays_before_a_wall_behind_the_colleague() -> void:
+	assert_almost_eq(DownRules.spectator_back(1.5), 1.3, 0.001)
+	assert_eq(DownRules.spectator_back(0.1), 0.0)
+
+
 func test_the_clock_shows_minutes_and_seconds() -> void:
 	assert_eq(DownRules.clock(30.0), "0:30")
 	assert_eq(DownRules.clock(29.2), "0:30")

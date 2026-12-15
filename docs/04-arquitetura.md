@@ -32,7 +32,7 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 
 ```
 game/main.tscn              a partida, com o menu por cima
-  ├─ World                  o mapa cinza (game/world/test_map.tscn), com o mapa de caminhos e as entradas dos zumbis
+  ├─ World                  o mapa do escritório (game/world/office_map.tscn), com o mapa de caminhos e as entradas dos zumbis
   ├─ Players                onde as Bias aparecem
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ Zombies                onde os zumbis aparecem
@@ -55,7 +55,7 @@ game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado 
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte e envio da posição, dos golpes e do "morto"
-game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa cinza
+game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
 game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima e o envio do estado do sorteio
@@ -105,7 +105,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Cada PC aplica o estado na Bia** quando ele muda (sinal `state_changed`):
   - caída: cápsula deitada (com modelo 3D, o clipe da caída, desde a PES-35), nome vermelho e colisão só com o mapa (e, desde a PES-28, com as barreiras das entradas);
   - espectador: cápsula escondida e sem colisão.
-  - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega.
+  - O PC do dono também trava o movimento da caída e, no espectador, solta a câmera da cabeça (`top_level`) para seguir um colega. Desde a PES-37, uma linha invisível das costas do colega até a câmera procura uma parede (camadas 1 e 4); se há uma, a câmera para 20 cm antes dela (`DownRules.spectator_back`, W23-A).
 - **Os zumbis só veem quem está em pé:** o diretor escolhe os alvos entre os em pé, e o golpe confere o estado do alvo antes de bater (Z18-A).
 - **Fim de jogo** (`GameOver`, F10-A): a cada quadro, o servidor confere se há jogadores e nenhum em pé. Quando há, ele:
   1. pega a onda alcançada (`Horde.reached_wave`, desde o M3) e para o diretor dos zumbis (`Horde.halt`), que apaga todos;
@@ -175,7 +175,20 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O carteiro da porta** (`Door/Synchronizer`) manda `opened` do servidor para todos, **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
 - **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e faz a porta subir em 0,5 s, por dentro da parede. Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece em cima, sem subir.
 - **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora a entrada de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
-- **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E.
+- **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E. No mapa do escritório, a Sprint fica a menos de 4 m da P1, mas do lado de dentro: só se chega a ela com a P1 já aberta.
+
+#### Mapa do escritório (PES-37)
+
+- **A cena** `game/world/office_map.tscn` tem os mesmos nós do mapa cinza (`SpawnPoints`, `Navigation`, `Barricades`, `WallWeapons`, `MysteryBox` e `Doors`), porque a partida os procura pelo nome. Para abrir o jogo no mapa cinza num teste, basta trocar a cena do nó `World` na `main.tscn`.
+- **As peças novas:**
+  - `Geometry`: paredes, chão e teto, com colisão. Cada abertura é um bloco de subtração dentro da própria parede;
+  - `Glass`: o vidro fixo, com colisão na camada 1 e no grupo do mapa de caminhos. Para o código, é uma parede como as outras (G35-A);
+  - `Mullions`: as divisões pretas do vidro, só visuais;
+  - `Steps` e `StepsRamp`: os degraus, só visuais, e a rampa invisível que segura quem anda (W22-A);
+  - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada.
+- **A rampa tem 20°.** Com 24°, o mapa de caminhos a recusava e os zumbis não passavam: ele mede o chão em quadrados de 25 cm e aceita subir até 10 cm de um para o outro.
+- **As portas têm 2 m de largura** neste mapa, porque a passagem tem 2,5 m: a cena do mapa troca a placa e a forma de colisão da porta, sem mudar a `door.tscn`.
+- **Cuidado com o E através das paredes:** as armas, a caixa e as portas medem só a distância, sem conferir se há parede no meio. Por isso a caixa fica na parede oeste da copa: encostada na do escritório 2, dava para usá-la de lá, sem pagar a P2.
 
 #### Entradas e barricadas (PES-28, F16-A)
 
@@ -318,7 +331,7 @@ game/
   network/   hospedar, entrar, servidor dedicado
   player/    a Bia: movimento, câmera, pistola, vida, estado e dinheiro
   zombie/    os zumbis e o diretor deles
-  world/     mapas (começa com o mapa cinza)
+  world/     mapas (o do escritório e o cinza, só para testes) e as peças deles
   ui/        menus e HUD
 assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
              os personagens em assets/characters/
@@ -363,7 +376,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 ### Exportação (C2-A, C3-A)
 
 - Preset **"Windows Desktop"** no `export_presets.cfg`.
-- A cena principal é a `game/main.tscn`. Por enquanto ela abre direto a partida no mapa cinza; o menu chega na PES-11.
+- A cena principal é a `game/main.tscn`: a partida, no mapa do escritório desde a PES-37, com o menu por cima.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
 - `tests/` e `addons/gut/` ficam fora do `.exe`.
 - Sem `.exe` "de console" (que mostraria as mensagens do servidor num terminal): o painel do servidor dedicado já mostra o que importa (U2-C).

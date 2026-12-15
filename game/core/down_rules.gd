@@ -15,6 +15,7 @@ const GAME_OVER_TIME := 5.0  # s of the end screen (N17-A)
 const DOWN_CAMERA_HEIGHT := 0.4  # m (X12-A)
 const SPECTATOR_BACK := 3.0  # m behind the followed colleague (N15-A)
 const SPECTATOR_UP := 1.5  # m above the feet of the followed colleague
+const SPECTATOR_WALL_GAP := 0.2  # m before a wall, when one is behind the colleague (W23-A)
 
 
 ## True when [param reviver] stands close enough to [param downed] to revive her.
@@ -53,6 +54,13 @@ static func next_followed(current: int, standing: Array[int]) -> int:
 		if peer_id > current:
 			return peer_id
 	return ordered[0]
+
+
+## How far behind the colleague the camera of the spectator stays when the first wall is
+## [param wall_distance] m behind her, or [constant INF] with none: [constant SPECTATOR_BACK],
+## or less, to stay [constant SPECTATOR_WALL_GAP] before the wall (W23-A).
+static func spectator_back(wall_distance: float) -> float:
+	return clampf(wall_distance - SPECTATOR_WALL_GAP, 0.0, SPECTATOR_BACK)
 
 
 ## "0:30": the countdown of the time on the floor, rounded up to whole seconds (H6-A).
