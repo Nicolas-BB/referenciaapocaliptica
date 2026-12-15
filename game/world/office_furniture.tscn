@@ -1,0 +1,544 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/workstation.tscn" id="1_workstation"]
+[ext_resource type="PackedScene" path="res://game/world/spotlight.tscn" id="2_spotlight"]
+[ext_resource type="PackedScene" path="res://game/world/monitor.tscn" id="3_monitor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter"]
+albedo_color = Color(0.5, 0.46, 0.44, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_countertop"]
+albedo_color = Color(0.66, 0.62, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.7, 0.52, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_backdrop"]
+albedo_color = Color(0.35, 0.75, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.55, 0.8, 0.75, 0.35)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sign"]
+albedo_color = Color(0.95, 0.95, 0.95, 1)
+emission_enabled = true
+emission = Color(0.35, 0.35, 0.35, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_sign"]
+font_names = PackedStringArray("Arial")
+font_weight = 700
+
+[sub_resource type="TextMesh" id="TextMesh_sign"]
+material = SubResource("StandardMaterial3D_sign")
+text = "REFERÊNCIA DIGITAL"
+font = SubResource("SystemFont_sign")
+font_size = 64
+pixel_size = 0.004
+depth = 0.04
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
+emission_enabled = true
+emission = Color(1, 0.98, 0.9, 1)
+
+[node name="OfficeFurniture" type="Node3D"]
+
+[node name="HallTableObstacle" type="NavigationObstacle3D" parent="." groups=["navigation_mesh_source_group"]]
+editor_description = "Recorta a mesa do salão do mapa de navegação, com 0,25 m de folga em volta. Com a folga normal (0,5 m), o golpe do zumbi não alcançaria quem sobe no meio da mesa."
+height = 1.0
+vertices = PackedVector3Array(1.76, 0, 1.76, 4.24, 0, 1.76, 4.24, 0, 12, 1.76, 0, 12)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="HallTableCornersObstacle" type="NavigationObstacle3D" parent="." groups=["navigation_mesh_source_group"]]
+editor_description = "Folga de 0,5 m na frente da mesa: com a de 0,25 m das laterais, o zumbi travava nas quinas."
+height = 1.0
+vertices = PackedVector3Array(1.51, 0, 1.51, 4.49, 0, 1.51, 4.49, 0, 2.49, 1.51, 0, 2.49)
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+avoidance_enabled = false
+
+[node name="HallTable" type="CSGCombiner3D" parent="."]
+editor_description = "Fora do mapa de navegação: quem marca a mesa nele é o HallTableObstacle."
+use_collision = true
+
+[node name="TopWest" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.44, 0.725, 7)
+size = Vector3(0.88, 0.05, 10)
+material = SubResource("StandardMaterial3D_table")
+
+[node name="TopEast" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.56, 0.725, 7)
+size = Vector3(0.88, 0.05, 10)
+material = SubResource("StandardMaterial3D_table")
+
+[node name="Channel" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.69, 7)
+size = Vector3(0.26, 0.04, 10)
+material = SubResource("StandardMaterial3D_table")
+
+[node name="Front" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.345, 2.12)
+size = Vector3(1.76, 0.71, 0.04)
+material = SubResource("StandardMaterial3D_table")
+
+[node name="LegWest1" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.355, 4)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegWest2" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.355, 6)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegWest3" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.355, 8)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegWest4" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.355, 10)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegWest5" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0.355, 11.9)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegEast1" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.355, 4)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegEast2" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.355, 6)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegEast3" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.355, 8)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegEast4" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.355, 10)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="LegEast5" type="CSGBox3D" parent="HallTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.355, 11.9)
+size = Vector3(0.06, 0.71, 0.06)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Solid" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Counter1" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.54, -3.3)
+polygon = PackedVector2Array(0, 0, 0.5, 0, 0.5, 1.5, 0.45, 1.7, 0.34, 1.86, 0.18, 1.95, 0, 1.95)
+depth = 0.86
+material = SubResource("StandardMaterial3D_counter")
+
+[node name="Countertop1" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.32, -3.3)
+polygon = PackedVector2Array(0, 0, 0.55, 0, 0.55, 1.52, 0.5, 1.74, 0.37, 1.91, 0.2, 2, 0, 2)
+depth = 0.04
+material = SubResource("StandardMaterial3D_countertop")
+
+[node name="Counter2" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.9, -0.54, -6.5)
+polygon = PackedVector2Array(0, 0, 1.55, 0, 1.55, 0.18, 1.48, 0.34, 1.35, 0.45, 1.15, 0.5, 0, 0.5)
+depth = 0.86
+material = SubResource("StandardMaterial3D_counter")
+
+[node name="Countertop2" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.9, 0.32, -6.5)
+polygon = PackedVector2Array(0, 0, 1.6, 0, 1.6, 0.2, 1.53, 0.37, 1.39, 0.5, 1.18, 0.55, 0, 0.55)
+depth = 0.04
+material = SubResource("StandardMaterial3D_countertop")
+
+[node name="KitchenCounter" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.7, -0.54, -11.5)
+polygon = PackedVector2Array(0, 0, 3.95, 0, 3.95, 0.2, 3.9, 0.37, 3.78, 0.5, 3.6, 0.55, 0, 0.55)
+depth = 0.96
+material = SubResource("StandardMaterial3D_counter")
+
+[node name="KitchenCountertop" type="CSGPolygon3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.7, 0.42, -11.5)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 0.22, 3.94, 0.41, 3.81, 0.55, 3.62, 0.6, 0, 0.6)
+depth = 0.04
+material = SubResource("StandardMaterial3D_countertop")
+
+[node name="Desk1" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.195, -0.87)
+size = Vector3(1.3, 0.03, 0.65)
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="Desk1LegWest" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, -0.18, -0.87)
+size = Vector3(0.05, 0.72, 0.5)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Gap" type="CSGBox3D" parent="Solid/Desk1LegWest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+operation = 2
+size = Vector3(0.1, 0.58, 0.4)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Desk1LegEast" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, -0.18, -0.87)
+size = Vector3(0.05, 0.72, 0.5)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Gap" type="CSGBox3D" parent="Solid/Desk1LegEast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+operation = 2
+size = Vector3(0.1, 0.58, 0.4)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Desk2" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0.195, -4.15)
+size = Vector3(0.6, 0.03, 0.95)
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="Desk2LegNorth" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, -0.18, -4.5)
+size = Vector3(0.5, 0.72, 0.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Gap" type="CSGBox3D" parent="Solid/Desk2LegNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+operation = 2
+size = Vector3(0.4, 0.58, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Desk2LegSouth" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, -0.18, -3.8)
+size = Vector3(0.5, 0.72, 0.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Gap" type="CSGBox3D" parent="Solid/Desk2LegSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, 0)
+operation = 2
+size = Vector3(0.4, 0.58, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="RoundTable" type="CSGCylinder3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.175, -11)
+radius = 0.4
+height = 0.03
+sides = 20
+material = SubResource("StandardMaterial3D_white")
+
+[node name="RoundTableLeg1" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -0.185, -11.2)
+size = Vector3(0.04, 0.71, 0.04)
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="RoundTableLeg2" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, -0.185, -11.2)
+size = Vector3(0.04, 0.71, 0.04)
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="RoundTableLeg3" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, -0.185, -10.8)
+size = Vector3(0.04, 0.71, 0.04)
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="RoundTableLeg4" type="CSGBox3D" parent="Solid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, -0.185, -10.8)
+size = Vector3(0.04, 0.71, 0.04)
+material = SubResource("StandardMaterial3D_wood")
+
+[node name="Decor" type="CSGCombiner3D" parent="."]
+
+[node name="StationWest1" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 4.8)
+
+[node name="StationWest2" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 6.1)
+
+[node name="StationWest3" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 7.4)
+
+[node name="StationWest4" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 8.7)
+
+[node name="StationWest5" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 10)
+
+[node name="StationWest6" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.66, 0.75, 11.3)
+
+[node name="StationEast1" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 4.8)
+
+[node name="StationEast2" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 6.1)
+
+[node name="StationEast3" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 7.4)
+
+[node name="StationEast4" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 8.7)
+
+[node name="StationEast5" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 10)
+
+[node name="StationEast6" parent="Decor" instance=ExtResource("1_workstation")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.34, 0.75, 11.3)
+
+[node name="BathroomFrameNorth" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99, 1.1, 9.25)
+size = Vector3(0.06, 2.2, 0.1)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="BathroomFrameSouth" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99, 1.1, 10.75)
+size = Vector3(0.06, 2.2, 0.1)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="BathroomFrameTop" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.99, 2.25, 10)
+size = Vector3(0.06, 0.1, 1.6)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="MonitorDesk1" parent="Decor" instance=ExtResource("3_monitor")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.85, 0.21, -0.7)
+
+[node name="MonitorDesk2" parent="Decor" instance=ExtResource("3_monitor")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.1, 0.21, -4.15)
+
+[node name="Fridge1" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.265, -0.12, -3.03)
+size = Vector3(0.51, 0.8, 0.5)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Fridge1Handle" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, 0.13, -2.9)
+size = Vector3(0.03, 0.03, 0.16)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="Fridge2" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.17, -0.12, -6.235)
+size = Vector3(0.5, 0.8, 0.51)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Fridge2Handle" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.13, -5.97)
+size = Vector3(0.16, 0.03, 0.03)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="AirConditionerHall" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 3.6, 0.12)
+size = Vector3(1.1, 0.32, 0.24)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="Vent" type="CSGBox3D" parent="Decor/AirConditionerHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0.1)
+operation = 2
+size = Vector3(0.95, 0.05, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="AirConditionerKitchen" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 3.3, -11.38)
+size = Vector3(1.3, 0.38, 0.24)
+material = SubResource("StandardMaterial3D_white")
+
+[node name="Vent" type="CSGBox3D" parent="Decor/AirConditionerKitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.14, 0.1)
+operation = 2
+size = Vector3(1.1, 0.06, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="StudioCloth" type="CSGPolygon3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.52, -10.85)
+polygon = PackedVector2Array(0, 0, 0.08, 0, 0.12, 0.15, 0.07, 0.3, 0.13, 0.5, 0.08, 0.68, 0.12, 0.85, 0.07, 1.05, 0.13, 1.22, 0.08, 1.4, 0.12, 1.6, 0.07, 1.8, 0.13, 2, 0.08, 2.2, 0.12, 2.38, 0.07, 2.55, 0.13, 2.75, 0.08, 2.92, 0.12, 3.1, 0.08, 3.2, 0, 3.2)
+depth = 3.5
+material = SubResource("StandardMaterial3D_white")
+
+[node name="StudioRollBlack" type="CSGCylinder3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.14, 3.04, -9.25)
+radius = 0.07
+height = 3.5
+material = SubResource("StandardMaterial3D_black")
+
+[node name="StudioRollGreen" type="CSGCylinder3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.14, 3.25, -9.25)
+radius = 0.11
+height = 3.3
+material = SubResource("StandardMaterial3D_backdrop")
+
+[node name="TrackLights" type="CSGCombiner3D" parent="."]
+
+[node name="RailWest" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.6, 6.5)
+size = Vector3(0.05, 0.05, 10.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="RailEast" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6, 6.5)
+size = Vector3(0.05, 0.05, 10.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="RailNorth" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.6, 1.5)
+size = Vector3(2, 0.05, 0.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="RailSouth" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.6, 11.5)
+size = Vector3(2, 0.05, 0.05)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireWest1" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.8, 1.75)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireWest2" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.8, 4.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireWest3" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.8, 7.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireWest4" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.8, 10.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireEast1" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.8, 1.75)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireEast2" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.8, 4.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireEast3" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.8, 7.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="WireEast4" type="CSGBox3D" parent="TrackLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.8, 10.25)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="SpotWest1" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 2, 3.6, 2)
+
+[node name="SpotWest2" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.6, 3.5)
+
+[node name="SpotWest3" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 2, 3.6, 5)
+
+[node name="SpotWest4" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 3.6, 6.5)
+
+[node name="SpotWest5" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.6, 8)
+
+[node name="SpotWest6" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 2, 3.6, 9.5)
+
+[node name="SpotWest7" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 2, 3.6, 11)
+
+[node name="SpotEast1" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 4, 3.6, 2)
+
+[node name="SpotEast2" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 3.6, 3.5)
+
+[node name="SpotEast3" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 4, 3.6, 5)
+
+[node name="SpotEast4" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 3.6, 6.5)
+
+[node name="SpotEast5" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6, 8)
+
+[node name="SpotEast6" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 4, 3.6, 9.5)
+
+[node name="SpotEast7" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(-0.707, 0, 0.707, 0, 1, 0, -0.707, 0, -0.707, 4, 3.6, 11)
+
+[node name="SpotNorth" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 3.6, 1.5)
+
+[node name="SpotSouth" parent="TrackLights" instance=ExtResource("2_spotlight")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3.6, 11.5)
+
+[node name="CeilingLights" type="CSGCombiner3D" parent="."]
+
+[node name="LightWest1" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 2.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightWest2" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 6.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightWest3" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 10.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightMiddle1" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.99, 2.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightMiddle2" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.99, 6.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightMiddle3" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.99, 10.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightEast1" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 2.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightEast2" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 6.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="LightEast3" type="CSGBox3D" parent="CeilingLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 10.5)
+size = Vector3(0.6, 0.02, 0.3)
+material = SubResource("StandardMaterial3D_light")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.85, 0.02)
+mesh = SubResource("TextMesh_sign")
