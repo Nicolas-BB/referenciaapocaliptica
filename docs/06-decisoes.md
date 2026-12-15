@@ -683,7 +683,7 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | X85-B | Pistola: um grampeador pesado de metal virado pistola |
 | X86 | Daily: uma lixeira que atira ~~os 8 post-its~~ (resposta livre do usuário) (revisto em 2026-12-15, ver X94-A) |
 | X87-C | ~~Sprint: um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano~~ (revisto em 2026-12-15, ver N79-A) |
-| X88-C | Faca: uma régua de metal com a ponta afiada |
+| X88-C | ~~Faca: uma régua de metal com a ponta afiada~~ (revisto em 2026-12-15, ver X99-A) |
 | N72-C | ~~No tiro da Daily, saem 8 post-its coloridos, cada um na direção real da sua bolinha, que ficam grudados onde batem; sem clarão. Os colegas veem os mesmos. Só visual~~ (revisto em 2026-12-15, ver N79-A e X94-A) |
 | X89-Ok | Os prompts das 4 armas foram aprovados como estavam (ficam na issue PES-36); o da pistola foi refeito depois (ver X92-B) |
 
@@ -738,3 +738,11 @@ Ideia do usuário depois de testar os post-its na Daily.
 | X97-A | O bloco de post-its fica 2,5 vezes maior na parede, na caixa misteriosa e no chão; na mão, continua com 12 cm |
 | N83-A | As armas novas (o laser "Craudeeeee", o laser que enche uma barra no zumbi e as próximas ideias) entram no M5, como o escopo já previa. As ideias ficam na PES-30 |
 | X98-A | Os papéis dos tiros (post-its e bolinhas) saem num PR próprio, antes dos modelos da Meshy, que vêm em outro PR (muda a X90-B) |
+
+## Rodada 56 · Os modelos das armas e os power-ups novos, PES-36 e PES-30 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| X99-A | A faca é uma régua de madeira de 30 cm, sem ponta afiada (muda a X88-C) |
+| H24-A | Na tela, a pistola se chama "Grampeador" e a faca, "Régua". Daily e Sprint continuam com os mesmos nomes |
+| N84-A | Os power-ups novos (a fotografia, que congela os zumbis, e o café, que dobra a velocidade de disparo) entram no M5, junto com as armas novas. As ideias ficam na PES-30 |

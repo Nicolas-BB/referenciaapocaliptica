@@ -49,7 +49,7 @@ game/main.tscn              a partida, com o menu por cima
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
 game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à câmera: botões, troca, munição, compra, modelos 3D e a mira na tela
-game/player/models/         os modelos 3D de caixas de cada arma (pistola, Daily, Sprint), usados na mão e na parede
+game/player/models/         uma cena para cada arma (pistola, Daily, Sprint e faca), com o modelo de assets/weapons/ no tamanho e na direção certos e o nó Flash na ponta; usadas na mão, na parede, na caixa e no chão
 game/player/held_gun.tscn   a arma que os colegas veem na mão do corpo 3D, com o braço levantado e o clarão
 game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado quando muda, e o aviso de cada tiro
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
@@ -232,7 +232,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 #### Faca e golpe corpo a corpo (PES-40, F19-A, F20-A, L18-A)
 
-- **A faca fica na `Gun`** (F20-A), que já cuida da mão, da troca, do modelo e do contador. As contas (dano, alcance, cone, ritmo, qual zumbi está ao alcance, a ordem da roda e a estocada) ficam em `game/core/knife_rules.gd` (`KnifeRules`), com testes. O modelo de caixas fica em `game/player/models/knife_model.tscn`, no nó `Gun/Knife`, fora do `Model` das armas, para a faca subir enquanto a arma desce no golpe rápido.
+- **A faca fica na `Gun`** (F20-A), que já cuida da mão, da troca, do modelo e do contador. As contas (dano, alcance, cone, ritmo, qual zumbi está ao alcance, a ordem da roda e a estocada) ficam em `game/core/knife_rules.gd` (`KnifeRules`), com testes. O modelo fica em `game/player/models/knife_model.tscn`, no nó `Gun/Knife`, fora do `Model` das armas, para a faca subir enquanto a arma desce no golpe rápido.
 - **A mão ganha um terceiro valor** (N49-A): `hand` vale 0 ou 1 para as vagas de arma e `KnifeRules.HAND` (2) para a faca. As vagas (`slots`) continuam só com armas, até 2, e o servidor (`_owned`) nem sabe da faca. A `Gun` guarda a última vaga de arma na mão (`_gun_hand`): é ela que vai nos pedidos de compra, da caixa e do chão, para a arma nova trocar a última arma segurada (N47-A).
 - **O golpe vai pela rede como o tiro** (L18-A): o PC do dono manda ao servidor "golpeei daqui (os pés), nesta direção" (`_report_strike`). O servidor confere se o recado veio do dono, se ela está em pé e se os números são válidos, e refaz a conta (`_apply_strike`): o zumbi mais perto ao alcance leva 150 de dano, e a carteira recebe o acerto ou o abate (`Wallet.earn`). Como no tiro, o servidor não confere o ritmo de 0,6 s. No anfitrião, não há recado. A marca de acerto aparece na hora, por uma conta feita no próprio PC.
 - **Como o zumbi é achado** (`_knife_target`): uma esfera invisível de 1,5 m, a 1 m dos pés, lista os zumbis por perto (camada 3). Para cada um, uma linha a 1 m do chão, só na camada 1 (o mapa), confere se há parede no caminho; as barricadas ficam em outra camada e não bloqueiam (G24-A). Entre os que sobram, `KnifeRules.pick` escolhe o mais perto, a até 1,5 m e no cone, no plano do chão (G22-A, G23-A).

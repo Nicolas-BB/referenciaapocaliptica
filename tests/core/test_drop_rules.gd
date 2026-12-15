@@ -92,11 +92,12 @@ func test_the_text_shows_the_gun_and_its_ammo() -> void:
 
 func test_the_pistol_shows_the_infinite_reserve() -> void:
 	var text := DropRules.prompt(PISTOL, false, 12, WeaponRules.INFINITE)
-	assert_eq(text, "E: pegar Pistola · 12 / ∞")
+	assert_eq(text, "E: pegar Grampeador · 12 / ∞")
 
 
 func test_a_gun_she_has_cannot_be_picked() -> void:
 	assert_eq(DropRules.prompt(DAILY, true, 6, 30), "Você já tem a Daily")
+	assert_eq(DropRules.prompt(PISTOL, true, 12, WeaponRules.INFINITE), "Você já tem o Grampeador")
 
 
 func test_the_ammo_said_by_the_player_stays_inside_the_gun() -> void:

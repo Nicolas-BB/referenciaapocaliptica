@@ -52,11 +52,12 @@ static func shows(time_left: float) -> bool:
 
 
 ## The text by a gun on the floor (H20-Ok, N45-A): "E: pegar Daily · 6 / 30", or "Você já tem a
-## Daily" when [param owned].
+## Daily" ("o Grampeador", H24-A) when [param owned].
 static func prompt(weapon: int, owned: bool, ammo: int, reserve: int) -> String:
 	var weapon_name := WeaponRules.weapon_name(weapon)
 	if owned:
-		return "Você já tem a %s" % weapon_name
+		var article := "o" if weapon == WeaponRules.Weapon.PISTOL else "a"
+		return "Você já tem %s %s" % [article, weapon_name]
 	return "E: pegar %s · %d / %s" % [weapon_name, ammo, WeaponRules.reserve_text(reserve)]
 
 

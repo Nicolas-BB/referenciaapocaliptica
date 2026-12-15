@@ -3,7 +3,7 @@ extends Node3D
 ## The guns of a player, held by the camera (F8-A, F14-A): the pistol of the start and one gun
 ## bought on the wall, Daily or Sprint (G9-A, G12-A, G13-A).
 ## On the PC that owns the player: the buttons, the switch with 1, 2 and the mouse wheel
-## (N30-A), the magazine and the reserve, the reload, the 3D guns of boxes, the 2D crosshair,
+## (N30-A), the magazine and the reserve, the reload, the 3D guns, the 2D crosshair,
 ## hit mark and ammo count (X10-A, H14-A), and the text to buy by a wall gun (K6-A, H13-A), by
 ## the mystery box (K9-B, H18-Ok, H19-Ok) or to pick up a gun on the floor (K13-Ok, H20-Ok).
 ## Hits show right away from a local check, and the server, told "I shot from here, this way,
@@ -741,7 +741,8 @@ func _show_hit_mark(headshot: bool) -> void:
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
 
 
-## "Daily · 6 / 30", with the reserve in red at 0; "Pistola · 12 / ∞" (H14-A); "Faca" (X25-Ok).
+## "Daily · 6 / 30", with the reserve in red at 0; "Grampeador · 12 / ∞" (H14-A, H24-A) for the
+## pistol; "Régua" (X25-Ok, H24-A) for the knife.
 func _show_ammo() -> void:
 	if hand == KnifeRules.HAND:
 		_ammo_label.text = "[right]%s[/right]" % KnifeRules.NAME

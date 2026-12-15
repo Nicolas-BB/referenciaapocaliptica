@@ -1,7 +1,7 @@
 class_name WallWeapon
 extends Node3D
-## A gun on the wall, to buy with a tap on E (RF-22, K6-A): a dark board with the gun of boxes
-## on it (X13-A). The origin of the node is on the floor, against the wall, and the board faces
+## A gun on the wall, to buy with a tap on E (RF-22, K6-A): a dark board with the 3D gun on
+## it (X13-A). The origin of the node is on the floor, against the wall, and the board faces
 ## +Z. Every PC shows it; the Gun of each player finds it by its group, for the text and the
 ## purchase, which the server decides (L15-A).
 

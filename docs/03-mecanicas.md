@@ -77,7 +77,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 - **Tiro na cabeça** (G4-A): ~~o tiro que pega acima de 1,5 m da cápsula do zumbi (os 30 cm do topo) dá dano em dobro.~~ (revisto na rodada 38, X52-A) o tiro que pega na **cabeça do zumbi** dá dano em dobro. A cabeça é uma esfera invisível de 15 cm de raio que acompanha a animação: curvado, golpeando ou andando, ela fica onde a cabeça aparece (X52-A, X53-A). O corpo vai do chão até 1,45 m (X56-A).
 - **Um tiro por clique** (G5-A): segurar o botão não dispara de novo. A Sprint, do M3, é a exceção: atira enquanto o botão estiver apertado (G13-A).
 - **Recarga** (G6-A): o R recarrega o pente que não está cheio; clicar com o pente vazio também recarrega. Durante a recarga, não dá para atirar. No M2, a munição de reserva é infinita (comprar munição chega no M3). A da pistola continua infinita no M3 (N28-A); a das armas da parede acaba (veja "Armas na parede").
-- **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
+- **Visual provisório até a arte do M4** (X10-A, no lugar da pistola 2D do X4-Ok): a pistola é um **modelo 3D de caixas cinza** (cano, corpo e cabo); desde a PES-36, é um grampeador vermelho (X93-A). Atirando, ela dá um recuo (inclina para cima e volta) e mostra um clarão amarelo na ponta; recarregando, desce para fora da tela e volta. Na tela, em 2D: uma **cruz pequena** no centro (a mira, também mirando), um **"x"** rápido quando o tiro acerta (branco no corpo, vermelho na cabeça) e o **número de balas** no canto inferior direito, que vira "Recarregando" durante a recarga.
 - **Os colegas não veem a sua pistola no M2** (X8-A): as cápsulas ficam sem arma até os modelos do M4. O mesmo vale para as armas da parede, no M3 (X13-A). **Desde o M4** (X21-A), os colegas passam a ver a arma na mão de cada personagem, com os modelos da PES-36.
 
 ### Valores iniciais da pistola (proposto, a ajustar jogando; rodada 16)
@@ -228,7 +228,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 - **Bolinhas da Daily** (N29-A): cada tiro solta 8 bolinhas. Cada zumbi atingido paga uma vez por tiro (o acerto, ou o abate no lugar dele), na cabeça se alguma bolinha pegou na cabeça.
 - **Comprar** (K5-A, K6-A): um toque no E a até 1,5 m da placa, sem precisar olhar para ela. Uma colega caída ao alcance tem prioridade: o E reanima. Caída, não dá para comprar. Quem decide a compra é o servidor (L15-A).
 - **Quando as armas voltam ao começo** (N31-A): a caída fica com a arma da mão; o espectador volta no fim da onda com as suas armas e toda a munição cheia; no fim de jogo, e para quem entra no meio da partida, só a pistola.
-- **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo de caixas da arma, a Daily na parede norte e a Sprint ~~na parede leste~~ (revisto na rodada 25, W7-B) na parede do fundo da Sala 1, de frente para a porta P1 (veja "Portas e barricadas").
+- **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo da arma, a Daily na parede norte e a Sprint ~~na parede leste~~ (revisto na rodada 25, W7-B) na parede do fundo da Sala 1, de frente para a porta P1 (veja "Portas e barricadas").
 
 ### Valores iniciais das armas (proposto, a ajustar jogando; rodada 24)
 
@@ -252,7 +252,7 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 | Perto de uma arma que não tem (centro de baixo) | "E: comprar Daily · R$ 750", em vermelho sem dinheiro |
 | Perto de uma arma que já tem | "E: munição da Daily · R$ 300", em vermelho sem dinheiro |
 | Perto, com a munição cheia | "Munição cheia" |
-| Munição (canto inferior direito) | "Daily · 6 / 30" ou "Pistola · 12 / ∞", com a reserva em vermelho quando zera; "Daily · Recarregando" durante a recarga |
+| Munição (canto inferior direito) | "Daily · 6 / 30" ou "Grampeador · 12 / ∞" (a pistola, H24-A), com a reserva em vermelho quando zera; "Daily · Recarregando" durante a recarga |
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
@@ -356,8 +356,8 @@ As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 - **Arma que você já tem** (N45-A): não dá para pegar.
 - **Com as duas vagas cheias** (N46-A): a arma do chão vai para a mão, e a da mão cai no lugar dela.
 - **Tempo no chão** (N42-A): 30 s, piscando nos últimos 3 s; depois, ela some. Numa partida nova, as armas do chão somem.
-- **Visual** (H20-Ok): o modelo de caixas da arma, deitado no chão, girando devagar.
-- **Textos** (H20-Ok, N45-A): "E: pegar Daily · 6 / 30" (a pistola com "12 / ∞") e "Você já tem a Daily".
+- **Visual** (H20-Ok): o modelo da arma, deitado no chão, girando devagar.
+- **Textos** (H20-Ok, N45-A): "E: pegar Daily · 6 / 30" (a pistola é "Grampeador · 12 / ∞", H24-A) e "Você já tem a Daily".
 
 As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
@@ -373,8 +373,8 @@ As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 - **Mira** (G26-Ok): com a faca na mão, o botão direito não mira e o R não faz nada; no golpe rápido, a mira sai.
 - **Comprar com a faca na mão** (N47-A, N49-A): com as duas vagas cheias, a arma nova (da parede, da caixa ou do chão) troca a última arma que estava na mão antes da faca, que cai no chão.
 - **Caída** (N48-A, N51-A): a caída não usa a faca, só atira. Quem cai com a faca na mão volta sozinha para a última arma, e o 3 e a roda não põem a faca na mão.
-- **Visual provisório** (X25-Ok): uma faca de caixas cinza, embaixo à direita. No golpe rápido, a arma desce, a faca sobe, faz uma estocada e volta, em 0,6 s. Os colegas ainda não veem a faca, como as armas (X8-A).
-- **Textos** (X25-Ok, H21-Ok): com a faca na mão, o contador mostra "Faca", sem números. O acerto mostra a mesma marca do tiro, sempre branca.
+- **Visual** (X25-Ok, X99-A): ~~uma faca de caixas cinza~~ (revisto na PES-36) uma régua de madeira, embaixo à direita. No golpe rápido, a arma desce, a faca sobe, faz uma estocada e volta, em 0,6 s. ~~Os colegas ainda não veem a faca, como as armas (X8-A).~~ Desde a PES-36, os colegas a veem na mão (X84-A).
+- **Textos** (X25-Ok, H21-Ok, H24-A): com a faca na mão, o contador mostra "Régua", sem números. O acerto mostra a mesma marca do tiro, sempre branca.
 
 As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
 

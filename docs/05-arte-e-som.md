@@ -8,7 +8,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 - **Modelos leves:** poucos polígonos e texturas pequenas, para rodar nos PCs fracos da empresa (RNF-01).
 - A **arma** é um modelo 3D preso à câmera, no canto de baixo da tela. Mirando, ela desliza para o centro (X10-A). Desde o M4, os colegas veem a arma na mão de cada personagem (X21-A).
 - **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
-- **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi").
+- **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi"), e, desde a PES-36, as armas têm os seus modelos (veja "Armas").
 
 ## Geração por IA
 
@@ -65,13 +65,14 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 
 | Arma | Visual | Decisão |
 |---|---|---|
-| Pistola | Um grampeador pesado de metal, vermelho com a base de aço, com cabo e gatilho | X85-B, X93-A |
+| Pistola ("Grampeador" na tela, H24-A) | Um grampeador pesado de metal, vermelho com a base de aço, com cabo e gatilho | X85-B, X93-A |
 | Daily | Uma lixeira de escritório que atira 8 bolinhas de papel amassado | X86, X94-A |
 | Sprint | Um bloco de post-its coloridos, atirados um por um (feito no próprio jogo, sem a Meshy) | N79-A, X95-A |
-| Faca | Uma régua de metal com a ponta afiada | X88-C |
+| Faca ("Régua" na tela, H24-A) | ~~Uma régua de metal com a ponta afiada~~ (revisto em 2026-12-15) Uma régua de madeira de 30 cm | X88-C, X99-A |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
-- **Até os modelos chegarem**, as armas continuam de caixas (X90-B).
+- ~~**Até os modelos chegarem**, as armas continuam de caixas (X90-B).~~ (os modelos chegaram em 2026-12-15) **Tamanhos no jogo:** o grampeador tem 23 cm, a lixeira 80 cm e a régua 30 cm. Cada arquivo tem no máximo 0,4 MB.
+- **A textura de cor da régua não usa mipmaps** (as versões menores da imagem, para ver de longe): com elas, o fundo preto da imagem vazava para a emenda da régua e aparecia um risco. Os números da régua saíram errados da Meshy, mas no tamanho do jogo não dá para ler.
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
 

@@ -28,7 +28,7 @@ const BUY_DISTANCE := 1.5  # m from the wall gun, measured from the feet (K6-A)
 const STATS := {
 	Weapon.PISTOL:
 	{
-		"name": "Pistola",
+		"name": "Grampeador",
 		"damage": DAMAGE,
 		"pellets": 1,
 		"interval": SHOT_INTERVAL,

@@ -1,6 +1,6 @@
 class_name DroppedWeapon
 extends Node3D
-## A gun on the floor (PES-39, F18-Ok): the gun of boxes lying down and turning slowly (H20-Ok).
+## A gun on the floor (PES-39, F18-Ok): the 3D gun lying down and turning slowly (H20-Ok).
 ## The factory of the drops creates it on every PC, the ones that join later included, with
 ## the gun, its ammo and the two ends of the throw (L17-Ok). The node stands where the gun
 ## lands; each PC draws the arc on its own (W15-A) and the blinking at the end (N42-A).

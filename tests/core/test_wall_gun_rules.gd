@@ -9,7 +9,7 @@ const SPRINT := WeaponRules.Weapon.SPRINT
 
 
 func test_the_guns_have_their_names() -> void:
-	assert_eq(WeaponRules.weapon_name(PISTOL), "Pistola")
+	assert_eq(WeaponRules.weapon_name(PISTOL), "Grampeador")
 	assert_eq(WeaponRules.weapon_name(DAILY), "Daily")
 	assert_eq(WeaponRules.weapon_name(SPRINT), "Sprint")
 
