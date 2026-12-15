@@ -90,5 +90,5 @@ O repositório é público, então:
 - **Móveis** (mesas, cadeiras, computadores) como modelos gerados por IA, repetidos pelo mapa.
 - Textura nas paredes fica para depois. ~~A planta fica para a PES-37.~~ (decidida nas rodadas 57 a 60) A planta fica no 03, em "Mapa da Referência Digital".
 - **Dois passos** (D11-A): primeiro as paredes, as portas, o vidro e as cores, sem móveis; depois os móveis, o letreiro e o logo (X100-A).
-- **Cores do escritório**, todas lisas por enquanto: tijolinho cinza na parede leste, parede verde no fundo do salão, nicho verde na copa, molduras pretas em volta do vidro, parede preta para o letreiro, piso cinza-claro, cimento queimado cinza-escuro na copa e na varanda, degraus pretos.
+- **Cores do escritório**, todas lisas por enquanto: tijolinho cinza na parede leste, parede verde no fundo do salão, nicho verde na copa, molduras pretas em volta do vidro, parede preta para o letreiro, piso cinza-claro, cimento queimado cinza-escuro na copa e na varanda, degraus pretos. A varanda é fechada por uma chapa cinza-escura com furos redondos, em postes pretos (W27-Ok), e a escada para a rua tem paredes brancas e corrimão preto (W26-Ok).
 - **Luz:** um "sol" sem sombras, que entra pelo lado da varanda, e uma luz ambiente clara. O teto tem um brilho próprio, para não ficar cinza. Nada disso pesa nos PCs fracos (RNF-01).

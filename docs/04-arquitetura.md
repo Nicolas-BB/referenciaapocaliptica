@@ -185,7 +185,9 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   - `Glass`: o vidro fixo, com colisão na camada 1 e no grupo do mapa de caminhos. Para o código, é uma parede como as outras (G35-A);
   - `Mullions`: as divisões pretas do vidro, só visuais;
   - `Steps` e `StepsRamp`: os degraus, só visuais, e a rampa invisível que segura quem anda (W22-A);
-  - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada.
+  - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada;
+  - `BalconyScreen`: a chapa furada que fecha a varanda, com os postes, só visual (W27-Ok).
+- **A chapa furada** é um retângulo só, com um *shader* (um programinha que a placa de vídeo roda para pintar cada ponto), o `game/world/balcony_screen.gdshader`. Os furos são pintados, e não transparentes: cada um recebe a cor do que estaria lá fora naquela direção (céu, árvores ou a rua, 3,6 m abaixo do chão do salão). Assim ela pesa pouco nos PCs fracos (RNF-01), e a vista muda conforme o jogador anda.
 - **A rampa tem 20°.** Com 24°, o mapa de caminhos a recusava e os zumbis não passavam: ele mede o chão em quadrados de 25 cm e aceita subir até 10 cm de um para o outro.
 - **As portas têm 2 m de largura** neste mapa, porque a passagem tem 2,5 m: a cena do mapa troca a placa e a forma de colisão da porta, sem mudar a `door.tscn`.
 - **Cuidado com o E através das paredes:** as armas, a caixa e as portas medem só a distância, sem conferir se há parede no meio. Por isso a caixa fica na parede oeste da copa: encostada na do escritório 2, dava para usá-la de lá, sem pagar a P2.

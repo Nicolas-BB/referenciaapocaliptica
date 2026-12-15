@@ -553,7 +553,9 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 - **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.
 - **Entradas dos zumbis:** 6, como no mapa cinza. São 3 portas de vidro da varanda e o banheiro, no salão; o escritório 2, pela varanda, só depois da P1; e a escada, na copa, só depois da P2.
 - **Só os zumbis** usam a varanda, o banheiro e a escada (W20-A). Dá para vê-los chegando pelo vidro da varanda.
-- **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas.
+- **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas. A parede preta do salão tem um vidro grande para o escritório 1, e a faixa preta acima dele fica para o letreiro (W25-Ok).
+- **Segundo andar** (W27-Ok): o escritório fica no segundo andar. A varanda é fechada do chão ao teto por uma chapa preta furada, e pelos furos dá para ver o céu, as copas das árvores e a rua lá embaixo.
+- **A escada** (W26-Ok) desce para a rua. Por enquanto é só visual: os zumbis sobem por ela. No futuro, é por ela que os jogadores vão sair do escritório, rumo à rua e ao ônibus (a fuga é do M6, e o ônibus fica para depois da v1.0).
 - **Degraus** (W22-A): do salão para a passagem descem 3 degraus pretos, 54 cm ao todo, com uma rampa invisível por baixo. Os jogadores e os zumbis sobem e descem sem pular.
 - **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
 - **A mesa** do salão é um bloco cinza provisório de 1,2 × 5 m, até o PR dos móveis. Dá para subir nela, mas ela é estreita o bastante para os zumbis alcançarem quem está em cima.
