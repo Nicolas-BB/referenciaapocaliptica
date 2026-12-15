@@ -49,6 +49,8 @@ game/main.tscn              a partida, com o menu por cima
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
 game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à câmera: botões, troca, munição, compra, modelos 3D e a mira na tela
 game/player/models/         os modelos 3D de caixas de cada arma (pistola, Daily, Sprint), usados na mão e na parede
+game/player/held_gun.tscn   a arma que os colegas veem na mão do corpo 3D, com o braço levantado e o clarão
+game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado quando muda, e o aviso de cada tiro
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte e envio da posição, dos golpes e do "morto"
@@ -273,6 +275,14 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Velocidade dos clipes** (N63-C): os clipes de andar, correr e andar agachado aceleram até o passo do jogo (`CharacterRules.play_speed`), entre 0,5× e 2,5×. Os passos foram medidos no Jobis e valem para todos: os da Bia são uns 4% menores, o que não aparece. Acima disso, os pés escorregam um pouco. O pulo toca inteiro no tempo de um pulo do chão (0,66 s).
 - **Andar no lugar** (X59-A, como o zumbi): o andar agachado leva o quadril para frente no clipe, e o pulo o leva 3,1 m para frente e 0,4 m para cima. Ao montar o corpo, o código desconta esse avanço do quadril (`CharacterRules.clip_drift`) e, no pulo, também a subida (`CharacterRules.clip_rise`): o jogador já sobe sozinho, e só as pernas dobram.
 - **A etiqueta sobre a cabeça** (N66-A, N68-A): na cor da vaga e vermelha na caída. Com modelo, mostra só o nome; com cápsula, "Nome · Personagem".
+
+#### Arma na mão dos colegas (PES-36, X21-A, L24-B)
+
+- **O nó `Hand`** (`game/player/hand.tscn`, a classe `Hand`) guarda o que cada jogador tem na mão (`held`): uma arma de `WeaponRules.Weapon` ou a faca (`KnifeRules.HELD`). Ele pertence ao servidor, como a vida e a carteira.
+- **O caminho pela rede** (L24-B): a `Gun` do dono avisa o `Hand` a cada troca. O recado `_report_held` vai ao servidor só quando muda. O servidor confere se veio do dono e se ela tem essa arma (`KnifeRules.can_hold`), e o carteiro (`Hand/Synchronizer`) manda a todos. Quem entra com a partida rolando já recebe o valor atual. Numa partida nova, o servidor volta a mão para a pistola.
+- **O clarão** (N70-A): ao receber um tiro, o servidor avisa os outros PCs (`_see_shot`), menos o de quem atirou, que já mostrou o seu. O recado não é reenviado se se perder (`unreliable`): perder um clarão não muda nada no jogo.
+- **O braço levantado** (X81-C): a cena `game/player/held_gun.tscn` (a classe `HeldGun`) entra no corpo quando ele é montado. Um `TwoBoneIK3D` do Godot dobra o ombro e o cotovelo direitos para a mão alcançar um ponto à frente do peito, por cima de qualquer clipe. É a *cinemática inversa*: em vez de girar cada osso, diz-se onde a mão deve chegar. O ponto acompanha o peito do clipe, então o braço vai junto no agachado, no pulo e na caída, e muda de tamanho com a altura do personagem.
+- **A arma acompanha o osso da mão** (`RightHand`), depois de o braço ser levantado (o sinal `skeleton_updated`), e aponta sempre para a frente do jogador. A inclinação da câmera não vai pela rede.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

@@ -19,7 +19,6 @@ extends Node3D
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
 const ZOMBIE_MASK := 4  # physics layer 3 (zombies): who the knife looks for
 const WALL_MASK := 1  # physics layer 1 (world): a wall of the map stops the knife (G24-A)
-const KNIFE_MODEL := 3  # the knife among what the hand shows, after the guns of the enum
 const KNIFE_POSITION := Vector3(0.15, -0.2, -0.4)  # bottom right, a little inside the guns
 const STAB_DISTANCE := 0.25  # m the knife goes forward in a strike (X25-Ok)
 const HIP_POSITION := Vector3(0.22, -0.2, -0.45)  # bottom right of the screen
@@ -49,7 +48,7 @@ var _reserve: Array[int] = [WeaponRules.INFINITE]  # owner, by slot
 var _owned: Array[int] = [WeaponRules.Weapon.PISTOL]  # server only: the guns she has
 var _reload_left := 0.0  # s; more than 0 while reloading
 var _switch_left := 0.0  # s; more than 0 while one gun goes down and the other comes up
-var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch: gun or KNIFE_MODEL
+var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch, as in _held
 var _gun_hand := 0  # owner: the slot of the last gun in the hand, the one a new gun takes (N47-A)
 var _strike_left := 0.0  # s; more than 0 while the knife strikes (G20-A)
 var _quick := false  # the strike going on came from V, with a gun in the hand (K15-A)
@@ -76,7 +75,7 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	var is_mine := is_multiplayer_authority()
-	_model.visible = is_mine  # the others see no gun until the models of M4 (X8-A, X13-A)
+	_model.visible = is_mine  # the others see the gun in the hand of the body (X21-A, HeldGun)
 	_hud.visible = is_mine
 	_hit_mark.visible = false
 	_prompt.visible = false
@@ -108,10 +107,16 @@ func fill_up() -> void:
 ## Server only, at a new match: only the pistol again, here and on the PC of the owner (N31-A).
 func reset() -> void:
 	_owned = [WeaponRules.Weapon.PISTOL]
+	_player.hand.reset()
 	if is_multiplayer_authority():
 		_keep_only_the_pistol()
 	else:
 		_reset_from_server.rpc_id(get_multiplayer_authority())
+
+
+## Server only: true when she can have [param held] in the hand (L24-B).
+func has(held: int) -> bool:
+	return KnifeRules.can_hold(held, _owned)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -153,6 +158,7 @@ func _physics_process(delta: float) -> void:
 	elif can_act and not knife:
 		_use_gun()
 	_update_prompt(playing)
+	_player.hand.report(_held())  # the others see it in her hand (X21-A, L24-B)
 	_update_view(delta)
 
 
@@ -274,7 +280,9 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## The head is the ball that follows the animation of the server (X52-A).
 ## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
+## The others see the flash of the gun (N70-A).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
+	_player.hand.tell_shot()
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
 	for direction in directions:
@@ -737,9 +745,9 @@ func _show_ammo() -> void:
 	_ammo_label.text = "[right]%s · %d / %s[/right]" % [weapon_name, _ammo[hand], reserve]
 
 
-## What the hand holds: a gun of [enum WeaponRules.Weapon], or [constant KNIFE_MODEL].
+## What the hand holds: a gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD].
 func _held() -> int:
-	return KNIFE_MODEL if hand == KnifeRules.HAND else slots[hand]
+	return KnifeRules.HELD if hand == KnifeRules.HAND else slots[hand]
 
 
 ## The 3D gun slides to the center while aiming, kicks up on a shot and goes down and back
@@ -772,7 +780,7 @@ func _update_view(delta: float) -> void:
 		_models[weapon].get_node("Flash").visible = weapon == shown and _flash_left > 0.0
 	# In a quick strike, the knife comes up from below as the gun goes down.
 	var knife_drop := RELOAD_DROP * (1.0 - stab) if quick else drop
-	_knife.visible = _model.visible and (shown == KNIFE_MODEL or quick)
+	_knife.visible = _model.visible and (shown == KnifeRules.HELD or quick)
 	_knife.position = (
 		KNIFE_POSITION + Vector3.DOWN * knife_drop + Vector3.FORWARD * STAB_DISTANCE * stab
 	)

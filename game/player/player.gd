@@ -11,7 +11,8 @@ extends CharacterBody3D
 ## Her Health node, which belongs to the server, says if she is standing, down or a
 ## spectator. Down, she lies on the floor and only turns, shoots and reloads (N12-A, X12-A);
 ## as a spectator, her camera follows a standing colleague (N15-A). Her Wallet node, which
-## also belongs to the server, keeps her money (F13-A).
+## also belongs to the server, keeps her money (F13-A), and her Hand node, what she holds, for
+## the others to see it (X21-A, L24-B).
 ##
 ## The Synchronizer node sends position and rotation from the owner to the others every frame
 ## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name, the
@@ -66,6 +67,8 @@ var _headroom := CylinderShape3D.new()
 @onready var health: Health = $Health
 ## Her money. Belongs to the server, like the health (F13-A).
 @onready var wallet: Wallet = $Wallet
+## What she holds, as the others see it. Belongs to the server too (L24-B).
+@onready var hand: Hand = $Hand
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
 @onready var _camera: Camera3D = $Camera3D

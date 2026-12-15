@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/player/held_gun.gd" id="1_held"]
+[ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
+[ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="3_daily"]
+[ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="4_sprint"]
+[ext_resource type="PackedScene" path="res://game/player/models/knife_model.tscn" id="5_knife"]
+
+[node name="HeldGun" type="Node3D"]
+script = ExtResource("1_held")
+
+[node name="HandTarget" type="Node3D" parent="."]
+
+[node name="ElbowTarget" type="Node3D" parent="."]
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Pistol" parent="Models" instance=ExtResource("2_pistol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.065)
+
+[node name="Daily" parent="Models" instance=ExtResource("3_daily")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.2)
+visible = false
+
+[node name="Sprint" parent="Models" instance=ExtResource("4_sprint")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.12)
+visible = false
+
+[node name="Knife" parent="Models" instance=ExtResource("5_knife")]
+visible = false

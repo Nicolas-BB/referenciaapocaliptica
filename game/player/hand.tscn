@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/player/hand.gd" id="1_hand"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hand"]
+properties/0/path = NodePath(".:held")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Hand" type="Node"]
+script = ExtResource("1_hand")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_hand")

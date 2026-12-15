@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
 [ext_resource type="PackedScene" path="res://game/player/health.tscn" id="3_health"]
 [ext_resource type="PackedScene" path="res://game/player/wallet.tscn" id="4_wallet"]
 [ext_resource type="Script" path="res://game/player/character_model.gd" id="5_character"]
+[ext_resource type="PackedScene" path="res://game/player/hand.tscn" id="6_hand"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -72,3 +73,5 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Health" parent="." instance=ExtResource("3_health")]
 
 [node name="Wallet" parent="." instance=ExtResource("4_wallet")]
+
+[node name="Hand" parent="." instance=ExtResource("6_hand")]
