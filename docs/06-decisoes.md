@@ -746,3 +746,35 @@ Ideia do usuário depois de testar os post-its na Daily.
 | X99-A | A faca é uma régua de madeira de 30 cm, sem ponta afiada (muda a X88-C) |
 | H24-A | Na tela, a pistola se chama "Grampeador" e a faca, "Régua". Daily e Sprint continuam com os mesmos nomes |
 | N84-A | Os power-ups novos (a fotografia, que congela os zumbis, e o café, que dobra a velocidade de disparo) entram no M5, junto com as armas novas. As ideias ficam na PES-30 |
+
+## Rodada 57 · O tamanho do mapa e o logo, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| W18-A | O mapa segue a disposição do escritório, ~~mas maior (cerca do dobro), para caberem 4 jogadores e a horda~~ (revisto em 2026-12-15, ver W24-B). Era um experimento, a rever no teste |
+| X100-A | O logo e o letreiro da Referência Digital entram no mapa. O logo só depois da autorização de quem responde pela marca, porque o repositório é público |
+
+## Rodada 58 · A planta do mapa, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| W19-A | A partida começa no salão principal |
+| W20-A | Só os zumbis saem do banheiro; os jogadores não entram nele |
+| W21-A | O mapa cinza sai do jogo, mas o arquivo fica para testes |
+| D11-A | A PES-37 sai em dois PRs: primeiro paredes, portas e cores; depois os móveis e o logo |
+
+## Rodada 59 · Degraus, teto e vidro, PES-37 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| W22-A | Os 3 degraus entre o salão e a passagem entram, com uma rampa invisível por baixo |
+| W23-A | O mapa tem teto: branco a 4 m, e verde na varanda. A câmera do espectador é ajustada |
+| G35-A | O vidro fixo segura os tiros, como uma parede transparente; os post-its grudam nele |
+
+## Rodada 60 · O tamanho original, PES-37 (2026-12-15)
+
+O usuário testou o mapa com o dobro do tamanho e pediu um alternativo, no tamanho original, para comparar.
+
+| Código | Decisão |
+|---|---|
+| W24-B | O mapa fica no tamanho original do escritório (muda a W18-A). É a parte inicial do jogo, com zumbis lentos; uma parte maior, com o ônibus, é ideia para depois da v1.0 |
