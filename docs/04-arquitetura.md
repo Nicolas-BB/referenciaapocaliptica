@@ -39,6 +39,7 @@ game/main.tscn              a partida, com o menu por cima
   ├─ ZombieSpawner          "fábrica" que cria cada zumbi em todos os PCs
   ├─ Drops                  onde ficam as armas do chão: o arremesso e a limpeza, no servidor (game/world/drops.gd)
   ├─ DropSpawner            "fábrica" que cria cada arma do chão em todos os PCs
+  ├─ PostIts                os post-its da Daily, que cada PC desenha sozinho (game/world/post_its.gd)
   ├─ Horde                  o "diretor" dos zumbis e das ondas, que decide no servidor (game/zombie/horde.gd)
   ├─ WaveHud                "Onda 3" e "Próxima onda em 10" na tela (game/ui/wave_hud.tscn)
   ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
@@ -283,6 +284,13 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **O clarão** (N70-A): ao receber um tiro, o servidor avisa os outros PCs (`_see_shot`), menos o de quem atirou, que já mostrou o seu. O recado não é reenviado se se perder (`unreliable`): perder um clarão não muda nada no jogo.
 - **O braço levantado** (X81-C): a cena `game/player/held_gun.tscn` (a classe `HeldGun`) entra no corpo quando ele é montado. Um `TwoBoneIK3D` do Godot dobra o ombro e o cotovelo direitos para a mão alcançar um ponto à frente do peito, por cima de qualquer clipe. É a *cinemática inversa*: em vez de girar cada osso, diz-se onde a mão deve chegar. O ponto acompanha o peito do clipe, então o braço vai junto no agachado, no pulo e na caída, e muda de tamanho com a altura do personagem.
 - **A arma acompanha o osso da mão** (`RightHand`), depois de o braço ser levantado (o sinal `skeleton_updated`), e aponta sempre para a frente do jogador. A inclinação da câmera não vai pela rede.
+
+#### Post-its da Daily (PES-36, N72-C)
+
+- **Cada PC desenha os seus:** o nó `PostIts` (`game/world/post_its.gd`, no grupo `post_its`) cria os post-its (`game/world/post_it.gd`, a classe `PostIt`). Eles não são enviados pela rede um a um. As contas (tempo de voo, sumiço, limite) ficam em `game/core/post_it_rules.gd`, com testes. O servidor dedicado não cria nenhum.
+- **O caminho pela rede:** o dono solta os seus na hora do tiro. Ao receber o tiro, o servidor manda aos outros PCs a origem e as 8 direções (`_see_post_its`, no `Hand`), no lugar do recado do clarão e também sem reenvio. Com as mesmas linhas, cada PC chega aos mesmos pontos na parede. No zumbi, o ponto pode variar um pouco, porque cada PC vê o zumbi com um pequeno atraso.
+- **Grudar sem virar filho:** o post-it guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele sobe junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
+- **No zumbi** (proposto, N78): o post-it acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

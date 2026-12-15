@@ -4,10 +4,13 @@ extends Node
 ## Health and the Wallet nodes, this node belongs to the server, unlike the rest of the player:
 ## the PC of the owner says what came to the hand, the server checks that she has it, and the
 ## Synchronizer sends it to every PC when it changes, and to who joins later (L24-B).
-## The server also tells the others of each shot, for the flash of the gun (N70-A).
+## The server also tells the others of each shot, for the flash of the gun (N70-A) or the
+## sticky notes of the Daily (N72-C).
 
-## On every PC but the owner's, at each shot of this player (N70-A).
+## On every PC but the owner's, at each shot of this player that shows a flash (N70-A).
 signal shot_seen
+## On every PC but the owner's, at each shot of the Daily: the lines of its pellets (N72-C).
+signal post_its_seen(origin: Vector3, directions: PackedVector3Array)
 
 ## A gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD]. Set by the server only.
 var held: int = WeaponRules.Weapon.PISTOL
@@ -39,14 +42,24 @@ func reset() -> void:
 	held = WeaponRules.Weapon.PISTOL
 
 
-## Server only: this player shot. The others see the flash; her own PC already showed it. A
-## lost message only loses one flash, so it does not wait for an answer (unreliable).
-func tell_shot() -> void:
+## Server only: this player shot [param weapon]. The others see the flash, or the sticky notes
+## along the [param directions] from [param origin]; her own PC already showed them. A lost
+## message only loses what one shot shows, so it does not wait for an answer (unreliable).
+func tell_shot(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
 	var owner_id := _player.get_multiplayer_authority()
+	var post_its := PostItRules.throws(weapon)
 	for peer_id in multiplayer.get_peers():
-		if peer_id != owner_id:
+		if peer_id == owner_id:
+			continue
+		if post_its:
+			_see_post_its.rpc_id(peer_id, origin, directions)
+		else:
 			_see_shot.rpc_id(peer_id)
-	if owner_id != multiplayer.get_unique_id():
+	if owner_id == multiplayer.get_unique_id():
+		return
+	if post_its:
+		post_its_seen.emit(origin, directions)
+	else:
 		shot_seen.emit()
 
 
@@ -68,3 +81,8 @@ func _hold(what: int) -> void:
 @rpc("authority", "call_remote", "unreliable")
 func _see_shot() -> void:
 	shot_seen.emit()
+
+
+@rpc("authority", "call_remote", "unreliable")
+func _see_post_its(origin: Vector3, directions: PackedVector3Array) -> void:
+	post_its_seen.emit(origin, directions)

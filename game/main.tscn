@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/test_map.tscn" id="2_map"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://game/world/drops.gd" id="9_drops"]
 [ext_resource type="Script" path="res://game/world/power_ups.gd" id="10_power_ups"]
 [ext_resource type="PackedScene" path="res://game/ui/power_up_hud.tscn" id="11_power_up_hud"]
+[ext_resource type="Script" path="res://game/world/post_its.gd" id="12_post_its"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -49,6 +50,9 @@ spawner = NodePath("../DropSpawner")
 
 [node name="DropSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../Drops")
+
+[node name="PostIts" type="Node3D" parent="."]
+script = ExtResource("12_post_its")
 
 [node name="PowerUps" type="Node3D" parent="." node_paths=PackedStringArray("spawner", "players", "zombies", "horde") groups=["power_ups"]]
 script = ExtResource("10_power_ups")

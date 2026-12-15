@@ -232,7 +232,6 @@ func _shoot() -> void:
 	_ammo[hand] -= 1
 	_time_since_shot = 0.0
 	_recoil = 1.0
-	_flash_left = FLASH_TIME
 	_show_ammo()
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
@@ -249,10 +248,21 @@ func _shoot() -> void:
 			head_any = head_any or Zombie.is_head(hit.collider)
 	if hit_any:
 		_show_hit_mark(head_any)
+	_show_shot(origin, directions, weapon)
 	if multiplayer.is_server():
 		_apply_shot(origin, directions, weapon)
 	else:
 		_report_shot.rpc_id(1, origin, directions, weapon)
+
+
+## Owner: the flash of the gun, or the sticky notes that leave the mouth of the Daily (N72-C).
+func _show_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
+	var post_its := get_tree().get_first_node_in_group(PostIts.GROUP) as PostIts
+	if not PostItRules.throws(weapon):
+		_flash_left = FLASH_TIME
+	elif post_its != null:
+		var mouth := _models[weapon].get_node("Flash") as Node3D
+		post_its.throw(mouth.global_position, origin, directions)
 
 
 ## Sent by the PC of the player to the server: "I shot from here, this way, with this gun"
@@ -280,9 +290,9 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## The head is the ball that follows the animation of the server (X52-A).
 ## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
-## The others see the flash of the gun (N70-A).
+## The others see the flash of the gun, or the sticky notes of the Daily (N70-A, N72-C).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
-	_player.hand.tell_shot()
+	_player.hand.tell_shot(weapon, origin, directions)
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
 	for direction in directions:

@@ -702,3 +702,11 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 |---|---|
 | X91-B | Os modelos das armas passam pelo Remesh da Meshy, com 3.000 triângulos, sem separar em partes (o primeiro veio com cerca de 530 mil) |
 | X92-B | A primeira pistola, azul, parece uma pistola comum: o usuário gera outra, mais parecida com um grampeador, com um prompt novo |
+| X93-A | O grampeador é vermelho, com a base de aço |
+
+## Rodada 52 · Tamanho e voo dos post-its, PES-36 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| N76-B | Cada post-it tem 12 cm, um pouco maior que o de verdade |
+| N77-B | O post-it voa a 80 m/s: dá para ver de relance |

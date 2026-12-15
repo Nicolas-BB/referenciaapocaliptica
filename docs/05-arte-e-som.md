@@ -65,14 +65,14 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 
 | Arma | Visual | Decisão |
 |---|---|---|
-| Pistola | Um grampeador pesado de metal com cabo e gatilho | X85-B |
+| Pistola | Um grampeador pesado de metal, vermelho com a base de aço, com cabo e gatilho | X85-B, X93-A |
 | Daily | Uma lixeira de escritório que atira 8 post-its | X86 |
 | Sprint | Um fuzil com um headset gamer preso no corpo e cabos coloridos enrolados no cano | X87-C |
 | Faca | Uma régua de metal com a ponta afiada | X88-C |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
 - **Até os modelos chegarem**, as armas continuam de caixas (X90-B).
-- **Os post-its da Daily** (N72-C, N73-B, N74-A, N75-A) chegam junto com os modelos: cada bolinha vira um post-it colorido, que gruda onde bate (parede ou zumbi) por 5 s e some aos poucos no último meio segundo. No zumbi, anda junto com ele. No máximo 200 em cada PC. A Daily não mostra o clarão amarelo.
+- **Os post-its da Daily** (N72-C, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo, sem modelo da Meshy. A Daily não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 
 ## Fotos e pessoas reais (X20-A)
 
