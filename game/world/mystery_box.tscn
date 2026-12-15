@@ -42,7 +42,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.2, 0.3)
 visible = false
 
 [node name="Sprint" parent="." instance=ExtResource("3_sprint")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.2, 0.3)
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 1.2, 0.3)
 visible = false
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]

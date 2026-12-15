@@ -730,3 +730,10 @@ Ideia do usuário depois de testar os post-its na Daily.
 | N81-A | A bolinha de papel quica onde bate e cai no chão |
 | N82-Ok | Bolinhas brancas de 7 cm, a 80 m/s, sem clarão; ficam 3 s no chão e somem aos poucos; no máximo 200 em cada PC |
 | X96-Ok | O prompt novo da lixeira, com bolinhas de papel na boca, foi aprovado (fica na issue PES-36) |
+
+## Rodada 55 · O tamanho do bloco e as armas novas, PES-36 e PES-30 (2026-12-15)
+
+| Código | Decisão |
+|---|---|
+| X97-A | O bloco de post-its fica 2,5 vezes maior na parede, na caixa misteriosa e no chão; na mão, continua com 12 cm |
+| N83-A | As armas novas (o laser "Craudeeeee", o laser que enche uma barra no zumbi e as próximas ideias) entram no M5, como o escopo já previa. As ideias ficam na PES-30 |
