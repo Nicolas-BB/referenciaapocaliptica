@@ -694,7 +694,7 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | N73-B | O post-it fica grudado 5 s, sumindo aos poucos no último meio segundo |
 | N74-A | O post-it gruda no zumbi e anda junto com ele ~~(no zumbi como um todo, não no osso)~~ (revisto em 2026-12-15, ver N78-A); se ele morre, fica no corpo até o tempo acabar ou o corpo sumir |
 | N75-A | No máximo 200 post-its em cada PC; passando disso, o mais antigo some |
-| X90-B | A PES-36 sai em dois PRs: o primeiro com a arma na mão dos colegas, o braço levantado e o clarão, ainda com as armas de caixas; o segundo com os modelos da Meshy e os post-its |
+| X90-B | A PES-36 sai em dois PRs: o primeiro com a arma na mão dos colegas, o braço levantado e o clarão, ainda com as armas de caixas; ~~o segundo com os modelos da Meshy e os post-its~~ (revisto em 2026-12-15, ver X98-A) |
 
 ## Rodada 51 · Primeiro modelo da pistola, PES-36 (2026-12-15)
 
@@ -737,3 +737,4 @@ Ideia do usuário depois de testar os post-its na Daily.
 |---|---|
 | X97-A | O bloco de post-its fica 2,5 vezes maior na parede, na caixa misteriosa e no chão; na mão, continua com 12 cm |
 | N83-A | As armas novas (o laser "Craudeeeee", o laser que enche uma barra no zumbi e as próximas ideias) entram no M5, como o escopo já previa. As ideias ficam na PES-30 |
+| X98-A | Os papéis dos tiros (post-its e bolinhas) saem num PR próprio, antes dos modelos da Meshy, que vêm em outro PR (muda a X90-B) |
