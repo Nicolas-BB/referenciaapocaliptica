@@ -825,3 +825,4 @@ Depois de ver os móveis no jogo, com mais fotos do escritório.
 | N88-A | Os objetos reagem de forma realista: a cadeira desliza cerca de 1 m com um esbarrão, o tiro dá um tranco, e a samambaia e o extintor podem tombar |
 | X104-Ok | A Meshy fica só para os modelos complexos. A cadeirinha da copa é montada em blocos (muda a X101-B) |
 | D13-B | O segundo PR dos móveis espera o mapa-múndi e o logo, para sair tudo junto |
+| W33-A | O logo entra em três lugares, como no escritório: grande no tijolinho do salão, na parede cinza acima da bancada da copa, e pequeno e verde no balcão do escritório |
