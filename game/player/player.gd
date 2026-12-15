@@ -30,6 +30,7 @@ const HEADROOM_TOP := Movement.STAND_HEIGHT
 ## Physics layers she collides with: 1 world, 2 players, 3 zombies, 4 player blockers (W10-A).
 const STANDING_MASK := 1 | 2 | 4 | 8
 const DOWN_MASK := 1 | 8  # down: only the map and the blockers of the entries
+const SPECTATOR_WALL_MASK := 1 | 8  # the camera stays inside the map, like the players (W23-A)
 
 ## False while the Esc menu is open: the own player ignores keys and mouse, while gravity
 ## goes on (U6-Ok). One value for the whole PC, and only the own player reads the input.
@@ -313,11 +314,18 @@ func _watch() -> void:
 		return
 	followed_name = followed.player_name
 	var feet := followed.global_position
+	var over := feet + Vector3.UP * DownRules.SPECTATOR_UP
 	var behind := followed.global_basis.z  # the front of a node is -Z
-	_camera.global_position = (
-		feet + behind * DownRules.SPECTATOR_BACK + Vector3.UP * DownRules.SPECTATOR_UP
-	)
+	var place := over + behind * DownRules.SPECTATOR_BACK
+	_camera.global_position = place
 	_camera.look_at(feet + Vector3.UP * SPECTATOR_LOOK_HEIGHT)
+	# Then closer, looking the same way, when there is a wall in between (W23-A).
+	var query := PhysicsRayQueryParameters3D.create(
+		over, place + behind * DownRules.SPECTATOR_WALL_GAP, SPECTATOR_WALL_MASK
+	)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var wall_distance: float = INF if hit.is_empty() else over.distance_to(hit.position)
+	_camera.global_position = over + behind * DownRules.spectator_back(wall_distance)
 
 
 ## On every PC, when the state changes: lying on the floor while down, gone as a spectator
