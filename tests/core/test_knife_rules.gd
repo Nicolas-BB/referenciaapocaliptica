@@ -80,6 +80,19 @@ func test_down_the_wheel_leaves_the_knife_out() -> void:
 	assert_eq(KnifeRules.next_hand(0, 1, false), 0)
 
 
+func test_the_hand_can_hold_the_knife_or_a_gun_she_has() -> void:
+	var guns: Array[int] = [WeaponRules.Weapon.PISTOL, WeaponRules.Weapon.DAILY]
+	assert_true(KnifeRules.can_hold(KnifeRules.HELD, guns))
+	assert_true(KnifeRules.can_hold(WeaponRules.Weapon.DAILY, guns))
+	assert_false(KnifeRules.can_hold(WeaponRules.Weapon.SPRINT, guns))
+	assert_false(KnifeRules.can_hold(-1, guns))
+	assert_false(KnifeRules.can_hold(KnifeRules.HELD + 1, guns))
+
+
+func test_the_knife_comes_after_every_gun_in_what_a_hand_holds() -> void:
+	assert_eq(KnifeRules.HELD, WeaponRules.Weapon.size())
+
+
 func test_the_knife_goes_out_and_back_in_one_strike() -> void:
 	assert_almost_eq(KnifeRules.stab(KnifeRules.STRIKE_TIME), 0.0, 0.001)
 	assert_almost_eq(KnifeRules.stab(KnifeRules.STRIKE_TIME / 2.0), 1.0, 0.001)

@@ -9,3 +9,5 @@
 /assets/zombie/meshy/
 # Originais dos personagens, com texturas de 4096 px; no git fica a cópia reduzida (X68-A)
 /assets/characters/meshy/
+# Originais das armas; no git fica a cópia reduzida (X83-A)
+/assets/weapons/meshy/

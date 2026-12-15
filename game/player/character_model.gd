@@ -4,7 +4,8 @@ extends Node3D
 ## with Meshy (X16-Ok), with its clips. Every PC picks the clip from what already reaches it
 ## (L16-Ok, N65-A): the position (still, walking, running, which way, in the air), "crouched"
 ## and the state (down). A character with no model yet keeps the capsule of the player
-## (N64-A). Only the others see the body: the own PC does not build it (X63-A).
+## (N64-A). Only the others see the body: the own PC does not build it (X63-A). HeldGun raises
+## its right arm and puts in the hand what the player holds (X21-A, X81-C).
 
 ## The models, by index of [constant PlayerRules.CHARACTERS] (N64-A): the file, the height of
 ## the character (X60-A, N67-A), the height of the model in the file, in m, and the names of
@@ -77,6 +78,7 @@ const KEEP_HEIGHT := [CharacterRules.Clip.JUMP]
 const CROUCH_IDLE_TIME := 0.0  # s: the frame of the crouch walk shown crouched still (N62-A)
 const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"
 const BLEND := 0.15  # s of the mix from one clip into the next
+const HELD_GUN := preload("res://game/player/held_gun.tscn")  # the gun in the hand (X21-A)
 
 var _player: Player
 var _clips: AnimationPlayer
@@ -111,6 +113,9 @@ func build(player: Player, character: int) -> void:
 		_animation(clip).loop_mode = Animation.LOOP_LINEAR
 	for clip in IN_PLACE:
 		_walk_in_place(_animation(clip), skeleton, KEEP_HEIGHT.has(clip))
+	var held_gun := HELD_GUN.instantiate() as HeldGun
+	add_child(held_gun)
+	held_gun.build(player, skeleton, data.height)
 	_last_position = player.global_position
 	set_process(true)
 
