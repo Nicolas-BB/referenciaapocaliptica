@@ -200,6 +200,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **A rampa tem 20°.** Com 24°, o mapa de caminhos a recusava e os zumbis não passavam: ele mede o chão em quadrados de 25 cm e aceita subir até 10 cm de um para o outro.
 - **As portas têm 2 m de largura** neste mapa, porque a passagem tem 2,5 m: a cena do mapa troca a placa e a forma de colisão da porta, sem mudar a `door.tscn`.
 - **Cuidado com o E através das paredes:** as armas, a caixa e as portas medem só a distância, sem conferir se há parede no meio. Por isso a caixa fica na parede oeste da copa: encostada na do escritório 2, dava para usá-la de lá, sem pagar a P2.
+- **Espaço para os zumbis nos escritórios** (PES-44): cada escritório tem uma saída só, e o mapa de caminhos precisa de 0,5 m livre de cada lado do zumbi. Com um móvel perto demais da porta, o caminho se fecha sem nenhum aviso, e os zumbis que entram pela varanda ficam presos no escritório 2. Por isso o balcão dele fica encostado na parede da varanda. Ao mudar um móvel de lugar, confira se os zumbis ainda chegam à passagem.
 
 #### Entradas e barricadas (PES-28, F16-A)
 

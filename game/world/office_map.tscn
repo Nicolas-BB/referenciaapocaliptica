@@ -268,7 +268,7 @@ size = Vector3(0.2, 4.54, 6)
 material = SubResource("StandardMaterial3D_black")
 
 [node name="OpeningOffice1" type="CSGBox3D" parent="Geometry/WallOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.12, 1.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.12, 0.93)
 operation = 2
 size = Vector3(0.4, 2.5, 1.5)
 material = SubResource("StandardMaterial3D_black")
@@ -280,15 +280,27 @@ size = Vector3(0.4, 2.5, 1.5)
 material = SubResource("StandardMaterial3D_black")
 
 [node name="GlassOffice1" type="CSGBox3D" parent="Geometry/WallOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, 2.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, 2.34)
 operation = 2
-size = Vector3(0.4, 2.9, 0.9)
+size = Vector3(0.4, 2.9, 1.16)
 material = SubResource("StandardMaterial3D_black")
 
 [node name="GlassOffice2" type="CSGBox3D" parent="Geometry/WallOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, -0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, -0.62)
 operation = 2
-size = Vector3(0.4, 2.9, 0.8)
+size = Vector3(0.4, 2.9, 1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="GlassAboveOpening1" type="CSGBox3D" parent="Geometry/WallOffices"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.93)
+operation = 2
+size = Vector3(0.4, 0.52, 1.5)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="GlassAboveOpening2" type="CSGBox3D" parent="Geometry/WallOffices"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, -1.95)
+operation = 2
+size = Vector3(0.4, 0.52, 1.5)
 material = SubResource("StandardMaterial3D_black")
 
 [node name="WallBetweenOffices" type="CSGBox3D" parent="Geometry"]
@@ -296,22 +308,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.73, -3.5)
 size = Vector3(3.3, 4.54, 0.2)
 material = SubResource("StandardMaterial3D_black")
 
-[node name="Opening" type="CSGBox3D" parent="Geometry/WallBetweenOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.12, 0)
+[node name="Glass" type="CSGBox3D" parent="Geometry/WallBetweenOffices"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.72, 0)
 operation = 2
-size = Vector3(1.5, 2.5, 0.4)
-material = SubResource("StandardMaterial3D_black")
-
-[node name="GlassWest" type="CSGBox3D" parent="Geometry/WallBetweenOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, -0.72, 0)
-operation = 2
-size = Vector3(0.6, 2.9, 0.4)
-material = SubResource("StandardMaterial3D_black")
-
-[node name="GlassEast" type="CSGBox3D" parent="Geometry/WallBetweenOffices"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.72, 0)
-operation = 2
-size = Vector3(0.6, 2.9, 0.4)
+size = Vector3(3.14, 2.9, 0.4)
 material = SubResource("StandardMaterial3D_black")
 
 [node name="WallDoor2" type="CSGBox3D" parent="Geometry"]
@@ -324,6 +324,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.82, 0)
 operation = 2
 size = Vector3(2, 3.1, 0.7)
 material = SubResource("StandardMaterial3D_white")
+
+[node name="Glass" type="CSGBox3D" parent="Geometry/WallDoor2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, -0.28, 0)
+operation = 2
+size = Vector3(2.9, 2.02, 0.7)
+material = SubResource("StandardMaterial3D_black")
 
 [node name="Glass" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
@@ -349,23 +355,33 @@ size = Vector3(0.06, 2.9, 2.4)
 material = SubResource("StandardMaterial3D_glass")
 
 [node name="Office1Passage" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.01, -1.1)
-size = Vector3(0.06, 2.9, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.01, -1.16)
+size = Vector3(0.06, 2.9, 1.16)
 material = SubResource("StandardMaterial3D_glass")
 
 [node name="Office2Passage" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.01, -4.15)
-size = Vector3(0.06, 2.9, 0.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.01, -4.12)
+size = Vector3(0.06, 2.9, 1)
 material = SubResource("StandardMaterial3D_glass")
 
-[node name="BetweenOfficesWest" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.01, -3.5)
-size = Vector3(0.6, 2.9, 0.06)
+[node name="AboveOpening1" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.2, -2.57)
+size = Vector3(0.06, 0.52, 1.5)
 material = SubResource("StandardMaterial3D_glass")
 
-[node name="BetweenOfficesEast" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.01, -3.5)
-size = Vector3(0.6, 2.9, 0.06)
+[node name="AboveOpening2" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.2, -5.45)
+size = Vector3(0.06, 0.52, 1.5)
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="BetweenOffices" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.01, -3.5)
+size = Vector3(3.14, 2.9, 0.06)
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="Office2Kitchen" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.45, -6.75)
+size = Vector3(2.9, 2.02, 0.06)
 material = SubResource("StandardMaterial3D_glass")
 
 [node name="Mullions" type="Node3D" parent="."]
