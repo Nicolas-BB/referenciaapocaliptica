@@ -623,4 +623,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); andar de baixo e ônibus (M6); puzzle secreto e Fabiano (M7); direção artística (PES-50, sem fase definida).
