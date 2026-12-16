@@ -999,3 +999,14 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X128-A | As paredes em volta do nicho verde da copa passam de branco para tijolinho, como nas fotos |
 | X129-Ok | Pedido do usuário: o logo da copa é maior. Passa de 2,3 m para 3 m de largura |
 | X130-A | O verde do nicho da copa para um pouco acima da abertura, e dali até o teto vira tijolinho, com a borda reta |
+
+## Rodada 82 · Tela de opções, PES-56 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| D21-A | A PES-56 sai em 3 PRs: a tela de opções, com a aparência atual; trocar teclas; e o visual novo, com o salão em 3D no fundo |
+| U12-A | A tela de opções abre por um botão no menu principal e no menu do Esc, sem pausar o jogo |
+| K20-A | Sensibilidade do mouse de 0,2× a 3× (1× é a de antes) e campo de visão de 60° a 90° |
+| X131-A | Sombras: uma opção só, ligadas ou desligadas, que começa ligada |
+| F28-A | O volume entra junto com os sons (RF-32), para não haver um botão que não faz nada |
+| Y13-A | Cada mudança vale na hora e fica salva; há um botão "Restaurar padrão" |

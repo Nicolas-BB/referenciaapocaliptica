@@ -27,8 +27,13 @@ var _shown_pitch := 0.0
 func _ready() -> void:
 	_is_mine = is_multiplayer_authority()
 	spot_range = FlashlightRules.light_range(_is_mine)
-	shadow_enabled = _is_mine
+	Options.changed.connect(_apply_options)
+	_apply_options()
 	set_process_unhandled_input(_is_mine)
+
+
+func _apply_options() -> void:
+	shadow_enabled = _is_mine and Options.shadows  # X111-A
 
 
 func _unhandled_input(event: InputEvent) -> void:

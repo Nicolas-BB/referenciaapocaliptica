@@ -113,7 +113,7 @@ Decisões do M4 na rodada 31:
 | RF-30 | Alma de um gato que guia o jogador | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
 | RF-32 | Sons e música | Fases |
-| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras e desligar a luz piscando. Até lá, os valores são fixos | K3-A, X111-A, X114-A |
+| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras e desligar a luz piscando. Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A |
 | RF-54 | Lanterna: cada jogador tem a sua, e o mapa fica muito escuro | X112-C |
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |

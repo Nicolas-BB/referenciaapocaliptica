@@ -12,7 +12,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 ## Direção artística (rodadas 74 a 77, PES-50)
 
-O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, a tempestade (PES-54) e as texturas (PES-55).
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, a tempestade (PES-54), as texturas (PES-55) e a tela de opções, ainda com a aparência padrão (PES-56).
 
 **Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
 
@@ -53,6 +53,14 @@ Com a noite pronta no jogo (PES-53), no mesmo PC, no canto mais pesado do salão
 | Com a noite | 101 |
 
 O que mais pesa são as sombras das duas lâmpadas e o halo, cerca de 1,7 ms por quadro cada um. As texturas e o relevo dos logos (PES-55) somam cerca de 0,3 ms nesse mesmo canto (de 97 para 94 quadros por segundo, medidos um depois do outro).
+
+Com as sombras desligadas nas opções (PES-56), no mesmo PC e também com 12 zumbis andando:
+
+| Lugar | Com sombras | Sem sombras |
+|---|---|---|
+| Salão, no canto mais pesado | 95 | 142 |
+| Copa | 177 | 215 |
+| Passagem do mapa-múndi | 136 | 184 |
 
 ## Geração por IA
 

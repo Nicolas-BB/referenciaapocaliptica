@@ -27,7 +27,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
 
-Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções fica para o M5 (K3-A, RF-44).
+Por enquanto as teclas são fixas; trocar teclas é a segunda parte da PES-56 (D21-A). A sensibilidade do mouse muda na tela de opções (K20-A, RF-44).
 
 O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na janela não prende mais o mouse: quem prende é o botão Voltar (U6-Ok, no lugar do J2-Ok).
 
@@ -59,7 +59,7 @@ O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na jane
 | Gravidade | 20 m/s² | O dobro da real. Pulo mais "seco", comum em FPS |
 | Corpo da Bia | Cápsula de 1,8 m de altura (1,2 m agachada) e 0,35 m de raio | Uma pessoa |
 | Altura da câmera | 1,6 m em pé, 1,0 m agachada. Desce e sobe em ~0,1 s | — |
-| Campo de visão (FOV) | 75° na vertical. Abre para **80°** correndo para a frente no chão ou no slide; no ar, fica como estava. A mudança leva ~0,2 s | ≈ 106° na horizontal numa tela 16:9; a abertura dá a sensação de velocidade |
+| Campo de visão (FOV) | 75° na vertical; cada jogador escolhe de 60° a 90° nas opções (K20-A). Abre **5°** a mais (80°, no padrão) correndo para a frente no chão ou no slide; no ar, fica como estava. A mudança leva ~0,2 s | ≈ 106° na horizontal numa tela 16:9; a abertura dá a sensação de velocidade |
 | Sensibilidade do mouse | 0,1° por pixel | Arrastar o mouse 900 pixels gira 90° |
 | Olhar para cima e para baixo | Até 89° | Não deixa "dar cambalhota" com a câmera |
 | Inclinação máxima para subir andando | 45° | Padrão do Godot |
@@ -92,7 +92,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 | Pente | 12 balas; reserva infinita no M2 | G6-A |
 | Recarga | 1,5 s | G6-A |
 | Precisão | Sem mirar, um cone de 1,5° (até ~26 cm do centro a 10 m); mirando, exato no centro. Andar e pular não mudam | G7-A |
-| Zoom ao mirar | Campo de visão de 75° para 60° (1,25×), em 0,15 s | G8-A |
+| Zoom ao mirar | Campo de visão de 75° para 60° (1,25×), em 0,15 s. Com outro campo de visão nas opções, a proporção é a mesma (80% dele) | G8-A |
 | Mouse ao mirar | ×0,8 | G8-A |
 | Alcance | 100 m (mais que o mapa cinza inteiro) | — |
 
@@ -498,6 +498,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
      IP do anfitrião [ 192.168.0.12 ]
           [        Entrar        ]
 
+          [        Opções        ]
           [         Sair         ]
 
      (linha de mensagens: erros e "Conectando...")
@@ -539,13 +540,22 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   ```
 
   Com a porta ocupada, mostra o mesmo erro do menu e fecha.
-- O jogo **lembra o nome e o último IP** entre sessões (H3-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
+- O jogo **lembra o nome, o último IP e as opções** entre sessões (H3-A, Y13-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
 - **IP na tela** (O4-Ok): durante a partida, quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo. Aparecem só os endereços de rede local; se o PC tiver mais de um (ex.: Wi-Fi e cabo), aparecem todos.
 - O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
 - **Contador de FPS** (F27-A): o F3 mostra e esconde, em qualquer tela, quantas imagens o PC desenha por segundo, no canto superior esquerdo, abaixo do IP. O jogo abre com ele escondido. Serve para o teste nos PCs fracos (RNF-01). O número não passa da frequência do monitor (60, num monitor comum).
-- **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**, por cima do jogo escurecido e sem título. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok, U5-Ok).
+- **Esc durante a partida** abre um menu com **Voltar**, **Opções** e **Sair para o menu**, por cima do jogo escurecido e sem título. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok, U5-Ok).
   - Com o menu aberto, o mouse fica solto e a Bia ignora teclado e mouse; a gravidade continua. Esc de novo é o mesmo que Voltar (U6-Ok).
   - Só para o anfitrião, abaixo dos botões: "Você é o anfitrião: sair fecha a partida para todos." (U7-A)
+- **Tela de opções** (PES-56, RF-44, U12-A): abre pelo botão Opções, no menu principal e no menu do Esc. Cada mudança vale na hora e fica salva neste PC (Y13-A). O Esc e o botão Voltar voltam um passo.
+
+  | Opção | Valores | Padrão | Decisão |
+  |---|---|---|---|
+  | Sensibilidade do mouse | De 0,2× a 3× | 1,0× | K20-A |
+  | Campo de visão | De 60° a 90° | 75° | K20-A |
+  | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
+  | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
+  | Restaurar padrão | Volta as quatro ao padrão | | Y13-A |
 
 ## Mapa da Referência Digital (M4)
 
