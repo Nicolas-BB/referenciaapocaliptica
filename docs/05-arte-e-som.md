@@ -10,9 +10,36 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 - **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
 - **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi"), e, desde a PES-36, as armas têm os seus modelos (veja "Armas").
 
-## Direção artística (a decidir)
+## Direção artística (rodadas 74 a 77, PES-50)
 
-Falta decidir o estilo que o jogo inteiro segue: menus, interface, gráficos e iluminação (lembrete do usuário, 2026-12-16). Até lá, os menus usam o visual padrão do Godot, e o mapa, cores lisas e luz simples. Fica para uma rodada própria (PES-50).
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot, as cores lisas e a luz simples.
+
+**Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
+
+**Luz e sombras**
+
+- **Muito escuro, com lanterna** (X112-C): azul-escuro, o brilho dos monitores e uma luz vermelha de emergência. As regras da lanterna estão no [03-mecanicas.md](03-mecanicas.md), em "Lanterna".
+- **Lâmpadas do salão** (X116-A, X115-A): duas fracas acesas, e uma delas falha de vez em quando. As outras ficam apagadas.
+- **Sombras de verdade** (X111-A): só a lua, as duas lâmpadas e a própria lanterna fazem sombra. Dá para desligar no menu de opções (RF-44); desligadas, cada zumbi fica com uma mancha escura no chão.
+- **Tempestade lá fora** (X114-A): de vez em quando, um relâmpago clareia o salão pela varanda, com um clarão suave. Tem chuva; o trovão vem com os sons (RF-32).
+- **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago e a lâmpada que falha (X114-A, X115-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
+
+**Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
+
+**Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. O resto continua com cores lisas.
+
+**Menus e HUD** (X117-B): o estilo "emergência", em vermelho e branco sobre fundo quase preto, com números grandes e uma tecla em destaque nos avisos. A letra é a **Barlow Condensed**, gratuita e com licença aberta (OFL). O clarão vermelho de dano precisa continuar bem diferente do vermelho da interface.
+
+**Fundo do menu principal** (X118-B): o salão em 3D, com a lâmpada falhando e o relâmpago.
+
+**Peso** (RNF-01): medido no PC de desenvolvimento, com placa de vídeo integrada, em 1920 × 1080 e com 12 zumbis parados. São números do protótipo, para comparar as opções; a medida de verdade é feita nos PCs fracos, com as releases pequenas (R10-Ok).
+
+| Cena do protótipo | Quadros por segundo |
+|---|---|
+| Sem sombras | 207 |
+| Sombras de verdade | 134 |
+| Muito escuro, com a própria lanterna | 167 |
+| O mesmo, com os efeitos da X113-B | 127 |
 
 ## Geração por IA
 
