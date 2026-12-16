@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/workstation.tscn" id="1_workstation"]
 [ext_resource type="PackedScene" path="res://game/world/spotlight.tscn" id="2_spotlight"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://assets/furniture/world_map.glb" id="8_world_map"]
 [ext_resource type="Texture2D" path="res://assets/logo/logo_white.svg" id="9_logo_white"]
 [ext_resource type="Texture2D" path="res://assets/logo/logo_green.svg" id="10_logo_green"]
+[ext_resource type="Script" path="res://game/world/relief_picture.gd" id="11_relief_picture"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
 albedo_color = Color(0.3, 0.3, 0.3, 1)
@@ -98,7 +99,7 @@ size = Vector2(4, 2.121)
 
 [sub_resource type="QuadMesh" id="QuadMesh_logo_kitchen"]
 material = SubResource("StandardMaterial3D_logo_white")
-size = Vector2(2.3, 1.22)
+size = Vector2(3, 1.591)
 
 [sub_resource type="QuadMesh" id="QuadMesh_logo_counter"]
 material = SubResource("StandardMaterial3D_logo_green")
@@ -673,18 +674,28 @@ material_override = SubResource("StandardMaterial3D_world_map")
 [node name="LogoHall" type="MeshInstance3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2, 6)
 mesh = SubResource("QuadMesh_logo_hall")
+script = ExtResource("11_relief_picture")
+side_material = SubResource("StandardMaterial3D_white")
 
 [node name="LogoKitchen" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, -11.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2, -11.47)
 mesh = SubResource("QuadMesh_logo_kitchen")
+script = ExtResource("11_relief_picture")
+side_material = SubResource("StandardMaterial3D_white")
 
 [node name="LogoCounter" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.015, -0.065, -3.435)
 mesh = SubResource("QuadMesh_logo_counter")
+script = ExtResource("11_relief_picture")
+depth = 0.015
+side_material = SubResource("StandardMaterial3D_white")
 
 [node name="LogoCounter2" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.815, -0.065, -6.535)
 mesh = SubResource("QuadMesh_logo_counter")
+script = ExtResource("11_relief_picture")
+depth = 0.015
+side_material = SubResource("StandardMaterial3D_white")
 
 [node name="Sign" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.85, 0.02)

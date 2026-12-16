@@ -12,7 +12,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 ## Direção artística (rodadas 74 a 77, PES-50)
 
-O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, e a tempestade (PES-54).
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, a tempestade (PES-54) e as texturas (PES-55).
 
 **Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
 
@@ -27,6 +27,10 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
 
 **Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. O resto continua com cores lisas.
+
+- **Tijolinho** (X123-A, X124-A): como no escritório, com tijolos de cerca de 24 × 7 cm, fileiras desencontradas, rejunte claro bem visível e o tom variando um pouco de tijolo para tijolo. O rejunte tem relevo: a lanterna, de lado, marca as bordas.
+- **Piso** (X125-A): placas de 90 × 90 cm, cinza-claras, com manchas suaves de cimento e uma linha fina entre elas.
+- **Cimento queimado:** manchas suaves entre dois tons de cinza, nas paredes cinza da copa.
 
 **Menus e HUD** (X117-B): o estilo "emergência", em vermelho e branco sobre fundo quase preto, com números grandes e uma tecla em destaque nos avisos. A letra é a **Barlow Condensed**, gratuita e com licença aberta (OFL). O clarão vermelho de dano precisa continuar bem diferente do vermelho da interface.
 
@@ -48,7 +52,7 @@ Com a noite pronta no jogo (PES-53), no mesmo PC, no canto mais pesado do salão
 | Antes da noite (v0.4.3) | 256 |
 | Com a noite | 101 |
 
-O que mais pesa são as sombras das duas lâmpadas e o halo, cerca de 1,7 ms por quadro cada um.
+O que mais pesa são as sombras das duas lâmpadas e o halo, cerca de 1,7 ms por quadro cada um. As texturas e o relevo dos logos (PES-55) somam cerca de 0,3 ms nesse mesmo canto (de 97 para 94 quadros por segundo, medidos um depois do outro).
 
 ## Geração por IA
 
@@ -128,11 +132,11 @@ O repositório é público, então:
 
 - **Paredes e chão em blocos** (CSG), como no mapa cinza, a partir de um croqui do escritório feito pelo usuário, com as cores do escritório. Assim, a colisão, as portas, as barricadas e o mapa de caminhos dos zumbis continuam funcionando.
 - ~~**Móveis** (mesas, cadeiras, computadores) como modelos gerados por IA, repetidos pelo mapa.~~ (mudou na rodada 62) **Móveis mistos** (X101-B): os retos (mesas, balcões, computadores, luzes) são montados em blocos; a cadeira de tela, a samambaia, o extintor e o mapa-múndi são gerados na Meshy, só com texto. A Meshy fica só para os modelos complexos, e a cadeirinha da copa é montada em blocos (X104-Ok).
-- Textura nas paredes fica para depois. ~~A planta fica para a PES-37.~~ (decidida nas rodadas 57 a 60) A planta fica no 03, em "Mapa da Referência Digital".
+- ~~Textura nas paredes fica para depois.~~ (chegou na PES-55) As texturas estão acima, em "Texturas". ~~A planta fica para a PES-37.~~ (decidida nas rodadas 57 a 60) A planta fica no 03, em "Mapa da Referência Digital".
 - **Dois passos** (D11-A): primeiro as paredes, as portas, o vidro e as cores, sem móveis; depois os móveis, o letreiro e o logo (X100-A). O uso do letreiro e do logo está autorizado (X102-A). O segundo passo também sai em dois PRs (D12-A): primeiro os móveis em blocos e o letreiro; depois os objetos com física, os modelos da Meshy e o logo.
 - **Móveis de cada sala** (W28-A): no salão, a mesa comprida com 12 lugares de duas telas, a grade de luz com 16 spots e as luminárias do teto; nos escritórios, as mesas de vidro, os balcões curvos e os frigobares; na passagem, o mapa-múndi preto com a luz verde por trás, no tijolinho; na copa, a bancada curva, a mesinha redonda, o extintor e o canto de estúdio, com o pano branco e os rolos preto e verde.
-- **O logo** aparece em quatro lugares, como no escritório (W33-A, X106-A): grande no meio da parede de tijolinho do salão (4 m), na parede cinza acima da bancada da copa (2,3 m), e pequeno e verde (0,9 m) nas costas dos dois balcões dos escritórios. O do escritório 1 é visto do escritório 2, pela divisória de vidro (W37-A), e o do escritório 2, da copa. É um redesenho em vetor, em duas versões: `assets/logo/logo_white.svg` e `assets/logo/logo_green.svg`. Se o arquivo oficial chegar, é só trocar.
-- **Cores do escritório**, todas lisas por enquanto: tijolinho cinza na parede leste, parede verde no fundo do salão, nicho verde na copa, molduras pretas em volta do vidro, parede preta para o letreiro, piso cinza-claro, inclusive na copa, que tem duas paredes cinza (W30-A), cimento queimado cinza-escuro na varanda, degraus pretos. A varanda é fechada por uma chapa cinza-escura com furos redondos, em postes pretos (W27-Ok), e a escada para a rua tem paredes brancas e corrimão preto (W26-Ok).
+- **O logo** aparece em quatro lugares, como no escritório (W33-A, X106-A): grande no meio da parede de tijolinho do salão (4 m), na parede cinza acima da bancada da copa (~~2,3 m~~ 3 m, X129-Ok), e pequeno e verde (0,9 m) nas costas dos dois balcões dos escritórios. O do escritório 1 é visto do escritório 2, pela divisória de vidro (W37-A), e o do escritório 2, da copa. É um redesenho em vetor, em duas versões: `assets/logo/logo_white.svg` e `assets/logo/logo_green.svg`. Se o arquivo oficial chegar, é só trocar. Os logos têm um leve relevo, como os de verdade (X127-Ok): 3 cm de espessura nas paredes e 1,5 cm nos balcões, com as laterais brancas.
+- **Cores do escritório:** tijolinho cinza na parede leste, inclusive em volta e em cima do nicho da copa (X128-A, X130-A), parede verde no fundo do salão, nicho verde na copa, molduras pretas em volta do vidro, parede preta para o letreiro, piso cinza-claro, inclusive na copa, que tem duas paredes cinza (W30-A), ~~cimento queimado cinza-escuro na varanda~~ (mudou na PES-55) o mesmo piso cinza-claro na varanda (X126-A), degraus pretos. A varanda é fechada por uma chapa cinza-escura com furos redondos, em postes pretos (W27-Ok), e a escada para a rua tem paredes brancas e corrimão preto (W26-Ok).
 - ~~**Luz:** um "sol" sem sombras, que entra pelo lado da varanda, e uma luz ambiente clara. O teto tem um brilho próprio, para não ficar cinza. Nada disso pesa nos PCs fracos (RNF-01).~~ (mudou na PES-53, com a noite) **Luz:**
   - a **lua** entra pela varanda e desenha as janelas no chão;
   - as **duas lâmpadas** fracas do salão (X116-A): a fixa fica perto da porta do corredor, e a que falha, do lado da varanda, perto do meio. A falha vem a cada 6 a 14 s e dura cerca de 2 s;
