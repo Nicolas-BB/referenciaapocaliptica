@@ -996,3 +996,5 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X125-A | Piso em placas de cerca de 90 × 90 cm, cinza-claras, com manchas suaves de cimento e uma linha fina entre elas |
 | X126-A | O chão da varanda passa do cimento escuro para o mesmo piso claro, como nas fotos |
 | X127-Ok | Pedido do usuário: os logos nas paredes têm um leve relevo, não são imagens planas |
+| X128-A | As paredes em volta do nicho verde da copa passam de branco para tijolinho, como nas fotos |
+| X129 | Pedido do usuário: o logo da copa é maior. Passa de 2,3 m para 3 m de largura (o tamanho exato é proposto) |

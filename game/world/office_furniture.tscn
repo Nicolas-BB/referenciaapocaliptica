@@ -99,7 +99,7 @@ size = Vector2(4, 2.121)
 
 [sub_resource type="QuadMesh" id="QuadMesh_logo_kitchen"]
 material = SubResource("StandardMaterial3D_logo_white")
-size = Vector2(2.3, 1.22)
+size = Vector2(3, 1.591)
 
 [sub_resource type="QuadMesh" id="QuadMesh_logo_counter"]
 material = SubResource("StandardMaterial3D_logo_green")
@@ -678,7 +678,7 @@ script = ExtResource("11_relief_picture")
 side_material = SubResource("StandardMaterial3D_white")
 
 [node name="LogoKitchen" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, -11.47)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2, -11.47)
 mesh = SubResource("QuadMesh_logo_kitchen")
 script = ExtResource("11_relief_picture")
 side_material = SubResource("StandardMaterial3D_white")
