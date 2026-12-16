@@ -920,3 +920,40 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | W47-A | A parede da varanda do salão vira 3 portas de correr, com molduras pretas finas, puxadores e pilares cinza-claros entre elas. Cada uma tem uma folha quebrada, por onde o zumbi entra, e uma folha inteira, mais estreita. As entradas continuam no mesmo lugar e com as mesmas regras |
 | X107-A | Persianas pretas enroladas no alto das portas, com um pedaço curto de tecido aparecendo |
 | D19-A | Depois das portas, o planejamento do M5 começa pela direção artística (PES-50), porque a HUD final depende dela |
+
+## Rodada 74 · Direção artística: clima, PES-50 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X108-A | Clima: noite, com a luz falhando. Azul-escuro, poucas lâmpadas acesas, brilho dos monitores e uma luz vermelha de emergência |
+| X109-A | Texturas simples só no tijolinho, no porcelanato do piso e no cimento queimado, desenhadas por código |
+| X110-A | Visual sério, com o humor nos textos |
+
+## Rodada 75 · Direção artística: sombras e luz, PES-50 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X111-A | Sombras de verdade, com opção de desligar no menu de opções. Desligadas, fica uma mancha no chão embaixo de cada zumbi |
+| X112-C | Muito escuro, com lanterna. A lanterna é uma mecânica nova e entra no escopo (RF-54) |
+| X114-A | Tempestade lá fora: um relâmpago de vez em quando, com clarão suave e opção de desligar; chuva, e trovão quando entrarem os sons |
+| X115-A | Uma lâmpada falha de vez em quando, e o resto fica fixo. Segue a mesma opção de desligar do relâmpago |
+
+## Rodada 76 · Lanterna e efeitos, PES-50 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X113-B | Efeitos na tela: bordas escuras, monitores mais fortes, halo de luz e cores mais fortes |
+| X116-A | No salão, duas lâmpadas fracas acesas, uma delas falhando; o resto fica apagado |
+| N91-A | Lanterna sem bateria |
+| N92-A | A tecla F liga e desliga; a partida começa com ela ligada |
+| N93-A | Todos veem as lanternas de todos, mas só a própria faz sombra. Alcance de 14 m a própria e 8 m a dos colegas |
+| N94-A | Os zumbis não reagem à luz |
+
+## Rodada 77 · Menus, HUD e ordem, PES-50 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X117-B | Menus e HUD no estilo "emergência": vermelho e branco, números grandes, letra Barlow Condensed |
+| X118-B | No fundo do menu principal, o salão em 3D, com a lâmpada falhando e o relâmpago |
+| D20-A | Ordem, com um PR pequeno para cada item: docs → lanterna → noite (luz, sombras, lâmpadas e efeitos) → tempestade → texturas → menus com a tela de opções (RF-44) → HUD (RF-31) |
+| R10-Ok | Uma release pequena a cada PR que muda o jogo, para testar nos PCs fracos durante a implementação |

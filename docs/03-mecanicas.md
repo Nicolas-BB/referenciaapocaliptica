@@ -22,6 +22,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Caixa misteriosa (M4) | Um toque no **E** para sortear; outro para pegar a arma | K9-B |
 | Pegar arma do chão (M4) | Um toque no **E**, perto dela | K13-Ok |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
+| Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 
@@ -95,6 +96,20 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 | Alcance | 100 m (mais que o mapa cinza inteiro) | — |
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
+
+## Lanterna (M5)
+
+Ainda não está no jogo. O mapa fica muito escuro (X112-C), e cada jogador tem uma lanterna (RF-54).
+
+- **Sem bateria** (N91-A): ela nunca acaba.
+- **Tecla F** liga e desliga, e a partida começa com ela ligada (N92-A).
+- **Todos veem as lanternas de todos** (N93-A), para saber para onde cada um aponta. Só a própria faz sombra, porque as sombras pesam. Por isso, a luz de um colega atravessa as paredes, e o alcance dela é menor.
+- **Os zumbis não reagem à luz** (N94-A).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Alcance da própria lanterna | 14 m | N93-A |
+| Alcance da lanterna dos colegas | 8 m | N93-A |
 
 ## Zumbis de teste (M2)
 
@@ -463,7 +478,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 ## Tela e menus (M1)
 
-- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
+- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M5, ganha o estilo novo (X117-B) e o salão em 3D no fundo (X118-B); veja o [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística". No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
 
   ```
           REFERÊNCIA APOCALÍPTICA
@@ -643,4 +658,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); andar de baixo e ônibus (M6); puzzle secreto e Fabiano (M7); direção artística (PES-50, sem fase definida).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); andar de baixo e ônibus (M6); puzzles e internet (M7); puzzle secreto e Fabiano (M8); ~~direção artística (PES-50, sem fase definida)~~ (decidida nas rodadas 74 a 77, no M5).
