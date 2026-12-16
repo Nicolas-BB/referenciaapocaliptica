@@ -997,5 +997,5 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X126-A | O chão da varanda passa do cimento escuro para o mesmo piso claro, como nas fotos |
 | X127-Ok | Pedido do usuário: os logos nas paredes têm um leve relevo, não são imagens planas |
 | X128-A | As paredes em volta do nicho verde da copa passam de branco para tijolinho, como nas fotos |
-| X129 | Pedido do usuário: o logo da copa é maior. Passa de 2,3 m para 3 m de largura (o tamanho exato é proposto) |
+| X129-Ok | Pedido do usuário: o logo da copa é maior. Passa de 2,3 m para 3 m de largura |
 | X130-A | O verde do nicho da copa para um pouco acima da abertura, e dali até o teto vira tijolinho, com a borda reta |
