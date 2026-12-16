@@ -5,6 +5,9 @@ extends Node
 ## Leaving the match reloads this whole scene (L8-A).
 
 const PLAYER_SCENE := preload("res://game/player/player.tscn")
+## The tool to mark places of the map (PES-45). Only the path, not a preload: the exported game
+## does not have this file.
+const PING_MODE := "res://game/dev/ping_mode.tscn"
 
 @onready var _players: Node3D = $Players
 @onready var _spawner: MultiplayerSpawner = $PlayerSpawner
@@ -26,6 +29,17 @@ func _ready() -> void:
 	# Test scripts (run with -s) give the scene tree a script of their own: no server there.
 	if DisplayServer.get_name() == "headless" and get_tree().get_script() == null:
 		_start_headless_server.call_deferred()
+	if OS.has_feature("editor"):
+		_add_ping_mode()
+
+
+## Only on the development PC, running from the project (F25-A).
+func _add_ping_mode() -> void:
+	var ping_mode := (load(PING_MODE) as PackedScene).instantiate()
+	ping_mode.set("world", $World)
+	ping_mode.set("players", _players)
+	ping_mode.set("horde", _horde)
+	add_child(ping_mode)
 
 
 ## Run with --headless, the game is a dedicated server right away (B1-A).

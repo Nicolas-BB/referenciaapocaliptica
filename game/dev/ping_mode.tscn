@@ -1,0 +1,129 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/dev/ping_mode.gd" id="1_mode"]
+[ext_resource type="Script" path="res://game/dev/ping_hud.gd" id="2_hud"]
+
+[node name="PingMode" type="Node3D"]
+script = ExtResource("1_mode")
+
+[node name="Camera" type="Camera3D" parent="."]
+near = 0.02
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("2_hud")
+
+[node name="Tools" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Crosshair" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Piece" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 100.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="State" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -416.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 2
+
+[node name="Keys" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -120.0
+offset_right = 416.0
+offset_bottom = -12.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 13
+text = "WASD, E e Q: voar (Shift: rápido)
+Clique: pôr um ping · Num ping: editar
+Delete: apagar o ping da mira
+F2: voltar ao jogo"
+vertical_alignment = 2
+
+[node name="Box" type="PanelContainer" parent="Hud"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 40.0
+offset_right = 260.0
+offset_bottom = 200.0
+
+[node name="Lines" type="VBoxContainer" parent="Hud/Box"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Hud/Box/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+text_overrun_behavior = 3
+
+[node name="Text" type="TextEdit" parent="Hud/Box/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "O que você quer mudar aqui?"
+wrap_mode = 1
+
+[node name="Help" type="Label" parent="Hud/Box/Lines"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Enter: salvar · Esc: cancelar"
+
+[node name="Message" type="Label" parent="Hud"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 110.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+autowrap_mode = 2
