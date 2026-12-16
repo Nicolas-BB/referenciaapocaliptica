@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://game/ui/esc_menu.gd" id="1_esc"]
+[ext_resource type="PackedScene" path="res://game/ui/options_menu.tscn" id="2_options"]
 
 [node name="EscMenu" type="Control"]
 layout_mode = 3
@@ -38,6 +39,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Voltar"
 
+[node name="OptionsButton" type="Button" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opções"
+
 [node name="LeaveButton" type="Button" parent="Center/Items"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -50,3 +56,8 @@ layout_mode = 2
 text = "Você é o anfitrião: sair fecha a partida para todos."
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="OptionsMenu" parent="." instance=ExtResource("2_options")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1

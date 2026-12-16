@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 Network="*res://game/network/network.gd"
 WindowMode="*res://game/ui/window_mode.gd"
 FpsCounter="*res://game/ui/fps_counter.tscn"
+Options="*res://game/ui/options.gd"
 
 [editor_plugins]
 

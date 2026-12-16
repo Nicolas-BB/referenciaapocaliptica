@@ -67,10 +67,13 @@ game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpag
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
+game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, sombras e luz piscando)
+game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
+- **As opções** (PES-56) são de cada PC e não passam pela rede. O `Options` avisa quem usa cada valor pelo sinal `changed`, e por isso a mudança vale na hora (Y13-A). Ele guarda tudo no `settings.cfg`, o mesmo arquivo do nome e do último IP: quem salva carrega o arquivo antes, para não apagar a parte do outro. Os limites e os padrões ficam em `game/core/options_rules.gd`.
 - **O menu é uma camada por cima da partida** (F6-A). O jogo abre com o mapa já carregado atrás do menu, e Hospedar ou Entrar só esconde o menu quando a conexão dá certo. Assim a "fábrica" sempre existe quando o servidor manda as Bias. Com duas telas separadas, o servidor poderia mandar as Bias antes de a partida do colega carregar, e elas nunca apareceriam para ele.
 - Cada PC da partida tem um **número**; o servidor é sempre o **1**.
 - A **"fábrica"** é o `MultiplayerSpawner` do Godot. Para criar uma Bia, o servidor manda a todos os PCs um pacotinho com número, nome e vaga, e cada PC monta a Bia a partir dele. Quem entra depois recebe os pacotinhos das Bias que já estão lá. Quando o servidor apaga uma Bia, a fábrica apaga em todos.
@@ -200,6 +203,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   - `Edges`: as bordas escuras da tela (X113-B), uma imagem em degradê por baixo de toda a interface (camada -2; a HUD fica na -1).
 - **A noite** (PES-53):
   - **Quem faz sombra:** a lua, as duas lâmpadas do salão e a própria lanterna (X111-A). O brilho dos monitores, a luz de emergência, o verde do mapa-múndi e o brilho da caixa misteriosa não fazem. O Godot aceita até 8 luzes redondas e 8 fachos em cada objeto, e todas as paredes contam como um objeto só: o mapa usa 5 redondas e 2 fachos, mais 1 facho por lanterna.
+  - **Com as sombras desligadas nas opções** (X131-A), a lua e as lâmpadas (`game/world/shadow_light.gd`) e a lanterna continuam acesas, só que sem sombra. Cada zumbi mostra uma mancha escura no chão (`game/zombie/floor_stain.gd`). Como a luz sem sombra atravessa as paredes, o relâmpago fica mais fraco nesse modo (força 0,5, em vez de 1,6), para não clarear as salas de dentro.
   - **A chapa da varanda não faz sombra**, porque os furos são pintados: sem isso, a luz da lua não entraria.
   - **A lâmpada que falha** (X115-A) é sorteada em cada PC, sem passar pela rede: é só visual, e nada na partida depende dela. As contas ficam em `game/core/lamp_rules.gd`, e um teste confere que ela nunca passa de 3 clarões por segundo, o limite seguro para quem tem epilepsia fotossensível.
   - **O halo e as cores mais fortes** ficam no `WorldEnvironment` do mapa. As imagens de sombra das lâmpadas e da lanterna têm 2048 px (no `project.godot`), metade do padrão: o visual é o mesmo, e pesa menos.

@@ -6,6 +6,9 @@ extends Node
 
 const LIGHTNING_COLOR := Color(0.8, 0.88, 1.0)
 const LIGHTNING_ENERGY := 1.6  # of the light that takes the place of the moon
+## With the shadows off the light goes through the walls, so it is weaker, not to flood the rooms
+## with no window.
+const LIGHTNING_ENERGY_NO_SHADOWS := 0.5
 const LIGHTNING_PARAMETER := &"lightning"
 
 ## The light of the sky, which turns into the lightning for an instant.
@@ -34,7 +37,8 @@ func _process(delta: float) -> void:
 			_strike.rpc()
 	if _time < StormRules.flash_seconds():
 		_time += delta
-		_show(StormRules.light(_time))
+		# Each PC may turn it off, and the others still see it (X114-A)
+		_show(StormRules.light(_time) if Options.flashing else 0.0)
 
 
 @rpc("authority", "call_local", "reliable")
@@ -43,8 +47,9 @@ func _strike() -> void:
 
 
 func _show(light: float) -> void:
+	var strongest := LIGHTNING_ENERGY if Options.shadows else LIGHTNING_ENERGY_NO_SHADOWS
 	moon.light_color = _moon_color.lerp(LIGHTNING_COLOR, light)
-	moon.light_energy = lerpf(_moon_energy, LIGHTNING_ENERGY, light)
+	moon.light_energy = lerpf(_moon_energy, strongest, light)
 	_sky_material.set_shader_parameter(LIGHTNING_PARAMETER, light)
 
 

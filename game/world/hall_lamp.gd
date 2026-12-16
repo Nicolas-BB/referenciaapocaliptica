@@ -14,15 +14,25 @@ var _wait := 0.0  # s until the next failure; below zero, the failure is happeni
 
 
 func _ready() -> void:
+	Options.changed.connect(_apply_options)
+	_apply_options()
+
+
+## With the flashing lights off in the options, the lamp stays lit (X115-A).
+func _apply_options() -> void:
 	_wait = _next_wait()
-	set_process(faulty)
+	_show(1.0)
+	set_process(faulty and Options.flashing)
 
 
 func _process(delta: float) -> void:
 	_wait -= delta
 	if -_wait >= LampRules.failure_seconds():
 		_wait = _next_wait()
-	var light := LampRules.light(-_wait)
+	_show(LampRules.light(-_wait))
+
+
+func _show(light: float) -> void:
 	_light.light_energy = _full_light * light
 	_panel.emission_energy_multiplier = _full_panel * light
 

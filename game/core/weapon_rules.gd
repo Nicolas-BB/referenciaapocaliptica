@@ -15,7 +15,7 @@ const MAGAZINE := 12  # shots of the pistol (G6-A)
 const RELOAD_TIME := 1.5  # s, the pistol (G6-A)
 const HIP_SPREAD_DEG := 1.5  # degrees around the crosshair, the pistol not aiming (G7-A)
 const RANGE := 100.0  # m, more than the whole map
-const AIM_FOV := 60.0  # degrees, vertical, while aiming (G8-A)
+const AIM_ZOOM := 0.8  # of the field of view, while aiming: 60 degrees of the 75 (G8-A)
 const AIM_TIME := 0.15  # s to go into the aim and out of it (G8-A, X10-A)
 const AIM_SENSITIVITY := 0.8  # the mouse turns slower while aiming, like the zoom (G8-A)
 const INFINITE := -1  # a reserve that never ends: the pistol (N28-A)
@@ -138,6 +138,11 @@ static func after_reload(ammo: int, reserve: int, weapon: int) -> Vector2i:
 static func ammo_full(ammo: int, reserve: int, weapon: int) -> bool:
 	var full_reserve := reserve == INFINITE or reserve >= max_reserve(weapon)
 	return ammo >= magazine(weapon) and full_reserve
+
+
+## The field of view while aiming, from the one the player picked in the options (K20-A).
+static func aim_fov(fov: float) -> float:
+	return fov * AIM_ZOOM
 
 
 ## The cone of the shot, in degrees (G7-A, G12-A, G13-A).

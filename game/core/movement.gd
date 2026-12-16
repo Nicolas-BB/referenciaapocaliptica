@@ -25,8 +25,8 @@ const STAND_CAMERA_HEIGHT := 1.6  # m
 const CROUCH_CAMERA_HEIGHT := 1.0  # m
 const CROUCH_CAMERA_TIME := 0.1  # s for the camera to go down or up (Q2-Ok)
 
-const FOV := 75.0  # degrees, vertical
-const FAST_FOV := 80.0  # degrees, while running forward on the floor or sliding (Q8-B, Q11-Ok)
+const FOV := 75.0  # degrees, vertical: the default, each PC picks its own (K20-A)
+const FAST_FOV_GAIN := 5.0  # degrees more, running forward on the floor or sliding (Q8-B, Q11-Ok)
 const FOV_CHANGE_TIME := 0.2  # s
 
 const MOUSE_SENSITIVITY_DEG := 0.1  # degrees turned per pixel of mouse motion

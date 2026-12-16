@@ -1,0 +1,92 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/ui/options_menu.gd" id="1_options"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_options")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Items"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Opções"
+horizontal_alignment = 1
+
+[node name="SensitivityRow" type="HBoxContainer" parent="Center/Items"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Items/SensitivityRow"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "Sensibilidade do mouse"
+
+[node name="SensitivitySlider" type="HSlider" parent="Center/Items/SensitivityRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 0.1
+
+[node name="SensitivityValue" type="Label" parent="Center/Items/SensitivityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="FovRow" type="HBoxContainer" parent="Center/Items"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Center/Items/FovRow"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+text = "Campo de visão"
+
+[node name="FovSlider" type="HSlider" parent="Center/Items/FovRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="FovValue" type="Label" parent="Center/Items/FovRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="ShadowsSwitch" type="CheckButton" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sombras (desligue se o jogo estiver lento)"
+
+[node name="FlashingSwitch" type="CheckButton" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Luz piscando (relâmpago e lâmpada que falha)"
+
+[node name="RestoreButton" type="Button" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restaurar padrão"
+
+[node name="BackButton" type="Button" parent="Center/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"

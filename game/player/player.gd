@@ -113,6 +113,7 @@ func _ready() -> void:
 	_is_mine = is_multiplayer_authority()
 	_bus = get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	_camera.current = _is_mine
+	_camera.fov = Options.fov
 	var color := StandardMaterial3D.new()
 	color.albedo_color = PlayerRules.SLOT_COLORS[slot]
 	_body.material_override = color
@@ -201,7 +202,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var captured := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 	var watching := health.state == DownRules.State.SPECTATOR  # the camera follows a colleague
 	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
-		var motion := (event as InputEventMouseMotion).relative
+		var motion := (event as InputEventMouseMotion).relative * Options.sensitivity
 		if gun.aiming:
 			motion *= WeaponRules.AIM_SENSITIVITY
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
@@ -335,12 +336,13 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 			sprinting and Vector2(velocity.x, velocity.z).length() > Movement.WALK_SPEED
 		)
 		_fast_view = _sliding or running_fast
-	var fov_rate := (Movement.FAST_FOV - Movement.FOV) / Movement.FOV_CHANGE_TIME
-	var target_fov := Movement.FAST_FOV if _fast_view else Movement.FOV
-	if gun.aiming or _camera.fov < Movement.FOV:  # into the aim, or back from it
-		fov_rate = (Movement.FOV - WeaponRules.AIM_FOV) / WeaponRules.AIM_TIME
+	var aim_fov := WeaponRules.aim_fov(Options.fov)
+	var fov_rate := Movement.FAST_FOV_GAIN / Movement.FOV_CHANGE_TIME
+	var target_fov := Options.fov + (Movement.FAST_FOV_GAIN if _fast_view else 0.0)
+	if gun.aiming or _camera.fov < Options.fov:  # into the aim, or back from it
+		fov_rate = (Options.fov - aim_fov) / WeaponRules.AIM_TIME
 	if gun.aiming:
-		target_fov = WeaponRules.AIM_FOV
+		target_fov = aim_fov
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (
 		(Movement.STAND_CAMERA_HEIGHT - Movement.CROUCH_CAMERA_HEIGHT) / Movement.CROUCH_CAMERA_TIME
@@ -370,6 +372,7 @@ func _nearest_down() -> Player:
 ## Owner only, as a spectator: the camera goes behind and above a standing colleague, and
 ## a click moves it to the next one (N15-A). With nobody standing, it stays where it is.
 func _watch() -> void:
+	_camera.fov = Options.fov
 	var standing: Array[int] = []
 	for other: Player in get_parent().get_children():
 		if other.health.is_standing():

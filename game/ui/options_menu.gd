@@ -1,0 +1,66 @@
+class_name OptionsMenu
+extends Control
+## The options screen (RF-44): the mouse, the field of view, the shadows and the flashing
+## lights. The main menu and the Esc menu open the same one (U12-A). Each change counts at once
+## (Y13-A), and the file is written when the screen closes.
+
+signal closed
+
+@onready var _sensitivity_slider: HSlider = %SensitivitySlider
+@onready var _sensitivity_value: Label = %SensitivityValue
+@onready var _fov_slider: HSlider = %FovSlider
+@onready var _fov_value: Label = %FovValue
+@onready var _shadows_switch: CheckButton = %ShadowsSwitch
+@onready var _flashing_switch: CheckButton = %FlashingSwitch
+@onready var _restore_button: Button = %RestoreButton
+@onready var _back_button: Button = %BackButton
+
+
+func _ready() -> void:
+	hide()
+	_sensitivity_slider.min_value = OptionsRules.MIN_SENSITIVITY
+	_sensitivity_slider.max_value = OptionsRules.MAX_SENSITIVITY
+	_fov_slider.min_value = OptionsRules.MIN_FOV
+	_fov_slider.max_value = OptionsRules.MAX_FOV
+	_show_values()
+	_sensitivity_slider.value_changed.connect(
+		func(value: float) -> void: Options.sensitivity = value
+	)
+	_fov_slider.value_changed.connect(func(value: float) -> void: Options.fov = value)
+	_shadows_switch.toggled.connect(func(on: bool) -> void: Options.shadows = on)
+	_flashing_switch.toggled.connect(func(on: bool) -> void: Options.flashing = on)
+	_restore_button.pressed.connect(Options.restore_defaults)
+	_back_button.pressed.connect(close)
+	Options.changed.connect(_show_values)
+
+
+# Closing the game with the screen open also keeps the changes.
+func _exit_tree() -> void:
+	if visible:
+		Options.save()
+
+
+## Esc goes back one step: to the menu that opened this screen.
+func _unhandled_input(event: InputEvent) -> void:
+	if is_visible_in_tree() and event.is_action_pressed("open_menu"):
+		close()
+		get_viewport().set_input_as_handled()
+
+
+func open() -> void:
+	show()
+
+
+func close() -> void:
+	hide()
+	Options.save()
+	closed.emit()
+
+
+func _show_values() -> void:
+	_sensitivity_slider.set_value_no_signal(Options.sensitivity)
+	_sensitivity_value.text = OptionsRules.sensitivity_text(Options.sensitivity)
+	_fov_slider.set_value_no_signal(Options.fov)
+	_fov_value.text = OptionsRules.fov_text(Options.fov)
+	_shadows_switch.set_pressed_no_signal(Options.shadows)
+	_flashing_switch.set_pressed_no_signal(Options.flashing)
