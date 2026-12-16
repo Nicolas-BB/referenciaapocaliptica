@@ -853,3 +853,5 @@ O usuário pediu uma ferramenta para montar o mapa. Depois de testá-la, deixou 
 | R9-A | As notas "Como jogar" ganham a escolha do personagem, o golpe de régua, as armas no chão, uma seção "Caixa e power-ups", os controles novos e os créditos da Meshy. Sem preços, como na R7-A |
 | Y11-Ok | O roteiro do teste em grupo fica na issue PES-38, com o notebook como servidor dedicado: personagens, mapa, objetos que se mexem, armas, régua, caixa, power-ups, fim de jogo, entrar no meio e PCs fracos |
 | Y12-A | O PR que fecha o M4 vem depois do teste em grupo, com o resultado dele |
+
+**Fechamento do M4 (2026-12-16):** a release v0.4.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.4.0 e o roteiro da PES-38, tudo estava ok: personagens, mapa, objetos que se mexem, armas, régua, caixa misteriosa, power-ups, fim de jogo, entrar no meio e PCs fracos.
