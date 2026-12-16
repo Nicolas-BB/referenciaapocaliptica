@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/player/flashlight.gd" id="1_flashlight"]
+
+[node name="Flashlight" type="SpotLight3D"]
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 2.2
+shadow_bias = 0.2
+spot_range = 14.0
+spot_attenuation = 0.5
+spot_angle = 24.0
+spot_angle_attenuation = 0.8
+script = ExtResource("1_flashlight")

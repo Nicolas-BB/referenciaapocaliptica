@@ -100,10 +100,12 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Lanterna (M5)
 
-Ainda não está no jogo. O mapa fica muito escuro (X112-C), e cada jogador tem uma lanterna (RF-54).
+Cada jogador tem uma lanterna (RF-54). Ela chegou antes da noite (D20-A): até lá, o mapa continua claro, e a luz aparece pouco. Com a noite, ele fica muito escuro (X112-C).
 
 - **Sem bateria** (N91-A): ela nunca acaba.
-- **Tecla F** liga e desliga, e a partida começa com ela ligada (N92-A).
+- **Tecla F** liga e desliga, e a partida começa com ela ligada (N92-A). Ela também volta ligada quando a partida recomeça e quando o espectador volta.
+- **Quem caiu** continua com ela, e pode ligar e desligar; quem vira espectador fica sem (N95-A).
+- **Sem aviso na tela** (N96-A). O som do clique fica para quando entrarem os sons (N97-A).
 - **Todos veem as lanternas de todos** (N93-A), para saber para onde cada um aponta. Só a própria faz sombra, porque as sombras pesam. Por isso, a luz de um colega atravessa as paredes, e o alcance dela é menor.
 - **Os zumbis não reagem à luz** (N94-A).
 
@@ -111,6 +113,9 @@ Ainda não está no jogo. O mapa fica muito escuro (X112-C), e cada jogador tem 
 |---|---|---|
 | Alcance da própria lanterna | 14 m | N93-A |
 | Alcance da lanterna dos colegas | 8 m | N93-A |
+| Abertura do facho | 48° (24° para cada lado) | PES-52 |
+
+As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 
 ## Zumbis de teste (M2)
 

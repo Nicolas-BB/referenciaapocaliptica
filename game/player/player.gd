@@ -15,9 +15,9 @@ extends CharacterBody3D
 ## the others to see it (X21-A, L24-B).
 ##
 ## The Synchronizer node sends "riding", "place" and "turn" from the owner to the others every
-## frame (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name, the
-## slot and the character come once, in the package the server sends to create the player
-## (L22-A).
+## frame (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). It also sends
+## the Flashlight of the owner: where it points and if it is on (N93-A). The name, the slot and
+## the character come once, in the package the server sends to create the player (L22-A).
 ##
 ## Walking into the bus is enough to ride it (K19-Ok). Inside, the bus takes her along, the
 ## speed of hers is the one over its floor, and the others get her place inside the bus, not on
@@ -94,6 +94,8 @@ var _headroom := CylinderShape3D.new()
 @onready var hand: Hand = $Hand
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
+## Her flashlight, turned on and off with F (N92-A).
+@onready var flashlight: Flashlight = $Flashlight
 @onready var _camera: Camera3D = $Camera3D
 @onready var _body: MeshInstance3D = $Body
 @onready var _character: CharacterModel = $Character
@@ -150,6 +152,7 @@ func _go_to(at: Transform3D) -> void:
 	_end_slide()
 	crouched = false
 	_camera.rotation.x = 0.0
+	flashlight.on = true  # a match starts with the light on (N92-A)
 	gun.refill()
 
 
