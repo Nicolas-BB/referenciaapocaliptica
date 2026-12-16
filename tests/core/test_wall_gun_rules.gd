@@ -112,10 +112,10 @@ func test_buys_up_to_1_5_m_from_the_wall() -> void:
 
 
 func test_the_texts_by_the_wall() -> void:
-	assert_eq(WeaponRules.buy_prompt(DAILY, false, false), "E: comprar Daily · R$ 750")
-	assert_eq(WeaponRules.buy_prompt(SPRINT, false, false), "E: comprar Sprint · R$ 1.250")
-	assert_eq(WeaponRules.buy_prompt(DAILY, true, false), "E: munição da Daily · R$ 300")
-	assert_eq(WeaponRules.buy_prompt(SPRINT, true, true), "Munição cheia")
+	assert_eq(WeaponRules.buy_prompt("E", DAILY, false, false), "E: comprar Daily · R$ 750")
+	assert_eq(WeaponRules.buy_prompt("E", SPRINT, false, false), "E: comprar Sprint · R$ 1.250")
+	assert_eq(WeaponRules.buy_prompt("E", DAILY, true, false), "E: munição da Daily · R$ 300")
+	assert_eq(WeaponRules.buy_prompt("E", SPRINT, true, true), "Munição cheia")
 
 
 func test_the_reserve_on_the_screen() -> void:

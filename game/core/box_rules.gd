@@ -48,7 +48,10 @@ static func shows_waiting_gun(time_left: float) -> bool:
 
 ## The text by the box (H18-Ok, H19-Ok). [param mine] is true for the player who paid for the
 ## draw; [param owned] and [param full] say whether she has the [param prize], with full ammo.
-static func prompt(state: State, prize: int, mine: bool, owned: bool, full: bool) -> String:
+## [param key] is the name of the key to interact (K24-Ok).
+static func prompt(
+	key: String, state: State, prize: int, mine: bool, owned: bool, full: bool
+) -> String:
 	match state:
 		State.ROLLING:
 			return "Sorteando..." if mine else "Caixa ocupada"
@@ -56,6 +59,6 @@ static func prompt(state: State, prize: int, mine: bool, owned: bool, full: bool
 			if owned and full:
 				return "Munição cheia"
 			if owned:
-				return "E: munição da %s" % WeaponRules.weapon_name(prize)
-			return "E: pegar %s" % WeaponRules.weapon_name(prize)
-	return "E: caixa misteriosa · %s" % MoneyRules.format(PRICE)
+				return "%s: munição da %s" % [key, WeaponRules.weapon_name(prize)]
+			return "%s: pegar %s" % [key, WeaponRules.weapon_name(prize)]
+	return "%s: caixa misteriosa · %s" % [key, MoneyRules.format(PRICE)]

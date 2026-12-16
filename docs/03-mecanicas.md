@@ -27,7 +27,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
 
-Por enquanto as teclas são fixas; trocar teclas é a segunda parte da PES-56 (D21-A). A sensibilidade do mouse muda na tela de opções (K20-A, RF-44).
+A tabela mostra as teclas do padrão. Cada jogador pode trocar as dele em Opções → Teclas (K21-A, RF-44), menos o Esc, o Alt+Enter, o F3 e a roda do mouse. A sensibilidade do mouse também muda nas opções (K20-A).
 
 O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na janela não prende mais o mouse: quem prende é o botão Voltar (U6-Ok, no lugar do J2-Ok).
 
@@ -555,7 +555,14 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   | Campo de visão | De 60° a 90° | 75° | K20-A |
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
-  | Restaurar padrão | Volta as quatro ao padrão | | Y13-A |
+  | Teclas | Abre a tela de teclas | | U13-A |
+  | Restaurar padrão | Volta as quatro primeiras ao padrão | | Y13-A |
+- **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).
+  - Um clique na tecla mostra "Aperte uma tecla...", e a próxima tecla ou botão do mouse vale na hora. O Esc cancela.
+  - Se a tecla já é de outra ação, as duas trocam, e nenhuma fica sem tecla (K22-A).
+  - Esc, F3, a tecla Windows e a roda do mouse não são aceitos.
+  - O "Restaurar padrão" desta tela volta só as teclas.
+  - Os avisos na tela mostram a tecla escolhida (K24-Ok): com interagir no G, a porta mostra "G: abrir porta · R$ 750".
 
 ## Mapa da Referência Digital (M4)
 

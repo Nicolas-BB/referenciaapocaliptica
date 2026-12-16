@@ -86,18 +86,19 @@ func test_the_gun_blinks_in_the_last_3_s() -> void:
 
 
 func test_the_text_shows_the_gun_and_its_ammo() -> void:
-	assert_eq(DropRules.prompt(DAILY, false, 6, 30), "E: pegar Daily · 6 / 30")
-	assert_eq(DropRules.prompt(SPRINT, false, 0, 0), "E: pegar Sprint · 0 / 0")
+	assert_eq(DropRules.prompt("E", DAILY, false, 6, 30), "E: pegar Daily · 6 / 30")
+	assert_eq(DropRules.prompt("E", SPRINT, false, 0, 0), "E: pegar Sprint · 0 / 0")
 
 
 func test_the_pistol_shows_the_infinite_reserve() -> void:
-	var text := DropRules.prompt(PISTOL, false, 12, WeaponRules.INFINITE)
+	var text := DropRules.prompt("E", PISTOL, false, 12, WeaponRules.INFINITE)
 	assert_eq(text, "E: pegar Grampeador · 12 / ∞")
 
 
 func test_a_gun_she_has_cannot_be_picked() -> void:
-	assert_eq(DropRules.prompt(DAILY, true, 6, 30), "Você já tem a Daily")
-	assert_eq(DropRules.prompt(PISTOL, true, 12, WeaponRules.INFINITE), "Você já tem o Grampeador")
+	assert_eq(DropRules.prompt("E", DAILY, true, 6, 30), "Você já tem a Daily")
+	var text := DropRules.prompt("E", PISTOL, true, 12, WeaponRules.INFINITE)
+	assert_eq(text, "Você já tem o Grampeador")
 
 
 func test_the_ammo_said_by_the_player_stays_inside_the_gun() -> void:

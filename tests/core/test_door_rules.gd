@@ -38,5 +38,5 @@ func test_the_door_goes_up_in_half_a_second() -> void:
 
 
 func test_the_text_shows_the_price() -> void:
-	assert_eq(DoorRules.prompt(750), "E: abrir porta · R$ 750")
-	assert_eq(DoorRules.prompt(1000), "E: abrir porta · R$ 1.000")
+	assert_eq(DoorRules.prompt("E", 750), "E: abrir porta · R$ 750")
+	assert_eq(DoorRules.prompt("G", 1000), "G: abrir porta · R$ 1.000")

@@ -95,7 +95,7 @@ func _show_prompt() -> void:
 	)
 	_prompt.visible = near
 	if near:
-		_prompt.text = BarricadeRules.prompt(boards)
+		_prompt.text = BarricadeRules.prompt(Options.key_name("interact"), boards)
 
 
 ## Server only: each player holding E here puts a board back every

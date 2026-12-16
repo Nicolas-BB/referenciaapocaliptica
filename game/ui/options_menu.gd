@@ -2,10 +2,14 @@ class_name OptionsMenu
 extends Control
 ## The options screen (RF-44): the mouse, the field of view, the shadows and the flashing
 ## lights. The main menu and the Esc menu open the same one (U12-A). Each change counts at once
-## (Y13-A), and the file is written when the screen closes.
+## (Y13-A), and the file is written when the screen closes. The keys have a screen of their own
+## (U13-A).
 
 signal closed
 
+@onready var _center: Control = $Center
+@onready var _keys_menu: KeysMenu = %KeysMenu
+@onready var _keys_button: Button = %KeysButton
 @onready var _sensitivity_slider: HSlider = %SensitivitySlider
 @onready var _sensitivity_value: Label = %SensitivityValue
 @onready var _fov_slider: HSlider = %FovSlider
@@ -29,6 +33,9 @@ func _ready() -> void:
 	_fov_slider.value_changed.connect(func(value: float) -> void: Options.fov = value)
 	_shadows_switch.toggled.connect(func(on: bool) -> void: Options.shadows = on)
 	_flashing_switch.toggled.connect(func(on: bool) -> void: Options.flashing = on)
+	_keys_button.pressed.connect(_center.hide)
+	_keys_button.pressed.connect(_keys_menu.open)
+	_keys_menu.closed.connect(_center.show)
 	_restore_button.pressed.connect(Options.restore_defaults)
 	_back_button.pressed.connect(close)
 	Options.changed.connect(_show_values)

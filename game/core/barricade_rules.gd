@@ -59,5 +59,6 @@ static func pay(earned: int, doubled := false) -> int:
 
 
 ## The text by a barricade that is not whole, e.g. "Segure E para reconstruir · 2/5" (H16-A).
-static func prompt(boards: int) -> String:
-	return "Segure E para reconstruir · %d/%d" % [boards, BOARDS]
+## [param key] is the name of the key to interact (K24-Ok).
+static func prompt(key: String, boards: int) -> String:
+	return "Segure %s para reconstruir · %d/%d" % [key, boards, BOARDS]
