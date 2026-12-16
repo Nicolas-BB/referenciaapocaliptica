@@ -5,25 +5,27 @@ extends Node3D
 ## On the PC of each player: the text by the door and a tap on E to open it (K7-A, H15-A).
 ## On the server: it checks the player and the money, and opens the door for everybody
 ## (L15-A, N18-A). The Synchronizer node sends "opened" from the server to every PC when it
-## changes, the ones that join later included. Open, the door goes up into the wall and leaves
-## the navigation map; the horde then builds the map again and lets the zombies come out of
-## the room behind it (Z29-A).
+## changes, the ones that join later included. Open, the door goes up into the wall, or down
+## into the floor where there is no wall over it (W42-A), and leaves the navigation map; the
+## horde then builds the map again and lets the zombies come out of the room behind it
+## (Z29-A).
 
 signal opened_changed
 
 const GROUP := &"doors"
 const NAVIGATION_GROUP := &"navigation_mesh_source_group"
 const CLOSED_HEIGHT := 1.5  # m: the middle of the door, closed
-const OPEN_HEIGHT := 4.5  # m: up inside the wall, over the doorway
 const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text without the money (H15-A)
 const REQUEST_WAIT := 0.5  # s between two requests, while the answer of the server comes
 const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
-const JOIN_TIME := 1000  # ms after joining: a door already open shows open, without going up
+const JOIN_TIME := 1000  # ms after joining: a door already open shows open, without moving
 
 ## The price to open it (G16-A).
 @export var price := 750
 ## The entry of the room behind it, where zombies come in only once it is open (Z29-A, W9-A).
 @export var entry: Barricade
+## m: the middle of the door, open. 4.5 is up inside the wall, over the doorway.
+@export var open_height := 4.5
 
 ## True once somebody paid for it. Set by the server only.
 var opened := false:
@@ -118,8 +120,8 @@ func _set_opened(value: bool) -> void:
 	opened_changed.emit()
 
 
-## Open: no collision at once, out of the navigation map, and the board goes up into the wall
-## in [constant DoorRules.OPEN_TIME] (X14-B). Closed: back down at once.
+## Open: no collision at once, out of the navigation map, and the board goes to
+## [member open_height] in [constant DoorRules.OPEN_TIME] (X14-B). Closed: back at once.
 func _apply(animate: bool) -> void:
 	_shape.set_deferred("disabled", opened)
 	if opened:
@@ -130,9 +132,9 @@ func _apply(animate: bool) -> void:
 		_tween.kill()
 	if opened and animate:
 		_tween = create_tween()
-		_tween.tween_property(_body, "position:y", OPEN_HEIGHT, DoorRules.OPEN_TIME)
+		_tween.tween_property(_body, "position:y", open_height, DoorRules.OPEN_TIME)
 	else:
-		_body.position.y = OPEN_HEIGHT if opened else CLOSED_HEIGHT
+		_body.position.y = open_height if opened else CLOSED_HEIGHT
 
 
 func _on_joined() -> void:

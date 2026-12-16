@@ -33,6 +33,10 @@ O gênero dos modos de sobrevivência contra zumbis, como o modo Zombies do Call
 3. **Roda nos PCs da empresa:** a maioria é fraca e só alguns têm placa de vídeo.
 4. **Simples primeiro:** é um projeto para aprender. Na dúvida, escolhemos o caminho mais simples que funcione, e as melhorias vão para o Backlog.
 
+## As partes principais
+
+O **ônibus** e os **puzzles secretos para invocar o Fabiano** são as partes principais do jogo, e devem ser as mais bem feitas e polidas (pedido do usuário, 2026-12-16). Os puzzles estão no escopo do M6 (RF-34). O ônibus, por enquanto, está nas ideias para depois da v1.0, logo abaixo.
+
 ## Ideias para depois da v1.0
 
 Da anotação original, ficam para uma versão futura (decisão E1-A):

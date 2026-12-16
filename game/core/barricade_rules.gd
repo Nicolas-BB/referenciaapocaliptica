@@ -5,7 +5,7 @@ extends RefCounted
 ## space of the entry: the origin is on the floor, in the middle of the opening, on the inner
 ## face of the wall, and +Z points inside. The wall is 1 m thick.
 
-enum Kind { WINDOW, HOLE }
+enum Kind { WINDOW, HOLE, GLASS }
 
 const HEIGHT := 2.2  # m of the opening (X15-A)
 const SPAWN_POINT := Vector3(0, 0, -4)  # in the yard, 3 m out of the wall (W10-A)
@@ -19,11 +19,18 @@ const REBUILD_TIME := 1.0  # s holding E to put one board back (G17-A)
 const REBUILD_DISTANCE := 1.5  # m from the middle of the opening, on the inside (K8-A)
 const BOARD_PAY := 10  # money for each board put back (G18-A)
 const WAVE_PAY_LIMIT := 100  # the most a player earns rebuilding in a wave (G18-A)
+const GLASS_BOARD_WIDTH := 2.1  # m: across a broken glass, the boards lean on it (W41-A)
 
 
-## The width of the opening: 1.6 m for a window, 1.4 m for a hole in the wall (X15-A).
+## The width of the opening: 1.6 m for a window or a broken glass, 1.4 m for a hole in the
+## wall (X15-A, W41-A).
 static func width(kind: Kind) -> float:
-	return 1.6 if kind == Kind.WINDOW else 1.4
+	return 1.4 if kind == Kind.HOLE else 1.6
+
+
+## The width of the boards: the same as the opening, except on a broken glass (W41-A).
+static func board_width(kind: Kind) -> float:
+	return GLASS_BOARD_WIDTH if kind == Kind.GLASS else width(kind)
 
 
 ## True when a zombie at [param from] reached [param point] of its way in, on the floor.
