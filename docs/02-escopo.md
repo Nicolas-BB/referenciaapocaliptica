@@ -5,7 +5,7 @@
 - **RF** = requisito funcional (o que o jogo faz).
 - **RNF** = requisito não funcional (como ele precisa ser: onde roda, limites, regras).
 
-As fases M2 a M6 estão em alto nível. Cada uma ganha uma rodada de decisões antes de começar, e os requisitos dela são detalhados nessa hora.
+As fases M2 a M7 estão em alto nível. Cada uma ganha uma rodada de decisões antes de começar, e os requisitos dela são detalhados nessa hora.
 
 ## Requisitos gerais (valem para todas as fases)
 
@@ -115,7 +115,19 @@ Decisões do M4 na rodada 31:
 | RF-32 | Sons e música | Fases |
 | RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume e trocar teclas. Até lá, os valores são fixos | K3-A |
 
-## M6 · Fabiano e fuga (v1.0.0)
+## M6 · Ônibus (v0.6.0)
+
+Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza confere se entrar e andar no ônibus funciona bem pela rede (D18-A).
+
+| ID | Requisito | Origem |
+|---|---|---|
+| RF-47 | Andar de baixo do escritório: descer a escada da copa, rumo à rua e ao ônibus | D17-A |
+| RF-48 | Ônibus que circula pela cidade, com paradas, e leva o grupo | E9-A |
+| RF-49 | Entrar e sair do ônibus só andando, sem apertar nenhuma tecla; lá dentro, o movimento do jogador fica preso ao do ônibus | K19-Ok |
+
+## M7 · Fabiano e fuga (v1.0.0)
+
+Era o M6 até a rodada 70 (E10-A).
 
 | ID | Requisito | Origem |
 |---|---|---|
@@ -134,4 +146,4 @@ Só existem no PC de quem desenvolve e não vão no `.exe` da equipe.
 
 ## Fora da v1.0
 
-Ônibus, regiões da cidade, névoa, QTE da internet e puzzles por região. Estão em [01-visao.md](01-visao.md), em "Ideias para depois da v1.0".
+~~Ônibus,~~ (entrou na v1.0 em 2026-12-16, ver E9-A) regiões da cidade, névoa, QTE da internet e puzzles por região. Estão em [01-visao.md](01-visao.md), em "Ideias para depois da v1.0".

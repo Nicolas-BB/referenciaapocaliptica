@@ -11,7 +11,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 
 | Código | Decisão |
 |---|---|
-| E1-A | A v1.0 é só a Referência Digital, completa: ondas, salas, barricadas, armas, caixa misteriosa, power-ups, gato guia e o Fabiano no final. Ônibus e cidade ficam para depois |
+| E1-A | A v1.0 é só a Referência Digital, completa: ondas, salas, barricadas, armas, caixa misteriosa, power-ups, gato guia e o Fabiano no final. ~~Ônibus e cidade ficam para depois~~ (revisto em 2026-12-16, ver E9-A) |
 | E2 | Cooperativo na rede local (resposta livre do usuário) |
 | E3-A | Exportar só para Windows |
 | E4-A | Repositório público |
@@ -882,3 +882,12 @@ O usuário marcou 4 pings com o modo novo: o vidro quebrado da varanda (pings 2 
 | D17-A | Os pings 2 a 4 saem na PES-46. O andar de baixo vira uma issue própria (PES-47), com a sua rodada de decisões |
 
 O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabiano, as partes principais do jogo, sejam os mais bem feitos e polidos. Ficou registrado no [01-visao.md](01-visao.md).
+
+## Rodada 70 · Ônibus na v1.0, PES-48 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| E9-A | O ônibus entra na v1.0, numa fase própria antes do Fabiano (muda a E1-A) |
+| K19-Ok | Para entrar no ônibus, basta andar para dentro, sem apertar E nem outra tecla. Lá dentro, o jogador anda, pula e atira normalmente, e o movimento dele fica preso ao do ônibus. A mecânica é parecida com a do mapa TranZit, com nome, visual e sons próprios |
+| E10-A | Ordem das fases: M5 · Variedade, M6 · Ônibus (v0.6.0) e M7 · Fabiano e fuga (v1.0.0) |
+| D18-A | Antes do M5, um teste do ônibus: de blocos, dando voltas no mapa cinza, para entrar e andar dentro com 2 PCs |
