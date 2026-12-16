@@ -957,3 +957,7 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X118-B | No fundo do menu principal, o salão em 3D, com a lâmpada falhando e o relâmpago |
 | D20-A | Ordem, com um PR pequeno para cada item: docs → lanterna → noite (luz, sombras, lâmpadas e efeitos) → tempestade → texturas → menus com a tela de opções (RF-44) → HUD (RF-31) |
 | R10-Ok | Uma release pequena a cada PR que muda o jogo, para testar nos PCs fracos durante a implementação |
+| R11-A | As releases pequenas sobem só o último número (v0.4.1, v0.4.2...). O número do meio sobe no fim de cada fase |
+| R12-A | O OK do usuário no PR vale também para a release pequena. A release de fim de fase continua com um OK separado |
+| R13-A | Enquanto não der para desligar a luz piscando, as notas da release avisam que ela existe |
+| R14-A | Uma v0.4.1 antes da lanterna, com a luz atual, para ter com o que comparar nos PCs fracos |
