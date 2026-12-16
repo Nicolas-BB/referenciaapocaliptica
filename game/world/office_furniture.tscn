@@ -651,17 +651,17 @@ transform = Transform3D(-0.985, 0, 0.174, 0, 1, 0, -0.174, 0, -0.985, 5.45, -0.5
 
 [node name="WorldMapGlow" type="MeshInstance3D" parent="."]
 editor_description = "A luz verde atrás do mapa-múndi: só uma imagem, não ilumina nada (PCs fracos)."
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.99, 2, -4.98)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.99, 1.2, -5)
 mesh = SubResource("QuadMesh_glow")
 
 [node name="WorldMap" parent="." instance=ExtResource("8_world_map")]
-transform = Transform3D(0, 0, -6, 0, 2.7, 0, 2.7, 0, 0, 5.96, 2, -4.98)
+transform = Transform3D(0, 0, -6, 0, 2.7, 0, 2.7, 0, 0, 5.96, 1.2, -5)
 
 [node name="geometry_0" parent="WorldMap" index="0"]
 material_override = SubResource("StandardMaterial3D_world_map")
 
 [node name="LogoHall" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2.75, 6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2, 6)
 mesh = SubResource("QuadMesh_logo_hall")
 
 [node name="LogoKitchen" type="MeshInstance3D" parent="."]
