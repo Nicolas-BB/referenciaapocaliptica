@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://game/world/mystery_box.tscn" id="4_mystery_box"]
 [ext_resource type="Shader" path="res://game/world/balcony_screen.gdshader" id="5_balcony_screen"]
 [ext_resource type="PackedScene" path="res://game/world/office_furniture.tscn" id="6_furniture"]
+[ext_resource type="PackedScene" path="res://game/world/broken_leaf.tscn" id="7_broken_leaf"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
@@ -25,6 +26,9 @@ albedo_color = Color(0.42, 0.42, 0.44, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
 albedo_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
+albedo_color = Color(0.72, 0.72, 0.7, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceiling"]
 albedo_color = Color(0.9, 0.9, 0.9, 1)
@@ -59,6 +63,49 @@ albedo_color = Color(0.45, 0.3, 0.18, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_mullion"]
 material = SubResource("StandardMaterial3D_black")
 size = Vector3(0.1, 2.9, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stile"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.1, 3.4, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rail_short"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.1, 0.08, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rail_long"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.1, 0.08, 3.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_blind_short"]
+material = SubResource("StandardMaterial3D_black")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.1
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_blind_long"]
+material = SubResource("StandardMaterial3D_black")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.7
+radial_segments = 12
+rings = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_cloth_short"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.015, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cloth_long"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.015, 0.5, 3.6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_balcony_doors"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector2(1.05, 11)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_balcony_doors"]
+size = Vector3(1, 3.4, 11)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_balcony_screen"]
 shader = ExtResource("5_balcony_screen")
@@ -137,37 +184,25 @@ material = SubResource("StandardMaterial3D_cement_wall")
 [node name="WallWestHall" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2, 5.75)
 size = Vector3(1, 4, 12.5)
-material = SubResource("StandardMaterial3D_black")
+material = SubResource("StandardMaterial3D_pillar")
 
-[node name="Entry1" type="CSGBox3D" parent="Geometry/WallWestHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.925, -3.75)
+[node name="Door1" type="CSGBox3D" parent="Geometry/WallWestHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -4.15)
 operation = 2
-size = Vector3(1.2, 2.35, 1.7)
-material = SubResource("StandardMaterial3D_black")
+size = Vector3(1.2, 3.5, 3)
+material = SubResource("StandardMaterial3D_pillar")
 
-[node name="Entry2" type="CSGBox3D" parent="Geometry/WallWestHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.925, 0.25)
+[node name="Door2" type="CSGBox3D" parent="Geometry/WallWestHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, -0.45)
 operation = 2
-size = Vector3(1.2, 2.35, 1.7)
-material = SubResource("StandardMaterial3D_black")
+size = Vector3(1.2, 3.5, 3.6)
+material = SubResource("StandardMaterial3D_pillar")
 
-[node name="Entry3" type="CSGBox3D" parent="Geometry/WallWestHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.925, 4.25)
+[node name="Door3" type="CSGBox3D" parent="Geometry/WallWestHall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 3.55)
 operation = 2
-size = Vector3(1.2, 2.35, 1.7)
-material = SubResource("StandardMaterial3D_black")
-
-[node name="Glass1" type="CSGBox3D" parent="Geometry/WallWestHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -1.75)
-operation = 2
-size = Vector3(1.2, 2.9, 1.8)
-material = SubResource("StandardMaterial3D_black")
-
-[node name="Glass2" type="CSGBox3D" parent="Geometry/WallWestHall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 2.25)
-operation = 2
-size = Vector3(1.2, 2.9, 1.8)
-material = SubResource("StandardMaterial3D_black")
+size = Vector3(1.2, 3.5, 3.6)
+material = SubResource("StandardMaterial3D_pillar")
 
 [node name="WallWestOffices" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.73, -3.6)
@@ -350,14 +385,19 @@ material = SubResource("StandardMaterial3D_black")
 [node name="Glass" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
 
-[node name="Hall1" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.55, 4)
-size = Vector3(0.06, 2.9, 1.8)
+[node name="HallDoor1" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.7, 0.5)
+size = Vector3(0.06, 3.4, 0.8)
 material = SubResource("StandardMaterial3D_glass")
 
-[node name="Hall2" type="CSGBox3D" parent="Glass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.55, 8)
-size = Vector3(0.06, 2.9, 1.8)
+[node name="HallDoor2" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.7, 4.2)
+size = Vector3(0.06, 3.4, 1.4)
+material = SubResource("StandardMaterial3D_glass")
+
+[node name="HallDoor3" type="CSGBox3D" parent="Glass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.7, 8.2)
+size = Vector3(0.06, 3.4, 1.4)
 material = SubResource("StandardMaterial3D_glass")
 
 [node name="HallOffice1" type="CSGBox3D" parent="Glass"]
@@ -408,14 +448,6 @@ material = SubResource("StandardMaterial3D_glass")
 
 [node name="Mullions" type="Node3D" parent="."]
 
-[node name="Hall1" type="MeshInstance3D" parent="Mullions"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.55, 4)
-mesh = SubResource("BoxMesh_mullion")
-
-[node name="Hall2" type="MeshInstance3D" parent="Mullions"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.55, 8)
-mesh = SubResource("BoxMesh_mullion")
-
 [node name="Office1West" type="MeshInstance3D" parent="Mullions"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.01, -2)
 mesh = SubResource("BoxMesh_mullion")
@@ -425,6 +457,149 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.86, 0, -5.05)
 polygon = PackedVector2Array(0.86, -0.44, 0.95, -0.1, 0.84, 0.15, 0.98, 0.5, 0.87, 0.75, 1, 1.1, 0.86, 1.3, 0.93, 1.62, 0.72, 1.95, 0.5, 1.74, 0.28, 2.1, 0.1, 1.78, -0.15, 2.05, -0.4, 1.72, -0.55, 1.98, -0.8, 1.75, -0.97, 1.4, -0.85, 1.15, -1.02, 0.8, -0.86, 0.45, -0.96, 0.2, -0.84, -0.15, -0.92, -0.44, -0.95, -0.44, -0.875, -0.15, -0.99, 0.2, -0.895, 0.45, -1.05, 0.79, -1.2, 0.95, -1.04, 0.84, -0.885, 1.16, -1, 1.4, -1.19, 1.75, -0.98, 1.45, -0.82, 1.78, -0.56, 2.02, -0.7, 2.42, -0.52, 2, -0.4, 1.765, -0.16, 2.09, 0.1, 1.83, 0.27, 2.14, 0.2, 2.46, 0.31, 2.13, 0.5, 1.785, 0.73, 1.99, 1.15, 2.4, 0.76, 1.95, 0.96, 1.63, 0.895, 1.3, 1.03, 1.11, 1.2, 1.2, 1.03, 1.07, 0.905, 0.75, 1.01, 0.5, 0.875, 0.15, 0.98, -0.1, 0.89, -0.44)
 depth = 0.08
 material = SubResource("StandardMaterial3D_crack")
+
+[node name="BalconyDoors" type="Node3D" parent="."]
+
+[node name="Blocker" type="StaticBody3D" parent="BalconyDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.7, 5.6)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BalconyDoors/Blocker"]
+shape = SubResource("BoxShape3D_balcony_doors")
+
+[node name="Floor" type="MeshInstance3D" parent="BalconyDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.475, 0.002, 5.6)
+mesh = SubResource("PlaneMesh_balcony_doors")
+
+[node name="Door1" type="Node3D" parent="BalconyDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 1.6)
+
+[node name="BrokenLeaf" parent="BalconyDoors/Door1" instance=ExtResource("7_broken_leaf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
+
+[node name="RailTop" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
+mesh = SubResource("BoxMesh_rail_short")
+
+[node name="RailBottom" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+mesh = SubResource("BoxMesh_rail_short")
+
+[node name="StileNorth" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1.46)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileMiddle" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.7)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileSouth" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1.46)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="Handle" type="CSGBox3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.47)
+size = Vector3(0.26, 0.34, 0.035)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Hole" type="CSGBox3D" parent="BalconyDoors/Door1/Handle"]
+operation = 2
+size = Vector3(0.2, 0.26, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="BlindRoll" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.9, 3.45, 0)
+mesh = SubResource("CylinderMesh_blind_short")
+
+[node name="BlindCloth" type="MeshInstance3D" parent="BalconyDoors/Door1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 3.2, 0)
+mesh = SubResource("BoxMesh_cloth_short")
+
+[node name="Door2" type="Node3D" parent="BalconyDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 5.3)
+
+[node name="BrokenLeaf" parent="BalconyDoors/Door2" instance=ExtResource("7_broken_leaf")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.7)
+
+[node name="RailTop" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
+mesh = SubResource("BoxMesh_rail_long")
+
+[node name="RailBottom" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+mesh = SubResource("BoxMesh_rail_long")
+
+[node name="StileNorth" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1.76)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileMiddle" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.4)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileSouth" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1.76)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="Handle" type="CSGBox3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.77)
+size = Vector3(0.26, 0.34, 0.035)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Hole" type="CSGBox3D" parent="BalconyDoors/Door2/Handle"]
+operation = 2
+size = Vector3(0.2, 0.26, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="BlindRoll" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.9, 3.45, 0)
+mesh = SubResource("CylinderMesh_blind_long")
+
+[node name="BlindCloth" type="MeshInstance3D" parent="BalconyDoors/Door2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 3.2, 0)
+mesh = SubResource("BoxMesh_cloth_long")
+
+[node name="Door3" type="Node3D" parent="BalconyDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0, 9.3)
+
+[node name="BrokenLeaf" parent="BalconyDoors/Door3" instance=ExtResource("7_broken_leaf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
+
+[node name="RailTop" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.36, 0)
+mesh = SubResource("BoxMesh_rail_long")
+
+[node name="RailBottom" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+mesh = SubResource("BoxMesh_rail_long")
+
+[node name="StileNorth" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -1.76)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileMiddle" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.4)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="StileSouth" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 1.76)
+mesh = SubResource("BoxMesh_stile")
+
+[node name="Handle" type="CSGBox3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 1.77)
+size = Vector3(0.26, 0.34, 0.035)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Hole" type="CSGBox3D" parent="BalconyDoors/Door3/Handle"]
+operation = 2
+size = Vector3(0.2, 0.26, 0.1)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="BlindRoll" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.9, 3.45, 0)
+mesh = SubResource("CylinderMesh_blind_long")
+
+[node name="BlindCloth" type="MeshInstance3D" parent="BalconyDoors/Door3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 3.2, 0)
+mesh = SubResource("BoxMesh_cloth_long")
 
 [node name="Steps" type="CSGPolygon3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.75, -0.54, -0.5)
@@ -633,12 +808,15 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.5, 0, 1)
 
 [node name="BalconyNorth" parent="Barricades" instance=ExtResource("3_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 2)
+kind = 2
 
 [node name="BalconyMiddle" parent="Barricades" instance=ExtResource("3_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 6)
+kind = 2
 
 [node name="BalconySouth" parent="Barricades" instance=ExtResource("3_barricade")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 10)
+kind = 2
 
 [node name="Bathroom" parent="Barricades" instance=ExtResource("3_barricade")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 10)
