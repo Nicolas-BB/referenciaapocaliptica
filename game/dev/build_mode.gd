@@ -59,8 +59,8 @@ var _history := BuildHistory.new()
 var _player: Player
 var _hidden_huds: Array[CanvasLayer] = []
 
-## The piece in the hand: its nodes, the main one first, and where each one was in the world.
-## Empty when there is none.
+## The piece in the hand: its nodes, the main one first, then the ones on top of it, and where
+## each one was in the world. Empty when there is none.
 var _held: Array[Node3D] = []
 var _held_from: Array[Transform3D] = []
 var _held_homes: Array[Dictionary] = []  # {"parent", "index", "collides"} of each node
@@ -353,12 +353,13 @@ func _on_picked(index: int) -> void:
 	_hud.tell("Não há nenhuma peça dessas no mapa para copiar.")
 
 
-## Takes a piece of the map.
+## Takes a piece of the map, with what is on top of it (F24-A).
 func _take(main: Node3D) -> void:
 	if main == null:
 		return
 	var nodes := _pieces.nodes_of(main)
 	_support = _pieces.support_of(MapPieces.box_of(nodes))
+	nodes.append_array(_pieces.on_top_of(main))
 	for node in nodes:
 		_held_homes.append(_home_of(node, node.get_index()))
 	_hold(nodes, {})

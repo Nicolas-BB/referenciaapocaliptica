@@ -44,6 +44,15 @@ func test_the_turn_between_two_walls() -> void:
 	assert_almost_eq(front, Vector3.LEFT, Vector3.ONE * 0.0001)
 
 
+func test_a_monitor_is_on_top_of_a_turned_desk() -> void:
+	var box := AABB(Vector3(-1, -0.05, -0.3), Vector3(2, 0.1, 0.6))
+	var place := Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(5, 0.7, 0))
+	assert_true(BuildRules.rests_on(Vector3(5, 0.75, 0.8), box, place))
+	assert_false(BuildRules.rests_on(Vector3(5.8, 0.75, 0), box, place), "beside it")
+	assert_false(BuildRules.rests_on(Vector3(5, 0, 0), box, place), "under it")
+	assert_false(BuildRules.rests_on(Vector3(5, 1.2, 0), box, place), "above it")
+
+
 func test_a_box_has_twelve_edges() -> void:
 	var edges := BuildRules.edges(AABB(Vector3.ZERO, Vector3.ONE), Transform3D.IDENTITY)
 	assert_eq(edges.size(), 24)

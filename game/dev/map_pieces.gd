@@ -44,6 +44,26 @@ func nodes_of(main: Node3D) -> Array[Node3D]:
 	return nodes
 
 
+## The nodes of the other pieces that are on top of this one, like the monitors on a desk: they
+## move together with it (F24-A).
+func on_top_of(main: Node3D) -> Array[Node3D]:
+	var found: Array[Node3D] = []
+	var surfaces: Array[VisualInstance3D] = []
+	for node in nodes_of(main):
+		surfaces.append_array(visuals_of(node))
+	for other in mains():
+		if other == main:
+			continue
+		var nodes := nodes_of(other)
+		var box := box_of(nodes)
+		var bottom := box.get_center() + Vector3.DOWN * box.size.y * 0.5
+		for surface in surfaces:
+			if BuildRules.rests_on(bottom, surface.get_aabb(), surface.global_transform):
+				found.append_array(nodes)
+				break
+	return found
+
+
 ## The path of the node in the scene file, like "Solid/Desk1".
 func path_of(node: Node3D) -> String:
 	return str(_root.get_path_to(node))

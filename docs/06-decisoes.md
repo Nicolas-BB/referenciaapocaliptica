@@ -840,3 +840,5 @@ O usuário pediu uma ferramenta para ele mesmo montar o mapa.
 | K17-A | Abre com F2, só jogando sozinho, e os zumbis somem enquanto se constrói. Voar com WASD e mouse, clicar para pegar ou soltar, girar com a roda do mouse, desfazer com Ctrl+Z |
 | W35-A | Ctrl+S grava direto no arquivo do mapa e guarda antes uma cópia do anterior |
 | N89-A | As peças se encaixam de 10 em 10 cm e de 15 em 15 graus; segurar Alt solta da grade |
+| W36-A | Primeiro ajuste feito com a ferramenta: o mapa-múndi da passagem fica com o centro a 1,20 m de altura, e o logo do salão, a 2,00 m |
+| F24-A | O que está em cima de uma mesa anda junto com ela |

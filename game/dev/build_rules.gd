@@ -6,6 +6,7 @@ const GRID := 0.1  # m (N89-A)
 const TURN := 15.0  # degrees for each step of the wheel (N89-A)
 const FINE_STEP := 0.01  # m for each arrow key, off the grid
 const FINE_TURN := 1.0  # degrees for each step of the wheel, off the grid
+const TOUCH := 0.02  # m: this close, a piece is on top of another one
 
 
 ## True when [param other] is a part of the piece [param main] next to it: the same name with
@@ -48,6 +49,15 @@ static func moved(from: Transform3D, anchor: Vector3, to: Vector3, angle: float)
 ## How far the box goes from its middle in the direction [param direction].
 static func reach(box: AABB, direction: Vector3) -> float:
 	return (box.size * 0.5).dot(direction.abs())
+
+
+## True when [param point], the middle of the bottom of a piece, touches the top of the box
+## placed by [param place] (F24-A).
+static func rests_on(point: Vector3, box: AABB, place: Transform3D) -> bool:
+	var into := place.affine_inverse()
+	var below := into * (point - Vector3.UP * TOUCH)
+	var above := into * (point + Vector3.UP * TOUCH)
+	return box.has_point(below) and not box.has_point(above)
 
 
 ## The 12 edges of the box as pairs of points, with the box placed by [param place].
