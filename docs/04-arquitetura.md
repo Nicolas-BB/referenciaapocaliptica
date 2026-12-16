@@ -437,7 +437,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 3. O job **`build`** grava a versão (ex.: `0.1.0`) só na cópia do CI: no `config/version` do `project.godot` e nas propriedades do `.exe` no Windows. Depois exporta o `ReferenciaApocaliptica.exe` e o anexa na release.
 4. As notas da release ganham a seção **"Como jogar"** (`.github/release-como-jogar.md`, R3-A): onde baixar, como passar pelo aviso do Windows, a regra de todos jogarem com a mesma versão, os três jeitos de começar uma partida, o Firewall e os controles. Desde a v0.2.0, também uma seção curta "Sobreviver" (zumbis, pistola, cair e reanimar, fim de jogo) e os controles do combate (R6-B). Desde a v0.3.0, "Sobreviver" fala das ondas e das barricadas, uma seção "Ondas e dinheiro" explica o dinheiro, as compras na parede, as portas e a reconstrução (sem preços, que aparecem na tela), e os controles incluem trocar de arma, comprar e reconstruir (R7-A). Desde a v0.4.0, falam também dos personagens, da régua, da caixa misteriosa, dos power-ups e das armas no chão, com os créditos da Meshy no fim (R9-A). O servidor sem janela fica fora das notas, só nestes docs (R4-A). O workflow usa o arquivo do **commit da tag**: mudança nas notas precisa entrar na `main` antes de publicar a release.
 
-**Versão (SemVer):** algum `feat` desde a última versão → sobe o número do meio (`0.1.0` → `0.2.0`); só `fix`, `perf` ou `security` → sobe o último (`0.1.0` → `0.1.1`); `1.0.0` no lançamento do M7.
+**Versão (SemVer):** algum `feat` desde a última versão → sobe o número do meio (`0.1.0` → `0.2.0`); só `fix`, `perf` ou `security` → sobe o último (`0.1.0` → `0.1.1`); `1.0.0` no lançamento do M8.
 
 ### Proteção da `main`
 
