@@ -1,0 +1,52 @@
+class_name Storm
+extends Node
+## The storm outside (X114-A): now and then, a lightning lights the map through the openings.
+## The server draws the moment and tells every PC, so everyone sees the same one (N98-A).
+## It knows nothing of the office: any map with a moon can have it, the street of the bus too.
+
+const LIGHTNING_COLOR := Color(0.8, 0.88, 1.0)
+const LIGHTNING_ENERGY := 1.6  # of the light that takes the place of the moon
+const LIGHTNING_PARAMETER := &"lightning"
+
+## The light of the sky, which turns into the lightning for an instant.
+@export var moon: DirectionalLight3D
+## What shows the sky outside: its shader has the "lightning" parameter (0 to 1).
+@export var sky: MeshInstance3D
+
+var _wait := 0.0  # server only: s until the next lightning
+var _time := INF  # s since the last lightning, on this PC
+
+@onready var _moon_color := moon.light_color
+@onready var _moon_energy := moon.light_energy
+@onready var _sky_material: ShaderMaterial = sky.get_active_material(0)
+
+
+func _ready() -> void:
+	_wait = _next_wait()
+	_show(0.0)
+
+
+func _process(delta: float) -> void:
+	if multiplayer.is_server():
+		_wait -= delta
+		if _wait <= 0.0:
+			_wait = _next_wait()
+			_strike.rpc()
+	if _time < StormRules.flash_seconds():
+		_time += delta
+		_show(StormRules.light(_time))
+
+
+@rpc("authority", "call_local", "reliable")
+func _strike() -> void:
+	_time = 0.0
+
+
+func _show(light: float) -> void:
+	moon.light_color = _moon_color.lerp(LIGHTNING_COLOR, light)
+	moon.light_energy = lerpf(_moon_energy, LIGHTNING_ENERGY, light)
+	_sky_material.set_shader_parameter(LIGHTNING_PARAMETER, light)
+
+
+func _next_wait() -> float:
+	return randf_range(StormRules.MIN_WAIT, StormRules.MAX_WAIT)

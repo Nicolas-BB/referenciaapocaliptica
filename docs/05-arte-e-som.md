@@ -12,7 +12,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 ## Direção artística (rodadas 74 a 77, PES-50)
 
-O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52) e a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela.
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, e a tempestade (PES-54).
 
 **Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
 
@@ -21,7 +21,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 - **Muito escuro, com lanterna** (X112-C): azul-escuro, o brilho dos monitores e uma luz vermelha de emergência. As regras da lanterna estão no [03-mecanicas.md](03-mecanicas.md), em "Lanterna".
 - **Lâmpadas do salão** (X116-A, X115-A): duas fracas acesas, e uma delas falha de vez em quando. As outras ficam apagadas.
 - **Sombras de verdade** (X111-A): só a lua, as duas lâmpadas e a própria lanterna fazem sombra. Dá para desligar no menu de opções (RF-44); desligadas, cada zumbi fica com uma mancha escura no chão.
-- **Tempestade lá fora** (X114-A): de vez em quando, um relâmpago clareia o salão pela varanda, com um clarão suave. Tem chuva; o trovão vem com os sons (RF-32).
+- **Tempestade lá fora** (X114-A): a cada 20 a 45 s (X121-A), um relâmpago clareia o salão pela varanda, com um clarão suave de menos de 1 s, no mesmo instante para todos (N98-A). A chuva aparece pelos furos da chapa da varanda (X122-A); na rua, no M6, ela cai em volta do jogador (W48-Ok, RF-57). O trovão vem com os sons (RF-32).
 - **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago e a lâmpada que falha (X114-A, X115-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
 
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.

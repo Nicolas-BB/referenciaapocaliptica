@@ -977,3 +977,12 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 |---|---|
 | X119-B | Fora do salão, a arma na mão fica quase invisível no escuro, sem uma luz só para ela |
 | X120-A | Uma luz fraca, sem sombra, em dois lugares: o verde do mapa-múndi ilumina a passagem, e a caixa misteriosa tem um brilho próprio |
+
+## Rodada 80 · Tempestade, PES-54 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X121-A | Um relâmpago a cada 20 a 45 s, sorteado |
+| N98-A | O relâmpago é o mesmo para todos: o servidor sorteia a hora e avisa os PCs |
+| X122-A | No escritório, a chuva é pintada na chapa da varanda e aparece pelos furos |
+| W48-Ok | Observação do usuário: o jogador vai sair para a rua e pegar o ônibus, então a chuva não fica só na varanda. Ao ar livre, ela entra no M6, junto com a rua (RF-57) |
