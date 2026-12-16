@@ -575,6 +575,25 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 
 **Por que o tamanho original** (W24-B): o mapa foi montado primeiro com cerca do dobro do tamanho (W18-A) e testado nos dois. Esta é a parte inicial do jogo, com zumbis lentos, e o espaço menor funcionou melhor. Uma parte maior do mapa, com o grupo circulando de ônibus, chega no M6 (E9-A).
 
+## Ônibus (teste, PES-49)
+
+Um teste para o M6, com um ônibus de blocos e sem zumbis (D18-A, W45-A). Ele só abre com um comando especial (F26-A; veja o [04-arquitetura.md](04-arquitetura.md), em "Comandos") e não aparece no jogo da equipe.
+
+- **Entrar e sair** (K19-Ok, W44-A): é só andar, sem tecla. O ônibus tem duas aberturas sem porta, do lado direito, e dá para usá-las com ele andando.
+- **Lá dentro**, o jogador anda, corre, pula e atira como sempre, e o ônibus o leva junto. Nas curvas, a câmera vira com o ônibus. As janelas não têm vidro, então os tiros passam.
+- **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 8 m/s, a velocidade de quem corre. Quem ficou até uns 15 m para trás ainda alcança correndo.
+- **Pular para fora com ele andando:** o embalo continua por um instante, e o jogador para em seguida.
+- **Quem está na frente** é empurrado, sem dano (N90-A).
+- **O mapa:** o galpão do mapa cinza, vazio, com a rua em volta e as duas paradas marcadas em verde.
+
+| O quê | Valor (proposto, a ajustar jogando) | Decisão |
+|---|---|---|
+| Tamanho | 3 × 9 m, corredor livre, sem bancos | W46-Ok |
+| Velocidade | 8 m/s | W43-B |
+| Arrancada e freada | 5 s para chegar à velocidade; 2,5 s para parar | W43-B |
+| Paradas | 2, de 8 s cada; a volta inteira leva cerca de 34 s | W46-Ok |
+| Aberturas | 2, de 1,6 m | W44-A |
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

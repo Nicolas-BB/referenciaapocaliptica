@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/world/bus.gd" id="1_bus"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bus"]
+properties/0/path = NodePath(".:server_clock")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Bus" type="StaticBody3D"]
+process_physics_priority = -1
+collision_mask = 0
+script = ExtResource("1_bus")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.25
+replication_config = SubResource("SceneReplicationConfig_bus")

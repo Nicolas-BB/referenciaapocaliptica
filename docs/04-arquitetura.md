@@ -70,7 +70,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - Cada PC da partida tem um **número**; o servidor é sempre o **1**.
 - A **"fábrica"** é o `MultiplayerSpawner` do Godot. Para criar uma Bia, o servidor manda a todos os PCs um pacotinho com número, nome e vaga, e cada PC monta a Bia a partir dele. Quem entra depois recebe os pacotinhos das Bias que já estão lá. Quando o servidor apaga uma Bia, a fábrica apaga em todos.
 - O **nome do nó da Bia é o número do PC dono dela** (ex.: `1`). Com isso, cada Bia sabe de quem é: só o PC dono mexe nela e usa a câmera dela (L1-A).
-- O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). O servidor repassa para os demais.
+- O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). Desde a PES-49, elas vão como `place` e `turn`, porque dentro do ônibus são medidas em relação a ele (veja "Ônibus"). O servidor repassa para os demais.
 - O "agachado" vai pelo mesmo `MultiplayerSynchronizer`, mas só **quando muda** (Q7-Ok). Quem entra com a partida rolando já recebe o estado atual. O slide em si não é enviado: os outros veem a Bia baixa se movendo rápido, porque a posição já chega a cada quadro.
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
 - **Servidor dedicado** (A2-A): o mapa fica carregado, mas o Godot desliga o desenho 3D da janela (`disable_3d`), e o painel aparece no lugar. Ao voltar ao menu, o desenho é religado. Rodando com `--headless`, a partida abre o servidor dedicado sozinha (B1-A); os scripts de teste (`-s`) ficam de fora dessa regra.
@@ -341,6 +341,17 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele se move junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
 - **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai.
 
+### Ônibus (teste, PES-49)
+
+Um teste para saber cedo se dá para andar dentro de algo que se move, em rede. O código é aproveitado no M6.
+
+- **O trajeto depende só de um relógio.** As contas de `game/core/bus_rules.gd` (`BusRules`, com testes) dizem onde o ônibus está em cada segundo da volta. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda a hora, 4 vezes por segundo. Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa.
+- **Quem está dentro é levado junto** (K19-Ok): o `Bus` (`game/world/bus.gd`) se move antes dos jogadores e aplica o mesmo passo, com o giro, em quem está com os pés dentro dele (`riding`). O resto do movimento não muda: a velocidade do jogador passa a ser medida em relação ao chão do ônibus.
+- **A posição na rede:** o dono manda três valores juntos, a cada quadro: se está no ônibus (`riding`), onde (`place`) e para onde olha (`turn`). Fora do ônibus, `place` é a posição no mapa, como antes. Dentro, é a posição **dentro do ônibus**, e cada PC põe o colega no seu próprio ônibus. Se fosse a do mapa, o atraso da rede, mesmo pequeno, faria o colega escorregar. As animações também usam o movimento em relação ao chão do ônibus; senão, o colega parado apareceria correndo.
+- **Empurrar** (N90-A): as paredes do ônibus são corpos comuns da camada 1, e a própria física tira da frente quem está no caminho. No teste, ninguém atravessou a parede.
+- **Como abre** (F26-A): com o comando `--onibus`, o `main.gd` troca o mapa por `game/world/bus_test_map.tscn` antes de a partida ficar pronta, e as ondas não começam. A versão do jogo ganha "versão de teste do ônibus", então um PC com o comando e outro sem ele não se conectam.
+- **Falta para o M6:** zumbis dentro do ônibus, armas soltas no chão dele (hoje ficariam paradas no mapa) e os objetos com física.
+
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
 1. **Hospedar:** abre a porta 7777 (até 3 colegas), esconde o menu e o servidor cria a própria Bia. **Servidor dedicado:** abre a porta para até 4 colegas e mostra o painel, sem Bia própria (A3-Ok).
@@ -388,6 +399,8 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
 | Servidor dedicado sem janela, pelo código (B1-A) | `<Godot>_console.exe --headless --path .` |
 | Servidor dedicado sem janela, pelo `.exe` da release | `ReferenciaApocaliptica.exe --headless` |
+| Teste do ônibus, pelo código (F26-A) | `<Godot>.exe --path . -- --onibus` |
+| Teste do ônibus num PC sem o projeto | `<Godot>.exe --main-pack onibus.pck -- --onibus`, com o pacote feito por `<Godot>_console.exe --headless --path . --export-pack "Windows Desktop" onibus.pck` |
 
 - O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
 - Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.

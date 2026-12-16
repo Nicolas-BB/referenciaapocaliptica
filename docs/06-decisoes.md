@@ -892,3 +892,14 @@ O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabi
 | K19-Ok | Para entrar no ônibus, basta andar para dentro, sem apertar E nem outra tecla. Lá dentro, o jogador anda, pula e atira normalmente, e o movimento dele fica preso ao do ônibus. A mecânica é parecida com a do mapa TranZit, com nome, visual e sons próprios |
 | E10-A | Ordem das fases: M5 · Variedade, M6 · Ônibus (v0.6.0) e M7 · Fabiano e fuga (v1.0.0) |
 | D18-A | Antes do M5, um teste do ônibus: de blocos, dando voltas no mapa cinza, para entrar e andar dentro com 2 PCs |
+
+## Rodada 71 · Teste do ônibus, PES-49 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| F26-A | O código do ônibus entra no jogo, mas só abre com um comando especial. Ele é aproveitado no M6 |
+| W43-B | O ônibus anda a 8 m/s, a velocidade de quem corre. Ele sai devagar, para dar tempo de o jogador correr e alcançar antes que ele parta |
+| W44-A | Duas aberturas sempre livres, na frente e atrás. Dá para entrar e sair com ele andando |
+| N90-A | Quem fica na frente do ônibus é empurrado, sem dano |
+| W45-A | Sem zumbis no teste: primeiro, só o movimento e a rede |
+| W46-Ok | Ônibus de 3 × 9 m, com corredor livre e sem bancos; uma volta no galpão do mapa cinza, sem as caixas e rampas do caminho; 2 paradas de 8 s |

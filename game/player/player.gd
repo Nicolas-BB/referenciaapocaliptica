@@ -14,10 +14,14 @@ extends CharacterBody3D
 ## also belongs to the server, keeps her money (F13-A), and her Hand node, what she holds, for
 ## the others to see it (X21-A, L24-B).
 ##
-## The Synchronizer node sends position and rotation from the owner to the others every frame
-## (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name, the
+## The Synchronizer node sends "riding", "place" and "turn" from the owner to the others every
+## frame (F2-A), and "crouched" and "reviving" when they change (Q7-Ok, L14-A). The name, the
 ## slot and the character come once, in the package the server sends to create the player
 ## (L22-A).
+##
+## Walking into the bus is enough to ride it (K19-Ok). Inside, the bus takes her along, the
+## speed of hers is the one over its floor, and the others get her place inside the bus, not on
+## the map: each PC puts her in its own bus, and she does not slip out of it.
 
 const GROUP := &"players"  # every player, on every PC: the doors find them by it (F15-A)
 const NAME_TAG_GAP := 0.35  # m between the top of the capsule and the name
@@ -48,12 +52,30 @@ var crouched := false:
 	set = _set_crouched
 ## True while the owner holds E standing. The server reads it to revive (N14-A, L14-A).
 var reviving := false
+## True while she is inside the bus (K19-Ok). Set by the owner.
+var riding := false
+## Where she is: on the map or, riding, inside the bus. The owner sends it; the others show it.
+var place: Vector3:
+	get:
+		return ground().affine_inverse() * global_position
+	set(value):
+		_shown_place = value
+## Where she looks, in radians, measured like [member place]. The last of the three to arrive.
+var turn: float:
+	get:
+		return rotation.y - ground().basis.get_euler().y
+	set(value):
+		_shown_turn = value
+		_show_place()
 ## Owner only: the colleague down within reach to revive, or null (N14-A).
 var revive_target: Player = null
 ## Owner only, as a spectator: the name of the colleague the camera follows (N15-A).
 var followed_name := ""
 
 var _is_mine := false
+var _bus: Bus = null  # the one of the map, or null
+var _shown_place := Vector3.ZERO  # the others: the last place and turn that arrived
+var _shown_turn := 0.0
 var _has_model := false  # the character has a 3D body; the others keep the capsule (N64-A)
 var _followed_id := -1  # as a spectator: the peer id of the followed colleague
 var _sliding := false
@@ -87,6 +109,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_is_mine = is_multiplayer_authority()
+	_bus = get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	_camera.current = _is_mine
 	var color := StandardMaterial3D.new()
 	color.albedo_color = PlayerRules.SLOT_COLORS[slot]
@@ -121,12 +144,54 @@ func _respawn_at(at: Transform3D) -> void:
 
 
 func _go_to(at: Transform3D) -> void:
+	riding = false
 	global_transform = at
 	velocity = Vector3.ZERO
 	_end_slide()
 	crouched = false
 	_camera.rotation.x = 0.0
 	gun.refill()
+
+
+## What she stands on: the bus while she rides it, or the map, which never moves.
+func ground() -> Transform3D:
+	return _bus.global_transform if riding and _bus else Transform3D.IDENTITY
+
+
+## Called on every PC by the bus, after it moved by [param step]. The owner goes along, turning
+## with it; the others stay in the place inside the bus that arrived last.
+func ride_along(step: Transform3D) -> void:
+	if not riding:
+		return
+	if not _is_mine:
+		_show_place()
+		return
+	global_position = step * global_position
+	rotation.y = wrapf(rotation.y + step.basis.get_euler().y, -PI, PI)
+	velocity = step.basis * velocity
+	_slide_direction = step.basis * _slide_direction
+
+
+func _show_place() -> void:
+	var under := ground()
+	global_position = under * _shown_place
+	rotation.y = under.basis.get_euler().y + _shown_turn
+
+
+## Owner only, after moving: inside the bus she rides it, with no key (K19-Ok). Her speed
+## changes from the one over the map to the one over the floor of the bus, and back: who jumps
+## off a moving bus keeps going for a moment.
+func _update_riding() -> void:
+	if _bus == null:
+		return
+	var inside := BusRules.is_inside(_bus.to_local(global_position))
+	if inside == riding:
+		return
+	riding = inside
+	var bus_velocity := _bus.velocity_at(global_position)
+	if bus_velocity.length() > Movement.CROUCH_SPEED:
+		_end_slide()  # a slide keeps its own speed, which is not the one over the new floor
+	velocity += -bus_velocity if inside else bus_velocity
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -182,6 +247,7 @@ func _physics_process(delta: float) -> void:
 	if not on_floor:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
+	_update_riding()
 	_update_view(on_floor, sprinting, delta)
 
 

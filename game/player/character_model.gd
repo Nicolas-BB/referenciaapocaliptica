@@ -84,7 +84,8 @@ var _player: Player
 var _clips: AnimationPlayer
 var _clip_names := {}  # CLIP_NAMES, with the names of this model
 var _shown := -1  # the CharacterRules.Clip on the screen
-var _last_position := Vector3.ZERO
+var _last_position := Vector3.ZERO  # on the map or, riding, inside the bus
+var _was_riding := false
 var _motion := Vector3.ZERO  # m/s seen by this PC, averaged
 var _jump_left := 0.0  # s of the jump still to show
 
@@ -121,8 +122,14 @@ func build(player: Player, character: int) -> void:
 
 
 func _process(delta: float) -> void:
-	var seen := (_player.global_position - _last_position) / maxf(delta, 0.001)
-	_last_position = _player.global_position
+	# Inside the bus, what counts is how she moves over its floor (K19-Ok).
+	var ground := _player.ground()
+	var place := ground.affine_inverse() * _player.global_position
+	if _player.riding != _was_riding:
+		_was_riding = _player.riding
+		_last_position = place  # measured from somewhere else: not a real move
+	var seen := ground.basis * (place - _last_position) / maxf(delta, 0.001)
+	_last_position = place
 	_motion = CharacterRules.average(_motion, seen, delta)
 	var airborne := absf(_motion.y) > CharacterRules.AIR_SPEED
 	if airborne and _shown != CharacterRules.Clip.JUMP:
