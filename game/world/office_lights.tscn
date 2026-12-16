@@ -48,6 +48,13 @@ light_color = Color(0.3, 0.9, 1, 1)
 light_energy = 0.4
 omni_range = 4.0
 
+[node name="WorldMapLight" type="OmniLight3D" parent="."]
+editor_description = "O verde do mapa-múndi iluminando a passagem (X120-A)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.2, -5)
+light_color = Color(0.3, 0.9, 0.15, 1)
+light_energy = 0.5
+omni_range = 4.0
+
 [node name="Emergency" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.97, 2.5, 10)
 

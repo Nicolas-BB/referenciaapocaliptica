@@ -660,7 +660,7 @@ transform = Transform3D(0.574, 0, 0.819, 0, 1, 0, -0.819, 0, 0.574, 4.9, -0.54, 
 transform = Transform3D(-0.985, 0, 0.174, 0, 1, 0, -0.174, 0, -0.985, 5.45, -0.54, -10.35)
 
 [node name="WorldMapGlow" type="MeshInstance3D" parent="."]
-editor_description = "A luz verde atrás do mapa-múndi: só uma imagem, não ilumina nada (PCs fracos)."
+editor_description = "A luz verde atrás do mapa-múndi: só uma imagem. Quem ilumina a passagem é a WorldMapLight, na office_lights.tscn."
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.99, 1.2, -5)
 mesh = SubResource("QuadMesh_glow")
 

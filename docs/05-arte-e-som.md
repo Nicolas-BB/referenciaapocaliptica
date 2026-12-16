@@ -138,5 +138,6 @@ O repositório é público, então:
   - as **duas lâmpadas** fracas do salão (X116-A): a fixa fica perto da porta do corredor, e a que falha, do lado da varanda, perto do meio. A falha vem a cada 6 a 14 s e dura cerca de 2 s;
   - os **monitores** brilham em azul-esverdeado e iluminam um pouco a mesa do salão;
   - a **luz vermelha de emergência** fica em cima da porta do banheiro, no salão;
-  - o **mapa-múndi** da passagem continua com a luz verde por trás, que só aparece e não ilumina;
-  - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa.
+  - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
+  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
+  - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).

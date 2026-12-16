@@ -970,3 +970,10 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | N95-A | Quem caiu continua com a lanterna ligada; quem morre e vira espectador fica sem ela |
 | N96-A | Sem aviso na tela para a lanterna; a tecla F entra nos controles das notas da release |
 | N97-A | O som do clique da lanterna fica para quando entrarem os sons (RF-32) |
+
+## Rodada 79 · Detalhes da noite, PES-53 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X119-B | Fora do salão, a arma na mão fica quase invisível no escuro, sem uma luz só para ela |
+| X120-A | Uma luz fraca, sem sombra, em dois lugares: o verde do mapa-múndi ilumina a passagem, e a caixa misteriosa tem um brilho próprio |
