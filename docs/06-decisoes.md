@@ -961,3 +961,12 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | R12-A | O OK do usuário no PR vale também para a release pequena. A release de fim de fase continua com um OK separado |
 | R13-A | Enquanto não der para desligar a luz piscando, as notas da release avisam que ela existe |
 | R14-A | Uma v0.4.1 antes da lanterna, com a luz atual, para ter com o que comparar nos PCs fracos |
+
+## Rodada 78 · Contador de FPS e detalhes da lanterna, PES-58 e PES-52 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| F27-A | O F3 mostra e esconde os FPS no canto da tela, também no `.exe`. Sai num PR próprio, antes da lanterna |
+| N95-A | Quem caiu continua com a lanterna ligada; quem morre e vira espectador fica sem ela |
+| N96-A | Sem aviso na tela para a lanterna; a tecla F entra nos controles das notas da release |
+| N97-A | O som do clique da lanterna fica para quando entrarem os sons (RF-32) |

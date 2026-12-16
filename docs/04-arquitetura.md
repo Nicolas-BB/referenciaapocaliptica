@@ -62,6 +62,7 @@ game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alterna
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
+game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
 ```
 

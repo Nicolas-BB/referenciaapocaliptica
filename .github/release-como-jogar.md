@@ -55,6 +55,7 @@ Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sort
 | Reanimar um colega | Segurar E perto dele |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
+| Mostrar ou esconder os FPS | F3 |
 
 ### Créditos
 

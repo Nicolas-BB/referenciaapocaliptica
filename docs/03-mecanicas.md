@@ -25,6 +25,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
+| Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
 
 Por enquanto as teclas e a sensibilidade do mouse são fixas. A tela de opções fica para o M5 (K3-A, RF-44).
 
@@ -536,6 +537,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 - O jogo **lembra o nome e o último IP** entre sessões (H3-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
 - **IP na tela** (O4-Ok): durante a partida, quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo. Aparecem só os endereços de rede local; se o PC tiver mais de um (ex.: Wi-Fi e cabo), aparecem todos.
 - O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
+- **Contador de FPS** (F27-A): o F3 mostra e esconde, em qualquer tela, quantas imagens o PC desenha por segundo, no canto superior esquerdo, abaixo do IP. O jogo abre com ele escondido. Serve para o teste nos PCs fracos (RNF-01). O número não passa da frequência do monitor (60, num monitor comum).
 - **Esc durante a partida** abre um menu com **Voltar** e **Sair para o menu**, por cima do jogo escurecido e sem título. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok, U5-Ok).
   - Com o menu aberto, o mouse fica solto e a Bia ignora teclado e mouse; a gravidade continua. Esc de novo é o mesmo que Voltar (U6-Ok).
   - Só para o anfitrião, abaixo dos botões: "Você é o anfitrião: sair fecha a partida para todos." (U7-A)
