@@ -6,7 +6,8 @@ albedo_color = Color(0.08, 0.08, 0.09, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
 albedo_color = Color(0.05, 0.08, 0.1, 1)
 emission_enabled = true
-emission = Color(0.04, 0.09, 0.11, 1)
+emission = Color(0.1, 0.45, 0.5, 1)
+emission_energy_multiplier = 0.8
 roughness = 0.3
 
 [node name="Monitor" type="CSGCombiner3D"]

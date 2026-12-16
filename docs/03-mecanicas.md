@@ -100,7 +100,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (Z3-Ok).
 
 ## Lanterna (M5)
 
-Cada jogador tem uma lanterna (RF-54). Ela chegou antes da noite (D20-A): até lá, o mapa continua claro, e a luz aparece pouco. Com a noite, ele fica muito escuro (X112-C).
+Cada jogador tem uma lanterna (RF-54). Desde a noite (PES-53), o mapa fica muito escuro (X112-C): no salão ainda há um pouco de luz, e nas outras salas quase só a lanterna mostra o caminho. As luzes do mapa estão no [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística".
 
 - **Sem bateria** (N91-A): ela nunca acaba.
 - **Tecla F** liga e desliga, e a partida começa com ela ligada (N92-A). Ela também volta ligada quando a partida recomeça e quando o espectador volta.

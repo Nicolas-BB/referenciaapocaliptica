@@ -40,7 +40,7 @@ roughness = 0.1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sign"]
 albedo_color = Color(0.95, 0.95, 0.95, 1)
 emission_enabled = true
-emission = Color(0.35, 0.35, 0.35, 1)
+emission = Color(0.06, 0.06, 0.06, 1)
 
 [sub_resource type="SystemFont" id="SystemFont_sign"]
 font_names = PackedStringArray("Arial")
@@ -55,8 +55,7 @@ pixel_size = 0.004
 depth = 0.04
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
-emission_enabled = true
-emission = Color(1, 0.98, 0.9, 1)
+albedo_color = Color(0.3, 0.3, 0.3, 1)
 
 [sub_resource type="Gradient" id="Gradient_glow"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -567,14 +566,10 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3, 3.6, 1.5)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3, 3.6, 11.5)
 
 [node name="CeilingLights" type="CSGCombiner3D" parent="."]
+editor_description = "As luminárias apagadas. As duas que ainda acendem (X116-A) ficam na office_lights.tscn."
 
 [node name="LightWest1" type="CSGBox3D" parent="CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 2.5)
-size = Vector3(0.6, 0.02, 0.3)
-material = SubResource("StandardMaterial3D_light")
-
-[node name="LightWest2" type="CSGBox3D" parent="CeilingLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 6.5)
 size = Vector3(0.6, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_light")
 
@@ -595,11 +590,6 @@ material = SubResource("StandardMaterial3D_light")
 
 [node name="LightMiddle3" type="CSGBox3D" parent="CeilingLights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3.99, 10.5)
-size = Vector3(0.6, 0.02, 0.3)
-material = SubResource("StandardMaterial3D_light")
-
-[node name="LightEast1" type="CSGBox3D" parent="CeilingLights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 2.5)
 size = Vector3(0.6, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_light")
 

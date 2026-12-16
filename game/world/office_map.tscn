@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -7,13 +7,33 @@
 [ext_resource type="Shader" path="res://game/world/balcony_screen.gdshader" id="5_balcony_screen"]
 [ext_resource type="PackedScene" path="res://game/world/office_furniture.tscn" id="6_furniture"]
 [ext_resource type="PackedScene" path="res://game/world/broken_leaf.tscn" id="7_broken_leaf"]
+[ext_resource type="PackedScene" path="res://game/world/office_lights.tscn" id="8_lights"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
-background_color = Color(0.7, 0.8, 0.9, 1)
+background_color = Color(0.02, 0.03, 0.06, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.6
+ambient_light_color = Color(0.45, 0.55, 0.85, 1)
+ambient_light_energy = 0.05
+glow_enabled = true
+glow_intensity = 1.3
+glow_bloom = 0.0
+glow_hdr_threshold = 0.85
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
+
+[sub_resource type="Gradient" id="Gradient_edges"]
+offsets = PackedFloat32Array(0.55, 1)
+colors = PackedColorArray(0, 0, 0.03, 0, 0, 0, 0.03, 0.75)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_edges"]
+gradient = SubResource("Gradient_edges")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.15, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.6, 0.6, 0.59, 1)
@@ -32,8 +52,6 @@ albedo_color = Color(0.72, 0.72, 0.7, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceiling"]
 albedo_color = Color(0.9, 0.9, 0.9, 1)
-emission_enabled = true
-emission = Color(0.65, 0.65, 0.65, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brick"]
 albedo_color = Color(0.52, 0.51, 0.5, 1)
@@ -109,6 +127,11 @@ size = Vector3(1, 3.4, 11)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_balcony_screen"]
 shader = ExtResource("5_balcony_screen")
+shader_parameter/plate_color = Color(0.04, 0.045, 0.06, 1)
+shader_parameter/bar_color = Color(0.02, 0.02, 0.025, 1)
+shader_parameter/sky_color = Color(0.1, 0.14, 0.26, 1)
+shader_parameter/tree_color = Color(0.02, 0.05, 0.04, 1)
+shader_parameter/street_color = Color(0.05, 0.05, 0.07, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_balcony_screen"]
 material = SubResource("ShaderMaterial_balcony_screen")
@@ -144,9 +167,21 @@ agent_max_climb = 0.1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_office")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.574, 0.6175, -0.538, 0, 0.657, 0.754, 0.819, -0.4328, 0.377, 0, 10, 0)
-light_energy = 0.7
+[node name="Lights" parent="." instance=ExtResource("8_lights")]
+
+[node name="Edges" type="CanvasLayer" parent="."]
+editor_description = "As bordas escuras da tela (X113-B), por baixo de toda a interface."
+layer = -2
+
+[node name="Picture" type="TextureRect" parent="Edges"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_edges")
+expand_mode = 1
 
 [node name="Geometry" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
@@ -745,6 +780,7 @@ material = SubResource("StandardMaterial3D_black")
 
 [node name="Plate" type="MeshInstance3D" parent="BalconyScreen"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5, 1.5, 0.25)
+cast_shadow = 0
 mesh = SubResource("QuadMesh_balcony_screen")
 
 [node name="Bar" type="MeshInstance3D" parent="BalconyScreen"]

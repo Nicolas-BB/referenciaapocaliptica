@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/hall_lamp.tscn" id="1_hall_lamp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_emergency_case"]
+material = SubResource("StandardMaterial3D_black")
+size = Vector3(0.06, 0.18, 0.44)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emergency"]
+albedo_color = Color(0.3, 0.02, 0.02, 1)
+emission_enabled = true
+emission = Color(1, 0.12, 0.08, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_emergency"]
+material = SubResource("StandardMaterial3D_emergency")
+size = Vector3(0.04, 0.1, 0.36)
+
+[node name="OfficeLights" type="Node3D"]
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.3126, 0.4037, -0.86, 0, 0.9054, 0.425, 0.9499, -0.1329, 0.283, 0, 10, 0)
+light_color = Color(0.5, 0.62, 1, 1)
+light_energy = 0.2
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 25.0
+
+[node name="LampSteady" parent="." instance=ExtResource("1_hall_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 2.5)
+
+[node name="LampFaulty" parent="." instance=ExtResource("1_hall_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.99, 6.5)
+faulty = true
+
+[node name="ScreensHallNorth" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3, 5)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="ScreensHallSouth" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.3, 9)
+light_color = Color(0.3, 0.9, 1, 1)
+light_energy = 0.4
+omni_range = 4.0
+
+[node name="Emergency" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.97, 2.5, 10)
+
+[node name="Case" type="MeshInstance3D" parent="Emergency"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_emergency_case")
+
+[node name="Lens" type="MeshInstance3D" parent="Emergency"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_emergency")
+
+[node name="Light" type="OmniLight3D" parent="Emergency"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.1, 0)
+light_color = Color(1, 0.12, 0.08, 1)
+light_energy = 1.2
+omni_range = 5.0
