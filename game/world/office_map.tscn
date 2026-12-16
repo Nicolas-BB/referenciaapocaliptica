@@ -309,15 +309,20 @@ size = Vector3(1, 4.54, 1)
 material = SubResource("ShaderMaterial_brick")
 
 [node name="WallEastKitchenNiche" type="CSGBox3D" parent="Geometry"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.73, -9.25)
-size = Vector3(1, 4.54, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.81, -9.25)
+size = Vector3(1, 2.7, 3)
 material = SubResource("StandardMaterial3D_green")
 
 [node name="Entry" type="CSGBox3D" parent="Geometry/WallEastKitchenNiche"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.22, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 operation = 2
 size = Vector3(1.2, 2.3, 1.4)
 material = SubResource("StandardMaterial3D_green")
+
+[node name="WallEastKitchenNicheTop" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 3.08, -9.25)
+size = Vector3(1, 1.84, 3)
+material = SubResource("ShaderMaterial_brick")
 
 [node name="WallEastKitchenNorth" type="CSGBox3D" parent="Geometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.73, -11.125)
