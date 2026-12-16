@@ -159,14 +159,18 @@ func _show_status() -> void:
 	elif state == DownRules.State.SPECTATOR:
 		text = "Espectador"
 		if not _player.followed_name.is_empty():
-			text += " · seguindo %s · clique para trocar" % _player.followed_name
+			var key := Options.key_name("shoot")
+			if key == KeyRules.key_name(-MOUSE_BUTTON_LEFT):
+				key = "clique"
+			text += " · seguindo %s · %s para trocar" % [_player.followed_name, key]
 	elif _player.revive_target != null:
 		var target := _player.revive_target
 		if target.health.reviver_id == multiplayer.get_unique_id():
 			text = "Reanimando %s" % target.player_name
 			progress = target.health.revive_progress
 		else:
-			text = "Segure E para reanimar %s" % target.player_name
+			var key := Options.key_name("interact")
+			text = "Segure %s para reanimar %s" % [key, target.player_name]
 	_status.text = text
 	_status.visible = not text.is_empty()
 	_revive_bar.visible = progress >= 0.0

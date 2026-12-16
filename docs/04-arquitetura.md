@@ -67,13 +67,15 @@ game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpag
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
-game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, sombras e luz piscando)
+game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, sombras, luz piscando e teclas)
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
+game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
 - **As opções** (PES-56) são de cada PC e não passam pela rede. O `Options` avisa quem usa cada valor pelo sinal `changed`, e por isso a mudança vale na hora (Y13-A). Ele guarda tudo no `settings.cfg`, o mesmo arquivo do nome e do último IP: quem salva carrega o arquivo antes, para não apagar a parte do outro. Os limites e os padrões ficam em `game/core/options_rules.gd`.
+- **As teclas** (K21-A) do padrão continuam no `project.godot`. Ao abrir, o `Options` põe por cima as que o jogador trocou, e o resto do jogo só pergunta pela ação ("interagir"), nunca pela tecla. O arquivo guarda **só as trocadas**, então quem nunca mexeu acompanha uma mudança futura do padrão. Cada tecla é um número: o lugar dela no teclado, ou um número negativo para os botões do mouse. A troca e os nomes ficam em `game/core/key_rules.gd`. Uma ação nova precisa de uma linha lá, e todo aviso que cita uma tecla usa `Options.key_name(...)` (K24-Ok).
 - **O menu é uma camada por cima da partida** (F6-A). O jogo abre com o mapa já carregado atrás do menu, e Hospedar ou Entrar só esconde o menu quando a conexão dá certo. Assim a "fábrica" sempre existe quando o servidor manda as Bias. Com duas telas separadas, o servidor poderia mandar as Bias antes de a partida do colega carregar, e elas nunca apareceriam para ele.
 - Cada PC da partida tem um **número**; o servidor é sempre o **1**.
 - A **"fábrica"** é o `MultiplayerSpawner` do Godot. Para criar uma Bia, o servidor manda a todos os PCs um pacotinho com número, nome e vaga, e cada PC monta a Bia a partir dele. Quem entra depois recebe os pacotinhos das Bias que já estão lá. Quando o servidor apaga uma Bia, a fábrica apaga em todos.

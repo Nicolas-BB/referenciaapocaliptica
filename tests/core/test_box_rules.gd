@@ -93,25 +93,28 @@ func test_the_waiting_gun_blinks_in_the_last_2_s() -> void:
 
 
 func test_the_text_of_a_free_box_shows_the_price() -> void:
-	var text := BoxRules.prompt(BoxRules.State.IDLE, DAILY, false, false, false)
+	var text := BoxRules.prompt("E", BoxRules.State.IDLE, DAILY, false, false, false)
 	assert_eq(text, "E: caixa misteriosa · R$ 950")
 
 
 func test_during_the_draw_the_buyer_and_the_others_see_different_texts() -> void:
-	assert_eq(BoxRules.prompt(BoxRules.State.ROLLING, DAILY, true, false, false), "Sorteando...")
-	assert_eq(BoxRules.prompt(BoxRules.State.ROLLING, DAILY, false, false, false), "Caixa ocupada")
+	var rolling := BoxRules.State.ROLLING
+	assert_eq(BoxRules.prompt("E", rolling, DAILY, true, false, false), "Sorteando...")
+	assert_eq(BoxRules.prompt("E", rolling, DAILY, false, false, false), "Caixa ocupada")
 
 
-func test_the_waiting_gun_is_taken_with_e() -> void:
-	var text := BoxRules.prompt(BoxRules.State.READY, SPRINT, false, false, false)
+func test_the_waiting_gun_is_taken_with_the_key_to_interact() -> void:
+	var text := BoxRules.prompt("E", BoxRules.State.READY, SPRINT, false, false, false)
 	assert_eq(text, "E: pegar Sprint")
+	text = BoxRules.prompt("G", BoxRules.State.READY, SPRINT, false, false, false)
+	assert_eq(text, "G: pegar Sprint")
 
 
 func test_the_waiting_gun_she_has_fills_its_ammo() -> void:
-	var text := BoxRules.prompt(BoxRules.State.READY, DAILY, true, true, false)
+	var text := BoxRules.prompt("E", BoxRules.State.READY, DAILY, true, true, false)
 	assert_eq(text, "E: munição da Daily")
 
 
 func test_the_waiting_gun_she_has_with_full_ammo_does_nothing() -> void:
-	var text := BoxRules.prompt(BoxRules.State.READY, DAILY, true, true, true)
+	var text := BoxRules.prompt("E", BoxRules.State.READY, DAILY, true, true, true)
 	assert_eq(text, "Munição cheia")

@@ -14,6 +14,6 @@ static func can_open(door: Vector3, player: Vector3, slack := 0.0) -> bool:
 	return door.distance_to(player) <= OPEN_DISTANCE + slack
 
 
-## "E: abrir porta · R$ 750" (H15-A).
-static func prompt(price: int) -> String:
-	return "E: abrir porta · %s" % MoneyRules.format(price)
+## "E: abrir porta · R$ 750" (H15-A). [param key] is the name of the key to interact (K24-Ok).
+static func prompt(key: String, price: int) -> String:
+	return "%s: abrir porta · %s" % [key, MoneyRules.format(price)]

@@ -58,6 +58,8 @@ Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sort
 | Tela cheia ou janela | Alt+Enter |
 | Mostrar ou esconder os FPS | F3 |
 
+Dá para trocar quase todas em **Opções** → **Teclas**, no menu principal ou no menu do Esc.
+
 ### Créditos
 
 Modelos 3D gerados com a [Meshy](https://www.meshy.ai).

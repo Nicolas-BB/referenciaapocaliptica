@@ -444,7 +444,7 @@ func _update_wall(wall: WallWeapon) -> void:
 	var slot := slots.find(weapon)
 	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], weapon)
 	var affordable := _player.wallet.money >= WeaponRules.price(weapon, slots)
-	_prompt.text = WeaponRules.buy_prompt(weapon, slot >= 0, full)
+	_prompt.text = WeaponRules.buy_prompt(Options.key_name("interact"), weapon, slot >= 0, full)
 	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and not full and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
@@ -474,7 +474,8 @@ func _update_box(box: MysteryBox) -> void:
 	var slot := slots.find(prize)
 	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], prize)
 	var mine := box.buyer == multiplayer.get_unique_id()
-	_prompt.text = BoxRules.prompt(box.state, prize, mine, slot >= 0, full)
+	var key := Options.key_name("interact")
+	_prompt.text = BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full)
 	var affordable := _player.wallet.money >= BoxRules.PRICE
 	var idle := box.state == BoxRules.State.IDLE
 	_prompt.modulate = Color.WHITE if affordable or not idle else POOR_COLOR
@@ -554,7 +555,8 @@ func _take_box(slot: int, hand_ammo: int, hand_reserve: int) -> void:
 ## (N41-A, N45-A, H20-Ok).
 func _update_drop(drop: DroppedWeapon) -> void:
 	var owned := drop.weapon in slots
-	_prompt.text = DropRules.prompt(drop.weapon, owned, drop.ammo, drop.reserve)
+	var key := Options.key_name("interact")
+	_prompt.text = DropRules.prompt(key, drop.weapon, owned, drop.ammo, drop.reserve)
 	_prompt.modulate = Color.WHITE
 	if Input.is_action_just_pressed("interact") and not owned and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT

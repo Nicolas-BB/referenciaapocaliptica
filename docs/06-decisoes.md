@@ -1010,3 +1010,13 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X131-A | Sombras: uma opção só, ligadas ou desligadas, que começa ligada |
 | F28-A | O volume entra junto com os sons (RF-32), para não haver um botão que não faz nada |
 | Y13-A | Cada mudança vale na hora e fica salva; há um botão "Restaurar padrão" |
+
+## Rodada 83 · Trocar teclas, PES-56 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| K21-A | As 16 ações de jogo podem mudar, para teclas ou botões do mouse. Esc, Alt+Enter, F3 e a roda do mouse ficam fixos |
+| K22-A | Se a tecla escolhida já é de outra ação, as duas trocam de tecla |
+| K23-A | O agachar tem duas linhas: "Agachar" (Ctrl) e "Agachar (alternativa)" (C) |
+| U13-A | Um botão "Teclas" na tela de opções abre outra tela, com a lista e um "Restaurar padrão" só das teclas |
+| K24-Ok | Os avisos na tela mostram a tecla escolhida, no lugar do E fixo |
