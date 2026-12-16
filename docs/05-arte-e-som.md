@@ -12,7 +12,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 ## Direção artística (rodadas 74 a 77, PES-50)
 
-O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot, as cores lisas e a luz simples.
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52) e a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela.
 
 **Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
 
@@ -40,6 +40,15 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 | Sombras de verdade | 134 |
 | Muito escuro, com a própria lanterna | 167 |
 | O mesmo, com os efeitos da X113-B | 127 |
+
+Com a noite pronta no jogo (PES-53), no mesmo PC, no canto mais pesado do salão, com a própria lanterna e 12 zumbis **andando**:
+
+| Cena no jogo | Quadros por segundo |
+|---|---|
+| Antes da noite (v0.4.3) | 256 |
+| Com a noite | 101 |
+
+O que mais pesa são as sombras das duas lâmpadas e o halo, cerca de 1,7 ms por quadro cada um.
 
 ## Geração por IA
 
@@ -124,4 +133,11 @@ O repositório é público, então:
 - **Móveis de cada sala** (W28-A): no salão, a mesa comprida com 12 lugares de duas telas, a grade de luz com 16 spots e as luminárias do teto; nos escritórios, as mesas de vidro, os balcões curvos e os frigobares; na passagem, o mapa-múndi preto com a luz verde por trás, no tijolinho; na copa, a bancada curva, a mesinha redonda, o extintor e o canto de estúdio, com o pano branco e os rolos preto e verde.
 - **O logo** aparece em quatro lugares, como no escritório (W33-A, X106-A): grande no meio da parede de tijolinho do salão (4 m), na parede cinza acima da bancada da copa (2,3 m), e pequeno e verde (0,9 m) nas costas dos dois balcões dos escritórios. O do escritório 1 é visto do escritório 2, pela divisória de vidro (W37-A), e o do escritório 2, da copa. É um redesenho em vetor, em duas versões: `assets/logo/logo_white.svg` e `assets/logo/logo_green.svg`. Se o arquivo oficial chegar, é só trocar.
 - **Cores do escritório**, todas lisas por enquanto: tijolinho cinza na parede leste, parede verde no fundo do salão, nicho verde na copa, molduras pretas em volta do vidro, parede preta para o letreiro, piso cinza-claro, inclusive na copa, que tem duas paredes cinza (W30-A), cimento queimado cinza-escuro na varanda, degraus pretos. A varanda é fechada por uma chapa cinza-escura com furos redondos, em postes pretos (W27-Ok), e a escada para a rua tem paredes brancas e corrimão preto (W26-Ok).
-- **Luz:** um "sol" sem sombras, que entra pelo lado da varanda, e uma luz ambiente clara. O teto tem um brilho próprio, para não ficar cinza. Nada disso pesa nos PCs fracos (RNF-01).
+- ~~**Luz:** um "sol" sem sombras, que entra pelo lado da varanda, e uma luz ambiente clara. O teto tem um brilho próprio, para não ficar cinza. Nada disso pesa nos PCs fracos (RNF-01).~~ (mudou na PES-53, com a noite) **Luz:**
+  - a **lua** entra pela varanda e desenha as janelas no chão;
+  - as **duas lâmpadas** fracas do salão (X116-A): a fixa fica perto da porta do corredor, e a que falha, do lado da varanda, perto do meio. A falha vem a cada 6 a 14 s e dura cerca de 2 s;
+  - os **monitores** brilham em azul-esverdeado e iluminam um pouco a mesa do salão;
+  - a **luz vermelha de emergência** fica em cima da porta do banheiro, no salão;
+  - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
+  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
+  - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).

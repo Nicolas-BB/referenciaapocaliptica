@@ -61,6 +61,8 @@ game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envi
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
 game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima e o envio do estado do sorteio
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
+game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
+game/world/hall_lamp.tscn   uma lâmpada de teto que ainda acende; com "faulty" marcado, ela falha de vez em quando
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
@@ -191,8 +193,15 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
   - `Steps` e `StepsRamp`: os degraus, só visuais, e a rampa invisível que segura quem anda (W22-A);
   - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada;
   - `BalconyScreen`: a chapa furada que fecha a varanda, com os postes, só visual (W27-Ok);
-  - `Furniture`: os móveis, numa cena própria, `game/world/office_furniture.tscn`.
-- **Os móveis em blocos** (X101-B) se dividem em dois grupos: `HallTable` e `Solid` têm colisão e bloqueiam (W29-A); `Decor`, `TrackLights`, `CeilingLights`, o letreiro (`Sign`), os logos (`LogoHall`, `LogoKitchen`, `LogoCounter`, `LogoCounter2`) e o mapa-múndi (`WorldMap`) são só visuais. A luz verde atrás do mapa-múndi (`WorldMapGlow`) é uma imagem na parede, e não uma luz de verdade (RNF-01). As peças que se repetem têm cena própria: `workstation.tscn` (duas telas, teclado e mouse), `monitor.tscn` e `spotlight.tscn`.
+  - `Furniture`: os móveis, numa cena própria, `game/world/office_furniture.tscn`;
+  - `Lights`: as luzes da noite (PES-53), numa cena própria, `game/world/office_lights.tscn`;
+  - `Edges`: as bordas escuras da tela (X113-B), uma imagem em degradê por baixo de toda a interface (camada -2; a HUD fica na -1).
+- **A noite** (PES-53):
+  - **Quem faz sombra:** a lua, as duas lâmpadas do salão e a própria lanterna (X111-A). O brilho dos monitores, a luz de emergência, o verde do mapa-múndi e o brilho da caixa misteriosa não fazem. O Godot aceita até 8 luzes redondas e 8 fachos em cada objeto, e todas as paredes contam como um objeto só: o mapa usa 5 redondas e 2 fachos, mais 1 facho por lanterna.
+  - **A chapa da varanda não faz sombra**, porque os furos são pintados: sem isso, a luz da lua não entraria.
+  - **A lâmpada que falha** (X115-A) é sorteada em cada PC, sem passar pela rede: é só visual, e nada na partida depende dela. As contas ficam em `game/core/lamp_rules.gd`, e um teste confere que ela nunca passa de 3 clarões por segundo, o limite seguro para quem tem epilepsia fotossensível.
+  - **O halo e as cores mais fortes** ficam no `WorldEnvironment` do mapa. As imagens de sombra das lâmpadas e da lanterna têm 2048 px (no `project.godot`), metade do padrão: o visual é o mesmo, e pesa menos.
+- **Os móveis em blocos** (X101-B) se dividem em dois grupos: `HallTable` e `Solid` têm colisão e bloqueiam (W29-A); `Decor`, `TrackLights`, `CeilingLights`, o letreiro (`Sign`), os logos (`LogoHall`, `LogoKitchen`, `LogoCounter`, `LogoCounter2`) e o mapa-múndi (`WorldMap`) são só visuais. A luz verde atrás do mapa-múndi (`WorldMapGlow`) é uma imagem na parede; quem ilumina a passagem é a `WorldMapLight`, na cena das luzes (X120-A). As peças que se repetem têm cena própria: `workstation.tscn` (duas telas, teclado e mouse), `monitor.tscn` e `spotlight.tscn`.
 - **A mesa do salão no mapa de caminhos:** o zumbi costuma andar a 0,5 m dos móveis, e o golpe alcança 1,5 m. Com 2 m de largura, quem subisse no meio da mesa ficaria fora do alcance. Por isso, dois nós `NavigationObstacle3D` (recortes no mapa de caminhos) marcam a mesa com uma folga menor nas laterais (0,25 m). Na frente a folga continua em 0,5 m, porque com menos o zumbi travava nas quinas.
 - **Os objetos que se mexem** (N85-B) são a classe `Prop` (`game/world/prop.gd`), no grupo `props`, um corpo com física (`RigidBody3D`). Cada um tem a sua cena: `office_chair.tscn`, `kitchen_chair.tscn`, `fern.tscn` e `extinguisher.tscn`. As contas ficam em `game/core/prop_rules.gd`, com testes.
   - **Camada de física 6** (`props`): eles colidem com o mapa, com as barreiras das entradas e entre si. Jogadores, zumbis e tiros não os procuram, então nada fica bloqueado. Eles também ficam fora do mapa de caminhos.
