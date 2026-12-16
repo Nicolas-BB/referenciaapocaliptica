@@ -7,6 +7,14 @@ func test_a_window_is_wider_than_a_hole() -> void:
 	assert_eq(BarricadeRules.width(BarricadeRules.Kind.HOLE), 1.4)
 
 
+func test_a_broken_glass_is_like_a_window_with_wider_boards() -> void:
+	var glass := BarricadeRules.Kind.GLASS
+	var window := BarricadeRules.Kind.WINDOW
+	assert_eq(BarricadeRules.width(glass), BarricadeRules.width(window))
+	assert_gt(BarricadeRules.board_width(glass), BarricadeRules.width(glass))
+	assert_eq(BarricadeRules.board_width(window), BarricadeRules.width(window))
+
+
 func test_both_let_a_zombie_through() -> void:
 	# The zombie is a capsule of 0.35 m of radius and 1.8 m of height.
 	assert_gt(BarricadeRules.width(BarricadeRules.Kind.HOLE), 0.7)

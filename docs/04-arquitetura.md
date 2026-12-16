@@ -173,7 +173,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **No PC de cada jogador**, a porta acha a Bia local pelo grupo `players` (desde a PES-27, toda Bia entra nele), mostra o texto quando ela está perto e, com o E, pede ao servidor: "quero abrir esta porta" (`_request_open`, uma RPC). No anfitrião, não há recado.
 - **No servidor**, ela confere se o pedido veio de uma Bia em pé, a distância (com 0,5 m de folga, como nas armas) e o dinheiro (`Wallet.spend`), e marca `opened`.
 - **O carteiro da porta** (`Door/Synchronizer`) manda `opened` do servidor para todos, **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
-- **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e faz a porta subir em 0,5 s, por dentro da parede. Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece em cima, sem subir.
+- **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e move a porta em 0,5 s até a altura de aberta (`open_height`, um valor de cada porta no mapa): para cima, por dentro da parede, ou para baixo, por dentro do chão, como a P2 do escritório (W42-A). Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece no lugar, sem se mover.
 - **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora a entrada de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
 - **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E. No mapa do escritório, a Sprint fica a menos de 4 m da P1, mas do lado de dentro: só se chega a ela com a P1 já aberta.
 
@@ -183,6 +183,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **As peças novas:**
   - `Geometry`: paredes, chão e teto, com colisão. Cada abertura é um bloco de subtração dentro da própria parede;
   - `Glass`: o vidro fixo, com colisão na camada 1 e no grupo do mapa de caminhos. Para o código, é uma parede como as outras (G35-A);
+  - `Glass/Office2WestBroken`: o vidro quebrado da varanda (W41-A), um desenho em zigue-zague com colisão. O buraco deixa livre a abertura inteira da entrada (1,6 × 2,2 m). Ao mudar o desenho, mude também o `Mullions/Office2WestCracks`, que são as bordas claras e as rachaduras, só visuais;
   - `Mullions`: as divisões pretas do vidro, só visuais;
   - `Steps` e `StepsRamp`: os degraus, só visuais, e a rampa invisível que segura quem anda (W22-A);
   - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada;
@@ -226,7 +227,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 
 #### Entradas e barricadas (PES-28, F16-A)
 
-- **A entrada cuida de si:** `game/world/barricade.tscn`, a classe `Barricade`, no grupo `barricades`. A origem fica no chão, no meio da abertura, na face de dentro da parede, e o +Z local aponta para dentro. O tipo (`kind`: janela ou buraco) é um valor de cada entrada no mapa e escolhe a largura da barreira e se a moldura aparece. As medidas e os pontos do caminho ficam em `game/core/barricade_rules.gd`, com testes.
+- **A entrada cuida de si:** `game/world/barricade.tscn`, a classe `Barricade`, no grupo `barricades`. A origem fica no chão, no meio da abertura, na face de dentro da parede, e o +Z local aponta para dentro. O tipo (`kind`: janela, buraco ou vidro quebrado) é um valor de cada entrada no mapa e escolhe a largura da barreira e das tábuas, e se a moldura aparece. As medidas e os pontos do caminho ficam em `game/core/barricade_rules.gd`, com testes.
 - **A abertura na parede** é um bloco de subtração do CSG, como a passagem das portas (`Opening...` no `Geometry`). Por ela, o mapa de caminhos não muda: ele só cobre o chão de dentro.
 - **As peças da entrada:**
   - `Yard`: o pátio de fora, um bloco escuro na camada 1. Ele tem 5 m de fundo, e o primeiro metro fica embaixo da parede, para o zumbi não cair no vão sem chão da abertura;
@@ -337,7 +338,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Cada PC desenha os seus:** o nó `Papers` (`game/world/papers.gd`, no grupo `papers`) cria os post-its da Sprint (`game/world/post_it.gd`, a classe `PostIt`) e as bolinhas da Daily (`game/world/paper_ball.gd`, a classe `PaperBall`). Eles não são enviados pela rede um a um. As contas ficam em `game/core/`, com testes: `paper_rules.gd` (o que os dois dividem: voo, sumiço e limite), `post_it_rules.gd` (cor e giro) e `paper_ball_rules.gd` (os quiques). O servidor dedicado não cria nenhum.
 - **O caminho pela rede:** o dono solta os seus na hora do tiro. Ao receber o tiro, o servidor manda aos outros PCs a arma, a origem e as direções (`_see_papers`, no `Hand`), no lugar do recado do clarão e também sem reenvio. Com as mesmas linhas, cada PC chega aos mesmos pontos na parede. A cor e o ângulo do post-it e a direção do primeiro quique são calculados a partir da direção do tiro, então também saem iguais sem ir pela rede.
 - **As bolinhas quicam sem a física do Godot** (N81-A): o código soma a gravidade e traça uma linha curta até o próximo passo; se ela bate no mapa, a bolinha quica mais devagar, até parar no chão. É mais leve que 200 corpos físicos. O lugar exato onde cada uma para pode variar um pouco entre os PCs. No zumbi, o ponto pode variar um pouco, porque cada PC vê o zumbi com um pequeno atraso.
-- **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele sobe junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
+- **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele se move junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
 - **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)

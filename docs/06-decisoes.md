@@ -870,3 +870,15 @@ O usuário notou que a passagem entre as duas salas ao lado do corredor não exi
 | D16-A | Primeiro as salas, depois os pings, cada um no seu PR |
 | W40-A | As caixas de vidro ficam abertas em cima, como nas fotos, sem a parede preta até o teto. Tiros passam por cima |
 | X106-A | As costas do balcão da segunda sala aparecem na copa: um painel claro com moldura preta e o logo verde |
+
+## Rodada 69 · Primeiros pings do mapa, PES-46 (2026-12-16)
+
+O usuário marcou 4 pings com o modo novo: o vidro quebrado da varanda (pings 2 e 3), a divisória da copa (ping 4) e a descida para o andar de baixo (ping 1).
+
+| Código | Decisão |
+|---|---|
+| W41-A | A entrada dos zumbis na segunda sala vira um vidro com um buraco de bordas quebradas até o chão, com as tábuas atravessadas. A barricada continua funcionando |
+| W42-A | Entre a segunda sala e a copa, um vidro baixo, aberto em cima, no lugar da parede. A P2 continua no corredor, com uma moldura preta da altura dos vidros, e abre descendo pelo chão |
+| D17-A | Os pings 2 a 4 saem na PES-46. O andar de baixo vira uma issue própria (PES-47), com a sua rodada de decisões |
+
+O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabiano, as partes principais do jogo, sejam os mais bem feitos e polidos. Ficou registrado no [01-visao.md](01-visao.md).
