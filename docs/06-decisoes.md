@@ -986,3 +986,13 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | N98-A | O relâmpago é o mesmo para todos: o servidor sorteia a hora e avisa os PCs |
 | X122-A | No escritório, a chuva é pintada na chapa da varanda e aparece pelos furos |
 | W48-Ok | Observação do usuário: o jogador vai sair para a rua e pegar o ônibus, então a chuva não fica só na varanda. Ao ar livre, ela entra no M6, junto com a rua (RF-57) |
+
+## Rodada 81 · Texturas, PES-55 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| X123-A | Tijolinho como no escritório: cerca de 24 × 7 cm, fileiras desencontradas, rejunte claro bem visível e o tom variando por tijolo |
+| X124-A | O rejunte do tijolinho tem relevo na luz; o peso é medido e mostrado no PR |
+| X125-A | Piso em placas de cerca de 90 × 90 cm, cinza-claras, com manchas suaves de cimento e uma linha fina entre elas |
+| X126-A | O chão da varanda passa do cimento escuro para o mesmo piso claro, como nas fotos |
+| X127-Ok | Pedido do usuário: os logos nas paredes têm um leve relevo, não são imagens planas |
