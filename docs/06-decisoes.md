@@ -855,3 +855,18 @@ O usuário pediu uma ferramenta para montar o mapa. Depois de testá-la, deixou 
 | Y12-A | O PR que fecha o M4 vem depois do teste em grupo, com o resultado dele |
 
 **Fechamento do M4 (2026-12-16):** a release v0.4.0 foi criada pelo agente depois do OK do usuário (R5-Ok). No teste em grupo, com o `.exe` da v0.4.0 e o roteiro da PES-38, tudo estava ok: personagens, mapa, objetos que se mexem, armas, régua, caixa misteriosa, power-ups, fim de jogo, entrar no meio e PCs fracos.
+
+## Rodada 68 · Salas de vidro e modo de pings, PES-44 e PES-45 (2026-12-16)
+
+O usuário notou que a passagem entre as duas salas ao lado do corredor não existe no escritório de verdade, e pediu um jeito de voar pelo mapa e marcar o que quer mudar.
+
+| Código | Decisão |
+|---|---|
+| W37-A | As duas salas ficam como nas fotos: divisória de vidro inteira entre elas, no lugar da passagem; o balcão da primeira encostado nessa divisória, com o logo verde nas costas; o lado do corredor quase todo de vidro, com molduras finas; e uma janela de vidro acima do balcão da segunda, para a copa. Cada sala passa a ter uma saída só para os jogadores |
+| K18-A | O modo de pings abre com F2, só jogando sozinho e sem zumbis. WASD e mouse voam; o clique põe um ping e abre uma caixa de texto, e Enter salva. Clicar num ping deixa editar, e Delete apaga |
+| W38-A | Cada ping guarda o texto, a posição, o nome da peça na mira e uma foto da tela |
+| W39-A | Os pings ficam numa pasta do PC do usuário, fora do projeto, porque o repositório é público. O usuário avisa quando estão prontos, e o agente lê, muda o mapa e apaga os resolvidos |
+| F25-A | O modo de pings só existe no PC de desenvolvimento, fora do `.exe` da release |
+| D16-A | Primeiro as salas, depois os pings, cada um no seu PR |
+| W40-A | As caixas de vidro ficam abertas em cima, como nas fotos, sem a parede preta até o teto. Tiros passam por cima |
+| X106-A | As costas do balcão da segunda sala aparecem na copa: um painel claro com moldura preta e o logo verde |
