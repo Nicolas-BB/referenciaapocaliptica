@@ -826,3 +826,20 @@ Depois de ver os móveis no jogo, com mais fotos do escritório.
 | X104-Ok | A Meshy fica só para os modelos complexos. A cadeirinha da copa é montada em blocos (muda a X101-B) |
 | D13-B | O segundo PR dos móveis espera o mapa-múndi e o logo, para sair tudo junto |
 | W33-A | O logo entra em três lugares, como no escritório: grande no tijolinho do salão, na parede cinza acima da bancada da copa, e pequeno e verde no balcão do escritório |
+
+## Rodada 66 · Editor de mapa e ajustes do mapa, PES-42 e PES-43 (2026-12-16)
+
+O usuário pediu uma ferramenta para montar o mapa. Depois de testá-la, deixou o editor de lado no mesmo dia ("Esquece o editor de mapa"): ele diz o que mudar, e o agente muda os arquivos. O editor não entrou no projeto.
+
+| Código | Decisão |
+|---|---|
+| F22-B | ~~Um modo construção dentro do jogo, em vez de um painel no editor do Godot ou de uma planta no navegador~~ (deixado de lado em 2026-12-16) |
+| W34-A | ~~A ferramenta serve para ajustar o escritório atual. Criar mapas novos fica de fora~~ (deixado de lado em 2026-12-16) |
+| D14-A | ~~A ferramenta começa depois do segundo PR dos móveis, numa issue e num PR próprios~~ (deixado de lado em 2026-12-16) |
+| F23-A | ~~Dois PRs: primeiro os móveis e enfeites; depois paredes, portas, armas e entradas de zumbis~~ (deixado de lado em 2026-12-16) |
+| K17-A | ~~Abre com F2, só jogando sozinho; voar com WASD e mouse, clicar para pegar ou soltar, girar com a roda, desfazer com Ctrl+Z~~ (deixado de lado em 2026-12-16) |
+| W35-A | ~~Ctrl+S grava no arquivo do mapa e guarda antes uma cópia do anterior~~ (deixado de lado em 2026-12-16) |
+| N89-A | ~~Encaixe de 10 em 10 cm e de 15 em 15 graus; Alt solta da grade~~ (deixado de lado em 2026-12-16) |
+| F24-A | ~~O que está em cima de uma mesa anda junto com ela~~ (deixado de lado em 2026-12-16) |
+| W36-A | O mapa-múndi da passagem desce 80 cm, com o centro a 1,74 m do chão dela, e o logo do salão desce 75 cm, com o centro a 2,00 m do chão |
+| X105 | O quadro da Daily se afasta do logo do salão, que o encobria em parte: 80 cm na direção da parede preta (resposta livre do usuário: "Move o quadro da arma") |
