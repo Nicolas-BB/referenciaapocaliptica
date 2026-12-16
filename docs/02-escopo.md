@@ -129,6 +129,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-49 | Entrar e sair do ônibus só andando, sem apertar nenhuma tecla; lá dentro, o movimento do jogador fica preso ao do ônibus | K19-Ok |
 | RF-50 | Regiões da cidade, cada uma com eventos únicos, nas paradas do ônibus | E11-Ok, E12-A |
 | RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok, E12-A |
+| RF-57 | A tempestade continua ao ar livre: chuva e relâmpago na rua e no caminho do ônibus | W48-Ok |
 
 ## M7 · Puzzles e internet (v0.7.0)
 

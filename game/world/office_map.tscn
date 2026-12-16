@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://game/world/office_furniture.tscn" id="6_furniture"]
 [ext_resource type="PackedScene" path="res://game/world/broken_leaf.tscn" id="7_broken_leaf"]
 [ext_resource type="PackedScene" path="res://game/world/office_lights.tscn" id="8_lights"]
+[ext_resource type="PackedScene" path="res://game/world/storm.tscn" id="9_storm"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
@@ -132,6 +133,8 @@ shader_parameter/bar_color = Color(0.02, 0.02, 0.025, 1)
 shader_parameter/sky_color = Color(0.1, 0.14, 0.26, 1)
 shader_parameter/tree_color = Color(0.02, 0.05, 0.04, 1)
 shader_parameter/street_color = Color(0.05, 0.05, 0.07, 1)
+shader_parameter/rain_color = Color(0.5, 0.58, 0.75, 1)
+shader_parameter/rain = 0.5
 
 [sub_resource type="QuadMesh" id="QuadMesh_balcony_screen"]
 material = SubResource("ShaderMaterial_balcony_screen")
@@ -168,6 +171,10 @@ agent_max_climb = 0.1
 environment = SubResource("Environment_office")
 
 [node name="Lights" parent="." instance=ExtResource("8_lights")]
+
+[node name="Storm" parent="." node_paths=PackedStringArray("moon", "sky") instance=ExtResource("9_storm")]
+moon = NodePath("../Lights/Moon")
+sky = NodePath("../BalconyScreen/Plate")
 
 [node name="Edges" type="CanvasLayer" parent="."]
 editor_description = "As bordas escuras da tela (X113-B), por baixo de toda a interface."
