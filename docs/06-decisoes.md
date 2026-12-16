@@ -868,3 +868,5 @@ O usuário notou que a passagem entre as duas salas ao lado do corredor não exi
 | W39-A | Os pings ficam numa pasta do PC do usuário, fora do projeto, porque o repositório é público. O usuário avisa quando estão prontos, e o agente lê, muda o mapa e apaga os resolvidos |
 | F25-A | O modo de pings só existe no PC de desenvolvimento, fora do `.exe` da release |
 | D16-A | Primeiro as salas, depois os pings, cada um no seu PR |
+| W40-A | As caixas de vidro ficam abertas em cima, como nas fotos, sem a parede preta até o teto. Tiros passam por cima |
+| X106-A | As costas do balcão da segunda sala aparecem na copa: um painel claro com moldura preta e o logo verde |

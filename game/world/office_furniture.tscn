@@ -396,6 +396,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.015, -0.065, -3.415)
 size = Vector3(1.75, 0.69, 0.03)
 material = SubResource("StandardMaterial3D_white")
 
+[node name="Counter2BackFrame" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, -0.04, -7.01)
+size = Vector3(1.47, 0.8, 0.02)
+material = SubResource("StandardMaterial3D_black")
+
+[node name="Counter2Back" type="CSGBox3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, -0.065, -7.015)
+size = Vector3(1.35, 0.69, 0.03)
+material = SubResource("StandardMaterial3D_white")
+
 [node name="Fridge2" type="CSGBox3D" parent="Decor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, -0.12, -6.235)
 size = Vector3(0.5, 0.8, 0.51)
@@ -680,6 +690,10 @@ mesh = SubResource("QuadMesh_logo_kitchen")
 
 [node name="LogoCounter" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.015, -0.065, -3.435)
+mesh = SubResource("QuadMesh_logo_counter")
+
+[node name="LogoCounter2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.815, -0.065, -7.035)
 mesh = SubResource("QuadMesh_logo_counter")
 
 [node name="Sign" type="MeshInstance3D" parent="."]
