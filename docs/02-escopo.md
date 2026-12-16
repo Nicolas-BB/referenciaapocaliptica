@@ -125,6 +125,17 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-48 | Ônibus que circula pela cidade, com paradas, e leva o grupo | E9-A |
 | RF-49 | Entrar e sair do ônibus só andando, sem apertar nenhuma tecla; lá dentro, o movimento do jogador fica preso ao do ônibus | K19-Ok |
 
+## Cidade (na v1.0; a fase de cada requisito ainda vai ser decidida)
+
+A ideia central do jogo, ao lado do ônibus (E11-Ok).
+
+| ID | Requisito | Origem |
+|---|---|---|
+| RF-50 | Regiões da cidade, cada uma com eventos únicos, nas paradas do ônibus | E11-Ok |
+| RF-51 | Puzzles em cada região | E11-Ok |
+| RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok |
+| RF-53 | Religar a internet, com um QTE (a sequência de "aperte o botão na hora certa") | E11-Ok |
+
 ## M7 · Fabiano e fuga (v1.0.0)
 
 Era o M6 até a rodada 70 (E10-A).
@@ -146,4 +157,4 @@ Só existem no PC de quem desenvolve e não vão no `.exe` da equipe.
 
 ## Fora da v1.0
 
-~~Ônibus,~~ (entrou na v1.0 em 2026-12-16, ver E9-A) regiões da cidade, névoa, QTE da internet e puzzles por região. Estão em [01-visao.md](01-visao.md), em "Ideias para depois da v1.0".
+~~Ônibus, regiões da cidade, névoa, QTE da internet e puzzles por região.~~ (entraram na v1.0 em 2026-12-16, ver E9-A e E11-Ok) Nada, por enquanto.

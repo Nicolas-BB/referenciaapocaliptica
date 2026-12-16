@@ -777,7 +777,7 @@ O usuário testou o mapa com o dobro do tamanho e pediu um alternativo, no taman
 
 | Código | Decisão |
 |---|---|
-| W24-B | O mapa fica no tamanho original do escritório (muda a W18-A). É a parte inicial do jogo, com zumbis lentos; uma parte maior, com o ônibus, é ideia para depois da v1.0 |
+| W24-B | O mapa fica no tamanho original do escritório (muda a W18-A). É a parte inicial do jogo, com zumbis lentos; ~~uma parte maior, com o ônibus, é ideia para depois da v1.0~~ (revisto em 2026-12-16, ver E9-A e E11-Ok) a parte maior, com o ônibus e a cidade, também entra na v1.0 |
 
 ## Rodada 61 · Ajustes depois do teste do mapa, PES-37 (2026-12-15)
 
@@ -888,6 +888,7 @@ O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabi
 | Código | Decisão |
 |---|---|
 | E9-A | O ônibus entra na v1.0, numa fase própria antes do Fabiano (muda a E1-A) |
+| E11-Ok | As regiões da cidade, a névoa, religar a internet e os puzzles por região também entram na v1.0: essas mecânicas são a ideia central do jogo. Falta decidir a fase de cada uma |
 | K19-Ok | Para entrar no ônibus, basta andar para dentro, sem apertar E nem outra tecla. Lá dentro, o jogador anda, pula e atira normalmente, e o movimento dele fica preso ao do ônibus. A mecânica é parecida com a do mapa TranZit, com nome, visual e sons próprios |
 | E10-A | Ordem das fases: M5 · Variedade, M6 · Ônibus (v0.6.0) e M7 · Fabiano e fuga (v1.0.0) |
 | D18-A | Antes do M5, um teste do ônibus: de blocos, dando voltas no mapa cinza, para entrar e andar dentro com 2 PCs |
