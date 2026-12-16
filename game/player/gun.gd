@@ -292,12 +292,16 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## Each zombie the shot hit pays once: the hit, or the kill in its place, on the head if any
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
 ## The others see the flash of the gun, or its papers (N70-A, N79-A, X94-A).
+## The objects on the way, up to the wall or the zombie it hit, take a push (N86-B).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	_player.hand.tell_shot(weapon, origin, directions)
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
+	var space := get_world_3d().direct_space_state
 	for direction in directions:
 		var hit := _cast(origin, direction)
+		var end: Vector3 = hit.get("position", origin + direction * WeaponRules.RANGE)
+		Prop.shove_line(space, origin, end, PropRules.pellet_push(weapon))
 		var zombie := Zombie.hit_by(hit.collider)
 		if zombie == null:
 			continue

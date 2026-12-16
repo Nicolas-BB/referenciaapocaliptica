@@ -560,7 +560,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 - **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
 - **A mesa** do salão (W31-Ok) tem 2 × 10 m, o mesmo tamanho da grade de luz do teto, e encosta na parede verde. O salão vira um "U": não dá para dar a volta pelo fundo, e sobram 2 m de cada lado. Dá para pular para cima da mesa, e os zumbis contornam pela frente, mas alcançam quem está em qualquer ponto dela.
 - **O que bloqueia** (W29-A): só os móveis grandes seguram jogadores, zumbis e tiros: a mesa do salão, as mesas de vidro e os balcões dos escritórios, a bancada e a mesinha da copa. Computadores, frigobares, trilhos de luz, ar-condicionado e o pano do estúdio são só visuais.
-- **Ainda falta** (D12-A): o logo e os objetos que se mexem, com física: as cadeiras, a samambaia e o extintor (W29-A, N87-A). O mapa-múndi da passagem vem junto.
+- **Objetos que se mexem** (N86-B, N87-A, N88-A): 14 cadeiras de escritório, uma por computador (W32-A), 2 cadeirinhas na copa, a samambaia e o extintor. Jogadores, zumbis e tiros os empurram, e eles nunca bloqueiam ninguém: quem corre não perde velocidade, e o tiro atravessa. A cadeira desliza cerca de 1 m com um esbarrão e uns 20 cm com um tiro, igual para as três armas. A samambaia e o extintor tombam. O vidro e as paredes protegem os objetos dos tiros. Quando a partida recomeça, tudo volta ao lugar.
 
 | O quê | Valor | Decisão |
 |---|---|---|

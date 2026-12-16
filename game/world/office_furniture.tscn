@@ -1,8 +1,15 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/workstation.tscn" id="1_workstation"]
 [ext_resource type="PackedScene" path="res://game/world/spotlight.tscn" id="2_spotlight"]
 [ext_resource type="PackedScene" path="res://game/world/monitor.tscn" id="3_monitor"]
+[ext_resource type="PackedScene" path="res://game/world/office_chair.tscn" id="4_office_chair"]
+[ext_resource type="PackedScene" path="res://game/world/fern.tscn" id="5_fern"]
+[ext_resource type="PackedScene" path="res://game/world/extinguisher.tscn" id="6_extinguisher"]
+[ext_resource type="PackedScene" path="res://game/world/kitchen_chair.tscn" id="7_kitchen_chair"]
+[ext_resource type="PackedScene" path="res://assets/furniture/world_map.glb" id="8_world_map"]
+[ext_resource type="Texture2D" path="res://assets/logo/logo_white.svg" id="9_logo_white"]
+[ext_resource type="Texture2D" path="res://assets/logo/logo_green.svg" id="10_logo_green"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
 albedo_color = Color(0.3, 0.3, 0.3, 1)
@@ -50,6 +57,53 @@ depth = 0.04
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_light"]
 emission_enabled = true
 emission = Color(1, 0.98, 0.9, 1)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.3, 0.9, 0.15, 0.85, 0.3, 0.9, 0.15, 0.45, 0.3, 0.9, 0.15, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_glow")
+
+[sub_resource type="QuadMesh" id="QuadMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(3.2, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_world_map"]
+shading_mode = 0
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_logo_white"]
+transparency = 1
+albedo_texture = ExtResource("9_logo_white")
+texture_filter = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_logo_green"]
+transparency = 1
+albedo_texture = ExtResource("10_logo_green")
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="QuadMesh_logo_hall"]
+material = SubResource("StandardMaterial3D_logo_white")
+size = Vector2(4, 2.121)
+
+[sub_resource type="QuadMesh" id="QuadMesh_logo_kitchen"]
+material = SubResource("StandardMaterial3D_logo_white")
+size = Vector2(2.3, 1.22)
+
+[sub_resource type="QuadMesh" id="QuadMesh_logo_counter"]
+material = SubResource("StandardMaterial3D_logo_green")
+size = Vector2(0.9, 0.477)
 
 [node name="OfficeFurniture" type="Node3D"]
 
@@ -539,6 +593,87 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.99, 10.5)
 size = Vector3(0.6, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_light")
 
+[node name="Props" type="Node3D" parent="."]
+
+[node name="ChairWest1" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(-0.208, 0, 0.978, 0, 1, 0, -0.978, 0, -0.208, 1.72, 0, 4.8)
+
+[node name="ChairWest2" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.208, 0, 0.978, 0, 1, 0, -0.978, 0, 0.208, 1.75, 0, 6.15)
+
+[node name="ChairWest3" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(-0.342, 0, 0.94, 0, 1, 0, -0.94, 0, -0.342, 1.5, 0, 7.4)
+
+[node name="ChairWest4" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(-0.087, 0, 0.996, 0, 1, 0, -0.996, 0, -0.087, 1.75, 0, 8.7)
+
+[node name="ChairWest5" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.342, 0, 0.94, 0, 1, 0, -0.94, 0, 0.342, 1.65, 0, 9.95)
+
+[node name="ChairWest6" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.035, 0, 0.999, 0, 1, 0, -0.999, 0, 0.035, 1.75, 0, 11.3)
+
+[node name="ChairEast1" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.174, 0, -0.985, 0, 1, 0, 0.985, 0, 0.174, 4.25, 0, 4.8)
+
+[node name="ChairEast2" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(-0.259, 0, -0.966, 0, 1, 0, 0.966, 0, -0.259, 4.3, 0, 6.05)
+
+[node name="ChairEast3" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.25, 0, 7.4)
+
+[node name="ChairEast4" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.375, 0, -0.927, 0, 1, 0, 0.927, 0, 0.375, 4.5, 0, 8.75)
+
+[node name="ChairEast5" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(-0.122, 0, -0.993, 0, 1, 0, 0.993, 0, -0.122, 4.25, 0, 10)
+
+[node name="ChairEast6" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.087, 0, -0.996, 0, 1, 0, 0.996, 0, 0.087, 4.28, 0, 11.25)
+
+[node name="ChairOffice1" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 1.8, -0.54, -1.45)
+
+[node name="ChairOffice2" parent="Props" instance=ExtResource("4_office_chair")]
+transform = Transform3D(0.174, 0, 0.985, 0, 1, 0, -0.985, 0, 0.174, 2.35, -0.54, -4.15)
+
+[node name="Fern" parent="Props" instance=ExtResource("5_fern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 11.45)
+
+[node name="Extinguisher" parent="Props" instance=ExtResource("6_extinguisher")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.8, -0.54, -7.4)
+
+[node name="KitchenChair1" parent="Props" instance=ExtResource("7_kitchen_chair")]
+transform = Transform3D(0.574, 0, 0.819, 0, 1, 0, -0.819, 0, 0.574, 4.9, -0.54, -10.55)
+
+[node name="KitchenChair2" parent="Props" instance=ExtResource("7_kitchen_chair")]
+transform = Transform3D(-0.985, 0, 0.174, 0, 1, 0, -0.174, 0, -0.985, 5.45, -0.54, -10.35)
+
+[node name="WorldMapGlow" type="MeshInstance3D" parent="."]
+editor_description = "A luz verde atrás do mapa-múndi: só uma imagem, não ilumina nada (PCs fracos)."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.99, 2, -4.98)
+mesh = SubResource("QuadMesh_glow")
+
+[node name="WorldMap" parent="." instance=ExtResource("8_world_map")]
+transform = Transform3D(0, 0, -6, 0, 2.7, 0, 2.7, 0, 0, 5.96, 2, -4.98)
+
+[node name="geometry_0" parent="WorldMap" index="0"]
+material_override = SubResource("StandardMaterial3D_world_map")
+
+[node name="LogoHall" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2.75, 6)
+mesh = SubResource("QuadMesh_logo_hall")
+
+[node name="LogoKitchen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2.1, -11.47)
+mesh = SubResource("QuadMesh_logo_kitchen")
+
+[node name="LogoCounter" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.51, -0.08, -2.28)
+mesh = SubResource("QuadMesh_logo_counter")
+
 [node name="Sign" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.85, 0.02)
 mesh = SubResource("TextMesh_sign")
+
+[editable path="WorldMap"]
