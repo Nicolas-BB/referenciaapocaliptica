@@ -10,6 +10,10 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 - **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
 - **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi"), e, desde a PES-36, as armas têm os seus modelos (veja "Armas").
 
+## Direção artística (a decidir)
+
+Falta decidir o estilo que o jogo inteiro segue: menus, interface, gráficos e iluminação (lembrete do usuário, 2026-12-16). Até lá, os menus usam o visual padrão do Godot, e o mapa, cores lisas e luz simples. Fica para uma rodada própria (PES-50).
+
 ## Geração por IA
 
 A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, arte e som vão precisar de outra ferramenta de IA.

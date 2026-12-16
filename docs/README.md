@@ -23,7 +23,8 @@ Porta de entrada da documentação. **A fonte da verdade é esta pasta:** os Lin
 | M3 · Ondas e dinheiro | Ondas infinitas, dinheiro, armas na parede, portas, barricadas | v0.3.0 | Concluída (2026-12-12) |
 | M4 · Referência Digital | O mapa de verdade com modelos 3D, caixa misteriosa, power-ups | v0.4.0 | Concluída (2026-12-16) |
 | M5 · Variedade | Mais inimigos e armas, gato guia, HUD final, sons | v0.5.0 | — |
-| M6 · Fabiano e fuga | Puzzle secreto, Fabiano fantasma e chefe, final | v1.0.0 | — |
+| M6 · Ônibus | Andar de baixo, rua e o ônibus que circula pela cidade | v0.6.0 | — |
+| M7 · Fabiano e fuga | Puzzle secreto, Fabiano fantasma e chefe, final | v1.0.0 | — |
 
 O detalhe de cada fase está no [02-escopo.md](02-escopo.md).
 

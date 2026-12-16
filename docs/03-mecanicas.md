@@ -163,7 +163,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 
 - **Infinitas:** cada onda tem mais zumbis, e eles têm mais vida. Entre uma onda e outra há uma pausa curta (N5-A).
 - **Progressão** (W3-Ok): os zumbis não começam fortes. O jogo cresce com a variedade de zumbis e de armas, mais zumbis por onda, mais dano, mais vida etc. (M3 e M5). Os números do M2 são o ponto de partida dessa curva.
-- Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M6).
+- Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M7).
 - **Como uma onda funciona** (N19-A): cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo. A onda acaba quando o último morre. Depois vem uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida. As ondas substituem o número fixo de zumbis do M2 (W2-A).
 - **A partida começa com uma pausa** (N20-A): quando entra o primeiro jogador, vêm 10 s de pausa antes da onda 1, para o grupo se espalhar.
 - **Os zumbis surgem um por segundo** (Z25-A), enquanto houver vaga abaixo do limite de vivos e ainda faltarem zumbis na onda. Quem entra no meio de uma onda aumenta o limite na hora; o total da onda é contado quando ela começa.
@@ -557,7 +557,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 - **Só os zumbis** usam a varanda, o banheiro e a escada (W20-A). Dá para vê-los chegando pelo vidro da varanda.
 - **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas. A parede preta do salão tem um vidro grande para o escritório 1, com o letreiro "REFERÊNCIA DIGITAL" na faixa preta acima dele (W25-Ok, X102-A).
 - **Segundo andar** (W27-Ok): o escritório fica no segundo andar. A varanda é fechada do chão ao teto por uma chapa preta furada, e pelos furos dá para ver o céu, as copas das árvores e a rua lá embaixo.
-- **A escada** (W26-Ok) desce para a rua. Por enquanto é só visual: os zumbis sobem por ela. No futuro, é por ela que os jogadores vão sair do escritório, rumo à rua e ao ônibus (a fuga é do M6, e o ônibus fica para depois da v1.0).
+- **A escada** (W26-Ok) desce para a rua. Por enquanto é só visual: os zumbis sobem por ela. No M6, é por ela que os jogadores vão descer para o andar de baixo, rumo à rua e ao ônibus (RF-47, E9-A).
 - **Degraus** (W22-A): do salão para a passagem descem 3 degraus pretos, 54 cm ao todo, com uma rampa invisível por baixo. Os jogadores e os zumbis sobem e descem sem pular.
 - **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
 - **A mesa** do salão (W31-Ok) tem 2 × 10 m, o mesmo tamanho da grade de luz do teto, e encosta na parede verde. O salão vira um "U": não dá para dar a volta pelo fundo, e sobram 2 m de cada lado. Dá para pular para cima da mesa, e os zumbis contornam pela frente, mas alcançam quem está em qualquer ponto dela.
@@ -573,7 +573,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 | Varanda | 4 m de largura, para caber o pátio dos zumbis | W10-A |
 | Portas pagas | 2 × 3 m (no mapa cinza, 3 × 3 m) | PES-37 |
 
-**Por que o tamanho original** (W24-B): o mapa foi montado primeiro com cerca do dobro do tamanho (W18-A) e testado nos dois. Esta é a parte inicial do jogo, com zumbis lentos, e o espaço menor funcionou melhor. Uma parte maior do mapa, com o grupo circulando de ônibus, é uma ideia para depois da v1.0 (veja o [01-visao.md](01-visao.md)).
+**Por que o tamanho original** (W24-B): o mapa foi montado primeiro com cerca do dobro do tamanho (W18-A) e testado nos dois. Esta é a parte inicial do jogo, com zumbis lentos, e o espaço menor funcionou melhor. Uma parte maior do mapa, com o grupo circulando de ônibus, chega no M6 (E9-A).
 
 ## Mapa cinza (M1)
 
@@ -623,4 +623,4 @@ Desde a PES-28, as paredes de fora têm 6 entradas para os zumbis (W9-A): **J** 
 
 ## A decidir nas próximas rodadas
 
-Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); puzzle secreto e Fabiano (M6).
+Armas temáticas (PES-30, sem fase definida); no M4, ~~os detalhes da caixa misteriosa (PES-32)~~ (decididos na rodada 29), ~~soltar a arma no chão (PES-39)~~ (decidido na rodada 30), ~~os detalhes dos power-ups (PES-33)~~ (decididos nas rodadas 33 e 34), ~~os detalhes dos personagens (PES-35)~~ (decididos a partir da rodada 40) e ~~a planta do mapa (PES-37)~~ (decidida nas rodadas 57 a 60); tipos de inimigos e gato guia (M5); andar de baixo e ônibus (M6); puzzle secreto e Fabiano (M7); direção artística (PES-50, sem fase definida).

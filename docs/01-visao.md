@@ -35,14 +35,17 @@ O gênero dos modos de sobrevivência contra zumbis, como o modo Zombies do Call
 
 ## As partes principais
 
-O **ônibus** e os **puzzles secretos para invocar o Fabiano** são as partes principais do jogo, e devem ser as mais bem feitas e polidas (pedido do usuário, 2026-12-16). Os puzzles estão no escopo do M6 (RF-34). O ônibus, por enquanto, está nas ideias para depois da v1.0, logo abaixo.
+O **ônibus** e os **puzzles secretos para invocar o Fabiano** são as partes principais do jogo, e devem ser as mais bem feitas e polidas (pedido do usuário, 2026-12-16). As duas estão na v1.0: o ônibus é a fase M6 (E9-A, E10-A), e os puzzles são do M7 (RF-34).
 
-## Ideias para depois da v1.0
+O ônibus circula pela cidade e leva o grupo. Para entrar, basta andar para dentro dele, e lá dentro o jogador se move junto com o ônibus (K19-Ok). A mecânica é inspirada no mapa TranZit, do modo Zombies, sempre com nome, visual e sons próprios.
 
-Da anotação original, ficam para uma versão futura (decisão E1-A):
+## A cidade
 
-- A fuga num **ônibus** pela cidade, para religar a internet.
+~~Ideias para depois da v1.0 (decisão E1-A).~~ (revisto em 2026-12-16, ver E11-Ok) Estas mecânicas são a **ideia central do jogo** e entram na v1.0:
+
+- O **ônibus** que leva o grupo pela cidade, para religar a internet.
 - **Regiões da cidade** com eventos únicos e puzzles em cada parada.
 - **Névoa** no caminho do ônibus, limitando o mapa.
 - **QTE** (a sequência de "aperte o botão na hora certa") para religar a internet.
-- A dúvida em aberto: o Fabiano é invocado pelo puzzle secreto **ou** depois de religar a internet. Na v1.0, é pelo puzzle.
+
+A dúvida em aberto: o Fabiano é invocado pelo puzzle secreto **ou** depois de religar a internet. ~~Na v1.0, é pelo puzzle.~~ Como a internet entrou na v1.0, falta decidir como as duas coisas se ligam.
