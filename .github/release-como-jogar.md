@@ -12,15 +12,29 @@
 - **Entrar:** os outros digitam esse IP e clicam em **Entrar**.
 - **Servidor dedicado:** um PC só hospeda (mostra o IP e quem entrou), e todos entram nele.
 
+No menu, escolha o seu personagem: **Bia**, **Jobis**, **João** ou **Coronel**.
+
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
 ### Sobreviver
 
-Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Eles surgem do lado de fora, arrancam as tábuas das janelas e dos buracos nas paredes e entram atrás de quem está mais perto. A pistola tem 12 balas, e acertar a cabeça dá o dobro de dano. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
+Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
 
 ### Ondas e dinheiro
 
-Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda com tiro na cabeça) e reconstruindo as barricadas. Com um toque no **E**, você compra na parede uma arma ou munição para ela (até 2 armas: a pistola e mais uma) e abre as portas para salas novas. Para reconstruir uma barricada, segure **E** do lado de dentro: entra uma tábua por segundo.
+Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda com tiro na cabeça) e reconstruindo as barricadas. Com um toque no **E**, você compra na parede uma arma ou munição para ela (até 2 armas) e abre as portas para salas novas. Com as duas mãos ocupadas, a arma nova entra no lugar da que você está segurando, que cai no chão e pode ser pega por qualquer um. Para reconstruir uma barricada, segure **E** do lado de dentro: entra uma tábua por segundo.
+
+### Caixa e power-ups
+
+Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
+
+| Power-up | O que faz |
+|---|---|
+| Formatar | Mata todos os zumbis |
+| Hotfix | Conserta todas as barricadas |
+| Backup | Enche a munição de todos |
+| PLR em Dobro | Dinheiro em dobro por 30 s |
+| Overclock | Qualquer acerto mata por 30 s |
 
 ### Controles
 
@@ -34,9 +48,14 @@ Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda c
 | Atirar | Botão esquerdo do mouse |
 | Mirar | Segurar o botão direito |
 | Recarregar | R |
-| Trocar de arma | 1, 2 ou roda do mouse |
-| Comprar arma, munição ou porta | E (um toque) |
+| Golpe de régua | V |
+| Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
+| Comprar arma, munição ou porta; usar a caixa; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
+
+### Créditos
+
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai).

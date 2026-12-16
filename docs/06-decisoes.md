@@ -843,3 +843,13 @@ O usuário pediu uma ferramenta para montar o mapa. Depois de testá-la, deixou 
 | F24-A | ~~O que está em cima de uma mesa anda junto com ela~~ (deixado de lado em 2026-12-16) |
 | W36-A | O mapa-múndi da passagem desce 80 cm, com o centro a 1,74 m do chão dela, e o logo do salão desce 75 cm, com o centro a 2,00 m do chão |
 | X105 | O quadro da Daily se afasta do logo do salão, que o encobria em parte: 80 cm na direção da parede preta (resposta livre do usuário: "Move o quadro da arma") |
+
+## Rodada 67 · PES-38, teste do M4 e release v0.4.0 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| D15-B | A release v0.4.0 vem antes de novos ajustes no mapa, que ficam para depois do teste em grupo |
+| Y10-A | Mesma ordem da v0.3.0: PR das notas, release v0.4.0, teste em grupo com o `.exe` da release (problema achado vira uma v0.4.1) e PR de fechamento do M4 |
+| R9-A | As notas "Como jogar" ganham a escolha do personagem, o golpe de régua, as armas no chão, uma seção "Caixa e power-ups", os controles novos e os créditos da Meshy. Sem preços, como na R7-A |
+| Y11-Ok | O roteiro do teste em grupo fica na issue PES-38, com o notebook como servidor dedicado: personagens, mapa, objetos que se mexem, armas, régua, caixa, power-ups, fim de jogo, entrar no meio e PCs fracos |
+| Y12-A | O PR que fecha o M4 vem depois do teste em grupo, com o resultado dele |
