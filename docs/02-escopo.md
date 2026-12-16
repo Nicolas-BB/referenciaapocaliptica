@@ -5,7 +5,7 @@
 - **RF** = requisito funcional (o que o jogo faz).
 - **RNF** = requisito não funcional (como ele precisa ser: onde roda, limites, regras).
 
-As fases M2 a M7 estão em alto nível. Cada uma ganha uma rodada de decisões antes de começar, e os requisitos dela são detalhados nessa hora.
+As fases M2 a M8 estão em alto nível. Cada uma ganha uma rodada de decisões antes de começar, e os requisitos dela são detalhados nessa hora.
 
 ## Requisitos gerais (valem para todas as fases)
 
@@ -124,26 +124,26 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-47 | Andar de baixo do escritório: descer a escada da copa, rumo à rua e ao ônibus | D17-A |
 | RF-48 | Ônibus que circula pela cidade, com paradas, e leva o grupo | E9-A |
 | RF-49 | Entrar e sair do ônibus só andando, sem apertar nenhuma tecla; lá dentro, o movimento do jogador fica preso ao do ônibus | K19-Ok |
+| RF-50 | Regiões da cidade, cada uma com eventos únicos, nas paradas do ônibus | E11-Ok, E12-A |
+| RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok, E12-A |
 
-## Cidade (na v1.0; a fase de cada requisito ainda vai ser decidida)
+## M7 · Puzzles e internet (v0.7.0)
 
-A ideia central do jogo, ao lado do ônibus (E11-Ok).
+Fase criada na rodada 72 (E12-A).
 
 | ID | Requisito | Origem |
 |---|---|---|
-| RF-50 | Regiões da cidade, cada uma com eventos únicos, nas paradas do ônibus | E11-Ok |
-| RF-51 | Puzzles em cada região | E11-Ok |
-| RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok |
-| RF-53 | Religar a internet, com um QTE (a sequência de "aperte o botão na hora certa") | E11-Ok |
+| RF-51 | Puzzles em cada região; resolvê-los permite religar a internet | E11-Ok, E13-A |
+| RF-53 | Religar a internet, com um QTE (a sequência de "aperte o botão na hora certa"); a internet de volta libera o puzzle secreto do Fabiano | E11-Ok, E13-A |
 
-## M7 · Fabiano e fuga (v1.0.0)
+## M8 · Fabiano e fuga (v1.0.0)
 
-Era o M6 até a rodada 70 (E10-A).
+Era o M6 até a rodada 70 (E10-A) e o M7 até a rodada 72 (E12-A).
 
 | ID | Requisito | Origem |
 |---|---|---|
 | RF-33 | Fabiano aparece como fantasma | E1-A |
-| RF-34 | Puzzle secreto que invoca o Fabiano em forma física | E1-A, N5-A |
+| RF-34 | Puzzle secreto que invoca o Fabiano em forma física, liberado depois de religar a internet | E1-A, N5-A, E13-A |
 | RF-35 | Luta contra o Fabiano | E1-A |
 | RF-36 | Fuga da Referência Digital: o final do jogo | E1-A |
 

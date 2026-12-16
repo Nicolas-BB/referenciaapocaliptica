@@ -163,7 +163,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 
 - **Infinitas:** cada onda tem mais zumbis, e eles têm mais vida. Entre uma onda e outra há uma pausa curta (N5-A).
 - **Progressão** (W3-Ok): os zumbis não começam fortes. O jogo cresce com a variedade de zumbis e de armas, mais zumbis por onda, mais dano, mais vida etc. (M3 e M5). Os números do M2 são o ponto de partida dessa curva.
-- Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M7).
+- Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M8), e só é liberado depois de religar a internet (E13-A).
 - **Como uma onda funciona** (N19-A): cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo. A onda acaba quando o último morre. Depois vem uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida. As ondas substituem o número fixo de zumbis do M2 (W2-A).
 - **A partida começa com uma pausa** (N20-A): quando entra o primeiro jogador, vêm 10 s de pausa antes da onda 1, para o grupo se espalhar.
 - **Os zumbis surgem um por segundo** (Z25-A), enquanto houver vaga abaixo do limite de vivos e ainda faltarem zumbis na onda. Quem entra no meio de uma onda aumenta o limite na hora; o total da onda é contado quando ela começa.

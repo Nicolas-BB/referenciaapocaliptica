@@ -35,7 +35,7 @@ O gênero dos modos de sobrevivência contra zumbis, como o modo Zombies do Call
 
 ## As partes principais
 
-O **ônibus** e os **puzzles secretos para invocar o Fabiano** são as partes principais do jogo, e devem ser as mais bem feitas e polidas (pedido do usuário, 2026-12-16). As duas estão na v1.0: o ônibus é a fase M6 (E9-A, E10-A), e os puzzles são do M7 (RF-34).
+O **ônibus** e os **puzzles secretos para invocar o Fabiano** são as partes principais do jogo, e devem ser as mais bem feitas e polidas (pedido do usuário, 2026-12-16). As duas estão na v1.0: o ônibus é a fase M6 (E9-A), e o puzzle secreto é do M8 (RF-34, E12-A).
 
 O ônibus circula pela cidade e leva o grupo. Para entrar, basta andar para dentro dele, e lá dentro o jogador se move junto com o ônibus (K19-Ok). A mecânica é inspirada no mapa TranZit, do modo Zombies, sempre com nome, visual e sons próprios.
 
@@ -48,4 +48,11 @@ O ônibus circula pela cidade e leva o grupo. Para entrar, basta andar para dent
 - **Névoa** no caminho do ônibus, limitando o mapa.
 - **QTE** (a sequência de "aperte o botão na hora certa") para religar a internet.
 
-A dúvida em aberto: o Fabiano é invocado pelo puzzle secreto **ou** depois de religar a internet. ~~Na v1.0, é pelo puzzle.~~ Como a internet entrou na v1.0, falta decidir como as duas coisas se ligam.
+As regiões e a névoa chegam no M6, com o ônibus; os puzzles das regiões e a internet, no M7 (E12-A).
+
+~~A dúvida em aberto: o Fabiano é invocado pelo puzzle secreto **ou** depois de religar a internet.~~ (decidido em 2026-12-16, ver E13-A) São as duas coisas, em sequência:
+
+1. O grupo resolve os puzzles das regiões.
+2. Isso permite religar a internet.
+3. A internet de volta libera o puzzle secreto.
+4. O puzzle secreto invoca o Fabiano.

@@ -888,9 +888,9 @@ O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabi
 | Código | Decisão |
 |---|---|
 | E9-A | O ônibus entra na v1.0, numa fase própria antes do Fabiano (muda a E1-A) |
-| E11-Ok | As regiões da cidade, a névoa, religar a internet e os puzzles por região também entram na v1.0: essas mecânicas são a ideia central do jogo. Falta decidir a fase de cada uma |
+| E11-Ok | As regiões da cidade, a névoa, religar a internet e os puzzles por região também entram na v1.0: essas mecânicas são a ideia central do jogo. ~~Falta decidir a fase de cada uma~~ (decidido na rodada 72, ver E12-A) |
 | K19-Ok | Para entrar no ônibus, basta andar para dentro, sem apertar E nem outra tecla. Lá dentro, o jogador anda, pula e atira normalmente, e o movimento dele fica preso ao do ônibus. A mecânica é parecida com a do mapa TranZit, com nome, visual e sons próprios |
-| E10-A | Ordem das fases: M5 · Variedade, M6 · Ônibus (v0.6.0) e M7 · Fabiano e fuga (v1.0.0) |
+| E10-A | ~~Ordem das fases: M5 · Variedade, M6 · Ônibus (v0.6.0) e M7 · Fabiano e fuga (v1.0.0)~~ (revisto em 2026-12-16, ver E12-A) |
 | D18-A | Antes do M5, um teste do ônibus: de blocos, dando voltas no mapa cinza, para entrar e andar dentro com 2 PCs |
 
 ## Rodada 71 · Teste do ônibus, PES-49 (2026-12-16)
@@ -903,3 +903,10 @@ O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabi
 | N90-A | Quem fica na frente do ônibus é empurrado, sem dano |
 | W45-A | Sem zumbis no teste: primeiro, só o movimento e a rede |
 | W46-Ok | Ônibus de 3 × 9 m, com corredor livre e sem bancos; uma volta no galpão do mapa cinza, sem as caixas e rampas do caminho; 2 paradas de 8 s |
+
+## Rodada 72 · Fases da cidade, PES-48 (2026-12-16)
+
+| Código | Decisão |
+|---|---|
+| E12-A | Uma fase nova para os puzzles. Ordem: M5 · Variedade (v0.5.0), M6 · Ônibus, com as regiões e a névoa (v0.6.0), M7 · Puzzles e internet (v0.7.0) e M8 · Fabiano e fuga (v1.0.0) (muda a E10-A) |
+| E13-A | O Fabiano é invocado pelas duas coisas, em sequência: os puzzles das regiões permitem religar a internet, e a internet de volta libera o puzzle secreto que invoca o Fabiano |
