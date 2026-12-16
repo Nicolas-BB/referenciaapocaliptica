@@ -53,6 +53,7 @@ Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sort
 | Comprar arma, munição ou porta; usar a caixa; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
+| Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
 | Mostrar ou esconder os FPS | F3 |

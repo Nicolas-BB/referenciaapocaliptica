@@ -52,6 +52,7 @@ game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à 
 game/player/models/         uma cena para cada arma (pistola, Daily, Sprint e faca), com o modelo de assets/weapons/ no tamanho e na direção certos e o nó Flash na ponta; usadas na mão, na parede, na caixa e no chão
 game/player/held_gun.tscn   a arma que os colegas veem na mão do corpo 3D, com o braço levantado e o clarão
 game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado quando muda, e o aviso de cada tiro
+game/player/flashlight.tscn a lanterna: a tecla F, a luz e, nos outros PCs, para onde ela aponta
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte e envio da posição, dos golpes e do "morto"
@@ -73,6 +74,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - O **nome do nó da Bia é o número do PC dono dela** (ex.: `1`). Com isso, cada Bia sabe de quem é: só o PC dono mexe nela e usa a câmera dela (L1-A).
 - O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). Desde a PES-49, elas vão como `place` e `turn`, porque dentro do ônibus são medidas em relação a ele (veja "Ônibus"). O servidor repassa para os demais.
 - O "agachado" vai pelo mesmo `MultiplayerSynchronizer`, mas só **quando muda** (Q7-Ok). Quem entra com a partida rolando já recebe o estado atual. O slide em si não é enviado: os outros veem a Bia baixa se movendo rápido, porque a posição já chega a cada quadro.
+- A **lanterna** também é do dono e vai pelo mesmo `MultiplayerSynchronizer`: `pitch` (o quanto ele olha para cima ou para baixo) a cada quadro, e `on` (ligada ou desligada) só quando muda (N93-A). Ela só ilumina, sem efeito nas regras do jogo, então o servidor não precisa decidir nada. Só a própria faz sombra, porque cada luz com sombra obriga o PC a desenhar o mapa mais uma vez (RNF-01).
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
 - **Servidor dedicado** (A2-A): o mapa fica carregado, mas o Godot desliga o desenho 3D da janela (`disable_3d`), e o painel aparece no lugar. Ao voltar ao menu, o desenho é religado. Rodando com `--headless`, a partida abre o servidor dedicado sozinha (B1-A); os scripts de teste (`-s`) ficam de fora dessa regra.
 - **Menu do Esc** (U6-Ok): enquanto ele está aberto, a chave `Player.controls_enabled` fica desligada, e a própria Bia ignora teclado e mouse.
