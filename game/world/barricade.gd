@@ -1,12 +1,12 @@
 class_name Barricade
 extends Node3D
 ## An entry in an outside wall, where the zombies come in (RF-24, W8-A, W9-A): a window, with a
-## dark frame, a hole in the wall, a little narrower (X15-A), or a broken glass (W41-A). The
-## opening is cut out of the wall in the map, the broken glass too; this node brings the dark
-## yard outside it (W10-A), where the zombies appear, and an invisible blocker in the opening,
-## on a physics layer only the players collide with, so they never leave. The origin of the
-## node is on the floor, in the middle of the opening, on the inner face of the wall, and +Z
-## points inside.
+## dark frame, a hole in the wall, a little narrower (X15-A), or a broken glass, like the
+## sliding doors of the balcony (W41-A, W47-A). The opening is cut out of the wall in the map,
+## the broken glass too; this node brings the dark yard outside it (W10-A), where the zombies
+## appear, and an invisible blocker in the opening, on a physics layer only the players collide
+## with, so they never leave. The origin of the node is on the floor, in the middle of the
+## opening, on the inner face of the wall, and +Z points inside.
 ## The horde draws the entry of each zombie, which walks in through it (Z30-A).
 ##
 ## The barricade has 5 brown boards (G17-A, X15-A). While there is one, a body on the

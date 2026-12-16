@@ -910,3 +910,13 @@ O usuário também pediu que o ônibus e os puzzles secretos para invocar o Fabi
 |---|---|
 | E12-A | Uma fase nova para os puzzles. Ordem: M5 · Variedade (v0.5.0), M6 · Ônibus, com as regiões e a névoa (v0.6.0), M7 · Puzzles e internet (v0.7.0) e M8 · Fabiano e fuga (v1.0.0) (muda a E10-A) |
 | E13-A | O Fabiano é invocado pelas duas coisas, em sequência: os puzzles das regiões permitem religar a internet, e a internet de volta libera o puzzle secreto que invoca o Fabiano |
+
+## Rodada 73 · Portas de vidro da varanda, PES-51 (2026-12-16)
+
+O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem ser portas de vidro quebradas, fiéis às fotos.
+
+| Código | Decisão |
+|---|---|
+| W47-A | A parede da varanda do salão vira 3 portas de correr, com molduras pretas finas, puxadores e pilares cinza-claros entre elas. Cada uma tem uma folha quebrada, por onde o zumbi entra, e uma folha inteira, mais estreita. As entradas continuam no mesmo lugar e com as mesmas regras |
+| X107-A | Persianas pretas enroladas no alto das portas, com um pedaço curto de tecido aparecendo |
+| D19-A | Depois das portas, o planejamento do M5 começa pela direção artística (PES-50), porque a HUD final depende dela |
