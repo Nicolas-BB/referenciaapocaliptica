@@ -124,6 +124,14 @@ Decisões do M4 na rodada 31:
 | RF-35 | Luta contra o Fabiano | E1-A |
 | RF-36 | Fuga da Referência Digital: o final do jogo | E1-A |
 
+## Ferramentas de desenvolvimento
+
+Só existem no PC de quem desenvolve e não vão no `.exe` da equipe.
+
+| ID | Requisito | Origem |
+|---|---|---|
+| RF-46 | Modo de pings: voar pelo mapa, marcar lugares e escrever o que mudar | K18-A, W38-A, W39-A, F25-A |
+
 ## Fora da v1.0
 
 Ônibus, regiões da cidade, névoa, QTE da internet e puzzles por região. Estão em [01-visao.md](01-visao.md), em "Ideias para depois da v1.0".

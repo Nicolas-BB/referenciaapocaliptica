@@ -202,6 +202,28 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Cuidado com o E através das paredes:** as armas, a caixa e as portas medem só a distância, sem conferir se há parede no meio. Por isso a caixa fica na parede oeste da copa: encostada na do escritório 2, dava para usá-la de lá, sem pagar a P2.
 - **Espaço para os zumbis nos escritórios** (PES-44): cada escritório tem uma saída só, e o mapa de caminhos precisa de 0,5 m livre de cada lado do zumbi. Com um móvel perto demais da porta, o caminho se fecha sem nenhum aviso, e os zumbis que entram pela varanda ficam presos no escritório 2. Por isso o balcão dele fica encostado na parede da varanda. Ao mudar um móvel de lugar, confira se os zumbis ainda chegam à passagem.
 
+#### Modo de pings (PES-45, K18-A)
+
+Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuário marca, e o agente lê e muda os arquivos. Ela só existe rodando o projeto pelo Godot: a pasta `game/dev/` fica fora do `.exe`, e o `main.gd` só a carrega quando o jogo roda pelo projeto (F25-A).
+
+**Como usar:** hospede uma partida sozinho e aperte **F2**. Os zumbis somem, e a câmera passa a voar, atravessando as paredes.
+
+| Tecla | O que faz |
+|---|---|
+| F2 | Abre e fecha o modo |
+| WASD, E ou Espaço, Q | Voar; subir; descer. Com Shift, mais rápido |
+| Clique | Põe um ping no ponto da mira e abre a caixa de texto. Num ping, abre o texto dele |
+| Enter | Salva o texto |
+| Esc | Cancela o texto; um ping novo some |
+| Delete | Apaga o ping da mira |
+
+- **Onde ficam** (W39-A): em `%APPDATA%\Godot\app_userdata\Referência Apocalíptica\pings`, fora do projeto, porque o repositório é público. O `pings.json` guarda a lista, e cada ping tem uma foto (`ping_001.png`).
+- **O que cada ping guarda** (W38-A): o número, o texto, o caminho da peça nos arquivos do mapa (ex.: `Geometry/WallOffices`), a posição dela, a posição da câmera e a foto. A foto mostra só o mapa e a bolinha, sem o IP do PC nem os textos da tela.
+- **Depois de mudar o mapa,** o agente tira do `pings.json` os pings resolvidos e apaga as fotos deles. O jogo lê o arquivo de novo a cada F2. Se o arquivo estiver com erro, o modo não abre, para não gravar por cima.
+- **A peça da mira:** a física só conhece o grupo inteiro de blocos (`Geometry`, `Solid`), então o `map_aim.gd` procura o menor bloco naquele ponto. As peças sem colisão, como o logo, são achadas pela caixa em volta delas. Por isso, perto de uma peça de forma irregular o nome pode sair errado: a foto tira a dúvida.
+- **A rede:** o modo só abre sem ninguém conectado, e o anfitrião recusa conexões enquanto ele está aberto. Ao fechar, as ondas recomeçam da 1.
+- **As partes:** `ping_mode.gd` (o modo), `ping_rules.gd` (as contas e o texto do arquivo, com testes em `tests/dev/`), `ping_store.gd` (salvar e ler), `map_aim.gd` (a peça da mira), `ping_marker.gd` (a bolinha) e `ping_hud.gd` (a tela).
+
 #### Entradas e barricadas (PES-28, F16-A)
 
 - **A entrada cuida de si:** `game/world/barricade.tscn`, a classe `Barricade`, no grupo `barricades`. A origem fica no chão, no meio da abertura, na face de dentro da parede, e o +Z local aponta para dentro. O tipo (`kind`: janela ou buraco) é um valor de cada entrada no mapa e escolhe a largura da barreira e se a moldura aparece. As medidas e os pontos do caminho ficam em `game/core/barricade_rules.gd`, com testes.
@@ -345,6 +367,7 @@ game/
   zombie/    os zumbis e o diretor deles
   world/     mapas (o do escritório e o cinza, só para testes) e as peças deles
   ui/        menus e HUD
+  dev/       o modo de pings, só para desenvolver (fora do .exe)
 assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
              os personagens em assets/characters/
 tests/       testes do GUT (arquivos test_*.gd)
@@ -390,7 +413,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 - Preset **"Windows Desktop"** no `export_presets.cfg`.
 - A cena principal é a `game/main.tscn`: a partida, no mapa do escritório desde a PES-37, com o menu por cima.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
-- `tests/` e `addons/gut/` ficam fora do `.exe`.
+- `tests/`, `addons/gut/` e `game/dev/` ficam fora do `.exe`.
 - Sem `.exe` "de console" (que mostraria as mensagens do servidor num terminal): o painel do servidor dedicado já mostra o que importa (U2-C).
 
 ### Como sai uma versão (I4-A, V1-A)
