@@ -9,7 +9,7 @@ Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nic
 - Mudou `docs/`? Atualize o Linear Doc correspondente na mesma tarefa.
 
 ## Fase atual
-**M4 · Referência Digital** (v0.4.0): o mapa de verdade com modelos 3D, caixa misteriosa e power-ups. As issues ainda vão ser planejadas na rodada de decisões do M4. O M3 · Ondas e dinheiro foi concluído em 2026-12-12 (release v0.3.0, testada em grupo), o M2 · Combate em 2026-12-11 (release v0.2.0, testada em grupo), o M1 · Movimento e rede também (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
+**M5 · Variedade** (v0.5.0): mais inimigos e armas, gato guia, HUD final e sons. As issues ainda vão ser planejadas na rodada de decisões do M5. Antes dela, vêm os ajustes do mapa que o usuário pedir (D15-B). O M4 · Referência Digital foi concluído em 2026-12-16 (release v0.4.0, testada em grupo), o M3 · Ondas e dinheiro em 2026-12-12 (release v0.3.0, testada em grupo), o M2 · Combate em 2026-12-11 (release v0.2.0, testada em grupo), o M1 · Movimento e rede também (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
 
 Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação sem janela), GUT 9.7.1 em `addons/gut/`, gdtoolkit 4.5.0 (`requirements-dev.txt`). Comandos em `docs/04-arquitetura.md`. O `gdformat` pode reformatar arquivos (só forma), como o Prettier.
 
