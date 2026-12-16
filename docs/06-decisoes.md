@@ -826,3 +826,17 @@ Depois de ver os móveis no jogo, com mais fotos do escritório.
 | X104-Ok | A Meshy fica só para os modelos complexos. A cadeirinha da copa é montada em blocos (muda a X101-B) |
 | D13-B | O segundo PR dos móveis espera o mapa-múndi e o logo, para sair tudo junto |
 | W33-A | O logo entra em três lugares, como no escritório: grande no tijolinho do salão, na parede cinza acima da bancada da copa, e pequeno e verde no balcão do escritório |
+
+## Rodada 66 · Modo construção, PES-42 (2026-12-16)
+
+O usuário pediu uma ferramenta para ele mesmo montar o mapa.
+
+| Código | Decisão |
+|---|---|
+| F22-B | Um modo construção dentro do jogo, em vez de um painel no editor do Godot ou de uma planta no navegador |
+| W34-A | Serve para ajustar o escritório atual: móveis, enfeites, paredes, portas, armas e entradas de zumbis. Criar mapas novos fica de fora |
+| D14-A | Começa depois do segundo PR dos móveis, numa issue e num PR próprios |
+| F23-A | Dois PRs: o primeiro com mover, girar, duplicar, apagar e colocar móveis e enfeites; o segundo com paredes, portas, armas e entradas de zumbis |
+| K17-A | Abre com F2, só jogando sozinho, e os zumbis somem enquanto se constrói. Voar com WASD e mouse, clicar para pegar ou soltar, girar com a roda do mouse, desfazer com Ctrl+Z |
+| W35-A | Ctrl+S grava direto no arquivo do mapa e guarda antes uma cópia do anterior |
+| N89-A | As peças se encaixam de 10 em 10 cm e de 15 em 15 graus; segurar Alt solta da grade |

@@ -46,6 +46,12 @@ func restore() -> void:
 	_tell()
 
 
+## Server only: where it is now becomes its place. The build mode uses it (PES-42).
+func settle() -> void:
+	_home = global_transform
+	_tell()
+
+
 ## Server only: a pellet went through it at [param point], with [param push] in N·s (N86-B).
 func shove(point: Vector3, push: Vector3) -> void:
 	apply_impulse(push, point - global_position)

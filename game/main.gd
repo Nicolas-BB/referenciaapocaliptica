@@ -5,6 +5,9 @@ extends Node
 ## Leaving the match reloads this whole scene (L8-A).
 
 const PLAYER_SCENE := preload("res://game/player/player.tscn")
+## The tool that changes the map from inside the game (PES-42). Only the path, not a preload:
+## the exported game does not have this file.
+const BUILD_MODE := "res://game/dev/build_mode.tscn"
 
 @onready var _players: Node3D = $Players
 @onready var _spawner: MultiplayerSpawner = $PlayerSpawner
@@ -26,6 +29,17 @@ func _ready() -> void:
 	# Test scripts (run with -s) give the scene tree a script of their own: no server there.
 	if DisplayServer.get_name() == "headless" and get_tree().get_script() == null:
 		_start_headless_server.call_deferred()
+	if OS.has_feature("editor"):
+		_add_build_mode()
+
+
+## Only on the development PC, running from the project (F22-B).
+func _add_build_mode() -> void:
+	var build_mode := (load(BUILD_MODE) as PackedScene).instantiate()
+	build_mode.set("furniture", $World/Furniture)
+	build_mode.set("players", _players)
+	build_mode.set("horde", _horde)
+	add_child(build_mode)
 
 
 ## Run with --headless, the game is a dedicated server right away (B1-A).

@@ -201,6 +201,34 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **As portas têm 2 m de largura** neste mapa, porque a passagem tem 2,5 m: a cena do mapa troca a placa e a forma de colisão da porta, sem mudar a `door.tscn`.
 - **Cuidado com o E através das paredes:** as armas, a caixa e as portas medem só a distância, sem conferir se há parede no meio. Por isso a caixa fica na parede oeste da copa: encostada na do escritório 2, dava para usá-la de lá, sem pagar a P2.
 
+#### Modo construção (PES-42, F22-B)
+
+Uma ferramenta para ajustar os móveis e os enfeites do escritório de dentro do jogo. Ela só existe rodando o projeto pelo Godot: a pasta `game/dev/` fica fora do `.exe`, e o `main.gd` só a carrega quando o jogo roda pelo projeto.
+
+**Como usar** (K17-A): hospede uma partida sozinho e aperte **F2**. Os zumbis somem, e a câmera passa a voar.
+
+| Tecla | O que faz |
+|---|---|
+| F2 | Abre e fecha o modo |
+| WASD, E ou Espaço, Q | Voar; subir; descer. Com Shift, mais rápido |
+| Clique | Pega a peça da mira; com uma peça na mão, solta |
+| Botão direito ou Esc | Desiste: a peça volta para o lugar |
+| Roda do mouse | Gira de 15 em 15 graus (com Alt, de 1 em 1) |
+| Alt (segurando) | Solta da grade de 10 cm (N89-A) |
+| Setas, Page Up e Page Down | Com a peça na mão, ajusta de 1 em 1 cm |
+| Tab | Lista de peças novas |
+| Ctrl+D | Duplica a peça da mira |
+| Delete | Apaga a peça da mira ou a da mão |
+| Ctrl+Z e Ctrl+Y | Desfaz e refaz |
+| Ctrl+S | Salva no arquivo do mapa (W35-A) |
+
+- **O que é uma peça:** um nó da cena dos móveis com as partes ao lado dele, reconhecidas pelo nome. `Desk1LegWest` é parte de `Desk1`, e `Desk10` é outra peça. Ao criar um móvel com várias partes, siga essa regra de nomes. `Solid`, `Decor`, `CeilingLights` e `Props` só agrupam peças. A grade de luz (`TrackLights`) é uma peça só.
+- **Onde a peça se apoia:** ao pegar, a ferramenta descobre se ela está no chão (ou em cima de um móvel), no teto ou encostada numa parede. Uma peça de parede anda pelas paredes e gira sozinha para ficar de costas para elas. O que está em cima de uma mesa não anda junto com ela.
+- **O salvamento** (W35-A): o `scene_text.gd` muda no texto do `office_furniture.tscn` só as linhas das peças alteradas, então o diff do Git fica pequeno. Antes de gravar, o `map_file.gd` confere se o arquivo mudou fora do jogo, testa se a cena nova abre e guarda uma cópia do mapa anterior em `%APPDATA%\Godot\app_userdata\Referência Apocalíptica\map_backups` (as 30 últimas). O mapa salvo vale na próxima partida, depois de voltar ao menu.
+- **A rede:** o modo só abre sem ninguém conectado. Enquanto ele está aberto, ou com mudanças não salvas, o anfitrião recusa conexões, porque quem entra monta o mapa pelo arquivo e veria outro lugar para os móveis.
+- **Ao fechar:** o mapa de caminhos é refeito com os móveis novos, e as ondas recomeçam da 1.
+- **As partes:** `build_mode.gd` (o modo), `map_pieces.gd` (achar as peças e os apoios), `build_rules.gd` (grade, nomes e giros), `build_history.gd` (desfazer), `map_file.gd` e `scene_text.gd` (salvar) e `build_hud.gd` (a tela). As regras e o texto têm testes em `tests/dev/`.
+
 #### Entradas e barricadas (PES-28, F16-A)
 
 - **A entrada cuida de si:** `game/world/barricade.tscn`, a classe `Barricade`, no grupo `barricades`. A origem fica no chão, no meio da abertura, na face de dentro da parede, e o +Z local aponta para dentro. O tipo (`kind`: janela ou buraco) é um valor de cada entrada no mapa e escolhe a largura da barreira e se a moldura aparece. As medidas e os pontos do caminho ficam em `game/core/barricade_rules.gd`, com testes.
@@ -344,6 +372,7 @@ game/
   zombie/    os zumbis e o diretor deles
   world/     mapas (o do escritório e o cinza, só para testes) e as peças deles
   ui/        menus e HUD
+  dev/       o modo construção, só para desenvolver (fora do .exe)
 assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
              os personagens em assets/characters/
 tests/       testes do GUT (arquivos test_*.gd)
@@ -389,7 +418,7 @@ O **Dependabot** mantém as actions dos workflows atualizadas (T3-A).
 - Preset **"Windows Desktop"** no `export_presets.cfg`.
 - A cena principal é a `game/main.tscn`: a partida, no mapa do escritório desde a PES-37, com o menu por cima.
 - Um arquivo só: `ReferenciaApocaliptica.exe`, com o jogo embutido (sem `.pck` ao lado).
-- `tests/` e `addons/gut/` ficam fora do `.exe`.
+- `tests/`, `addons/gut/` e `game/dev/` ficam fora do `.exe`.
 - Sem `.exe` "de console" (que mostraria as mensagens do servidor num terminal): o painel do servidor dedicado já mostra o que importa (U2-C).
 
 ### Como sai uma versão (I4-A, V1-A)

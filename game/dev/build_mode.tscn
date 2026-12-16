@@ -1,0 +1,134 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/dev/build_mode.gd" id="1_mode"]
+[ext_resource type="Script" path="res://game/dev/build_hud.gd" id="2_hud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_outline"]
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[node name="BuildMode" type="Node3D"]
+script = ExtResource("1_mode")
+
+[node name="Camera" type="Camera3D" parent="."]
+near = 0.02
+
+[node name="Hand" type="Node3D" parent="."]
+
+[node name="Outline" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_outline")
+cast_shadow = 0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+script = ExtResource("2_hud")
+
+[node name="Tools" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Crosshair" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Piece" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 50.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+
+[node name="State" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -416.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 2
+
+[node name="Keys" type="Label" parent="Hud/Tools"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -226.0
+offset_right = 416.0
+offset_bottom = -12.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 13
+text = "WASD, E e Q: voar (Shift: rápido)
+Clique: pegar e soltar · Botão direito: cancelar
+Roda: girar · Alt: sem grade
+Setas e Page Up/Down: ajustar 1 cm (peça na mão)
+Tab: lista de peças · Ctrl+D: duplicar
+Delete: apagar · Ctrl+Z e Ctrl+Y: desfazer e refazer
+Ctrl+S: salvar · F2: voltar ao jogo"
+vertical_alignment = 2
+
+[node name="Palette" type="PanelContainer" parent="Hud"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -210.0
+offset_right = 160.0
+offset_bottom = 210.0
+
+[node name="Box" type="VBoxContainer" parent="Hud/Palette"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Hud/Palette/Box"]
+layout_mode = 2
+text = "Peças"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="Hud/Palette/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+focus_mode = 0
+
+[node name="Message" type="Label" parent="Hud"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 60.0
+offset_bottom = 110.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+horizontal_alignment = 1
+autowrap_mode = 2

@@ -124,6 +124,14 @@ Decisões do M4 na rodada 31:
 | RF-35 | Luta contra o Fabiano | E1-A |
 | RF-36 | Fuga da Referência Digital: o final do jogo | E1-A |
 
+## Ferramentas de desenvolvimento
+
+Só existem no PC de quem desenvolve e não vão no `.exe` da equipe.
+
+| ID | Requisito | Origem |
+|---|---|---|
+| RF-46 | Modo construção dentro do jogo, para ajustar o mapa do escritório: móveis e enfeites num PR, e depois paredes, portas, armas e entradas de zumbis em outro. Criar mapas novos fica de fora | F22-B, W34-A, F23-A |
+
 ## Fora da v1.0
 
 Ônibus, regiões da cidade, névoa, QTE da internet e puzzles por região. Estão em [01-visao.md](01-visao.md), em "Ideias para depois da v1.0".
