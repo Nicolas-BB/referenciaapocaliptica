@@ -15,6 +15,23 @@ extends CharacterBody3D
 ## stand by the speed it sees, the attack when [member attacks] changes, and the fall when
 ## [member dead] turns true. A shot sees the body up to 1.45 m (X56-A) and, apart, a ball on
 ## the head that follows the animation (X52-A, X53-A).
+## Every PC plays its sounds, in 3D (X140-A, L25-A): a moan now and then while alive, at most
+## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
+## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
+
+## Every zombie, on every PC: the moans count how many are moaning (N103-A).
+const GROUP := &"zombies"
+const MOANS: Array[AudioStream] = [
+	preload("res://assets/sounds/zombie_moan_1.ogg"),
+	preload("res://assets/sounds/zombie_moan_2.ogg"),
+]
+const GROWLS: Array[AudioStream] = [
+	preload("res://assets/sounds/zombie_growl_1.ogg"),
+	preload("res://assets/sounds/zombie_growl_2.ogg"),
+	preload("res://assets/sounds/zombie_growl_3.ogg"),
+]
+const DEATH_SOUND := preload("res://assets/sounds/zombie_death.ogg")
+const SOUND_UNIT_SIZE := 5.0  # m: full volume up to here, then softer up to ZOMBIE_RANGE
 
 const CLIP_NAMES := {
 	ZombieRules.Clip.IDLE: "Zombie_idle",
@@ -54,15 +71,26 @@ var _speed := 0.0  # m/s seen by this PC, averaged (L21-Ok)
 var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one from its start
 var _head_bone := -1
 var _head_top_bone := -1
+var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _clips := $Model/AnimationPlayer as AnimationPlayer
 @onready var _skeleton := $Model/Armature/Skeleton3D as Skeleton3D
 @onready var _head: Area3D = $Head
+@onready var _moan: AudioStreamPlayer3D = $Moan
+@onready var _voice: AudioStreamPlayer3D = $Voice  # the growl and the last moan
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
 
 
 func _ready() -> void:
 	set_physics_process(multiplayer.is_server())
+	for sound in [_moan, _voice]:
+		sound.max_distance = SoundRules.ZOMBIE_RANGE
+		sound.unit_size = SOUND_UNIT_SIZE
+	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
 	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK]).loop_mode = Animation.LOOP_LINEAR
 	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.IDLE]).loop_mode = Animation.LOOP_LINEAR
 	_walk_in_place()
@@ -83,6 +111,8 @@ func _process(delta: float) -> void:
 	if clip != _shown:
 		_play(clip)
 	_follow_head()
+	if not dead:
+		_moan_now_and_then(delta)
 
 
 ## Server only. With no health left, the zombie falls on every PC, and the server removes it
@@ -180,6 +210,8 @@ func _set_attacks(value: int) -> void:
 	attacks = value
 	_attack_left = ZombieRules.ATTACK_TIME
 	_shown = -1  # a hit while the last attack still shows plays it from the start
+	if is_node_ready():
+		_say(GROWLS.pick_random())
 
 
 func _set_dead(value: bool) -> void:
@@ -188,6 +220,29 @@ func _set_dead(value: bool) -> void:
 	dead = value
 	if dead and is_node_ready():
 		_lie_down()
+		_moan.stop()
+		_say(DEATH_SOUND)
+
+
+## A moan every [method SoundRules.moan_wait] seconds, if not too many are moaning (N103-A).
+func _moan_now_and_then(delta: float) -> void:
+	_moan_wait -= delta
+	if _moan_wait > 0.0:
+		return
+	_moan_wait = SoundRules.moan_wait(randf())
+	var moaning := 0
+	for zombie: Zombie in get_tree().get_nodes_in_group(GROUP):
+		if zombie._moan.playing:
+			moaning += 1
+	if SoundRules.can_moan(moaning):
+		_moan.stream = MOANS.pick_random()
+		_moan.play()
+
+
+## The growl and the last moan: one cuts the other, as a voice does.
+func _say(stream: AudioStream) -> void:
+	_voice.stream = stream
+	_voice.play()
 
 
 ## Dead: nothing collides with it and no shot sees it, on every PC (N57-B).

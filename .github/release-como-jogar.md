@@ -62,4 +62,4 @@ Dá para trocar quase todas em **Opções** → **Teclas**, no menu principal ou
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio (CC BY-NC 4.0), egomassive (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison e LilMati (CC0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio e Dreadwolf910 (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233 e heyheytheree (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko e StarNinjas37 (CC0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

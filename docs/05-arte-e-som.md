@@ -182,5 +182,16 @@ O repositório é público, então:
 | Régua no zumbi | `ruler_hit.ogg` | [131359 · Rolled paper,slapping 8](https://freesound.org/s/131359/) | nahmandub | CC0 |
 | Recarga | `reload.ogg` | [699821 · Stapler.wav](https://freesound.org/s/699821/) | 8bitmyketison | CC0 |
 | Clique sem munição | `dry_fire.ogg` | [448989 · Weapon, Dryfire](https://freesound.org/s/448989/) | LilMati | CC0 |
+| Gemido do zumbi 1 | `zombie_moan_1.ogg` | [541633 · Zombie_014.wav](https://freesound.org/s/541633/) | Dreadwolf910 | CC BY-NC 4.0 |
+| Gemido do zumbi 2 | `zombie_moan_2.ogg` | [557611 · zombie groans.mp3](https://freesound.org/s/557611/) | damnsatinist | CC BY 4.0 |
+| Rosnado do zumbi 1 | `zombie_growl_1.ogg` | [204821 · Zombie Growl 01](https://freesound.org/s/204821/) | Ezcah | CC0 |
+| Rosnado do zumbi 2 | `zombie_growl_2.ogg` | [315846 · Zombie Roar](https://freesound.org/s/315846/) | gneube | CC BY 4.0 |
+| Rosnado do zumbi 3 | `zombie_growl_3.ogg` | [555417 · Zombie Growl 5.wav](https://freesound.org/s/555417/) | tonsil5 | CC0 |
+| Morte do zumbi | `zombie_death.ogg` | [555412 · Zombie Death 1.wav](https://freesound.org/s/555412/) | tonsil5 | CC0 |
+| Pancada no jogador | `player_hit.ogg` | [276600 · body_hit.wav](https://freesound.org/s/276600/) | insanity54 | CC0 |
+| Jogador caindo | `player_fall.ogg` | [683472 · Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/) | Twigy233 | CC BY 4.0 |
+| Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
+| Coração | `heartbeat.ogg` | [506909 · Heartbeat loop](https://freesound.org/s/506909/) | StarNinjas37 | CC0 |
+| Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
 
-**Já escolhidos para as próximas partes** (PES-60): o gemido do zumbi (541633, de Dreadwolf910, CC BY-NC 4.0, e 557611, de damnsatinist, CC BY 4.0; cada gemido sorteia um, N100-A), a horda do começo da onda (764032, de ShangusBurger, CC0), o trovão (681517, de PNMCarrieRailfan, CC BY-NC 4.0) e a música do menu (155139, de burning-mir, CC0).
+**Já escolhidos para as próximas partes** (PES-60): a horda do começo da onda (764032, de ShangusBurger, CC0), o trovão (681517, de PNMCarrieRailfan, CC BY-NC 4.0) e a música do menu (155139, de burning-mir, CC0).

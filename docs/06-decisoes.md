@@ -1097,3 +1097,28 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X151-A | O agente busca no Freesound até 3 candidatos por som, só com as licenças aceitas, e o usuário escolhe ouvindo no jogo |
 | F30-A | "Efeitos" e "Música" de 0 a 100%, de 5 em 5%, lembrados como as outras opções; começam em 100% e 50% |
 | N101-A | Os tiros dos colegas se ouvem até 40 m, diminuindo com a distância |
+
+## Rodada 91 · Sons dos zumbis e do jogador, PES-60 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| N102-A | O zumbi geme de tempos em tempos enquanto está vivo; cada um sorteia uma espera de 4 a 10 s entre um gemido e outro, e cada PC sorteia o seu |
+| N103-A | No máximo 6 zumbis gemendo ao mesmo tempo em cada PC; com 6, o zumbi sorteia uma nova espera |
+| N104-A | O zumbi se ouve até 25 m, diminuindo com a distância |
+| X152-A | Um rosnado curto a cada ataque do zumbi, em 3D, no jogador e na tábua (o PC não sabe qual foi). No teste, o usuário escolheu os três candidatos, sorteados a cada ataque |
+| X153-A | Um gemido final curto na morte do zumbi, em 3D |
+| X154-A | Um som de pancada, sem voz, ao levar dano, igual para todos os personagens: sem posição para quem levou, em 3D para os colegas |
+| X155-A | Um som ao cair e outro ao ser reanimado, em 3D para todos |
+| X156-A | Coração batendo em loop com a vida abaixo de 30, só para o dono, sem posição |
+| X157-A | Passos do próprio jogador e dos colegas (3D), no ritmo da velocidade, mais baixos agachado; cada PC calcula pela posição. Os zumbis não têm passos |
+| X158-A | O passo é de tênis em piso duro; os candidatos de piso de cerâmica e de concreto não serviram |
+
+## Rodada 92 · Valores dos sons do jogador, PES-60 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| N105-A | Um passo a cada 2 m andados no chão: 2,5 por segundo andando, 4 correndo e 1,3 agachado |
+| N106-A | Agachado, o passo fica 8 dB mais baixo (cerca de 40% do volume) |
+| N107-A | Os passos dos colegas se ouvem até 15 m |
+| N108-B | A pancada, o cair e o reanimado dos colegas se ouvem até 40 m, como os tiros |
+| X159-A | Caída, o coração continua batendo; ele para quando a vida volta a 30 ou mais ou quando ela vira espectadora |

@@ -56,7 +56,8 @@ game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado 
 game/player/flashlight.tscn a lanterna: a tecla F, a luz e, nos outros PCs, para onde ela aponta
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
-game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte e envio da posição, dos golpes e do "morto"
+game/player/player_sounds.gd os sons da Bia (nó Sounds da player.tscn): pancada, cair, reanimado, passos e coração
+game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte, sons e envio da posição, dos golpes e do "morto"
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
@@ -72,7 +73,7 @@ game/ui/options.gd          autoload Options: as opções deste PC (sensibilidad
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
 game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
+game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão, sons
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -382,6 +383,9 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Os sons da própria arma** são nós `AudioStreamPlayer` (sem posição) dentro da `Gun` (`Gun/Sounds`): `Shot`, `Reload`, `DryFire`, `Swing` e `Hit`. Só o PC do dono os toca, junto com o tiro, a recarga e o golpe dele. O tiro troca de arquivo conforme a arma (`Gun.SHOT_SOUNDS`) e toca até 10 ao mesmo tempo, para a Sprint.
 - **Os tiros dos colegas** usam um `AudioStreamPlayer3D` dentro da `HeldGun` (`ShotSound`), com alcance de 40 m (N101-A). Ele toca nos mesmos recados que já mostram o clarão e os papéis (`shot_seen` e `papers_seen`, do `Hand`), então nada novo passa pela rede (L25-A).
 - **O clique sem munição** segue `WeaponRules.dry_fires`: pente e reserva vazios. Com reserva, o clique recarrega, como antes.
+- **As regras dos sons dos zumbis e dos jogadores** ficam em `game/core/sound_rules.gd` (`SoundRules`), com testes: a espera entre gemidos, o limite de gemidos, os alcances, o que é um dano, uma queda e uma reanimação, quando o coração bate e quando há passos.
+- **Os sons do zumbi** são dois `AudioStreamPlayer3D` na cabeça do zumbi: `Moan`, o gemido de tempos em tempos, e `Voice`, o rosnado e o gemido final (um corta o outro). Todo PC toca os seus: o gemido pelo relógio de cada zumbi, o rosnado quando `attacks` muda e o gemido final quando `dead` vira verdadeiro (L25-A). Para o limite de 6 gemidos (N103-A), os zumbis ficam no grupo `zombies`, e quem vai gemer conta quantos estão gemendo.
+- **Os sons do jogador** ficam no nó `Sounds` da `player.tscn` (`game/player/player_sounds.gd`): `Hit`, `Fall`, `Revive` e `Step`, em 3D, e `Heartbeat`, sem posição, que só toca no PC do dono. No PC do dono, os 3D tocam sem lado (`panning_strength` 0). A pancada vem do sinal `hurt` da `Health`, que avisa quando a vida baixa; o cair e o reanimado vêm do `state_changed`. Os passos são contados como as animações dos colegas: pela distância andada sobre o chão (no ônibus, sobre o piso dele), em todo PC.
 
 ### Ônibus (teste, PES-49)
 
