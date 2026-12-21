@@ -18,7 +18,8 @@ extends Node3D
 ## Her own sounds play with no place in the map (X140-A): the shot, the reload, the click of an
 ## empty gun, and the knife in the air and on a zombie (X150-Ok). The others hear her shots from
 ## her body (HeldGun). A kill of hers, which only the server knows, comes in a message of the
-## server and plays a stamp, for her alone (X161-A, X162-A, X166-A).
+## server and plays a stamp, for her alone (X161-A, X162-A, X166-A), and shows the hit mark
+## bigger and gold (H29-A, H30-A).
 
 ## The sound of a shot of each [enum WeaponRules.Weapon], in the order of the enum, and how
 ## loud it plays: the Sprint fires 10 a second, so a little lower.
@@ -39,9 +40,13 @@ const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
 const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
+const HIT_MARK_SIZE := 30  # px of the "x"
+const KILL_MARK_TIME := 0.4  # s: a kill shows the "x" longer (H30-A)
+const KILL_MARK_SIZE := 44  # px: and bigger (H29-A)
 const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
+const KILL_MARK_COLOR := Color(1.0, 0.78, 0.2)  # gold (H29-A)
 const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
 const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
 const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
@@ -70,6 +75,7 @@ var _aim_amount := 0.0  # 0 at the hip, 1 aiming
 var _recoil := 0.0  # 1 right after a shot, back to 0 in RECOIL_TIME
 var _flash_left := 0.0
 var _mark_left := 0.0
+var _kill_mark := false  # the mark on the screen is the one of a kill
 var _rng := RandomNumberGenerator.new()
 
 @onready var _camera: Camera3D = get_parent()
@@ -401,7 +407,7 @@ func _hit(zombie: Zombie, amount: int, headshot: bool) -> void:
 	if power_ups != null:
 		power_ups.on_kill(zombie)
 	if is_multiplayer_authority():
-		_kill_sound.play()
+		_show_kill()
 	else:
 		_kill_from_server.rpc_id(get_multiplayer_authority())
 
@@ -747,7 +753,7 @@ func _reset_from_server() -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _kill_from_server() -> void:
 	if multiplayer.get_remote_sender_id() == 1:
-		_kill_sound.play()
+		_show_kill()
 
 
 ## Owner: the new gun goes into [param slot], with [param ammo] in the magazine and
@@ -793,8 +799,22 @@ func _keep_only_the_pistol() -> void:
 
 
 func _show_hit_mark(headshot: bool) -> void:
+	if _kill_mark and _mark_left > 0.0:
+		return  # the mark of a kill stays its time, over the hits of the next shots
+	_kill_mark = false
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
+	_hit_mark.add_theme_font_size_override("font_size", HIT_MARK_SIZE)
+
+
+## Owner: one of her shots or strikes killed a zombie, as the server says: the stamp, and the
+## "x" bigger and gold for a while, in the place of the hit mark (X161-A, H29-A, H30-A).
+func _show_kill() -> void:
+	_kill_sound.play()
+	_kill_mark = true
+	_mark_left = KILL_MARK_TIME
+	_hit_mark.modulate = KILL_MARK_COLOR
+	_hit_mark.add_theme_font_size_override("font_size", KILL_MARK_SIZE)
 
 
 ## Bottom right (H25-A): the name of the gun on top, and below it the magazine, big, and the

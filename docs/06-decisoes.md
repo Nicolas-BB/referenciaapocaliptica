@@ -1183,3 +1183,13 @@ A parte 3 da PES-60 (D27-A), com o som de abate (D29-A).
 | Código | Decisão |
 |---|---|
 | N120-A | A caixa registradora toca no PC de quem compra, na hora do E, se o dinheiro dá para pagar, sem esperar o servidor, como as marcas de acerto (L10-A). Num caso raro (duas pessoas pagam a caixa no mesmo instante), quem perdeu ouve o som mesmo assim |
+
+## Rodada 99 · Efeito de abate na retícula (2026-12-21)
+
+No teste da v0.4.15, o usuário pediu um efeito na retícula para o abate, além do carimbo.
+
+| Código | Decisão |
+|---|---|
+| D31-A | Um PR pequeno na PES-60, antes da parte 4 (release v0.4.16) |
+| H29-A | No abate, o "x" da marca de acerto fica maior (de 30 para 44 px) e dourado. Usa o mesmo recado do carimbo (X161-A) |
+| H30-A | A marca do abate fica 0,4 s, o dobro do acerto comum |
