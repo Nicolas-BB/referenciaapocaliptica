@@ -14,6 +14,13 @@ const DEFAULT_FOV := Movement.FOV
 const DEFAULT_SHADOWS := true  # X131-A
 const DEFAULT_FLASHING := true  # the lightning and the lamp that fails (X114-A, X115-A)
 
+const MIN_VOLUME := 0  # % (F30-A)
+const MAX_VOLUME := 100
+const VOLUME_STEP := 5
+const DEFAULT_EFFECTS := 100
+const DEFAULT_MUSIC := 50  # so the music of the menu does not cover the sounds
+const SILENT_DB := -80.0  # what 0% gives to the bus: nothing is heard
+
 
 static func clean_sensitivity(value: Variant) -> float:
 	return _clean(value, MIN_SENSITIVITY, MAX_SENSITIVITY, DEFAULT_SENSITIVITY)
@@ -27,6 +34,20 @@ static func clean_switch(value: Variant, default: bool) -> bool:
 	return value if value is bool else default
 
 
+## A volume in %, from 0 to 100, in steps of 5 (F30-A).
+static func clean_volume(value: Variant, default: int) -> int:
+	var clean := _clean(value, MIN_VOLUME, MAX_VOLUME, default)
+	return roundi(clean / VOLUME_STEP) * VOLUME_STEP
+
+
+## The decibels of a bus at [param percent]: 100% leaves the sounds as they are, half the
+## loudness is about -6 dB, and 0% is silence.
+static func volume_db(percent: int) -> float:
+	if percent <= MIN_VOLUME:
+		return SILENT_DB
+	return linear_to_db(percent / float(MAX_VOLUME))
+
+
 ## As the screen shows it: "1,0×".
 static func sensitivity_text(value: float) -> String:
 	return ("%.1f×" % value).replace(".", ",")
@@ -34,6 +55,10 @@ static func sensitivity_text(value: float) -> String:
 
 static func fov_text(value: float) -> String:
 	return "%d°" % roundi(value)
+
+
+static func volume_text(percent: int) -> String:
+	return "%d%%" % percent
 
 
 static func _clean(value: Variant, lowest: float, highest: float, default: float) -> float:

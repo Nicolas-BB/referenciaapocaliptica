@@ -15,7 +15,7 @@ As fases M2 a M8 estão em alto nível. Cada uma ganha uma rodada de decisões a
 | RNF-02 | Só Windows (`.exe`) | E3-A |
 | RNF-03 | Multijogador só na rede local, com até 4 jogadores | E2, E8-B |
 | RNF-04 | Toda mecânica nasce sincronizada pela rede; jogar sozinho é hospedar sem ninguém conectado | E6-A |
-| RNF-05 | Código, arte e som gerados por IA (regra do desafio) | Desafio |
+| RNF-05 | Código e arte gerados por IA (regra do desafio). ~~Som também~~ (revisto em 2026-12-21, X146-B): sons e músicas vêm do Freesound, com licença CC0, CC BY ou CC BY-NC (X147-C) e crédito a cada autor | Desafio, X146-B |
 | RNF-06 | Nenhum nome, personagem, arte, música ou som do Call of Duty | Visão |
 | RNF-07 | ~~Cada versão sai de uma release publicada pelo usuário, com o `.exe` gerado a partir da `main`~~ (revisto em 2026-12-11, ver R5-Ok) Cada versão sai de uma release, publicada pelo agente depois do OK do usuário (ou pelo próprio usuário), com o `.exe` gerado a partir da `main` | I4-A, R5-Ok |
 

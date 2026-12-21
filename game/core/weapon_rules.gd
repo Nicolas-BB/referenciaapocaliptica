@@ -124,6 +124,12 @@ static func reloads_on_click(ammo: int, reloading: bool, reserve := INFINITE) ->
 	return ammo <= 0 and not reloading and reserve != 0
 
 
+## True when a click on the trigger only makes the click of an empty gun (X150-Ok): nothing in
+## the magazine nor in the reserve.
+static func dry_fires(ammo: int, reloading: bool, reserve: int) -> bool:
+	return ammo <= 0 and not reloading and reserve == 0
+
+
 ## The magazine and the reserve after a reload: the magazine fills from the reserve, which
 ## never ends on the pistol (N28-A). Returns (magazine, reserve).
 static func after_reload(ammo: int, reserve: int, weapon: int) -> Vector2i:

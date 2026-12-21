@@ -1061,3 +1061,39 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | E16-A | 2 armas novas no M5: o laser "Craudeeeee" e o laser que gruda, juntado com a arma das tarefas (enche uma barra no zumbi até ele explodir) |
 | E17-B | O gato guia (RF-30) passa para o M7 · Puzzles e internet, onde guiar tem um motivo: ele mostra a pista dos puzzles |
 | D26-A | O M5 fecha com a issue "Teste do M5 e release v0.5.0", com teste em grupo. A v0.5.0 precisa de um OK separado (R12-A) |
+
+## Rodada 88 · Sons e música, PES-60 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| X138-A | ~~O teste compara a ElevenLabs e o Stable Audio, que fazem efeitos e música; a vencedora faz todos os sons~~ (revista na rodada 89 pela X146-B) |
+| X139-A | Música no menu e um trecho curto quando a onda começa e quando termina. Na partida, só a chuva e o trovão. Nada que lembre o Call of Duty (RNF-06). ~~O trecho do começo da onda~~ (revisto pela N99-A) |
+| X140-A | Os sons do mundo são 3D (zumbis, tiros dos colegas, portas, caixa, power-ups, trovão); a própria arma, a interface e a música tocam sem posição |
+| L25-A | Cada PC toca os sons a partir do que já chega pela rede (tiro, golpe, morte, porta), sem nada novo na rede, como as animações (L16-Ok) |
+| F29-B | Dois controles de volume nas opções: "Efeitos" e "Música" |
+| D27-A | 4 PRs, cada um com a sua release: (1) base, volume e armas; (2) zumbis e jogador; (3) mundo e as músicas da onda; (4) clima, lanterna, menus e a música do menu |
+| X141-A | Efeitos em `.ogg` até 300 KB cada e músicas até 3 MB, em `assets/sounds/` e `assets/music/` |
+
+## Rodada 89 · De onde vêm os sons, PES-60 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| X142 | ~~Os prompts do teste das ferramentas de IA~~ (deixou de valer com a X146-B) |
+| X143-B | A comparação dos candidatos é no jogo, com um script temporário (fora do repositório) que toca cada um por uma tecla |
+| X144-B | Os arquivos do teste ficam em `assets/sounds/test/`, fora do git; só o escolhido entra, já em `.ogg` |
+| X145 | ~~O plano das ferramentas de IA no teste~~ (deixou de valer com a X146-B) |
+| X146-B | Os sons e as músicas vêm do Freesound, não de IA. O RNF-05 muda só para os sons. Vale confirmar com quem organiza o desafio |
+| X147-C | Valem sons CC0, CC BY e CC BY-NC (sem uso comercial), porque o jogo não vai ser vendido nem divulgado para uso comercial. Os CC BY e CC BY-NC ganham crédito no README e nas notas da release. ~~Só CC0 e CC BY (X147-B)~~ (revisto no mesmo dia) |
+| X148-A | O nome de cada arquivo leva o som e o número do Freesound (ex.: `tiro_759397`); pelo número, o agente acha autor e licença, converte para `.ogg` e põe no teste |
+| X149-Ok | As buscas do primeiro teste: tiro, zumbi, trovão e música do menu |
+| N99-A | No começo da onda, o efeito de uma horda gemendo cada vez mais alto, sem posição, no lugar da música curta. A música curta fica só no fim da onda |
+
+## Rodada 90 · Os sons das armas, PES-60 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| N100-A | Cada gemido de zumbi sorteia um dos dois arquivos escolhidos |
+| X150-Ok | Os sons das armas que faltavam: Daily, Sprint, régua no ar e no zumbi, recarga e clique sem munição |
+| X151-A | O agente busca no Freesound até 3 candidatos por som, só com as licenças aceitas, e o usuário escolhe ouvindo no jogo |
+| F30-A | "Efeitos" e "Música" de 0 a 100%, de 5 em 5%, lembrados como as outras opções; começam em 100% e 50% |
+| N101-A | Os tiros dos colegas se ouvem até 40 m, diminuindo com a distância |

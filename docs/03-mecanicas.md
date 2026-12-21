@@ -484,6 +484,26 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 - Só entra quem tem a **mesma versão** do servidor. Com versão diferente, a conexão é recusada com uma mensagem como "Versão diferente: o servidor está na 0.1.0 e você na 0.2.0." (L4-Ok). O jogo sem número de versão (pelo editor, antes de uma release) é a **"versão de desenvolvimento"**, e dois jogos de desenvolvimento se conectam (L7-Ok).
 - **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha (Fechar servidor, o anfitrião sai ou o PC dele cai), todos voltam ao menu com o aviso "A conexão com o servidor caiu" (A4-Ok). Se o PC do servidor cai de repente, sem fechar o jogo, os colegas levam alguns segundos para perceber.
 
+## Sons (M5, PES-60)
+
+Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licenças e os créditos ficam no [05-arte-e-som.md](05-arte-e-som.md), em "Sons e música".
+
+- **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, os power-ups e o trovão. A própria arma, a interface e a música tocam sem posição.
+- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som.
+- **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. No começo da onda, em vez de música, toca uma horda de zumbis gemendo cada vez mais alto, sem posição. Durante a partida, só a chuva e o trovão.
+- **Volume:** dois controles nas opções, "Efeitos" e "Música" (F29-B, F30-A; veja "Tela de opções").
+- **Saem em 4 partes** (D27-A), cada uma com a sua release: as armas; os zumbis e o jogador; o mundo e a música da onda; o clima, a lanterna, os menus e a música do menu.
+
+| Som | Quando toca | Desde |
+|---|---|---|
+| Tiro do Grampeador, da Daily e da Sprint | Cada tiro. Os da Sprint se sobrepõem, 10 por segundo | PES-60, parte 1 |
+| Tiro dos colegas | O mesmo, em 3D, saindo do corpo deles, até 40 m (N101-A) | PES-60, parte 1 |
+| Recarga | No começo de cada recarga, em qualquer arma | PES-60, parte 1 |
+| Clique sem munição | Um clique no gatilho com o pente e a reserva vazios | PES-60, parte 1 |
+| Régua no ar e no zumbi | Cada golpe; o do zumbi junto, quando o golpe acerta | PES-60, parte 1 |
+
+Os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
+
 ## Tela e menus (M1)
 
 - **A tela da partida, a HUD** (RF-31, PES-57), no estilo "emergência" do protótipo (X117-B, H25-A):
@@ -571,10 +591,12 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   |---|---|---|---|
   | Sensibilidade do mouse | De 0,2× a 3× | 1,0× | K20-A |
   | Campo de visão | De 60° a 90° | 75° | K20-A |
+  | Efeitos | O volume dos sons do jogo, de 0% a 100%, de 5 em 5% | 100% | F29-B, F30-A |
+  | Música | O volume da música, de 0% a 100%, de 5 em 5% | 50% | F29-B, F30-A |
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
   | Teclas | Abre a tela de teclas | | U13-A |
-  | Restaurar padrão | Volta as quatro primeiras ao padrão | | Y13-A |
+  | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).
   - Um clique na tecla mostra "Aperte uma tecla...", e a próxima tecla ou botão do mouse vale na hora. O Esc cancela.
   - Se a tecla já é de outra ação, as duas trocam, e nenhuma fica sem tecla (K22-A).

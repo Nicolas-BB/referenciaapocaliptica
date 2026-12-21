@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" path="res://game/player/models/knife_model.tscn" id="5_knife"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="6_prompt"]
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="7_theme"]
+[ext_resource type="AudioStream" path="res://assets/sounds/reload.ogg" id="8_reload"]
+[ext_resource type="AudioStream" path="res://assets/sounds/dry_fire.ogg" id="9_dry"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ruler_swing.ogg" id="10_swing"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ruler_hit.ogg" id="11_hit"]
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -133,3 +137,28 @@ text = "/ ∞"
 
 [node name="Prompt" parent="Hud" instance=ExtResource("6_prompt")]
 visible = false
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Shot" type="AudioStreamPlayer" parent="Sounds"]
+max_polyphony = 10
+bus = &"Effects"
+
+[node name="Reload" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("8_reload")
+volume_db = -3.0
+bus = &"Effects"
+
+[node name="DryFire" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("9_dry")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Swing" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("10_swing")
+volume_db = -3.0
+bus = &"Effects"
+
+[node name="Hit" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("11_hit")
+bus = &"Effects"

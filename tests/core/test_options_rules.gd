@@ -29,6 +29,24 @@ func test_the_texts_of_the_screen() -> void:
 	assert_eq(OptionsRules.fov_text(75.0), "75°")
 
 
+func test_the_volumes_go_from_0_to_100_in_steps_of_5() -> void:
+	var effects := OptionsRules.DEFAULT_EFFECTS
+	assert_eq(OptionsRules.clean_volume(effects, effects), 100)  # F30-A
+	assert_eq(OptionsRules.clean_volume(OptionsRules.DEFAULT_MUSIC, effects), 50)
+	assert_eq(OptionsRules.clean_volume(42, effects), 40)
+	assert_eq(OptionsRules.clean_volume(43.0, effects), 45)
+	assert_eq(OptionsRules.clean_volume(-10, effects), 0)
+	assert_eq(OptionsRules.clean_volume(250, effects), 100)
+	assert_eq(OptionsRules.clean_volume("loud", 50), 50)
+	assert_eq(OptionsRules.volume_text(75), "75%")
+
+
+func test_the_volume_turns_into_decibels() -> void:
+	assert_almost_eq(OptionsRules.volume_db(100), 0.0, 0.001)
+	assert_almost_eq(OptionsRules.volume_db(50), -6.02, 0.01)
+	assert_eq(OptionsRules.volume_db(0), OptionsRules.SILENT_DB)
+
+
 func test_aiming_zooms_in_with_any_field_of_view() -> void:
 	for fov: float in [OptionsRules.MIN_FOV, OptionsRules.DEFAULT_FOV, OptionsRules.MAX_FOV]:
 		assert_lt(WeaponRules.aim_fov(fov), fov)
