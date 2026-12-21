@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/office_map.tscn" id="2_map"]
@@ -14,6 +14,10 @@
 [ext_resource type="Script" path="res://game/world/papers.gd" id="12_papers"]
 [ext_resource type="PackedScene" path="res://game/ui/menu_backdrop.tscn" id="13_backdrop"]
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="14_hud_theme"]
+[ext_resource type="Script" path="res://game/zombie/wave_sounds.gd" id="15_wave_sounds"]
+[ext_resource type="AudioStream" path="res://assets/sounds/horde.ogg" id="16_horde_sound"]
+[ext_resource type="AudioStream" path="res://assets/music/wave_end.ogg" id="17_wave_end"]
+[ext_resource type="AudioStream" path="res://assets/sounds/power_up.ogg" id="18_power_up_sound"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -73,6 +77,10 @@ horde = NodePath("../Horde")
 root_path = NodePath("..")
 replication_config = SubResource("SceneReplicationConfig_power_ups")
 
+[node name="PickedSound" type="AudioStreamPlayer" parent="PowerUps"]
+stream = ExtResource("18_power_up_sound")
+bus = &"Effects"
+
 [node name="PowerUpSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../PowerUps")
 
@@ -87,6 +95,18 @@ navigation = NodePath("../World/Navigation")
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="Horde"]
 root_path = NodePath("..")
 replication_config = SubResource("SceneReplicationConfig_horde")
+
+[node name="WaveSounds" type="Node" parent="." node_paths=PackedStringArray("horde")]
+script = ExtResource("15_wave_sounds")
+horde = NodePath("../Horde")
+
+[node name="Horde" type="AudioStreamPlayer" parent="WaveSounds"]
+stream = ExtResource("16_horde_sound")
+bus = &"Effects"
+
+[node name="WaveEnd" type="AudioStreamPlayer" parent="WaveSounds"]
+stream = ExtResource("17_wave_end")
+bus = &"Music"
 
 [node name="WaveHud" parent="." node_paths=PackedStringArray("horde") instance=ExtResource("8_wave_hud")]
 horde = NodePath("../Horde")

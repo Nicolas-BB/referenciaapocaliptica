@@ -488,8 +488,8 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licenças e os créditos ficam no [05-arte-e-som.md](05-arte-e-som.md), em "Sons e música".
 
-- **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, os power-ups e o trovão. A própria arma, a interface e a música tocam sem posição.
-- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som.
+- **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, as tábuas e o trovão. A própria arma, a interface e a música tocam sem posição, e também a horda, a compra, o abate e o power-up pegado (X164-A, X165-A).
+- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com uma exceção: o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A).
 - **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. No começo da onda, em vez de música, toca uma horda de zumbis gemendo cada vez mais alto, sem posição. Durante a partida, só a chuva e o trovão.
 - **Volume:** dois controles nas opções, "Efeitos" e "Música" (F29-B, F30-A; veja "Tela de opções").
 - **Saem em 4 partes** (D27-A), cada uma com a sua release: as armas; os zumbis e o jogador; o mundo e a música da onda; o clima, a lanterna, os menus e a música do menu.
@@ -508,8 +508,16 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Cair e reanimado | Quando o jogador cai e quando é reanimado (X155-A) | PES-60, parte 2 |
 | Coração | Em loop, só para você, com a vida abaixo de 30, em pé ou caída; para com 30 ou mais ou como espectadora (X156-A, X159-A) | PES-60, parte 2 |
 | Passos | Um a cada 2 m andados no chão: 2,5 por segundo andando, 4 correndo, 1,3 agachado (N105-A). Agachado, 8 dB mais baixo (N106-A). Tênis em piso duro (X158-A). Sem passos no ar, deslizando ou caída; os zumbis não têm passos (X157-A) | PES-60, parte 2 |
+| Horda | Nos últimos 5 s da pausa, uma horda gemendo cada vez mais alto, que chega ao máximo quando a onda começa e some em 3 s; para todos, sem posição (N99-A, N116-A) | PES-60, parte 3 |
+| Fim da onda | Uma música curta quando morre o último zumbi da onda, no volume "Música" (X139-A, N118-A) | PES-60, parte 3 |
+| Abate | Um carimbo batendo no papel, só para quem matou, sem posição, junto com o gemido final do zumbi; o mesmo em todo abate (X161-A, X162-A, X166-A). O Formatar não toca | PES-60, parte 3 |
+| Compra | Uma caixa registradora, só para quem compra (arma, munição, porta ou sorteio da caixa), na hora do E, se o dinheiro dá (X164-A, N120-A) | PES-60, parte 3 |
+| Porta | A madeira deslizando, quando a porta abre (X163-A) | PES-60, parte 3 |
+| Caixa misteriosa | Uma roleta enquanto a caixa sorteia, mais lenta e grave no último segundo, até parar com a arma (X167-B, N119-A) | PES-60, parte 3 |
+| Power-up | Um toque curto quando alguém pega um power-up; para todos, sem posição (X165-A) | PES-60, parte 3 |
+| Tábuas | Um estalo a cada tábua arrancada, sorteado entre dois; a madeira quebrando na última; um martelo a cada tábua pregada (X169-Ok) | PES-60, parte 3 |
 
-**Até onde se ouve** (3D): os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A). Os seus próprios sons tocam sem posição.
+**Até onde se ouve** (3D): os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
 Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
 

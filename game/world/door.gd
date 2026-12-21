@@ -38,10 +38,13 @@ var _tween: Tween
 @onready var _body: StaticBody3D = $Body
 @onready var _shape: CollisionShape3D = $Body/Shape
 @onready var _prompt: KeyPrompt = $Hud/Prompt
+@onready var _sound: AudioStreamPlayer3D = $Sound
 
 
 func _ready() -> void:
 	_prompt.visible = false
+	_sound.max_distance = WorldSoundRules.RANGE
+	_sound.unit_size = WorldSoundRules.UNIT_SIZE
 	multiplayer.connected_to_server.connect(_on_joined)
 	_apply(false)
 
@@ -70,6 +73,7 @@ func _physics_process(delta: float) -> void:
 	_prompt.modulate = Color.WHITE if affordable else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and _request_wait <= 0.0:
 		_request_wait = REQUEST_WAIT
+		player.wallet.ring_up()  # at once, without waiting for the server (N120-A)
 		if multiplayer.is_server():
 			_open_for(player)
 		else:
@@ -121,7 +125,8 @@ func _set_opened(value: bool) -> void:
 
 
 ## Open: no collision at once, out of the navigation map, and the board goes to
-## [member open_height] in [constant DoorRules.OPEN_TIME] (X14-B). Closed: back at once.
+## [member open_height] in [constant DoorRules.OPEN_TIME] (X14-B), with the sound of the wood
+## sliding, in 3D (X163-A, N117-A). Closed: back at once, in silence.
 func _apply(animate: bool) -> void:
 	_shape.set_deferred("disabled", opened)
 	if opened:
@@ -133,6 +138,7 @@ func _apply(animate: bool) -> void:
 	if opened and animate:
 		_tween = create_tween()
 		_tween.tween_property(_body, "position:y", open_height, DoorRules.OPEN_TIME)
+		_sound.play()
 	else:
 		_body.position.y = open_height if opened else CLOSED_HEIGHT
 

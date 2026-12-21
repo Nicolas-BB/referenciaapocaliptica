@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/dry_fire.ogg" id="9_dry"]
 [ext_resource type="AudioStream" path="res://assets/sounds/ruler_swing.ogg" id="10_swing"]
 [ext_resource type="AudioStream" path="res://assets/sounds/ruler_hit.ogg" id="11_hit"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kill.ogg" id="12_kill"]
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -161,4 +162,8 @@ bus = &"Effects"
 
 [node name="Hit" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("11_hit")
+bus = &"Effects"
+
+[node name="Kill" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("12_kill")
 bus = &"Effects"

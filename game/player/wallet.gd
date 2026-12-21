@@ -5,6 +5,8 @@ extends Node
 ## Synchronizer sends the value to every PC when it changes (L15-A).
 ## The PC that owns the player shows "R$ 1.250" above the health bar (H10-A) and, for a
 ## moment after a gain, "+50" next to it (H11-A). Only the owner sees it (H12-A).
+## The owner also hears a cash register when she buys something, with no place in the map
+## (X164-A).
 
 const GAIN_TIME := 1.0  # s the "+50" stays on the screen (H11-A)
 
@@ -19,6 +21,7 @@ var _gain_left := 0.0
 @onready var _hud: CanvasLayer = $Hud
 @onready var _amount: Label = $Hud/Row/Amount
 @onready var _gain_label: Label = $Hud/Row/Gain
+@onready var _purchase_sound: AudioStreamPlayer = $PurchaseSound
 
 
 ## Runs after the player set itself and its children to its owner: this node, and its
@@ -47,6 +50,12 @@ func spend(amount: int) -> bool:
 		return false
 	money -= amount
 	return true
+
+
+## Owner: the cash register, on the tap of E that asks to buy with enough money, without
+## waiting for the server, as the hit marks do (N120-A, L10-A).
+func ring_up() -> void:
+	_purchase_sound.play()
 
 
 ## Server only: the start of a new match, back to the money of the start (N25-A).

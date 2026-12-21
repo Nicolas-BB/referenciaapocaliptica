@@ -168,7 +168,7 @@ O repositório é público, então:
   1. o agente busca no Freesound e traz até 3 candidatos por som (ou o usuário manda os links);
   2. o agente baixa a prévia pública de cada um (o MP3 "hq" da página, sem precisar de conta) para `assets/sounds/test/`, com o nome do som e o número do Freesound;
   3. o usuário escolhe ouvindo no jogo, com um script temporário que toca cada candidato por uma tecla (X143-B);
-  4. o agente converte o escolhido para `.ogg` com o `ffmpeg`, em mono e com o mesmo pico (−1 dB), em `assets/sounds/`.
+  4. o agente converte o escolhido para `.ogg` com o `ffmpeg`, em mono e com o mesmo pico (−1 dB), em `assets/sounds/` (as músicas em `assets/music/`).
 - **Peso** (X141-A): efeitos até 300 KB cada e músicas até 3 MB, em `.ogg`.
 
 ### Sons em uso
@@ -193,5 +193,16 @@ O repositório é público, então:
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
 | Coração | `heartbeat.ogg` | [506909 · Heartbeat loop](https://freesound.org/s/506909/) | StarNinjas37 | CC0 |
 | Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
+| Horda | `horde.ogg` | [764032 · Crowd Of Zombies Groaning](https://freesound.org/s/764032/) (o trecho de 9 a 17 s, que já sobe de volume, com 3 s de descida no fim, N116-A) | ShangusBurger | CC0 |
+| Fim da onda | `assets/music/wave_end.ogg` | [638397 · Horror Stinger 14_Cruel Fate.wav](https://freesound.org/s/638397/) | Ulrich_Wehner | CC BY 4.0 |
+| Abate | `kill.ogg` | [256763 · piecz_14.wav](https://freesound.org/s/256763/) (só a primeira batida, de 0,28 a 0,73 s do original, para sair junto com o abate) | radwoc | CC0 |
+| Compra | `purchase.ogg` | [184438 · Cash Register Fake.wav](https://freesound.org/s/184438/) | CapsLok | CC0 |
+| Porta | `door_open.ogg` | [346882 · Open/Close Sliding Door1](https://freesound.org/s/346882/) | TheBuilder15 | CC0 |
+| Roleta da caixa | `box_roll.ogg` | [482663 · Roulette Wheel Spin Loop 1_1](https://freesound.org/s/482663/) (em loop) | Joao_Janz | CC0 |
+| Power-up | `power_up.ogg` | [220173 · Spacey 1up/Power up](https://freesound.org/s/220173/) | GameAudio | CC0 |
+| Tábua arrancada 1 | `board_tear_1.ogg` | [183451 · Wood Crack 4](https://freesound.org/s/183451/) | utsuru | CC0 |
+| Tábua arrancada 2 | `board_tear_2.ogg` | [501302 · Cracking wood](https://freesound.org/s/501302/) | JappeHallunken | CC0 |
+| Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
+| Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
 
-**Já escolhidos para as próximas partes** (PES-60): a horda do começo da onda (764032, de ShangusBurger, CC0), o trovão (681517, de PNMCarrieRailfan, CC BY-NC 4.0) e a música do menu (155139, de burning-mir, CC0).
+**Já escolhidos para a parte 4** (PES-60): o trovão (681517, de PNMCarrieRailfan, CC BY-NC 4.0) e a música do menu (155139, de burning-mir, CC0).
