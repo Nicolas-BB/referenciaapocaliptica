@@ -6,7 +6,8 @@ extends Node3D
 ## On the server: the state, the gun drawn, who paid and the clock; the Synchronizer node sends
 ## them to every PC when they change (L16-Ok). The Gun of each player finds the box by its group,
 ## for the text, the purchase and the taking, which the server decides (L15-A).
-## On every PC: the guns over the box, taking turns in the draw and blinking at the end.
+## On every PC: the guns over the box, taking turns in the draw and blinking at the end, and a
+## roulette in 3D while the draw goes on, slower in its last second (X167-B, N119-A).
 
 const GROUP := &"mystery_boxes"
 
@@ -26,9 +27,12 @@ var _time := 0.0  # s since the state changed, on this PC: the clock of the anim
 	WeaponRules.Weapon.DAILY: $Daily,
 	WeaponRules.Weapon.SPRINT: $Sprint,
 }
+@onready var _roll: AudioStreamPlayer3D = $Roll
 
 
 func _ready() -> void:
+	_roll.max_distance = WorldSoundRules.RANGE
+	_roll.unit_size = WorldSoundRules.UNIT_SIZE
 	_show()
 
 
@@ -65,6 +69,13 @@ func _set_state(value: BoxRules.State) -> void:
 		return
 	state = value
 	_time = 0.0
+	if not is_node_ready():
+		return
+	if state == BoxRules.State.ROLLING:
+		_roll.pitch_scale = 1.0
+		_roll.play()
+	else:
+		_roll.stop()
 
 
 ## In the draw, the guns take turns and stop on the prize; then the prize waits over the box,
@@ -73,6 +84,7 @@ func _show() -> void:
 	var shown := -1
 	if state == BoxRules.State.ROLLING:
 		shown = BoxRules.shown_weapon(_time, prize)
+		_roll.pitch_scale = WorldSoundRules.roll_pitch(_time)
 	elif state == BoxRules.State.READY and BoxRules.shows_waiting_gun(BoxRules.TAKE_TIME - _time):
 		shown = prize
 	for weapon in _models:

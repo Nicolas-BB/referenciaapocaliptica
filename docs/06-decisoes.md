@@ -1135,3 +1135,51 @@ No teste da v0.4.13, o usuário notou o tiro do Grampeador cerca de 1 s atrasado
 | N110-A | O servidor gira o zumbi aos poucos, até 360° por segundo (meia volta em 0,5 s), sem mudar a rede |
 | N111-A | A cada acerto, o servidor manda a todos um recado pequeno com o zumbi e o osso atingido |
 | N112-A | O osso atingido (cabeça, tronco, braço ou perna) gira cerca de 15° para trás, na direção do tiro, e volta em 0,25 s; vários tiros somam até um limite |
+
+## Rodada 94 · Som de abate e câmera (2026-12-21)
+
+No mesmo teste, o usuário pediu um som de abate, um balanço leve da câmera ao andar e uma inclinação ao deslizar.
+
+| Código | Decisão |
+|---|---|
+| D29-A | O som de abate entra na parte 3 da PES-60; o balanço e a inclinação da câmera viram uma issue nova no M5 (PES-66), com o RF-59 |
+| X161-A | O abate toca um som curto só para quem matou, sem posição, junto com o gemido final do zumbi. O servidor avisa quem matou com um recado pequeno, porque o PC só via o dinheiro. É uma exceção à L25-A. Os colegas ouvem só o gemido |
+| X162-A | O mesmo som em todo abate, também no tiro na cabeça |
+| N113-A | O balanço da câmera é leve: sobe e desce cerca de 2 cm e vai 1 cm para o lado, no ritmo dos passos (N105-A). Correndo, um pouco mais forte; parada ou no ar, nada |
+| N114-A | Uma chave "Balanço da câmera" nas Opções, ligada por padrão, que também tira a inclinação, por causa do enjoo |
+| N115-A | No deslize, a câmera inclina 6° para a esquerda em 0,15 s e volta quando o deslize acaba |
+
+## Rodada 95 · Ordem do resto do M5 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| D30-A | PES-60 parte 3 → parte 4 → PES-65 (zumbi mais vivo) → PES-66 (câmera) → PES-41 (zumbi rápido e tanque): fecha os sons primeiro, e os zumbis novos já nascem com as animações suaves |
+
+## Rodada 96 · Sons do mundo e da onda (2026-12-21)
+
+A parte 3 da PES-60 (D27-A), com o som de abate (D29-A).
+
+| Código | Decisão |
+|---|---|
+| X163-A | Entram 8 sons: a horda no começo da onda, a música curta no fim da onda, o abate, a porta, a compra, o sorteio da caixa, pegar um power-up e as tábuas (arrancada e pregada). Ficam de fora o power-up aparecendo, pegar uma arma do chão e o fim de jogo |
+| N116-A | A horda começa baixinho nos últimos 5 s da pausa, chega ao máximo quando a onda começa e some em 3 s |
+| N117-A | A porta, a caixa e as tábuas se ouvem até 25 m, como os zumbis |
+| N118-A | A música do fim da onda segue o volume "Música"; a horda e os outros, o volume "Efeitos" |
+| X164-A | A compra, só quem comprou ouve, sem posição |
+| X165-A | Pegar um power-up, todos ouvem, sem posição, porque ele vale para o grupo todo |
+| X166-A | O abate é um carimbo batendo no papel, no tema escritório, sem lembrar o Call of Duty (RNF-06) |
+| X167-B | O sorteio da caixa toca uma roleta, com cliques que vão ficando mais lentos |
+| X168-Ok | As buscas no Freesound: fim da onda (`horror stinger`, `dark music sting`), abate (`rubber stamp`, `stamp paper`), porta (`wooden door slide`, `wood scrape`), compra (`cash register`, `coins`), caixa (`roulette spin`), power-up (`notification chime`, `power up`), tábua arrancada (`wood plank break`, `wood crack`), tábua pregada (`hammer nail wood`) |
+
+## Rodada 97 · Roleta e tábuas (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| N119-A | A roleta repete enquanto a caixa sorteia; no último segundo, fica mais lenta e grave, até 70% da velocidade, e para quando a arma para |
+| X169-Ok | Cada tábua arrancada sorteia um de dois estalos; quando sai a última, toca a madeira quebrando no lugar deles |
+
+## Rodada 98 · Som de compra (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| N120-A | A caixa registradora toca no PC de quem compra, na hora do E, se o dinheiro dá para pagar, sem esperar o servidor, como as marcas de acerto (L10-A). Num caso raro (duas pessoas pagam a caixa no mesmo instante), quem perdeu ouve o som mesmo assim |

@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://game/world/door.gd" id="1_door"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/door_open.ogg" id="3_sound"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.3, 0.18, 1)
@@ -29,6 +30,11 @@ mesh = SubResource("BoxMesh_door")
 
 [node name="Shape" type="CollisionShape3D" parent="Body"]
 shape = SubResource("BoxShape3D_door")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+stream = ExtResource("3_sound")
+bus = &"Effects"
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 root_path = NodePath("..")

@@ -17,7 +17,8 @@ extends Node3D
 ## shot, the PC says "I struck from here, this way" and the server decides (L18-A).
 ## Her own sounds play with no place in the map (X140-A): the shot, the reload, the click of an
 ## empty gun, and the knife in the air and on a zombie (X150-Ok). The others hear her shots from
-## her body (HeldGun).
+## her body (HeldGun). A kill of hers, which only the server knows, comes in a message of the
+## server and plays a stamp, for her alone (X161-A, X162-A, X166-A).
 
 ## The sound of a shot of each [enum WeaponRules.Weapon], in the order of the enum, and how
 ## loud it plays: the Sprint fires 10 a second, so a little lower.
@@ -88,6 +89,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _dry_fire_sound: AudioStreamPlayer = $Sounds/DryFire
 @onready var _swing_sound: AudioStreamPlayer = $Sounds/Swing
 @onready var _hit_sound: AudioStreamPlayer = $Sounds/Hit
+@onready var _kill_sound: AudioStreamPlayer = $Sounds/Kill
 
 
 func _ready() -> void:
@@ -387,15 +389,21 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 
 ## Server only: [param zombie] takes [param amount], or dies with the one-shot kills (G32-Ok),
 ## and she earns the hit or the kill, doubled while the double money lasts (G10-A, G31-A). A
-## kill may leave a power-up (N52-A).
+## kill may leave a power-up (N52-A), and plays the stamp on her PC (X161-A).
 func _hit(zombie: Zombie, amount: int, headshot: bool) -> void:
 	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
 	var overclock := power_ups != null and power_ups.overclock()
 	var doubled := power_ups != null and power_ups.doubled()
 	var killed := zombie.take_damage(PowerUpRules.damage(amount, zombie.health, overclock))
 	_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
-	if killed and power_ups != null:
+	if not killed:
+		return
+	if power_ups != null:
 		power_ups.on_kill(zombie)
+	if is_multiplayer_authority():
+		_kill_sound.play()
+	else:
+		_kill_from_server.rpc_id(get_multiplayer_authority())
 
 
 ## The closest living zombie within reach of the knife of a player with the feet at
@@ -480,6 +488,7 @@ func _update_wall(wall: WallWeapon) -> void:
 	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and not full and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
+		_player.wallet.ring_up()
 		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A)
 		if multiplayer.is_server():
 			_buy(weapon, slot_out, _ammo[slot_out], _reserve[slot_out])
@@ -515,6 +524,7 @@ func _update_box(box: MysteryBox) -> void:
 		return
 	if idle and affordable:
 		_buy_wait = BUY_WAIT
+		_player.wallet.ring_up()
 		if multiplayer.is_server():
 			_buy_box()
 		else:
@@ -730,6 +740,14 @@ func _refill_from_server() -> void:
 func _reset_from_server() -> void:
 	if multiplayer.get_remote_sender_id() == 1:
 		_keep_only_the_pistol()
+
+
+## Sent by the server to the PC of the player: one of her shots or strikes killed a zombie
+## (X161-A).
+@rpc("any_peer", "call_remote", "reliable")
+func _kill_from_server() -> void:
+	if multiplayer.get_remote_sender_id() == 1:
+		_kill_sound.play()
 
 
 ## Owner: the new gun goes into [param slot], with [param ammo] in the magazine and

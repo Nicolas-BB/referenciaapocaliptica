@@ -118,6 +118,7 @@ Decisões do M4 na rodada 31:
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |
 | RF-58 | Zumbi mais vivo: trocas de animação e de direção suaves, e o membro atingido por um tiro balança para trás | D28-A, N109-A a N112-A |
+| RF-59 | Câmera que acompanha o corpo: um balanço leve ao andar e uma inclinação ao deslizar, com uma chave nas Opções para desligar | D29-A, N113-A a N115-A |
 
 Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
@@ -125,6 +126,8 @@ Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - 2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;
 - 2 armas novas, o laser "Craudeeeee" e o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A);
 - o gato guia (RF-30) passa para o M7, onde guiar tem um motivo: ele mostra a pista dos puzzles (E17-B, PES-64).
+
+Na rodada 95 (D30-A), entraram duas issues antes dos tipos de zumbi: sons e música (PES-60) → zumbi mais vivo (PES-65, RF-58) → câmera (PES-66, RF-59) → tipos de zumbi (PES-41) → o resto como acima.
 
 ## M6 · Ônibus (v0.6.0)
 

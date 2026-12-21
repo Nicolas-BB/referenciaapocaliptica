@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://game/world/mystery_box.gd" id="1_box"]
 [ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
 [ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="3_sprint"]
+[ext_resource type="AudioStream" path="res://assets/sounds/box_roll.ogg" id="4_roll"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
 albedo_color = Color(0.15, 0.15, 0.17, 1)
@@ -66,6 +67,11 @@ visible = false
 [node name="Sprint" parent="." instance=ExtResource("3_sprint")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 1.2, 0.3)
 visible = false
+
+[node name="Roll" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.3)
+stream = ExtResource("4_roll")
+bus = &"Effects"
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 root_path = NodePath("..")

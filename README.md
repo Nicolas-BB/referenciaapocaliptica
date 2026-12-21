@@ -28,3 +28,14 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado
 - [Heartbeat loop](https://freesound.org/s/506909/), de StarNinjas37 (CC0): o coração
 - [Sneakers wood (Footsteps SFX Free)](https://freesound.org/s/874028/), de heyheytheree ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): os passos
+- [Crowd Of Zombies Groaning](https://freesound.org/s/764032/), de ShangusBurger (CC0): a horda no começo da onda
+- [Horror Stinger 14_Cruel Fate.wav](https://freesound.org/s/638397/), de Ulrich_Wehner ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a música do fim da onda
+- [piecz_14.wav](https://freesound.org/s/256763/), de radwoc (CC0): o carimbo do abate
+- [Cash Register Fake.wav](https://freesound.org/s/184438/), de CapsLok (CC0): a compra
+- [Open/Close Sliding Door1](https://freesound.org/s/346882/), de TheBuilder15 (CC0): a porta
+- [Roulette Wheel Spin Loop 1_1](https://freesound.org/s/482663/), de Joao_Janz (CC0): a roleta da caixa misteriosa
+- [Spacey 1up/Power up](https://freesound.org/s/220173/), de GameAudio (CC0): o power-up
+- [Wood Crack 4](https://freesound.org/s/183451/), de utsuru (CC0): uma tábua arrancada
+- [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada
+- [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua
+- [Hammer on Wood](https://freesound.org/s/707864/), de L.i.Z.e.L.l.E_+ (CC0): a tábua pregada

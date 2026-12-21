@@ -59,9 +59,10 @@ game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando
 game/player/player_sounds.gd os sons da Bia (nó Sounds da player.tscn): pancada, cair, reanimado, passos e coração
 game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte, sons e envio da posição, dos golpes e do "morto"
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa
-game/world/door.tscn        uma porta paga: a placa, o texto para abrir e o envio do "aberta" a todos
-game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto e o envio das tábuas
-game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima e o envio do estado do sorteio
+game/world/door.tscn        uma porta paga: a placa, o texto para abrir, o som e o envio do "aberta" a todos
+game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto, os sons e o envio das tábuas
+game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima, a roleta e o envio do estado do sorteio
+game/zombie/wave_sounds.gd  os sons das ondas (nó WaveSounds da main.tscn): a horda no fim da pausa e a música do fim da onda
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
 game/world/hall_lamp.tscn   uma lâmpada de teto que ainda acende; com "faulty" marcado, ela falha de vez em quando
@@ -334,7 +335,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
   - **Backup:** a `Gun` de cada jogador manda ao dono o recado "encha as armas" (`fill_up`, com `_refill_from_server`), porque a munição fica no PC do dono (L12-A).
   - **PLR em Dobro e Overclock:** o servidor guarda quanto falta de cada um. A `Gun` pergunta antes de cada acerto (`PowerUps.doubled` e `PowerUps.overclock`), e o diretor pergunta antes de pagar uma tábua.
 - **O carteiro dos contadores** (`PowerUps/Synchronizer`, L20-A) manda do servidor para todos, só quando mudam, os segundos inteiros que faltam (`double_seconds` e `overclock_seconds`). Quem entra no meio da partida já recebe os valores.
-- **O aviso:** quando alguém pega, o servidor manda a todos o recado `_announce` com o nome de quem pegou e o tipo. A tela dos power-ups (`game/ui/power_up_hud.tscn`) mostra o texto grande, o piscar branco do Formatar e os contadores. Ela fica abaixo dos menus e não aparece no servidor dedicado.
+- **O aviso:** quando alguém pega, o servidor manda a todos o recado `_announce` com o nome de quem pegou e o tipo, que também toca o som do power-up. A tela dos power-ups (`game/ui/power_up_hud.tscn`) mostra o texto grande, o piscar branco do Formatar e os contadores. Ela fica abaixo dos menus e não aparece no servidor dedicado.
 - **Nova partida** (N56-Ok): o diretor (`Horde`) limpa os power-ups (`PowerUps.clear`), junto com a caixa, as portas, as tábuas e as armas do chão.
 
 #### Zumbi animado (PES-34, X16-Ok, L21-Ok)
@@ -386,6 +387,12 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **As regras dos sons dos zumbis e dos jogadores** ficam em `game/core/sound_rules.gd` (`SoundRules`), com testes: a espera entre gemidos, o limite de gemidos, os alcances, o que é um dano, uma queda e uma reanimação, quando o coração bate e quando há passos.
 - **Os sons do zumbi** são dois `AudioStreamPlayer3D` na cabeça do zumbi: `Moan`, o gemido de tempos em tempos, e `Voice`, o rosnado e o gemido final (um corta o outro). Todo PC toca os seus: o gemido pelo relógio de cada zumbi, o rosnado quando `attacks` muda e o gemido final quando `dead` vira verdadeiro (L25-A). Para o limite de 6 gemidos (N103-A), os zumbis ficam no grupo `zombies`, e quem vai gemer conta quantos estão gemendo.
 - **Os sons do jogador** ficam no nó `Sounds` da `player.tscn` (`game/player/player_sounds.gd`): `Hit`, `Fall`, `Revive` e `Step`, em 3D, e `Heartbeat`, sem posição, que só toca no PC do dono. No PC do dono, os 3D tocam sem lado (`panning_strength` 0). A pancada vem do sinal `hurt` da `Health`, que avisa quando a vida baixa; o cair e o reanimado vêm do `state_changed`. Os passos são contados como as animações dos colegas: pela distância andada sobre o chão (no ônibus, sobre o piso dele), em todo PC.
+- **As regras dos sons do mundo e das ondas** ficam em `game/core/world_sound_rules.gd` (`WorldSoundRules`), com testes: o alcance de 25 m, quando a horda começa, o que é o fim de uma onda, a velocidade da roleta e o som de cada mudança das tábuas.
+- **As ondas** tocam no nó `WaveSounds` da `main.tscn` (`game/zombie/wave_sounds.gd`), sem posição: `Horde`, no volume "Efeitos", quando os segundos da pausa chegam a 5, e `WaveEnd`, no volume "Música", quando a onda sobe 1. Os dois vêm do que o carteiro da horda já manda (`wave` e `pause_seconds`). Uma partida nova (onda volta a 1) e um PC que acabou de entrar (a onda vem de 0) não contam como fim de onda.
+- **A porta, a caixa e as tábuas** têm um `AudioStreamPlayer3D` cada (`Sound` na porta e na barricada, `Roll` na caixa), com alcance de 25 m. Todo PC toca a partir do valor que já chega: a porta quando `opened` vira verdadeiro com animação, a caixa enquanto `state` é o sorteio (a velocidade cai no último segundo), e a barricada quando `boards` muda de 1 em 1. Como na porta, a barricada fica muda no primeiro segundo depois de entrar, quando chega o estado da partida.
+- **O power-up pegado** toca no nó `PowerUps/PickedSound`, no mesmo recado que já mostra o nome dele a todos (`_announce`).
+- **O abate** é o único som com recado novo (X161-A): na `Gun`, quando um tiro ou golpe mata (`_hit`), o servidor chama `_kill_from_server` só no PC do dono, que toca `Gun/Sounds/Kill`. Se o dono é o próprio servidor, toca direto.
+- **A compra** toca no PC de quem compra, na hora do E, se o dinheiro dá (N120-A): `Wallet.ring_up()`, chamado pela porta, pela arma da parede e pela caixa, que toca `Wallet/PurchaseSound`.
 
 ### Ônibus (teste, PES-49)
 

@@ -110,6 +110,10 @@ mesh = SubResource("BoxMesh_frame_side")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.1, -0.5)
 mesh = SubResource("BoxMesh_frame_side")
 
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+bus = &"Effects"
+
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 root_path = NodePath("..")
 replication_config = SubResource("SceneReplicationConfig_barricade")

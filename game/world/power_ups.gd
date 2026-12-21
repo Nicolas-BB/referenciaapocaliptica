@@ -29,6 +29,8 @@ var _overclock_left := 0.0  # server only: s left of the one-shot kills
 var _dropped := 0  # server only: power-ups that fell in this wave (N52-A)
 var _rng := RandomNumberGenerator.new()
 
+@onready var _picked_sound: AudioStreamPlayer = $PickedSound
+
 
 func _ready() -> void:
 	spawner.spawn_function = _create
@@ -131,8 +133,11 @@ func _pay_everyone(amount: int) -> void:
 		player.wallet.earn(amount)
 
 
+## On every PC: the big text, and a chime with no place in the map, because the power-up is for
+## the whole group (X165-A).
 @rpc("authority", "call_local", "reliable")
 func _announce(player_name: String, kind: int) -> void:
+	_picked_sound.play()
 	picked.emit(player_name, kind)
 
 

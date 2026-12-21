@@ -15,13 +15,22 @@ extends Node3D
 ## by the barricade (H16-A). On the server: a standing player holding E on the inside puts a
 ## board back every second, unless a colleague down is within reach to revive (K8-A), and the
 ## horde pays her (G18-A). The Synchronizer node sends the boards from the server to every PC
-## when they change, the ones that join later included.
+## when they change, the ones that join later included. Every PC plays the boards in 3D from
+## that change (L25-A, N117-A): a crack for each board torn off, drawn between two, the wood
+## breaking for the last one, and a hammer for each board put back (X163-A, X169-Ok).
 
 ## Server only: a player put a board back; the horde pays her (G18-A).
 signal rebuilt(player: Player)
 
 const GROUP := &"barricades"
 const ZOMBIE_LAYER := 4  # physics layer 3: a zombie in the opening takes the place of a board
+const TEAR_SOUNDS: Array[AudioStream] = [
+	preload("res://assets/sounds/board_tear_1.ogg"),
+	preload("res://assets/sounds/board_tear_2.ogg"),
+]
+const BREAK_SOUND := preload("res://assets/sounds/board_break.ogg")
+const NAIL_SOUND := preload("res://assets/sounds/board_nail.ogg")
+const JOIN_TIME := 1000  # ms after joining: the boards that come then make no sound
 
 ## A window, a hole in the wall or a broken glass: the same rules, another look (W8-A, W41-A).
 @export var kind := BarricadeRules.Kind.WINDOW
@@ -31,6 +40,7 @@ var boards := BarricadeRules.BOARDS:
 	set = _set_boards
 
 var _progress := {}  # server only: peer id -> s holding E at this barricade
+var _joined_at := -JOIN_TIME  # Time.get_ticks_msec() when this PC joined a match
 
 @onready var _blocker_shape: BoxShape3D = ($Blocker/Shape as CollisionShape3D).shape
 @onready var _boards_body: StaticBody3D = $BoardsBody
@@ -38,9 +48,13 @@ var _progress := {}  # server only: peer id -> s holding E at this barricade
 @onready var _boards: Node3D = $Boards
 @onready var _frame: Node3D = $Frame
 @onready var _prompt: KeyPrompt = $Hud/Prompt
+@onready var _sound: AudioStreamPlayer3D = $Sound
 
 
 func _ready() -> void:
+	_sound.max_distance = WorldSoundRules.RANGE
+	_sound.unit_size = WorldSoundRules.UNIT_SIZE
+	multiplayer.connected_to_server.connect(_on_joined)
 	var width := BarricadeRules.width(kind)
 	_frame.visible = kind == BarricadeRules.Kind.WINDOW
 	_blocker_shape.size.x = width
@@ -154,9 +168,34 @@ func _local_player() -> Player:
 func _set_boards(value: int) -> void:
 	if value == boards:
 		return
+	var sound := WorldSoundRules.board_sound(boards, value)
 	boards = value
 	if is_node_ready():
 		_apply()
+		if not _just_joined():
+			_play(sound)
+
+
+func _play(sound: WorldSoundRules.Board) -> void:
+	match sound:
+		WorldSoundRules.Board.TEAR:
+			_sound.stream = TEAR_SOUNDS.pick_random()
+		WorldSoundRules.Board.BREAK:
+			_sound.stream = BREAK_SOUND
+		WorldSoundRules.Board.NAIL:
+			_sound.stream = NAIL_SOUND
+		_:
+			return
+	_sound.play()
+
+
+func _on_joined() -> void:
+	_joined_at = Time.get_ticks_msec()
+
+
+## True right after this PC joined: the boards that come then are the state of the match.
+func _just_joined() -> bool:
+	return not multiplayer.is_server() and Time.get_ticks_msec() - _joined_at < JOIN_TIME
 
 
 ## The boards in place show, from the bottom up; with none left, the zombies pass (X15-A).
