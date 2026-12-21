@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://game/world/barricade.gd" id="1_barricade"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
 albedo_color = Color(0.3, 0.3, 0.3, 1)
@@ -116,21 +117,5 @@ replication_config = SubResource("SceneReplicationConfig_barricade")
 [node name="Hud" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="Prompt" type="Label" parent="Hud"]
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
 visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -320.0
-offset_top = -96.0
-offset_right = 320.0
-offset_bottom = -64.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1

@@ -42,7 +42,7 @@ game/main.tscn              a partida, com o menu por cima
   ├─ DropSpawner            "fábrica" que cria cada arma do chão em todos os PCs
   ├─ Papers                 os papéis dos tiros (post-its da Sprint e bolinhas da Daily), que cada PC desenha sozinho (game/world/papers.gd)
   ├─ Horde                  o "diretor" dos zumbis e das ondas, que decide no servidor (game/zombie/horde.gd)
-  ├─ WaveHud                "Onda 3" e "Próxima onda em 10" na tela (game/ui/wave_hud.tscn)
+  ├─ WaveHud                "ONDA 3" e "Próxima onda em 10" na tela (game/ui/wave_hud.tscn)
   ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
   ├─ HostAddress            "Seu IP: ... · porta 7777", só para quem hospeda
   ├─ EscMenu                o menu do Esc (game/ui/esc_menu.tscn)
@@ -77,7 +77,9 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
 - **As opções** (PES-56) são de cada PC e não passam pela rede. O `Options` avisa quem usa cada valor pelo sinal `changed`, e por isso a mudança vale na hora (Y13-A). Ele guarda tudo no `settings.cfg`, o mesmo arquivo do nome e do último IP: quem salva carrega o arquivo antes, para não apagar a parte do outro. Os limites e os padrões ficam em `game/core/options_rules.gd`.
-- **O tema dos menus** (`game/ui/menu_theme.tres`, X117-B) é ligado só na raiz de cada tela de menu (menu principal, Esc, fim de jogo e servidor dedicado), e as telas de dentro herdam dele. Ele não é o tema do projeto inteiro, para a HUD da partida não mudar antes da PES-57. Títulos, subtítulos, dicas e painéis usam variações do tema (`TitleLabel`, `SubtitleLabel`, `HintLabel`, `MenuPanel`, `SideMenuPanel`), em vez de cores e tamanhos soltos em cada cena.
+- **O tema dos menus** (`game/ui/menu_theme.tres`, X117-B) é ligado só na raiz de cada tela de menu (menu principal, Esc, fim de jogo e servidor dedicado), e as telas de dentro herdam dele. Ele não é o tema do projeto inteiro, porque a HUD tem o seu. Títulos, subtítulos, dicas e painéis usam variações do tema (`TitleLabel`, `SubtitleLabel`, `HintLabel`, `MenuPanel`, `SideMenuPanel`), em vez de cores e tamanhos soltos em cada cena.
+- **O tema da HUD** (`game/ui/hud_theme.tres`, PES-57) segue a mesma ideia: é ligado no primeiro nó de tela de cada parte da HUD (vida, dinheiro, munição, onda, power-ups, FPS e IP). Todo texto ganha um contorno preto, para ser lido por cima do 3D. As variações são `HudNumber`, `HudBigNumber`, `HudWaveNumber`, `HudCaption`, `HudGain`, `HudSmall`, `HudAnnounce`, `HudReserve`, `HudReserveEmpty`, `KeyCap`, `KeyLabel` e `HealthBarLow`; as duas últimas cores (reserva zerada e vida baixa) são trocadas pelo código mudando a variação.
+- **Os avisos com tecla** (H28-A) usam a cena `game/ui/key_prompt.tscn`: a tecla num quadrado vermelho e o texto ao lado. As regras de cada aviso (`DoorRules.prompt`, `BarricadeRules.prompt`, `WeaponRules.buy_prompt`, `BoxRules.prompt` e `DropRules.prompt`) devolvem o par `[tecla, texto]`, com a tecla vazia quando não há o que apertar ("Munição cheia").
 - **As teclas** (K21-A) do padrão continuam no `project.godot`. Ao abrir, o `Options` põe por cima as que o jogador trocou, e o resto do jogo só pergunta pela ação ("interagir"), nunca pela tecla. O arquivo guarda **só as trocadas**, então quem nunca mexeu acompanha uma mudança futura do padrão. Cada tecla é um número: o lugar dela no teclado, ou um número negativo para os botões do mouse. A troca e os nomes ficam em `game/core/key_rules.gd`. Uma ação nova precisa de uma linha lá, e todo aviso que cita uma tecla usa `Options.key_name(...)` (K24-Ok).
 - **O menu é uma camada por cima da partida** (F6-A). O jogo abre com o mapa já carregado atrás do menu, e Hospedar ou Entrar só esconde o menu quando a conexão dá certo. Assim a "fábrica" sempre existe quando o servidor manda as Bias. Com duas telas separadas, o servidor poderia mandar as Bias antes de a partida do colega carregar, e elas nunca apareceriam para ele.
 - Cada PC da partida tem um **número**; o servidor é sempre o **1**.
@@ -110,7 +112,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - **Essa peça é do servidor, não do dono** (L13-A). A Bia inteira pertence ao PC dono (L1-A), mas a peça `Health` devolve a si mesma ao servidor (`set_multiplayer_authority(1)`) ao entrar na cena. Isso funciona porque o Godot roda a entrada da Bia antes da entrada das peças dela, então a peça tem a palavra final.
 - A peça tem o **próprio `MultiplayerSynchronizer`**, que manda a vida do servidor para todos **só quando muda**. Quem entra com a partida rolando já recebe o valor atual.
 - O servidor guarda a vida com casas decimais, porque a recuperação soma frações a cada quadro, e envia só o número inteiro.
-- A barra, o aviso de dano e a linha de estado ("Você caiu!...", "Segure E...") só aparecem para o dono, numa camada de desenho abaixo dos menus, como a mira.
+- A barra, o aviso de dano e a linha de estado ("Você caiu!...", "[E] Segure para reanimar...") só aparecem para o dono, numa camada de desenho abaixo dos menus, como a mira.
 
 ### Cair, reanimar e fim de jogo (M2)
 
@@ -267,7 +269,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
   - `Frame`: a moldura, só visual, que só aparece na janela;
   - `Boards`: as 5 tábuas, só visuais, perto da face de fora da parede;
   - `BoardsBody`: o corpo das tábuas, na camada 5, do tamanho da abertura. Fica ligado enquanto sobra uma tábua;
-  - `Hud/Prompt`: o texto "Segure E para reconstruir", como o das portas.
+  - `Hud/Prompt`: o aviso "[E] Segure para reconstruir", como o das portas.
 - **Onde o zumbi surge:** o diretor (`Horde`) sorteia entre as entradas livres (sem a de uma sala fechada) e manda no pacotinho da fábrica o ponto do pátio e o caminho da entrada (`entry`). No servidor, o zumbi guarda essa entrada.
 - **Como ele entra** (Z30-A): enquanto tem uma entrada, o zumbi (só no servidor) anda em linha reta, sem o mapa de caminhos, até a frente da abertura (`outside_position`) e depois até 1 m para dentro (`inside_position`). Lá, ele esquece a entrada, e o diretor passa a dar o alvo dele na próxima escolha. Enquanto ele está lá fora, o diretor não dá alvo.
 - **As tábuas são do servidor** (L15-A): o número (`boards`) vai do servidor para todos pelo carteiro da entrada (`Barricade/Synchronizer`), **só quando muda**. Quem entra com a partida rolando já recebe o valor atual. Cada PC mostra as tábuas que restam e liga ou desliga o corpo delas.

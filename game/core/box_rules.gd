@@ -46,19 +46,20 @@ static func shows_waiting_gun(time_left: float) -> bool:
 	return floori(maxf(time_left, 0.0) / BLINK_PERIOD) % 2 == 1
 
 
-## The text by the box (H18-Ok, H19-Ok). [param mine] is true for the player who paid for the
-## draw; [param owned] and [param full] say whether she has the [param prize], with full ammo.
+## The key and the text by the box (H18-Ok, H19-Ok, H28-A), with no key when there is nothing to
+## do. [param mine] is true for the player who paid for the draw; [param owned] and [param full]
+## say whether she has the [param prize], with full ammo.
 ## [param key] is the name of the key to interact (K24-Ok).
 static func prompt(
 	key: String, state: State, prize: int, mine: bool, owned: bool, full: bool
-) -> String:
+) -> PackedStringArray:
 	match state:
 		State.ROLLING:
-			return "Sorteando..." if mine else "Caixa ocupada"
+			return ["", "Sorteando..." if mine else "Caixa ocupada"]
 		State.READY:
 			if owned and full:
-				return "Munição cheia"
+				return ["", "Munição cheia"]
 			if owned:
-				return "%s: munição da %s" % [key, WeaponRules.weapon_name(prize)]
-			return "%s: pegar %s" % [key, WeaponRules.weapon_name(prize)]
-	return "%s: caixa misteriosa · %s" % [key, MoneyRules.format(PRICE)]
+				return [key, "Munição da %s" % WeaponRules.weapon_name(prize)]
+			return [key, "Pegar %s" % WeaponRules.weapon_name(prize)]
+	return [key, "Caixa misteriosa · %s" % MoneyRules.format(PRICE)]

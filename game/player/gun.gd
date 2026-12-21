@@ -30,7 +30,6 @@ const HIT_MARK_TIME := 0.2  # s (X10-A)
 const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
-const EMPTY_COLOR := "#ff5a5a"  # the reserve at 0 (H14-A)
 const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
 const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
 const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
@@ -69,8 +68,10 @@ var _rng := RandomNumberGenerator.new()
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Label = $Hud/HitMark
-@onready var _ammo_label: RichTextLabel = $Hud/Ammo
-@onready var _prompt: Label = $Hud/Prompt
+@onready var _weapon_label: Label = $Hud/Ammo/Name
+@onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
+@onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
+@onready var _prompt: KeyPrompt = $Hud/Prompt
 
 
 func _ready() -> void:
@@ -444,7 +445,8 @@ func _update_wall(wall: WallWeapon) -> void:
 	var slot := slots.find(weapon)
 	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], weapon)
 	var affordable := _player.wallet.money >= WeaponRules.price(weapon, slots)
-	_prompt.text = WeaponRules.buy_prompt(Options.key_name("interact"), weapon, slot >= 0, full)
+	var key := Options.key_name("interact")
+	_prompt.show_prompt(WeaponRules.buy_prompt(key, weapon, slot >= 0, full))
 	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and not full and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
@@ -475,7 +477,7 @@ func _update_box(box: MysteryBox) -> void:
 	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], prize)
 	var mine := box.buyer == multiplayer.get_unique_id()
 	var key := Options.key_name("interact")
-	_prompt.text = BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full)
+	_prompt.show_prompt(BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full))
 	var affordable := _player.wallet.money >= BoxRules.PRICE
 	var idle := box.state == BoxRules.State.IDLE
 	_prompt.modulate = Color.WHITE if affordable or not idle else POOR_COLOR
@@ -556,7 +558,7 @@ func _take_box(slot: int, hand_ammo: int, hand_reserve: int) -> void:
 func _update_drop(drop: DroppedWeapon) -> void:
 	var owned := drop.weapon in slots
 	var key := Options.key_name("interact")
-	_prompt.text = DropRules.prompt(key, drop.weapon, owned, drop.ammo, drop.reserve)
+	_prompt.show_prompt(DropRules.prompt(key, drop.weapon, owned, drop.ammo, drop.reserve))
 	_prompt.modulate = Color.WHITE
 	if Input.is_action_just_pressed("interact") and not owned and _buy_wait <= 0:
 		_buy_wait = BUY_WAIT
@@ -747,20 +749,23 @@ func _show_hit_mark(headshot: bool) -> void:
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
 
 
-## "Daily · 6 / 30", with the reserve in red at 0; "Grampeador · 12 / ∞" (H14-A, H24-A) for the
-## pistol; "Régua" (X25-Ok, H24-A) for the knife.
+## Bottom right (H25-A): the name of the gun on top, and below it the magazine, big, and the
+## reserve, in red at 0; "Grampeador", "12 / ∞" (H14-A, H24-A) for the pistol; only "Régua"
+## (X25-Ok, H24-A) for the knife. While reloading, the name says so.
 func _show_ammo() -> void:
-	if hand == KnifeRules.HAND:
-		_ammo_label.text = "[right]%s[/right]" % KnifeRules.NAME
+	var knife := hand == KnifeRules.HAND
+	_magazine_label.get_parent().visible = not knife
+	if knife:
+		_weapon_label.text = KnifeRules.NAME.to_upper()
 		return
-	var weapon_name := WeaponRules.weapon_name(slots[hand])
+	var weapon_name := WeaponRules.weapon_name(slots[hand]).to_upper()
 	if _reload_left > 0.0:
-		_ammo_label.text = "[right]%s · Recarregando[/right]" % weapon_name
-		return
-	var reserve := WeaponRules.reserve_text(_reserve[hand])
-	if _reserve[hand] == 0:
-		reserve = "[color=%s]%s[/color]" % [EMPTY_COLOR, reserve]
-	_ammo_label.text = "[right]%s · %d / %s[/right]" % [weapon_name, _ammo[hand], reserve]
+		weapon_name += " · RECARREGANDO"
+	_weapon_label.text = weapon_name
+	_magazine_label.text = str(_ammo[hand])
+	_reserve_label.text = "/ %s" % WeaponRules.reserve_text(_reserve[hand])
+	var empty := _reserve[hand] == 0
+	_reserve_label.theme_type_variation = &"HudReserveEmpty" if empty else &"HudReserve"
 
 
 ## What the hand holds: a gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD].

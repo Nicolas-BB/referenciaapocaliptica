@@ -58,7 +58,7 @@ static func pay(earned: int, doubled := false) -> int:
 	return clampi(WAVE_PAY_LIMIT - earned, 0, PowerUpRules.money(BOARD_PAY, doubled))
 
 
-## The text by a barricade that is not whole, e.g. "Segure E para reconstruir · 2/5" (H16-A).
-## [param key] is the name of the key to interact (K24-Ok).
-static func prompt(key: String, boards: int) -> String:
-	return "Segure %s para reconstruir · %d/%d" % [key, boards, BOARDS]
+## The key and the text by a barricade that is not whole, e.g. "E" and "Segure para reconstruir
+## · 2/5" (H16-A, H28-A). [param key] is the name of the key to interact (K24-Ok).
+static func prompt(key: String, boards: int) -> PackedStringArray:
+	return [key, "Segure para reconstruir · %d/%d" % [boards, BOARDS]]

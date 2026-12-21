@@ -37,7 +37,7 @@ var _progress := {}  # server only: peer id -> s holding E at this barricade
 @onready var _boards_shape: CollisionShape3D = $BoardsBody/Shape
 @onready var _boards: Node3D = $Boards
 @onready var _frame: Node3D = $Frame
-@onready var _prompt: Label = $Hud/Prompt
+@onready var _prompt: KeyPrompt = $Hud/Prompt
 
 
 func _ready() -> void:
@@ -95,7 +95,7 @@ func _show_prompt() -> void:
 	)
 	_prompt.visible = near
 	if near:
-		_prompt.text = BarricadeRules.prompt(Options.key_name("interact"), boards)
+		_prompt.show_prompt(BarricadeRules.prompt(Options.key_name("interact"), boards))
 
 
 ## Server only: each player holding E here puts a board back every

@@ -53,3 +53,10 @@ func test_reaches_a_player_on_the_1_m_box() -> void:
 func test_does_not_reach_the_1_5_m_box_or_the_platform() -> void:
 	assert_false(HealthRules.can_reach(Vector3.ZERO, Vector3(1.0, 1.5, 0)))
 	assert_false(HealthRules.can_reach(Vector3.ZERO, Vector3(1.0, 2.0, 0)))
+
+
+func test_the_bar_turns_red_only_below_30() -> void:
+	assert_false(HealthRules.is_low(100))
+	assert_false(HealthRules.is_low(30))
+	assert_true(HealthRules.is_low(29))
+	assert_true(HealthRules.is_low(0))

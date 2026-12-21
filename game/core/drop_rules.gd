@@ -51,16 +51,18 @@ static func shows(time_left: float) -> bool:
 	return floori(maxf(time_left, 0.0) / BLINK_PERIOD) % 2 == 1
 
 
-## The text by a gun on the floor (H20-Ok, N45-A): "E: pegar Daily · 6 / 30", or "Você já tem a
-## Daily" ("o Grampeador", H24-A) when [param owned]. [param key] is the name of the key to
-## interact (K24-Ok).
-static func prompt(key: String, weapon: int, owned: bool, ammo: int, reserve: int) -> String:
+## The key and the text by a gun on the floor (H20-Ok, N45-A, H28-A): "E" and "Pegar Daily · 6 /
+## 30", or "Você já tem a Daily" ("o Grampeador", H24-A), with no key, when [param owned].
+## [param key] is the name of the key to interact (K24-Ok).
+static func prompt(
+	key: String, weapon: int, owned: bool, ammo: int, reserve: int
+) -> PackedStringArray:
 	var weapon_name := WeaponRules.weapon_name(weapon)
 	if owned:
 		var article := "o" if weapon == WeaponRules.Weapon.PISTOL else "a"
-		return "Você já tem %s %s" % [article, weapon_name]
+		return ["", "Você já tem %s %s" % [article, weapon_name]]
 	var reserve_text := WeaponRules.reserve_text(reserve)
-	return "%s: pegar %s · %d / %s" % [key, weapon_name, ammo, reserve_text]
+	return [key, "Pegar %s · %d / %s" % [weapon_name, ammo, reserve_text]]
 
 
 ## The ammo a player says her gun has, kept inside what the gun holds: the server does not

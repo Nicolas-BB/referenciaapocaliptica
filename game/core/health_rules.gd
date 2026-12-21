@@ -12,6 +12,12 @@ const ATTACK_INTERVAL := 1.0  # s between two hits (Z16-A)
 const FIRST_ATTACK_DELAY := 0.5  # s from reaching the player to the first hit (Z16-A)
 const ATTACK_REACH := 1.5  # m, sideways, between the zombie and the player (Z17-A)
 const ATTACK_HEIGHT := 1.2  # m of height difference the hit still reaches (Z17-A)
+const LOW_HEALTH := 30  # below it, the bar on the screen turns red (H27-B)
+
+
+## True when the bar of [param health] shows the alert: red, with no blinking (H27-B).
+static func is_low(health: int) -> bool:
+	return health < LOW_HEALTH
 
 
 ## The health left after a hit: never below zero.
