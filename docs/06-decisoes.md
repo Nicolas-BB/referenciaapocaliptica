@@ -559,7 +559,7 @@ Pedido do usuário: um golpe corpo a corpo rápido e uma faca que não pode ser 
 | Código | Decisão |
 |---|---|
 | X49 | O zumbi anda na velocidade do próprio clipe: 0,4 m/s, repetindo só o trecho de 0,23 a 1,80 s, em que o fim bate com o começo. Aprovado no teste de jogo; o mapa real é mais apertado. Revê a Z9-B, a Z27-A e a X44b-B |
-| X50-A | Cada troca de clipe, e cada golpe novo, mistura as poses por 0,1 s |
+| X50-A | Cada troca de clipe, e cada golpe novo, mistura as poses por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A) |
 | X51-A | A morte fica como a Meshy entregou: cai em cerca de 0,5 s e fica no chão até completar os 3 s da X46-B |
 
 ## Rodada 38 · Cabeça e escolha da ferramenta, PES-34 (2026-12-14)
@@ -1122,3 +1122,16 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | N107-A | Os passos dos colegas se ouvem até 15 m |
 | N108-B | A pancada, o cair e o reanimado dos colegas se ouvem até 40 m, como os tiros |
 | X159-A | Caída, o coração continua batendo; ele para quando a vida volta a 30 ou mais ou quando ela vira espectadora |
+
+## Rodada 93 · Tiro do Grampeador e animações do zumbi (2026-12-21)
+
+No teste da v0.4.13, o usuário notou o tiro do Grampeador cerca de 1 s atrasado: o arquivo começava com um ruído baixo, e as batidas fortes só vinham em 0,6 e 0,9 s. Também pediu trocas de animação mais suaves e um balanço no membro atingido.
+
+| Código | Decisão |
+|---|---|
+| X160-B | O tiro do Grampeador fica só com a batida principal, um "clac" seco de cerca de 0,2 s |
+| D28-A | A correção do tiro sai num PR pequeno (release v0.4.14); as animações e o balanço viram uma issue nova no M5, "Zumbi: animações mais suaves e reação ao tiro", com o RF-58 |
+| N109-A | A mistura entre as animações do zumbi passa de 0,1 s para 0,25 s, e o ataque passa a misturar de verdade, sem pular para o começo. ~~X50-A (0,1 s)~~ |
+| N110-A | O servidor gira o zumbi aos poucos, até 360° por segundo (meia volta em 0,5 s), sem mudar a rede |
+| N111-A | A cada acerto, o servidor manda a todos um recado pequeno com o zumbi e o osso atingido |
+| N112-A | O osso atingido (cabeça, tronco, braço ou perna) gira cerca de 15° para trás, na direção do tiro, e volta em 0,25 s; vários tiros somam até um limite |
