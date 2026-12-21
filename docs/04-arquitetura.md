@@ -70,11 +70,13 @@ game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em tod
 game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, sombras, luz piscando e teclas)
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
+game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
 game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
 - **As opções** (PES-56) são de cada PC e não passam pela rede. O `Options` avisa quem usa cada valor pelo sinal `changed`, e por isso a mudança vale na hora (Y13-A). Ele guarda tudo no `settings.cfg`, o mesmo arquivo do nome e do último IP: quem salva carrega o arquivo antes, para não apagar a parte do outro. Os limites e os padrões ficam em `game/core/options_rules.gd`.
+- **O tema dos menus** (`game/ui/menu_theme.tres`, X117-B) é ligado só na raiz de cada tela de menu (menu principal, Esc, fim de jogo e servidor dedicado), e as telas de dentro herdam dele. Ele não é o tema do projeto inteiro, para a HUD da partida não mudar antes da PES-57. Títulos, subtítulos, dicas e painéis usam variações do tema (`TitleLabel`, `SubtitleLabel`, `HintLabel`, `MenuPanel`, `SideMenuPanel`), em vez de cores e tamanhos soltos em cada cena.
 - **As teclas** (K21-A) do padrão continuam no `project.godot`. Ao abrir, o `Options` põe por cima as que o jogador trocou, e o resto do jogo só pergunta pela ação ("interagir"), nunca pela tecla. O arquivo guarda **só as trocadas**, então quem nunca mexeu acompanha uma mudança futura do padrão. Cada tecla é um número: o lugar dela no teclado, ou um número negativo para os botões do mouse. A troca e os nomes ficam em `game/core/key_rules.gd`. Uma ação nova precisa de uma linha lá, e todo aviso que cita uma tecla usa `Options.key_name(...)` (K24-Ok).
 - **O menu é uma camada por cima da partida** (F6-A). O jogo abre com o mapa já carregado atrás do menu, e Hospedar ou Entrar só esconde o menu quando a conexão dá certo. Assim a "fábrica" sempre existe quando o servidor manda as Bias. Com duas telas separadas, o servidor poderia mandar as Bias antes de a partida do colega carregar, e elas nunca apareceriam para ele.
 - Cada PC da partida tem um **número**; o servidor é sempre o **1**.
@@ -410,7 +412,8 @@ game/
   ui/        menus e HUD
   dev/       o modo de pings, só para desenvolver (fora do .exe)
 assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
-             os personagens em assets/characters/
+             os personagens em assets/characters/; a letra Barlow Condensed, com a
+             licença, em assets/fonts/
 tests/       testes do GUT (arquivos test_*.gd)
 addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
 ```
