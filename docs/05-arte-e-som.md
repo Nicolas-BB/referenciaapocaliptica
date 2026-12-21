@@ -38,7 +38,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 - **As cores:** vermelho `#E0302B`, branco quente `#F2F0EC`, cinza `#999A9E` nas dicas e fundo `#0A0A0D`.
 - **A letra** fica em `assets/fonts/`, com a licença (`OFL.txt`). É a única peça do jogo que não foi gerada por IA: foi escolhida pelo usuário (X117-B).
 
-**Fundo do menu principal** (X118-B): o salão em 3D, com a lâmpada falhando e o relâmpago. A câmera passeia pelo escritório (X133-C), e o personagem escolhido aparece parado, com a lanterna acesa (X134-A).
+**Fundo do menu principal** (X118-B): o escritório em 3D, à noite, com a lâmpada falhando e o relâmpago. A câmera passeia por ele (X133-C) em quatro cenas curtas, nesta ordem: o letreiro do salão, a mesa comprida, a copa com o logo e a varanda com a chuva (X135-A). Cada cena dura 12 s, com a câmera andando devagar (0,3 m/s), e a tela escurece por 0,5 s no fim de uma e no começo da outra; depois da última, o passeio recomeça (X137-Ok). O personagem escolhido aparece em todas, num ponto diferente de cada uma, parado e com a lanterna acesa, e troca na hora quando a escolha muda (X134-A, X136-A). Uma luz fraca na frente dele, só no menu, impede que ele suma no escuro da copa. Tudo fica do lado direito da tela, porque a coluna do menu cobre a esquerda.
 
 **Peso** (RNF-01): medido no PC de desenvolvimento, com placa de vídeo integrada, em 1920 × 1080 e com 12 zumbis parados. São números do protótipo, para comparar as opções; a medida de verdade é feita nos PCs fracos, com as releases pequenas (R10-Ok).
 

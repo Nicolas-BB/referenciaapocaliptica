@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/office_map.tscn" id="2_map"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://game/world/power_ups.gd" id="10_power_ups"]
 [ext_resource type="PackedScene" path="res://game/ui/power_up_hud.tscn" id="11_power_up_hud"]
 [ext_resource type="Script" path="res://game/world/papers.gd" id="12_papers"]
+[ext_resource type="PackedScene" path="res://game/ui/menu_backdrop.tscn" id="13_backdrop"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -33,6 +34,8 @@ properties/1/replication_mode = 2
 script = ExtResource("1_main")
 
 [node name="World" parent="." instance=ExtResource("2_map")]
+
+[node name="MenuBackdrop" parent="." instance=ExtResource("13_backdrop")]
 
 [node name="Players" type="Node3D" parent="."]
 

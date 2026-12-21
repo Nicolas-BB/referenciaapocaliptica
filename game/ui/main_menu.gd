@@ -1,8 +1,13 @@
+class_name MainMenu
 extends Control
 ## The main menu: name, character, host, dedicated server, join by IP, and the options (H1-A,
 ## H2-Ok, H3-A, A1-Ok, U8-A, U12-A). A layer over the match (F6-A): the match hides it when
 ## this PC enters a match.
 ## The dedicated server has no player of its own, so it ignores the character (U10-A).
+## Behind it, the office of the MenuBackdrop (X133-C).
+
+## The player picked another character: the office behind the menu shows it (X134-A).
+signal character_changed(character: int)
 
 @onready var _side: Control = $Side  # the column of the menu, on the left (X132-A)
 @onready var _options_menu: OptionsMenu = %OptionsMenu
@@ -25,6 +30,7 @@ func _ready() -> void:
 	_host_button.pressed.connect(_on_host_pressed)
 	_dedicated_button.pressed.connect(_on_dedicated_pressed)
 	_join_button.pressed.connect(_on_join_pressed)
+	_character_field.item_selected.connect(character_changed.emit)
 	_options_button.pressed.connect(_side.hide)
 	_options_button.pressed.connect(_options_menu.open)
 	_options_menu.closed.connect(_side.show)
@@ -32,6 +38,11 @@ func _ready() -> void:
 	Network.join_failed.connect(_on_join_failed)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_message.text = Network.take_message_for_menu()  # like "the server went down" (L8-A)
+
+
+## The character picked in the menu, an index of [constant PlayerRules.CHARACTERS].
+func character() -> int:
+	return _character_field.selected
 
 
 func _on_host_pressed() -> void:

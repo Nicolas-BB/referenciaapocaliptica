@@ -1030,3 +1030,11 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X134-A | No fundo do menu, o personagem escolhido fica parado, com a lanterna acesa, e troca junto com a escolha |
 | U14-A | Mudam todas as telas de menu: principal, opções, teclas, Esc, fim de jogo e servidor dedicado. A HUD fica para a PES-57 |
 | D22-A | Dois PRs: primeiro a letra, as cores e os botões; depois o salão no fundo |
+
+## Rodada 85 · O passeio do fundo do menu, PES-56 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| X135-A | O passeio são cenas curtas: o letreiro do salão, a mesa comprida, a copa e a varanda com a chuva. A tela escurece entre uma e outra |
+| X136-A | O personagem aparece em todas as cenas, num ponto diferente de cada uma, parado e com a lanterna acesa |
+| X137-Ok | 12 s por cena, a câmera andando a cerca de 0,3 m/s, 0,5 s de escurecimento, e o passeio recomeça depois da última |
