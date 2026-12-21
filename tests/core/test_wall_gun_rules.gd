@@ -71,6 +71,14 @@ func test_no_reload_with_an_empty_reserve() -> void:
 	assert_false(WeaponRules.can_reload(6, false, 5, DAILY))
 
 
+func test_only_an_empty_gun_with_no_reserve_clicks() -> void:
+	assert_true(WeaponRules.dry_fires(0, false, 0))  # X150-Ok
+	assert_false(WeaponRules.dry_fires(0, false, 5))  # it reloads instead
+	assert_false(WeaponRules.dry_fires(0, false, WeaponRules.INFINITE))  # the pistol
+	assert_false(WeaponRules.dry_fires(2, false, 0))
+	assert_false(WeaponRules.dry_fires(0, true, 0))
+
+
 func test_ammo_is_full_with_a_full_magazine_and_reserve() -> void:
 	assert_true(WeaponRules.ammo_full(6, 30, DAILY))
 	assert_false(WeaponRules.ammo_full(5, 30, DAILY))

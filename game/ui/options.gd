@@ -8,6 +8,9 @@ signal changed
 const SETTINGS_PATH := "user://settings.cfg"
 const SECTION := "options"
 const KEYS_SECTION := "keys"
+## The buses of default_bus_layout.tres: every sound plays on one of them.
+const EFFECTS_BUS := &"Effects"
+const MUSIC_BUS := &"Music"
 
 var sensitivity := OptionsRules.DEFAULT_SENSITIVITY:
 	set(value):
@@ -27,6 +30,19 @@ var shadows := OptionsRules.DEFAULT_SHADOWS:
 var flashing := OptionsRules.DEFAULT_FLASHING:
 	set(value):
 		flashing = value
+		changed.emit()
+## %, of the bus of the sounds of the game (F29-B, F30-A). Each change goes to the bus at once;
+## _ready sets both, saved or not.
+var effects_volume := OptionsRules.DEFAULT_EFFECTS:
+	set(value):
+		effects_volume = OptionsRules.clean_volume(value, OptionsRules.DEFAULT_EFFECTS)
+		_set_bus_volume(EFFECTS_BUS, effects_volume)
+		changed.emit()
+## %, of the bus of the music.
+var music_volume := OptionsRules.DEFAULT_MUSIC:
+	set(value):
+		music_volume = OptionsRules.clean_volume(value, OptionsRules.DEFAULT_MUSIC)
+		_set_bus_volume(MUSIC_BUS, music_volume)
 		changed.emit()
 
 ## The code of the key of each line of the keys screen (KeyRules), and its name for the texts.
@@ -54,6 +70,8 @@ func _ready() -> void:
 	flashing = OptionsRules.clean_switch(
 		settings.get_value(SECTION, "flashing", flashing), flashing
 	)
+	effects_volume = settings.get_value(SECTION, "effects_volume", effects_volume)
+	music_volume = settings.get_value(SECTION, "music_volume", music_volume)
 
 
 func restore_defaults() -> void:
@@ -61,6 +79,8 @@ func restore_defaults() -> void:
 	fov = OptionsRules.DEFAULT_FOV
 	shadows = OptionsRules.DEFAULT_SHADOWS
 	flashing = OptionsRules.DEFAULT_FLASHING
+	effects_volume = OptionsRules.DEFAULT_EFFECTS
+	music_volume = OptionsRules.DEFAULT_MUSIC
 
 
 ## The name of the key of an action, for the texts on the screen (K24-Ok): "E".
@@ -84,11 +104,19 @@ func save() -> void:
 	settings.set_value(SECTION, "fov", fov)
 	settings.set_value(SECTION, "shadows", shadows)
 	settings.set_value(SECTION, "flashing", flashing)
+	settings.set_value(SECTION, "effects_volume", effects_volume)
+	settings.set_value(SECTION, "music_volume", music_volume)
 	# Only the changed keys, so whoever never changed one follows the defaults of the game.
 	for slot in _keys:
 		var changed_key := _keys[slot] != _default_keys[slot]
 		settings.set_value(KEYS_SECTION, slot, _keys[slot] if changed_key else null)
 	settings.save(SETTINGS_PATH)
+
+
+func _set_bus_volume(bus_name: StringName, percent: int) -> void:
+	var bus := AudioServer.get_bus_index(bus_name)
+	if bus >= 0:
+		AudioServer.set_bus_volume_db(bus, OptionsRules.volume_db(percent))
 
 
 ## Tells Godot the keys of every action, so the rest of the game only asks for the action.

@@ -68,7 +68,7 @@ game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpag
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
-game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, sombras, luz piscando e teclas)
+game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando e teclas)
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
 game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
@@ -77,6 +77,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
 - **As opções** (PES-56) são de cada PC e não passam pela rede. O `Options` avisa quem usa cada valor pelo sinal `changed`, e por isso a mudança vale na hora (Y13-A). Ele guarda tudo no `settings.cfg`, o mesmo arquivo do nome e do último IP: quem salva carrega o arquivo antes, para não apagar a parte do outro. Os limites e os padrões ficam em `game/core/options_rules.gd`.
+- **Os canais de som** (PES-60, F29-B): o `default_bus_layout.tres`, na raiz do projeto, cria dois canais ("buses") ligados ao principal, `Effects` e `Music`. Todo som toca num deles. O `Options` põe neles os volumes "Efeitos" e "Música" das opções, convertidos de % para decibéis (`OptionsRules.volume_db`). Assim, um controle abaixa todos os sons daquele canal de uma vez.
 - **O tema dos menus** (`game/ui/menu_theme.tres`, X117-B) é ligado só na raiz de cada tela de menu (menu principal, Esc, fim de jogo e servidor dedicado), e as telas de dentro herdam dele. Ele não é o tema do projeto inteiro, porque a HUD tem o seu. Títulos, subtítulos, dicas e painéis usam variações do tema (`TitleLabel`, `SubtitleLabel`, `HintLabel`, `MenuPanel`, `SideMenuPanel`), em vez de cores e tamanhos soltos em cada cena.
 - **O tema da HUD** (`game/ui/hud_theme.tres`, PES-57) segue a mesma ideia: é ligado no primeiro nó de tela de cada parte da HUD (vida, dinheiro, munição, onda, power-ups, FPS e IP). Todo texto ganha um contorno preto, para ser lido por cima do 3D. As variações são `HudNumber`, `HudBigNumber`, `HudWaveNumber`, `HudCaption`, `HudGain`, `HudSmall`, `HudAnnounce`, `HudReserve`, `HudReserveEmpty`, `KeyCap`, `KeyLabel` e `HealthBarLow`; as duas últimas cores (reserva zerada e vida baixa) são trocadas pelo código mudando a variação.
 - **Os avisos com tecla** (H28-A) usam a cena `game/ui/key_prompt.tscn`: a tecla num quadrado vermelho e o texto ao lado. As regras de cada aviso (`DoorRules.prompt`, `BarricadeRules.prompt`, `WeaponRules.buy_prompt`, `BoxRules.prompt` e `DropRules.prompt`) devolvem o par `[tecla, texto]`, com a tecla vazia quando não há o que apertar ("Munição cheia").
@@ -375,6 +376,13 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele se move junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
 - **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai.
 
+### Sons (M5, PES-60)
+
+- **Os arquivos** ficam em `assets/sounds/`, em `.ogg` (X141-A). As prévias do Freesound baixadas para os testes ficam em `assets/sounds/test/`, fora do git (`.gitignore`) e fora do Godot (um arquivo `.gdignore` vazio na pasta).
+- **Os sons da própria arma** são nós `AudioStreamPlayer` (sem posição) dentro da `Gun` (`Gun/Sounds`): `Shot`, `Reload`, `DryFire`, `Swing` e `Hit`. Só o PC do dono os toca, junto com o tiro, a recarga e o golpe dele. O tiro troca de arquivo conforme a arma (`Gun.SHOT_SOUNDS`) e toca até 10 ao mesmo tempo, para a Sprint.
+- **Os tiros dos colegas** usam um `AudioStreamPlayer3D` dentro da `HeldGun` (`ShotSound`), com alcance de 40 m (N101-A). Ele toca nos mesmos recados que já mostram o clarão e os papéis (`shot_seen` e `papers_seen`, do `Hand`), então nada novo passa pela rede (L25-A).
+- **O clique sem munição** segue `WeaponRules.dry_fires`: pente e reserva vazios. Com reserva, o clique recarrega, como antes.
+
 ### Ônibus (teste, PES-49)
 
 Um teste para saber cedo se dá para andar dentro de algo que se move, em rede. O código é aproveitado no M6.
@@ -414,9 +422,9 @@ game/
   world/     mapas (o do escritório e o cinza, só para testes) e as peças deles
   ui/        menus e HUD
   dev/       o modo de pings, só para desenvolver (fora do .exe)
-assets/      arte e som gerados por IA (a partir do M4); o zumbi em assets/zombie/,
+assets/      arte gerada por IA (a partir do M4); o zumbi em assets/zombie/,
              os personagens em assets/characters/; a letra Barlow Condensed, com a
-             licença, em assets/fonts/
+             licença, em assets/fonts/; os sons do Freesound em assets/sounds/
 tests/       testes do GUT (arquivos test_*.gd)
 addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
 ```

@@ -13,6 +13,11 @@ script = ExtResource("1_held")
 
 [node name="ElbowTarget" type="Node3D" parent="."]
 
+[node name="ShotSound" type="AudioStreamPlayer3D" parent="."]
+max_distance = 40.0
+max_polyphony = 10
+bus = &"Effects"
+
 [node name="Models" type="Node3D" parent="."]
 
 [node name="Pistol" parent="Models" instance=ExtResource("2_pistol")]

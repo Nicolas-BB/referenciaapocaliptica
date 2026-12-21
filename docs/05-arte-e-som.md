@@ -69,7 +69,7 @@ Com as sombras desligadas nas opções (PES-56), no mesmo PC e também com 12 zu
 
 ## Geração por IA
 
-A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, arte e som vão precisar de outra ferramenta de IA.
+A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, ~~arte e som vão precisar~~ a arte precisa de outra ferramenta de IA. Os sons não são de IA: vêm do Freesound (X146-B, revisto em 2026-12-21; veja "Sons e música").
 
 - ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
 - ~~**Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).~~ (decidido na PES-34) **Ferramenta: Meshy** (X16-Ok, X38-Ok). O zumbi da Meshy passou nos critérios do teste (X32-Ok), e a Tripo nem precisou entrar. O usuário usa o **plano pago** (revê a X33-A). Um zumbi de outra ferramenta (triverse.ai) ficou de fora: veio comprimido num formato que o Godot não lê, com 50 mil triângulos e sem esqueleto (X37-C).
@@ -158,3 +158,29 @@ O repositório é público, então:
   - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
   - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
   - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).
+
+## Sons e música (PES-60)
+
+- **Origem** (X146-B): o [Freesound](https://freesound.org), um site de sons gravados por pessoas e compartilhados com licença livre. Revê o RNF-05 só para os sons; a ideia anterior, de comparar duas ferramentas de IA (ElevenLabs e Stable Audio, X138-A), ficou de lado.
+- **Licenças aceitas** (X147-C): CC0 (domínio público), CC BY (pede crédito) e CC BY-NC (pede crédito e proíbe uso comercial). O jogo não é vendido nem divulgado para uso comercial. **Se um dia for, os sons CC BY-NC precisam ser trocados.**
+- **Créditos:** cada som entra na seção "Créditos" do README e nas notas da release, com o nome, o autor, a licença e o link.
+- **Como um som entra no jogo** (X148-A, X151-A):
+  1. o agente busca no Freesound e traz até 3 candidatos por som (ou o usuário manda os links);
+  2. o agente baixa a prévia pública de cada um (o MP3 "hq" da página, sem precisar de conta) para `assets/sounds/test/`, com o nome do som e o número do Freesound;
+  3. o usuário escolhe ouvindo no jogo, com um script temporário que toca cada candidato por uma tecla (X143-B);
+  4. o agente converte o escolhido para `.ogg` com o `ffmpeg`, em mono e com o mesmo pico (−1 dB), em `assets/sounds/`.
+- **Peso** (X141-A): efeitos até 300 KB cada e músicas até 3 MB, em `.ogg`.
+
+### Sons em uso
+
+| Som | Arquivo | Freesound | Autor | Licença |
+|---|---|---|---|---|
+| Tiro do Grampeador | `stapler_shot.ogg` | [759397 · Stapler 12](https://freesound.org/s/759397/) | Geoff-Bremner-Audio | CC BY-NC 4.0 |
+| Tiro da Daily | `daily_shot.ogg` | [585257 · swoosh-1.mp3](https://freesound.org/s/585257/) | lesaucisson | CC0 |
+| Tiro da Sprint | `sprint_shot.ogg` | [536764 · Toss.ogg](https://freesound.org/s/536764/) | egomassive | CC BY 4.0 |
+| Régua no ar | `ruler_swing.ogg` | [422513 · Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/) | Nightflame | CC0 |
+| Régua no zumbi | `ruler_hit.ogg` | [131359 · Rolled paper,slapping 8](https://freesound.org/s/131359/) | nahmandub | CC0 |
+| Recarga | `reload.ogg` | [699821 · Stapler.wav](https://freesound.org/s/699821/) | 8bitmyketison | CC0 |
+| Clique sem munição | `dry_fire.ogg` | [448989 · Weapon, Dryfire](https://freesound.org/s/448989/) | LilMati | CC0 |
+
+**Já escolhidos para as próximas partes** (PES-60): o gemido do zumbi (541633, de Dreadwolf910, CC BY-NC 4.0, e 557611, de damnsatinist, CC BY 4.0; cada gemido sorteia um, N100-A), a horda do começo da onda (764032, de ShangusBurger, CC0), o trovão (681517, de PNMCarrieRailfan, CC BY-NC 4.0) e a música do menu (155139, de burning-mir, CC0).

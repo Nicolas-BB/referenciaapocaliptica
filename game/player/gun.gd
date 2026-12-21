@@ -15,7 +15,18 @@ extends Node3D
 ## The knife is always there, in the third place of the hand (key 3 or the wheel), and strikes on
 ## a click; V strikes quickly with any gun in the hand (K14-A, K15-A, N49-A, N50-A). As on a
 ## shot, the PC says "I struck from here, this way" and the server decides (L18-A).
+## Her own sounds play with no place in the map (X140-A): the shot, the reload, the click of an
+## empty gun, and the knife in the air and on a zombie (X150-Ok). The others hear her shots from
+## her body (HeldGun).
 
+## The sound of a shot of each [enum WeaponRules.Weapon], in the order of the enum, and how
+## loud it plays: the Sprint fires 10 a second, so a little lower.
+const SHOT_SOUNDS: Array[AudioStream] = [
+	preload("res://assets/sounds/stapler_shot.ogg"),
+	preload("res://assets/sounds/daily_shot.ogg"),
+	preload("res://assets/sounds/sprint_shot.ogg"),
+]
+const SHOT_VOLUMES_DB: Array[float] = [0.0, 0.0, -4.0]
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
 const ZOMBIE_MASK := 4  # physics layer 3 (zombies): who the knife looks for
 const WALL_MASK := 1  # physics layer 1 (world): a wall of the map stops the knife (G24-A)
@@ -72,6 +83,11 @@ var _rng := RandomNumberGenerator.new()
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
 @onready var _prompt: KeyPrompt = $Hud/Prompt
+@onready var _shot_sound: AudioStreamPlayer = $Sounds/Shot
+@onready var _reload_sound: AudioStreamPlayer = $Sounds/Reload
+@onready var _dry_fire_sound: AudioStreamPlayer = $Sounds/DryFire
+@onready var _swing_sound: AudioStreamPlayer = $Sounds/Swing
+@onready var _hit_sound: AudioStreamPlayer = $Sounds/Hit
 
 
 func _ready() -> void:
@@ -173,11 +189,11 @@ func _use_gun() -> void:
 	elif _trigger(weapon):
 		if WeaponRules.can_shoot(_ammo[hand], reloading, _time_since_shot, weapon):
 			_shoot()
-		elif (
-			Input.is_action_just_pressed("shoot")
-			and WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand])
-		):
-			_start_reload()
+		elif Input.is_action_just_pressed("shoot"):
+			if WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand]):
+				_start_reload()
+			elif WeaponRules.dry_fires(_ammo[hand], reloading, _reserve[hand]):
+				_dry_fire_sound.play()
 
 
 ## True on V, or on a click with the knife in the hand: once per press (K15-A, G26-Ok).
@@ -207,6 +223,7 @@ func _update_reload(delta: float) -> void:
 
 func _start_reload() -> void:
 	_reload_left = WeaponRules.reload_time(slots[hand])
+	_reload_sound.play()
 	_show_ammo()
 
 
@@ -234,6 +251,7 @@ func _shoot() -> void:
 	_time_since_shot = 0.0
 	_recoil = 1.0
 	_show_ammo()
+	_play_shot(weapon)
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
 	var spread := WeaponRules.spread_degrees(aiming, weapon)
@@ -254,6 +272,16 @@ func _shoot() -> void:
 		_apply_shot(origin, directions, weapon)
 	else:
 		_report_shot.rpc_id(1, origin, directions, weapon)
+
+
+## Owner: the sound of a shot of [param weapon]. The shots of the Sprint overlap, up to the
+## [member AudioStreamPlayer.max_polyphony] of the player; a new stream only on a new gun, since
+## setting it stops what plays.
+func _play_shot(weapon: int) -> void:
+	if _shot_sound.stream != SHOT_SOUNDS[weapon]:
+		_shot_sound.stream = SHOT_SOUNDS[weapon]
+	_shot_sound.volume_db = SHOT_VOLUMES_DB[weapon]
+	_shot_sound.play()
 
 
 ## Owner: the flash of the gun, or the papers that leave the Daily and the Sprint (N79-A,
@@ -325,8 +353,10 @@ func _strike(quick: bool) -> void:
 	_show_ammo()
 	var origin := _player.global_position
 	var forward := -_camera.global_basis.z
+	_swing_sound.play()
 	if _knife_target(origin, forward) != null:
 		_show_hit_mark(false)  # always white: no bonus on the head (H21-Ok)
+		_hit_sound.play()
 	if multiplayer.is_server():
 		_apply_strike(origin, forward)
 	else:

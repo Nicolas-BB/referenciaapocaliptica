@@ -3,6 +3,8 @@ extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
 ## Hand node says, and the flash (N70-A) or the papers (N79-A, X94-A) of each shot.
 ## A reload shows nothing (N71-A).
+## Each shot also sounds from her body, in 3D, up to [member AudioStreamPlayer3D.max_distance]
+## (X140-A, N101-A), from what already comes over the network (L25-A).
 ## The clips of the characters have loose arms, so the right arm is raised over them, with the
 ## hand in front of the chest (X81-C): Godot folds the shoulder and the elbow for the hand to
 ## reach a point (inverse kinematics, TwoBoneIK3D). The gun goes with the bone of the hand and
@@ -27,6 +29,7 @@ var _flash_left := 0.0
 @onready var _hand_target: Node3D = $HandTarget
 @onready var _elbow_target: Node3D = $ElbowTarget
 @onready var _models: Node3D = $Models
+@onready var _shot_sound: AudioStreamPlayer3D = $ShotSound
 
 
 func _ready() -> void:
@@ -86,17 +89,28 @@ func _place_gun() -> void:
 	_models.position = to_local(hand.origin + along * PALM * _size)
 
 
+## The same sounds and volumes as her own shots (Gun); a new stream only on a new gun.
+func _play_shot(weapon: int) -> void:
+	if _shot_sound.stream != Gun.SHOT_SOUNDS[weapon]:
+		_shot_sound.stream = Gun.SHOT_SOUNDS[weapon]
+	_shot_sound.volume_db = Gun.SHOT_VOLUMES_DB[weapon]
+	_shot_sound.play()
+
+
 ## Where a bone is, in the frame of the player.
 func _bone_position(bone: int) -> Vector3:
 	return to_local(_skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin)
 
 
+## Only the pistol shows a flash; the other guns throw papers.
 func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
+	_play_shot(WeaponRules.Weapon.PISTOL)
 
 
 ## The papers leave the gun in the hand (X94-A, X95-A).
 func _throw_papers(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
+	_play_shot(weapon)
 	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
 	if papers != null:
 		var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
