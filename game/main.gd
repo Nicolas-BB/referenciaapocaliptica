@@ -21,7 +21,8 @@ var _bus_test := BusRules.test_requested(OS.get_cmdline_user_args())
 @onready var _host_address: Label = $HostAddress
 @onready var _esc_menu: Control = $EscMenu
 @onready var _server_panel: Control = $ServerPanel
-@onready var _menu: Control = $MainMenu
+@onready var _menu: MainMenu = $MainMenu
+@onready var _backdrop: MenuBackdrop = $MenuBackdrop  # the office behind the menu (X133-C)
 @onready var _horde: Horde = $Horde
 @onready var _game_over: GameOver = $GameOver
 
@@ -42,6 +43,10 @@ func _ready() -> void:
 		_start_headless_server.call_deferred()
 	if OS.has_feature("editor") and not _bus_test:
 		_add_ping_mode()
+	# The tour behind the menu needs the office: not in the test of the bus, nor drawn headless.
+	if DisplayServer.get_name() != "headless" and not _bus_test:
+		_menu.character_changed.connect(_backdrop.show_character)
+		_backdrop.start(_menu.character())
 
 
 ## The hall with the bus takes the place of the office, before the rest of the match is ready.
@@ -75,6 +80,7 @@ func _start_headless_server() -> void:
 
 func _on_match_started() -> void:
 	_menu.hide()
+	_backdrop.stop()
 	if multiplayer.is_server():
 		if not _bus_test:  # no zombies in the test of the bus (W45-A)
 			_horde.open()

@@ -33,6 +33,7 @@ O jogo usa a rede do próprio Godot (ENet, com a API de multijogador de alto ní
 ```
 game/main.tscn              a partida, com o menu por cima
   ├─ World                  o mapa do escritório (game/world/office_map.tscn), com o mapa de caminhos e as entradas dos zumbis
+  ├─ MenuBackdrop           o passeio da câmera atrás do menu, só neste PC, que para quando a partida começa (game/ui/menu_backdrop.tscn)
   ├─ Players                onde as Bias aparecem
   ├─ PlayerSpawner          "fábrica" que cria a Bia de cada jogador em todos os PCs
   ├─ Zombies                onde os zumbis aparecem

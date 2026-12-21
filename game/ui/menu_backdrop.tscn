@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/ui/menu_backdrop.gd" id="1_backdrop"]
+[ext_resource type="Script" path="res://game/world/shadow_light.gd" id="2_shadow_light"]
+
+[node name="MenuBackdrop" type="Node3D"]
+script = ExtResource("1_backdrop")
+
+[node name="Camera" type="Camera3D" parent="."]
+
+[node name="Stand" type="Node3D" parent="."]
+visible = false
+
+[node name="Flashlight" type="SpotLight3D" parent="Stand"]
+editor_description = "A mesma luz da lanterna do jogador (flashlight.tscn), na altura da mão, um pouco para baixo."
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0.2, 1.15, -0.3)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 2.2
+shadow_bias = 0.2
+spot_range = 14.0
+spot_attenuation = 0.5
+spot_angle = 24.0
+spot_angle_attenuation = 0.8
+script = ExtResource("2_shadow_light")
+
+[node name="Glow" type="OmniLight3D" parent="Stand"]
+editor_description = "Luz fraca na frente do personagem, só no menu: sem ela, à noite, ele some no escuro da copa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.9)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.5
+omni_range = 2.5
+
+[node name="Shade" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Rect" type="ColorRect" parent="Shade"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
