@@ -71,6 +71,14 @@ monitoring = false
 [node name="Shape" type="CollisionShape3D" parent="Head"]
 shape = SubResource("SphereShape3D_head")
 
+[node name="Moan" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+bus = &"Effects"
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+bus = &"Effects"
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
 path_desired_distance = 0.3
 

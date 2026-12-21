@@ -9,6 +9,8 @@ extends Node
 
 ## On every PC, when [member state] changes: the player changes the way it looks.
 signal state_changed
+## On every PC, when [member health] goes down: the sound of the hit (X154-A).
+signal hurt
 
 const FLASH_TIME := 0.3  # s for the red flash to fade (H5-A)
 
@@ -190,11 +192,14 @@ func _name_of(peer_id: int) -> String:
 func _set_health(value: int) -> void:
 	if value == health:
 		return
+	var was := health
 	if value < health:
 		_flash_left = FLASH_TIME
 	health = value
 	if is_node_ready():
 		_show_health()
+		if SoundRules.is_hit(was, value):
+			hurt.emit()
 
 
 func _set_state(value: int) -> void:

@@ -501,8 +501,17 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Recarga | No começo de cada recarga, em qualquer arma | PES-60, parte 1 |
 | Clique sem munição | Um clique no gatilho com o pente e a reserva vazios | PES-60, parte 1 |
 | Régua no ar e no zumbi | Cada golpe; o do zumbi junto, quando o golpe acerta | PES-60, parte 1 |
+| Gemido do zumbi | De tempos em tempos, enquanto está vivo: cada zumbi sorteia uma espera de 4 a 10 s entre um gemido e outro, e um dos dois gemidos (N100-A, N102-A). No máximo 6 gemem ao mesmo tempo (N103-A) | PES-60, parte 2 |
+| Rosnado do zumbi | Cada ataque, no jogador ou na tábua; sorteia um dos três (X152-A) | PES-60, parte 2 |
+| Morte do zumbi | Um gemido final, quando ele cai (X153-A) | PES-60, parte 2 |
+| Pancada | Cada vez que o jogador leva dano, sem voz, igual para todos os personagens (X154-A) | PES-60, parte 2 |
+| Cair e reanimado | Quando o jogador cai e quando é reanimado (X155-A) | PES-60, parte 2 |
+| Coração | Em loop, só para você, com a vida abaixo de 30, em pé ou caída; para com 30 ou mais ou como espectadora (X156-A, X159-A) | PES-60, parte 2 |
+| Passos | Um a cada 2 m andados no chão: 2,5 por segundo andando, 4 correndo, 1,3 agachado (N105-A). Agachado, 8 dB mais baixo (N106-A). Tênis em piso duro (X158-A). Sem passos no ar, deslizando ou caída; os zumbis não têm passos (X157-A) | PES-60, parte 2 |
 
-Os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
+**Até onde se ouve** (3D): os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A). Os seus próprios sons tocam sem posição.
+
+Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
 
 ## Tela e menus (M1)
 

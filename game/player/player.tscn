@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
@@ -8,6 +8,12 @@
 [ext_resource type="PackedScene" path="res://game/player/hand.tscn" id="6_hand"]
 [ext_resource type="PackedScene" path="res://game/player/flashlight.tscn" id="7_flashlight"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="8_font"]
+[ext_resource type="Script" path="res://game/player/player_sounds.gd" id="9_sounds"]
+[ext_resource type="AudioStream" path="res://assets/sounds/player_hit.ogg" id="10_hit"]
+[ext_resource type="AudioStream" path="res://assets/sounds/player_fall.ogg" id="11_fall"]
+[ext_resource type="AudioStream" path="res://assets/sounds/player_revive.ogg" id="12_revive"]
+[ext_resource type="AudioStream" path="res://assets/sounds/footstep.ogg" id="13_step"]
+[ext_resource type="AudioStream" path="res://assets/sounds/heartbeat.ogg" id="14_heart"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -89,3 +95,28 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Wallet" parent="." instance=ExtResource("4_wallet")]
 
 [node name="Hand" parent="." instance=ExtResource("6_hand")]
+
+[node name="Sounds" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("9_sounds")
+
+[node name="Hit" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("10_hit")
+bus = &"Effects"
+
+[node name="Fall" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("11_fall")
+bus = &"Effects"
+
+[node name="Revive" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("12_revive")
+bus = &"Effects"
+
+[node name="Step" type="AudioStreamPlayer3D" parent="Sounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+stream = ExtResource("13_step")
+bus = &"Effects"
+
+[node name="Heartbeat" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("14_heart")
+bus = &"Effects"

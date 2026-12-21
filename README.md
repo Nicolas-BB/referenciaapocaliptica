@@ -17,3 +17,14 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Rolled paper,slapping 8](https://freesound.org/s/131359/), de nahmandub (CC0): a régua no zumbi
 - [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga
 - [Weapon, Dryfire](https://freesound.org/s/448989/), de LilMati (CC0): o clique sem munição
+- [Zombie_014.wav](https://freesound.org/s/541633/), de Dreadwolf910 ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): um gemido do zumbi
+- [zombie groans.mp3](https://freesound.org/s/557611/), de damnsatinist ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o outro gemido do zumbi
+- [Zombie Growl 01](https://freesound.org/s/204821/), de Ezcah (CC0): um rosnado do zumbi
+- [Zombie Roar](https://freesound.org/s/315846/), de gneube ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): um rosnado do zumbi
+- [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
+- [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
+- [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
+- [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
+- [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado
+- [Heartbeat loop](https://freesound.org/s/506909/), de StarNinjas37 (CC0): o coração
+- [Sneakers wood (Footsteps SFX Free)](https://freesound.org/s/874028/), de heyheytheree ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): os passos
