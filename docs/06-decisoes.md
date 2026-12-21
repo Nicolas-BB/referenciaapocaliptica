@@ -1049,3 +1049,15 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | H28-A | Os avisos com a tecla num quadrado vermelho e o texto ao lado: porta, barricada, arma na parede, caixa, arma no chão e reanimar |
 | U15-A | Também mudam o aviso e os contadores dos power-ups, o "Você caiu!" e a barra de reanimar, a contagem da onda, o IP de quem hospeda, o contador de FPS e o nome sobre a cabeça dos colegas. A mira e o "x" de acerto continuam iguais |
 | D23-A | Um PR só, com a release v0.4.11 |
+
+## Rodada 87 · O resto do M5, PES-59 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| D24-A | Uma issue por item, aproveitando a PES-41 (tipos de zumbi) e a PES-30 (armas novas), que entram no M5. Issues novas para os sons, os power-ups novos, a progressão das armas, o gato e o teste final. Cada PR que muda o jogo continua com a sua release pequena |
+| D25-A | A ordem: sons → zumbis → armas → power-ups → progressão → teste. Os sons vêm primeiro, para o que vem depois já nascer com som. A ferramenta de som por IA é escolhida na primeira rodada da issue dos sons, com um teste como o da Meshy e da Tripo |
+| E14-A | A progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço. É uma mecânica do gênero, com nome e visual próprios |
+| E15-A | 2 tipos de zumbi novos no M5: o rápido e o tanque. O explosivo e o rastejante ficam na PES-41, para depois |
+| E16-A | 2 armas novas no M5: o laser "Craudeeeee" e o laser que gruda, juntado com a arma das tarefas (enche uma barra no zumbi até ele explodir) |
+| E17-B | O gato guia (RF-30) passa para o M7 · Puzzles e internet, onde guiar tem um motivo: ele mostra a pista dos puzzles |
+| D26-A | O M5 fecha com a issue "Teste do M5 e release v0.5.0", com teste em grupo. A v0.5.0 precisa de um OK separado (R12-A) |

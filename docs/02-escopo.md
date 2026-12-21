@@ -110,13 +110,20 @@ Decisões do M4 na rodada 31:
 |---|---|---|
 | RF-28 | Mais tipos de inimigos: os simples nas primeiras ondas, os mais complexos depois | E1-A |
 | RF-29 | Mais armas e progressão de armas | E1-A |
-| RF-30 | Alma de um gato que guia o jogador | E1-A |
+| ~~RF-30~~ | ~~Alma de um gato que guia o jogador~~ (passou para o M7, E17-B) | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
 | RF-32 | Sons e música | Fases |
 | RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras e desligar a luz piscando. Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A |
 | RF-54 | Lanterna: cada jogador tem a sua, e o mapa fica muito escuro | X112-C |
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |
+
+Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
+- uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
+- a progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço (E14-A);
+- 2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;
+- 2 armas novas, o laser "Craudeeeee" e o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A);
+- o gato guia (RF-30) passa para o M7, onde guiar tem um motivo: ele mostra a pista dos puzzles (E17-B, PES-64).
 
 ## M6 · Ônibus (v0.6.0)
 
@@ -139,6 +146,7 @@ Fase criada na rodada 72 (E12-A).
 |---|---|---|
 | RF-51 | Puzzles em cada região; resolvê-los permite religar a internet | E11-Ok, E13-A |
 | RF-53 | Religar a internet, com um QTE (a sequência de "aperte o botão na hora certa"); a internet de volta libera o puzzle secreto do Fabiano | E11-Ok, E13-A |
+| RF-30 | Alma de um gato que guia o jogador e mostra a pista dos puzzles. Era do M5 (E17-B) | E1-A, E17-B |
 
 ## M8 · Fabiano e fuga (v1.0.0)
 
