@@ -175,7 +175,7 @@ O repositório é público, então:
 
 | Som | Arquivo | Freesound | Autor | Licença |
 |---|---|---|---|---|
-| Tiro do Grampeador | `stapler_shot.ogg` | [759397 · Stapler 12](https://freesound.org/s/759397/) | Geoff-Bremner-Audio | CC BY-NC 4.0 |
+| Tiro do Grampeador | `stapler_shot.ogg` | [759397 · Stapler 12](https://freesound.org/s/759397/) (só a batida principal, de 0,65 a 0,86 s do original: o arquivo inteiro deixava o tiro ~0,6 s atrasado, X160-B) | Geoff-Bremner-Audio | CC BY-NC 4.0 |
 | Tiro da Daily | `daily_shot.ogg` | [585257 · swoosh-1.mp3](https://freesound.org/s/585257/) | lesaucisson | CC0 |
 | Tiro da Sprint | `sprint_shot.ogg` | [536764 · Toss.ogg](https://freesound.org/s/536764/) | egomassive | CC BY 4.0 |
 | Régua no ar | `ruler_swing.ogg` | [422513 · Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/) | Nightflame | CC0 |

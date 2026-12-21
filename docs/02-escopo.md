@@ -117,6 +117,7 @@ Decisões do M4 na rodada 31:
 | RF-54 | Lanterna: cada jogador tem a sua, e o mapa fica muito escuro | X112-C |
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |
+| RF-58 | Zumbi mais vivo: trocas de animação e de direção suaves, e o membro atingido por um tiro balança para trás | D28-A, N109-A a N112-A |
 
 Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
