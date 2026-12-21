@@ -69,4 +69,6 @@ func test_rebuilding_pays_10_a_board_up_to_100_a_wave() -> void:
 
 
 func test_the_text_shows_the_boards() -> void:
-	assert_eq(BarricadeRules.prompt("E", 2), "Segure E para reconstruir · 2/5")
+	assert_eq(
+		BarricadeRules.prompt("E", 2), PackedStringArray(["E", "Segure para reconstruir · 2/5"])
+	)

@@ -1038,3 +1038,14 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X135-A | O passeio são cenas curtas: o letreiro do salão, a mesa comprida, a copa e a varanda com a chuva. A tela escurece entre uma e outra |
 | X136-A | O personagem aparece em todas as cenas, num ponto diferente de cada uma, parado e com a lanterna acesa |
 | X137-Ok | 12 s por cena, a câmera andando a cerca de 0,3 m/s, 0,5 s de escurecimento, e o passeio recomeça depois da última |
+
+## Rodada 86 · HUD final, PES-57 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| H25-A | Como no protótipo: dinheiro e vida embaixo à esquerda, com números grandes; munição embaixo à direita, com o nome da arma em cima; "ONDA" em cima à direita, com o número grande em vermelho |
+| H26-B | O dinheiro em branco; o ganho ("+50") em verde, por um instante |
+| H27-B | A barra de vida branca, que fica vermelha (sem piscar) quando a vida baixa de 30 |
+| H28-A | Os avisos com a tecla num quadrado vermelho e o texto ao lado: porta, barricada, arma na parede, caixa, arma no chão e reanimar |
+| U15-A | Também mudam o aviso e os contadores dos power-ups, o "Você caiu!" e a barra de reanimar, a contagem da onda, o IP de quem hospeda, o contador de FPS e o nome sobre a cabeça dos colegas. A mira e o "x" de acerto continuam iguais |
+| D23-A | Um PR só, com a release v0.4.11 |

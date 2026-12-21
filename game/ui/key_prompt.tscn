@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/ui/key_prompt.gd" id="1_prompt"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="2_theme"]
+
+[node name="KeyPrompt" type="HBoxContainer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -112.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 12
+alignment = 1
+script = ExtResource("1_prompt")
+
+[node name="Key" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"KeyCap"
+
+[node name="KeyText" type="Label" parent="Key"]
+layout_mode = 2
+theme_type_variation = &"KeyLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 2
+text = "Abrir porta · R$ 1.000"
+vertical_alignment = 1

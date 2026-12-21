@@ -174,7 +174,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 
 - **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100.
 - **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
-- **Na tela, só para o dono** (H4-A): uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro. A munição fica no canto inferior direito (veja a pistola).
+- **Na tela, só para o dono** (H4-A): ~~uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro~~ (desde a PES-57, H25-A, H27-B) no canto inferior esquerdo, o número grande com "VIDA" ao lado e, embaixo, uma barra fina branca, que fica vermelha (sem piscar) quando a vida baixa de 30. A munição fica no canto inferior direito (veja a pistola).
 - **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
 - ~~**Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.~~ (substituído na rodada 18) Com a vida zerada, a Bia **cai** (veja "Cair e reanimar"). Caída ou espectadora, a vida não volta sozinha.
 
@@ -192,7 +192,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 - **Quem está caído no fim da onda continua caído** (N21-A), com o relógio correndo: o colega ainda precisa reanimar.
 - **O espectador volta no fim da onda** (N7, N22-A): em pé, com vida 100 e pente cheio, na sua vaga (N1 a N4), no começo da pausa.
 - **Um zumbi não surge em cima de outro** (Z21-A, Z28-A): um ponto de surgimento com um zumbi a menos de 1 m fica de fora do sorteio. Com todos ocupados, o diretor espera e tenta de novo no quadro seguinte.
-- **Na tela** (H8-A): "Onda 3" no canto superior direito, a partida inteira; durante a pausa, "Próxima onda em 10" no centro de cima, com a contagem. Durante a pausa, o canto já mostra a onda que vem. O painel do servidor dedicado ganha a linha "Onda 3".
+- **Na tela** (H8-A, H25-A): "ONDA" e o número grande, em vermelho, no canto superior direito, a partida inteira; durante a pausa, "Próxima onda em 10" no centro de cima, com a contagem. Durante a pausa, o canto já mostra a onda que vem. O painel do servidor dedicado ganha a linha "Onda 3".
 - **No fim de jogo** (N16-A, H9-A): a tela mostra a onda alcançada, e o recomeço volta à onda 1. Se todos caírem durante a pausa, conta a última onda enfrentada.
 
 ### Valores iniciais das ondas (proposto, a ajustar jogando; rodada 22)
@@ -210,7 +210,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 
 | Quando | Texto |
 |---|---|
-| A partida inteira (canto superior direito, 28 px) | "Onda 3" |
+| A partida inteira (canto superior direito) | "ONDA **3**", com o número grande em vermelho (H25-A) |
 | Durante a pausa (centro de cima) | "Próxima onda em 10", com a contagem |
 | Painel do servidor dedicado | "Onda 3" |
 | Fim de jogo (centro da tela) | "Vocês chegaram à onda 7" |
@@ -225,7 +225,7 @@ As contas ficam em `game/core/wave_rules.gd`, com testes no GUT (F11-A).
 - **A caída também ganha** (N24-A): ela atira como em pé (N12-A), e o tiro vale igual. Cair não custa dinheiro (N27-A).
 - **Nas ondas altas, cada zumbi rende mais:** ele tem mais vida (Z26-A), leva mais tiros, e cada tiro paga o acerto.
 - **Começo e recomeço** (G11-A, N25-A, N26-A): todos começam com o dinheiro inicial. No fim de jogo, todos voltam a ele. Quem entra no meio da partida também começa com ele, e quem sai e volta recomeça do inicial.
-- **Na tela, só para o dono** (H10-A, H11-A, H12-A): "R$ 1.250", com ponto nos milhares, no canto inferior esquerdo, logo acima da barra de vida, verde-claro com contorno. Ao ganhar, "+50" aparece ao lado por 1 s; ganhos seguidos nesse tempo se somam ("+80" depois de 3 acertos e o abate). No M3, cada um vê só o seu dinheiro, e o painel do servidor dedicado não muda.
+- **Na tela, só para o dono** (H10-A, H11-A, H12-A, H26-B): "R$ 1.250", com ponto nos milhares, no canto inferior esquerdo, logo acima da vida, em branco e grande. Ao ganhar, "+50" aparece ao lado, em verde, por 1 s; ganhos seguidos nesse tempo se somam ("+80" depois de 3 acertos e o abate). No M3, cada um vê só o seu dinheiro, e o painel do servidor dedicado não muda.
 
 ### Valores iniciais do dinheiro (proposto, a ajustar jogando; rodada 23)
 
@@ -270,10 +270,12 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 
 | Quando | Texto |
 |---|---|
-| Perto de uma arma que não tem (centro de baixo) | "E: comprar Daily · R$ 750", em vermelho sem dinheiro |
-| Perto de uma arma que já tem | "E: munição da Daily · R$ 300", em vermelho sem dinheiro |
-| Perto, com a munição cheia | "Munição cheia" |
-| Munição (canto inferior direito) | "Daily · 6 / 30" ou "Grampeador · 12 / ∞" (a pistola, H24-A), com a reserva em vermelho quando zera; "Daily · Recarregando" durante a recarga |
+| Perto de uma arma que não tem (centro de baixo) | **[E]** "Comprar Daily · R$ 750", em vermelho sem dinheiro |
+| Perto de uma arma que já tem | **[E]** "Munição da Daily · R$ 300", em vermelho sem dinheiro |
+| Perto, com a munição cheia | "Munição cheia", sem tecla |
+| Munição (canto inferior direito, H25-A) | "DAILY" em cima e "**6** / 30" embaixo, com o pente grande; a pistola é "GRAMPEADOR" e "**12** / ∞" (H24-A). A reserva fica vermelha quando zera, e o nome vira "DAILY · RECARREGANDO" durante a recarga |
+
+**[E]** é a tecla num quadrado vermelho, com o texto ao lado (H28-A). Todos os avisos com tecla seguem esse desenho.
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
@@ -306,7 +308,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 | Quando | Texto, no centro de baixo da tela |
 |---|---|
-| Perto de uma porta fechada | "E: abrir porta · R$ 750", em vermelho sem dinheiro (H15-A) |
+| Perto de uma porta fechada | **[E]** "Abrir porta · R$ 750", em vermelho sem dinheiro (H15-A, H28-A) |
 | Porta aberta | Nenhum |
 
 As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
@@ -341,7 +343,7 @@ As contas ficam em `game/core/door_rules.gd`, com testes no GUT (F15-A).
 
 | Quando | Texto, no centro de baixo da tela |
 |---|---|
-| Perto de uma barricada incompleta, do lado de dentro | "Segure E para reconstruir · 2/5" (H16-A) |
+| Perto de uma barricada incompleta, do lado de dentro | **[E]** "Segure para reconstruir · 2/5" (H16-A, H28-A) |
 | Barricada inteira | Nenhum (H16-A) |
 
 As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
@@ -362,7 +364,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **O que sai** (N38-B): a Daily ou a Sprint, com a mesma chance, mesmo que você já tenha uma delas. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, a Daily e a Sprint se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
-- **Textos** (H18-Ok, H19-Ok): "E: caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros; depois, "E: pegar Sprint" (ou Daily), "E: munição da Daily" para quem já tem a arma, ou "Munição cheia".
+- **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Sprint" (ou Daily), **[E]** "Munição da Daily" para quem já tem a arma, ou "Munição cheia", sem tecla.
 - **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
 - **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
 
@@ -378,7 +380,7 @@ As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 - **Com as duas vagas cheias** (N46-A): a arma do chão vai para a mão, e a da mão cai no lugar dela.
 - **Tempo no chão** (N42-A): 30 s, piscando nos últimos 3 s; depois, ela some. Numa partida nova, as armas do chão somem.
 - **Visual** (H20-Ok): o modelo da arma, deitado no chão, girando devagar.
-- **Textos** (H20-Ok, N45-A): "E: pegar Daily · 6 / 30" (a pistola é "Grampeador · 12 / ∞", H24-A) e "Você já tem a Daily".
+- **Textos** (H20-Ok, N45-A, H28-A): **[E]** "Pegar Daily · 6 / 30" (a pistola é "Grampeador · 12 / ∞", H24-A) e "Você já tem a Daily", sem tecla.
 
 As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
@@ -441,7 +443,7 @@ As contas ficam em `game/core/power_up_rules.gd`, com testes no GUT (F21-A).
 |---|---|
 | Caída | "Você caiu! Espere um colega · 0:30", com a contagem |
 | Caída, sendo reanimada | "Bia está te reanimando", com uma barra |
-| Em pé, perto de um colega caído | "Segure E para reanimar Carlos" |
+| Em pé, perto de um colega caído | **[E]** "Segure para reanimar Carlos" (H28-A) |
 | Segurando E | "Reanimando Carlos", com uma barra |
 | Espectador | "Espectador · seguindo Carlos · clique para trocar" |
 | Fim de jogo (no centro da tela) | "FIM DE JOGO", "Vocês chegaram à onda 7" (desde o M3, H9-A) e "Recomeçando em 5" |
@@ -483,6 +485,22 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 - **Desconexões** (L5-Ok): se um jogador sai, ele some para os outros. Se o servidor fecha (Fechar servidor, o anfitrião sai ou o PC dele cai), todos voltam ao menu com o aviso "A conexão com o servidor caiu" (A4-Ok). Se o PC do servidor cai de repente, sem fechar o jogo, os colegas levam alguns segundos para perceber.
 
 ## Tela e menus (M1)
+
+- **A tela da partida, a HUD** (RF-31, PES-57), no estilo "emergência" do protótipo (X117-B, H25-A):
+
+  ```
+   Seu IP: ...                 Próxima onda em 6          ONDA 7
+                            Ana pegou: PLR em Dobro!
+
+   PLR em Dobro · 30 s
+   R$ 1.250 +50                [E] Comprar Daily · R$ 1.000       GRAMPEADOR
+   72 VIDA                                                          12 / ∞
+   ▬▬▬▬▬▬▬▬▬▬
+  ```
+
+  - O dinheiro em branco, com o ganho em verde (H26-B); a barra de vida branca, vermelha abaixo de 30 (H27-B).
+  - Os avisos com tecla mostram a tecla num quadrado vermelho (H28-A).
+  - O aviso e os contadores dos power-ups, o "Você caiu!", a barra de reanimar, a contagem da onda, o IP de quem hospeda, o contador de FPS e o nome sobre a cabeça dos colegas usam a mesma letra (U15-A). A mira, o "x" de acerto e o clarão vermelho de dano não mudam.
 
 - **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M5, ganha o estilo novo (X117-B): os itens ficam numa coluna à esquerda, sobre uma faixa escura (X132-A), e o escritório em 3D aparece no resto da tela, com a câmera passeando e o personagem escolhido parado em cada cena (X118-B, X133-C a X137-Ok). Veja o [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística". No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
 
@@ -562,7 +580,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
   - Se a tecla já é de outra ação, as duas trocam, e nenhuma fica sem tecla (K22-A).
   - Esc, F3, a tecla Windows e a roda do mouse não são aceitos.
   - O "Restaurar padrão" desta tela volta só as teclas.
-  - Os avisos na tela mostram a tecla escolhida (K24-Ok): com interagir no G, a porta mostra "G: abrir porta · R$ 750".
+  - Os avisos na tela mostram a tecla escolhida (K24-Ok): com interagir no G, a porta mostra **[G]** "Abrir porta · R$ 750".
 
 ## Mapa da Referência Digital (M4)
 

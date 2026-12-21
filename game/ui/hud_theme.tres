@@ -1,0 +1,66 @@
+[gd_resource type="Theme" load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-Medium.ttf" id="1_medium"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="2_semibold"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0, 0, 0, 0.55)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.95, 0.94, 0.92, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_low"]
+bg_color = Color(0.88, 0.19, 0.17, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_key"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+bg_color = Color(0.88, 0.19, 0.17, 1)
+
+[resource]
+default_font = ExtResource("1_medium")
+default_font_size = 26
+HealthBarLow/base_type = &"ProgressBar"
+HealthBarLow/styles/fill = SubResource("StyleBoxFlat_bar_low")
+HudAnnounce/base_type = &"Label"
+HudAnnounce/font_sizes/font_size = 36
+HudAnnounce/fonts/font = ExtResource("2_semibold")
+HudBigNumber/base_type = &"Label"
+HudBigNumber/constants/line_spacing = -20
+HudBigNumber/font_sizes/font_size = 80
+HudBigNumber/fonts/font = ExtResource("2_semibold")
+HudCaption/base_type = &"Label"
+HudCaption/colors/font_color = Color(0.72, 0.72, 0.74, 1)
+HudCaption/font_sizes/font_size = 22
+HudGain/base_type = &"Label"
+HudGain/colors/font_color = Color(0.55, 0.95, 0.55, 1)
+HudGain/font_sizes/font_size = 28
+HudGain/fonts/font = ExtResource("2_semibold")
+HudNumber/base_type = &"Label"
+HudNumber/font_sizes/font_size = 48
+HudNumber/fonts/font = ExtResource("2_semibold")
+HudReserve/base_type = &"Label"
+HudReserve/colors/font_color = Color(0.72, 0.72, 0.74, 1)
+HudReserve/font_sizes/font_size = 36
+HudReserveEmpty/base_type = &"Label"
+HudReserveEmpty/colors/font_color = Color(0.88, 0.19, 0.17, 1)
+HudReserveEmpty/font_sizes/font_size = 36
+HudSmall/base_type = &"Label"
+HudSmall/font_sizes/font_size = 20
+HudWaveNumber/base_type = &"Label"
+HudWaveNumber/colors/font_color = Color(0.88, 0.19, 0.17, 1)
+HudWaveNumber/font_sizes/font_size = 88
+HudWaveNumber/fonts/font = ExtResource("2_semibold")
+KeyCap/base_type = &"PanelContainer"
+KeyCap/styles/panel = SubResource("StyleBoxFlat_key")
+KeyLabel/base_type = &"Label"
+KeyLabel/constants/outline_size = 0
+KeyLabel/font_sizes/font_size = 26
+KeyLabel/fonts/font = ExtResource("2_semibold")
+Label/colors/font_color = Color(0.95, 0.94, 0.92, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 8
+ProgressBar/styles/background = SubResource("StyleBoxFlat_bar")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill")

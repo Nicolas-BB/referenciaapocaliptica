@@ -35,9 +35,10 @@ var _flash_left := 0.0
 @onready var _player: Player = get_parent()
 @onready var _hud: CanvasLayer = $Hud
 @onready var _bar: ProgressBar = $Hud/Bar
-@onready var _number: Label = $Hud/Bar/Number
+@onready var _life: Control = $Hud/Life  # the number and "VIDA", over the bar (H25-A)
+@onready var _number: Label = $Hud/Life/Number
 @onready var _flash: ColorRect = $Hud/Flash
-@onready var _status: Label = $Hud/Status
+@onready var _status: KeyPrompt = $Hud/Status
 @onready var _revive_bar: ProgressBar = $Hud/ReviveBar
 
 
@@ -143,11 +144,14 @@ func _process(delta: float) -> void:
 	_flash.visible = _flash_left > 0.0
 	_flash.modulate.a = clampf(_flash_left / FLASH_TIME, 0.0, 1.0)
 	_bar.visible = state != DownRules.State.SPECTATOR
+	_life.visible = _bar.visible
 	_show_status()
 
 
-## The line in the middle of the bottom of the screen, and its bar while reviving (H6-A).
+## The line in the middle of the bottom of the screen, and its bar while reviving (H6-A). Only
+## the call to revive shows a key, in the red square (H28-A).
 func _show_status() -> void:
+	var key := ""
 	var text := ""
 	var progress := -1.0  # no bar
 	if state == DownRules.State.DOWN:
@@ -159,19 +163,19 @@ func _show_status() -> void:
 	elif state == DownRules.State.SPECTATOR:
 		text = "Espectador"
 		if not _player.followed_name.is_empty():
-			var key := Options.key_name("shoot")
-			if key == KeyRules.key_name(-MOUSE_BUTTON_LEFT):
-				key = "clique"
-			text += " · seguindo %s · %s para trocar" % [_player.followed_name, key]
+			var shoot := Options.key_name("shoot")
+			if shoot == KeyRules.key_name(-MOUSE_BUTTON_LEFT):
+				shoot = "clique"
+			text += " · seguindo %s · %s para trocar" % [_player.followed_name, shoot]
 	elif _player.revive_target != null:
 		var target := _player.revive_target
 		if target.health.reviver_id == multiplayer.get_unique_id():
 			text = "Reanimando %s" % target.player_name
 			progress = target.health.revive_progress
 		else:
-			var key := Options.key_name("interact")
-			text = "Segure %s para reanimar %s" % [key, target.player_name]
-	_status.text = text
+			key = Options.key_name("interact")
+			text = "Segure para reanimar %s" % target.player_name
+	_status.show_prompt([key, text])
 	_status.visible = not text.is_empty()
 	_revive_bar.visible = progress >= 0.0
 	_revive_bar.value = progress
@@ -202,4 +206,5 @@ func _set_state(value: int) -> void:
 
 func _show_health() -> void:
 	_bar.value = health
+	_bar.theme_type_variation = &"HealthBarLow" if HealthRules.is_low(health) else &""
 	_number.text = str(health)

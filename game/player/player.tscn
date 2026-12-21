@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://game/player/character_model.gd" id="5_character"]
 [ext_resource type="PackedScene" path="res://game/player/hand.tscn" id="6_hand"]
 [ext_resource type="PackedScene" path="res://game/player/flashlight.tscn" id="7_flashlight"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="8_font"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -76,6 +77,7 @@ fov = 75.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
 billboard = 1
 no_depth_test = true
+font = ExtResource("8_font")
 font_size = 48
 outline_size = 12
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/office_map.tscn" id="2_map"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://game/ui/power_up_hud.tscn" id="11_power_up_hud"]
 [ext_resource type="Script" path="res://game/world/papers.gd" id="12_papers"]
 [ext_resource type="PackedScene" path="res://game/ui/menu_backdrop.tscn" id="13_backdrop"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="14_hud_theme"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -102,8 +103,8 @@ spawn_points = NodePath("../World/SpawnPoints")
 visible = false
 offset_left = 16.0
 offset_top = 12.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+theme = ExtResource("14_hud_theme")
+theme_type_variation = &"HudSmall"
 
 [node name="EscMenu" parent="." instance=ExtResource("4_esc")]
 

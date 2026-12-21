@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://game/ui/power_up_hud.gd" id="1_power_up_hud"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="2_theme"]
 
 [node name="PowerUpHud" type="CanvasLayer"]
 layer = -1
@@ -21,15 +22,14 @@ visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -300.0
-offset_top = 64.0
-offset_right = 300.0
-offset_bottom = 108.0
+offset_left = -360.0
+offset_top = 72.0
+offset_right = 360.0
+offset_bottom = 120.0
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("2_theme")
+theme_type_variation = &"HudAnnounce"
 text = "Ana pegou: PLR em Dobro!"
 horizontal_alignment = 1
 
@@ -37,26 +37,24 @@ horizontal_alignment = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -150.0
-offset_right = 324.0
-offset_bottom = -88.0
+offset_left = 40.0
+offset_top = -236.0
+offset_right = 400.0
+offset_bottom = -168.0
 grow_vertical = 0
 mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_override_constants/separation = 0
 alignment = 2
 
 [node name="Double" type="Label" parent="Counters"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HudSmall"
 text = "PLR em Dobro · 30 s"
 
 [node name="Overclock" type="Label" parent="Counters"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"HudSmall"
 text = "Overclock · 30 s"

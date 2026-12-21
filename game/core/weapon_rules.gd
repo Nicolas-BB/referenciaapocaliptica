@@ -194,16 +194,16 @@ static func after_buying(owned: Array[int], hand: int, weapon: int) -> Array[int
 	return result
 
 
-## The text by the wall gun (H13-A): buy the gun, buy its ammo, or "Munição cheia".
-## [param key] is the name of the key to interact (K24-Ok).
-static func buy_prompt(key: String, weapon: int, owned: bool, full: bool) -> String:
+## The key and the text by the wall gun (H13-A, H28-A): buy the gun, buy its ammo, or
+## "Munição cheia", with no key. [param key] is the name of the key to interact (K24-Ok).
+static func buy_prompt(key: String, weapon: int, owned: bool, full: bool) -> PackedStringArray:
 	if owned and full:
-		return "Munição cheia"
+		return ["", "Munição cheia"]
 	if owned:
 		var ammo_price := MoneyRules.format(STATS[weapon].ammo_price)
-		return "%s: munição da %s · %s" % [key, weapon_name(weapon), ammo_price]
+		return [key, "Munição da %s · %s" % [weapon_name(weapon), ammo_price]]
 	var gun_price := MoneyRules.format(STATS[weapon].price)
-	return "%s: comprar %s · %s" % [key, weapon_name(weapon), gun_price]
+	return [key, "Comprar %s · %s" % [weapon_name(weapon), gun_price]]
 
 
 ## The reserve on the screen: "∞" on the pistol (H14-A).

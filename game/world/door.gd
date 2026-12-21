@@ -37,7 +37,7 @@ var _tween: Tween
 
 @onready var _body: StaticBody3D = $Body
 @onready var _shape: CollisionShape3D = $Body/Shape
-@onready var _prompt: Label = $Hud/Prompt
+@onready var _prompt: KeyPrompt = $Hud/Prompt
 
 
 func _ready() -> void:
@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	if not near:
 		return
 	var affordable := player.wallet.money >= price
-	_prompt.text = DoorRules.prompt(Options.key_name("interact"), price)
+	_prompt.show_prompt(DoorRules.prompt(Options.key_name("interact"), price))
 	_prompt.modulate = Color.WHITE if affordable else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and _request_wait <= 0.0:
 		_request_wait = REQUEST_WAIT
