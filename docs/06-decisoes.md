@@ -1191,5 +1191,14 @@ No teste da v0.4.15, o usuário pediu um efeito na retícula para o abate, além
 | Código | Decisão |
 |---|---|
 | D31-A | Um PR pequeno na PES-60, antes da parte 4 (release v0.4.16) |
-| H29-A | No abate, o "x" da marca de acerto fica maior (de 30 para 44 px) e dourado. Usa o mesmo recado do carimbo (X161-A) |
+| H29-A | No abate, o "x" da marca de acerto fica maior ~~(de 30 para 44 px)~~ (revisto em 2026-12-21, ver H31-A: de 16 para 24 px) e dourado. Usa o mesmo recado do carimbo (X161-A) |
 | H30-A | A marca do abate fica 0,4 s, o dobro do acerto comum |
+
+## Rodada 100 · Marca de acerto mais fina (2026-12-21)
+
+No teste do PR #76, o usuário pediu um "x" mais fino e notou que o "x" do abate ficava abaixo do centro da retícula. A causa: o "x" era uma letra, e a letra minúscula fica na metade de baixo da caixa do texto, que só estava centrada no tamanho 30.
+
+| Código | Decisão |
+|---|---|
+| H31-A | O "x" deixa de ser uma letra e vira duas linhas de 2 px cruzando no centro exato da retícula: 16 px de lado no acerto e 24 px no abate (H29-A) |
+| H32-A | As linhas não têm contorno escuro |

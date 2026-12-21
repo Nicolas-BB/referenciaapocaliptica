@@ -40,9 +40,10 @@ const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
 const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
-const HIT_MARK_SIZE := 30  # px of the "x"
+const HIT_MARK_SIZE := 16.0  # px: the side of the "x", two lines crossing (H31-A)
 const KILL_MARK_TIME := 0.4  # s: a kill shows the "x" longer (H30-A)
-const KILL_MARK_SIZE := 44  # px: and bigger (H29-A)
+const KILL_MARK_SIZE := 24.0  # px: and bigger (H29-A, H31-A)
+const MARK_WIDTH := 2.0  # px: the lines of the "x", as thin as the crosshair (H31-A, H32-A)
 const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
@@ -85,7 +86,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _models: Array[Node3D] = [$Model/Pistol, $Model/Daily, $Model/Sprint]
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
-@onready var _hit_mark: Label = $Hud/HitMark
+@onready var _hit_mark: Control = $Hud/HitMark
 @onready var _weapon_label: Label = $Hud/Ammo/Name
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
@@ -103,6 +104,7 @@ func _ready() -> void:
 	_model.visible = is_mine  # the others see the gun in the hand of the body (X21-A, HeldGun)
 	_hud.visible = is_mine
 	_hit_mark.visible = false
+	_size_mark(HIT_MARK_SIZE)
 	_prompt.visible = false
 	_knife.visible = false
 	_knife_shape.radius = KnifeRules.RANGE
@@ -804,7 +806,7 @@ func _show_hit_mark(headshot: bool) -> void:
 	_kill_mark = false
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
-	_hit_mark.add_theme_font_size_override("font_size", HIT_MARK_SIZE)
+	_size_mark(HIT_MARK_SIZE)
 
 
 ## Owner: one of her shots or strikes killed a zombie, as the server says: the stamp, and the
@@ -814,7 +816,16 @@ func _show_kill() -> void:
 	_kill_mark = true
 	_mark_left = KILL_MARK_TIME
 	_hit_mark.modulate = KILL_MARK_COLOR
-	_hit_mark.add_theme_font_size_override("font_size", KILL_MARK_SIZE)
+	_size_mark(KILL_MARK_SIZE)
+
+
+## The two lines of the "x", turned 45° each way in the scene, cross on the middle of the
+## crosshair for an "x" of [param side] px, always [constant MARK_WIDTH] px thin (H31-A).
+func _size_mark(side: float) -> void:
+	for line: ColorRect in _hit_mark.get_children():
+		line.size = Vector2(side * sqrt(2.0), MARK_WIDTH)
+		line.pivot_offset = line.size / 2.0
+		line.position = -line.size / 2.0
 
 
 ## Bottom right (H25-A): the name of the gun on top, and below it the magazine, big, and the
