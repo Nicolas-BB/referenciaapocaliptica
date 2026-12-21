@@ -1020,3 +1020,13 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | K23-A | O agachar tem duas linhas: "Agachar" (Ctrl) e "Agachar (alternativa)" (C) |
 | U13-A | Um botão "Teclas" na tela de opções abre outra tela, com a lista e um "Restaurar padrão" só das teclas |
 | K24-Ok | Os avisos na tela mostram a tecla escolhida, no lugar do E fixo |
+
+## Rodada 84 · Visual novo dos menus, PES-56 (2026-12-21)
+
+| Código | Decisão |
+|---|---|
+| X132-A | No menu principal, os itens ficam numa coluna à esquerda, sobre uma faixa escura; o salão aparece no resto da tela |
+| X133-C | A câmera do fundo do menu passeia pelo escritório |
+| X134-A | No fundo do menu, o personagem escolhido fica parado, com a lanterna acesa, e troca junto com a escolha |
+| U14-A | Mudam todas as telas de menu: principal, opções, teclas, Esc, fim de jogo e servidor dedicado. A HUD fica para a PES-57 |
+| D22-A | Dois PRs: primeiro a letra, as cores e os botões; depois o salão no fundo |

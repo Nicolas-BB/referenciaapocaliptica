@@ -12,7 +12,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 
 ## Direção artística (rodadas 74 a 77, PES-50)
 
-O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, a tempestade (PES-54), as texturas (PES-55) e a tela de opções, ainda com a aparência padrão (PES-56).
+O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a ordem está na D20-A, no [06-decisoes.md](06-decisoes.md)), o jogo continua com os menus padrão do Godot e as cores lisas. Já estão no jogo: a lanterna (PES-52), a noite (PES-53), que são a luz, as sombras, as lâmpadas e os efeitos na tela, a tempestade (PES-54), as texturas (PES-55) e o estilo novo das telas de menu (PES-56).
 
 **Clima:** noite, com a luz falhando (X108-A). O visual é sério, e o humor fica nos textos (X110-A).
 
@@ -34,7 +34,11 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 
 **Menus e HUD** (X117-B): o estilo "emergência", em vermelho e branco sobre fundo quase preto, com números grandes e uma tecla em destaque nos avisos. A letra é a **Barlow Condensed**, gratuita e com licença aberta (OFL). O clarão vermelho de dano precisa continuar bem diferente do vermelho da interface.
 
-**Fundo do menu principal** (X118-B): o salão em 3D, com a lâmpada falhando e o relâmpago.
+- **Já nas telas de menu** (PES-56, U14-A): menu principal, opções, teclas, Esc, fim de jogo e servidor dedicado. Os botões são faixas escuras com uma borda vermelha à esquerda; com o mouse em cima, ficam vinho, e ao clicar, vermelhos. As telas por cima do jogo ficam num painel quase preto, com uma linha vermelha em cima. Os interruptores ficam vermelhos quando ligados. O que aparece durante a partida (vida, munição, dinheiro) muda na PES-57.
+- **As cores:** vermelho `#E0302B`, branco quente `#F2F0EC`, cinza `#999A9E` nas dicas e fundo `#0A0A0D`.
+- **A letra** fica em `assets/fonts/`, com a licença (`OFL.txt`). É a única peça do jogo que não foi gerada por IA: foi escolhida pelo usuário (X117-B).
+
+**Fundo do menu principal** (X118-B): o salão em 3D, com a lâmpada falhando e o relâmpago. A câmera passeia pelo escritório (X133-C), e o personagem escolhido aparece parado, com a lanterna acesa (X134-A).
 
 **Peso** (RNF-01): medido no PC de desenvolvimento, com placa de vídeo integrada, em 1920 × 1080 e com 12 zumbis parados. São números do protótipo, para comparar as opções; a medida de verdade é feita nos PCs fracos, com as releases pequenas (R10-Ok).
 

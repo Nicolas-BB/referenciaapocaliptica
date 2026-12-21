@@ -4,7 +4,7 @@ extends Control
 ## this PC enters a match.
 ## The dedicated server has no player of its own, so it ignores the character (U10-A).
 
-@onready var _center: Control = $Center
+@onready var _side: Control = $Side  # the column of the menu, on the left (X132-A)
 @onready var _options_menu: OptionsMenu = %OptionsMenu
 @onready var _options_button: Button = %OptionsButton
 @onready var _name_field: LineEdit = %NameField
@@ -25,9 +25,9 @@ func _ready() -> void:
 	_host_button.pressed.connect(_on_host_pressed)
 	_dedicated_button.pressed.connect(_on_dedicated_pressed)
 	_join_button.pressed.connect(_on_join_pressed)
-	_options_button.pressed.connect(_center.hide)
+	_options_button.pressed.connect(_side.hide)
 	_options_button.pressed.connect(_options_menu.open)
-	_options_menu.closed.connect(_center.show)
+	_options_menu.closed.connect(_side.show)
 	_quit_button.pressed.connect(get_tree().quit)
 	Network.join_failed.connect(_on_join_failed)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

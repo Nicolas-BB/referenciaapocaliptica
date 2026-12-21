@@ -484,7 +484,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 ## Tela e menus (M1)
 
-- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M5, ganha o estilo novo (X117-B) e o salão em 3D no fundo (X118-B); veja o [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística". No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
+- **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M5, ganha o estilo novo (X117-B): os itens ficam numa coluna à esquerda, sobre uma faixa escura (X132-A), e o salão em 3D vai aparecer no resto da tela (X118-B). Veja o [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística". No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
 
   ```
           REFERÊNCIA APOCALÍPTICA

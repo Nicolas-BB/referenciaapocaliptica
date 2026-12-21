@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game/ui/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://game/ui/options_menu.tscn" id="2_options"]
+[ext_resource type="Theme" path="res://game/ui/menu_theme.tres" id="3_theme"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_theme")
 script = ExtResource("1_menu")
 
 [node name="Background" type="ColorRect" parent="."]
@@ -19,98 +21,98 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.12, 0.12, 0.14, 1)
+color = Color(0.07, 0.07, 0.08, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Side" type="PanelContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 9
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_right = 500.0
 grow_vertical = 2
+theme_type_variation = &"SideMenuPanel"
 
-[node name="Items" type="VBoxContainer" parent="Center"]
-custom_minimum_size = Vector2(420, 0)
+[node name="Items" type="VBoxContainer" parent="Side"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 12
+alignment = 1
 
-[node name="Title" type="Label" parent="Center/Items"]
+[node name="Title" type="Label" parent="Side/Items"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "REFERÊNCIA APOCALÍPTICA"
-horizontal_alignment = 1
+theme_type_variation = &"TitleLabel"
+text = "REFERÊNCIA
+APOCALÍPTICA"
 
-[node name="NameRow" type="HBoxContainer" parent="Center/Items"]
+[node name="NameRow" type="HBoxContainer" parent="Side/Items"]
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="Center/Items/NameRow"]
-custom_minimum_size = Vector2(140, 0)
+[node name="NameLabel" type="Label" parent="Side/Items/NameRow"]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 text = "Seu nome"
 
-[node name="NameField" type="LineEdit" parent="Center/Items/NameRow"]
+[node name="NameField" type="LineEdit" parent="Side/Items/NameRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 max_length = 16
 
-[node name="CharacterRow" type="HBoxContainer" parent="Center/Items"]
+[node name="CharacterRow" type="HBoxContainer" parent="Side/Items"]
 layout_mode = 2
 
-[node name="CharacterLabel" type="Label" parent="Center/Items/CharacterRow"]
-custom_minimum_size = Vector2(140, 0)
+[node name="CharacterLabel" type="Label" parent="Side/Items/CharacterRow"]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 text = "Personagem"
 
-[node name="CharacterField" type="OptionButton" parent="Center/Items/CharacterRow"]
+[node name="CharacterField" type="OptionButton" parent="Side/Items/CharacterRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HostButton" type="Button" parent="Center/Items"]
+[node name="HostButton" type="Button" parent="Side/Items"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Hospedar e jogar"
 
-[node name="DedicatedButton" type="Button" parent="Center/Items"]
+[node name="DedicatedButton" type="Button" parent="Side/Items"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Servidor dedicado"
 
-[node name="AddressRow" type="HBoxContainer" parent="Center/Items"]
+[node name="AddressRow" type="HBoxContainer" parent="Side/Items"]
 layout_mode = 2
 
-[node name="AddressLabel" type="Label" parent="Center/Items/AddressRow"]
-custom_minimum_size = Vector2(140, 0)
+[node name="AddressLabel" type="Label" parent="Side/Items/AddressRow"]
+custom_minimum_size = Vector2(130, 0)
 layout_mode = 2
 text = "IP do anfitrião"
 
-[node name="AddressField" type="LineEdit" parent="Center/Items/AddressRow"]
+[node name="AddressField" type="LineEdit" parent="Side/Items/AddressRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "ex.: 192.168.0.12"
 
-[node name="JoinButton" type="Button" parent="Center/Items"]
+[node name="JoinButton" type="Button" parent="Side/Items"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Entrar"
 
-[node name="OptionsButton" type="Button" parent="Center/Items"]
+[node name="OptionsButton" type="Button" parent="Side/Items"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Opções"
 
-[node name="QuitButton" type="Button" parent="Center/Items"]
+[node name="QuitButton" type="Button" parent="Side/Items"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Sair"
 
-[node name="Message" type="Label" parent="Center/Items"]
+[node name="Message" type="Label" parent="Side/Items"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(404, 0)
 layout_mode = 2
-horizontal_alignment = 1
+theme_type_variation = &"HintLabel"
 autowrap_mode = 3
 
 [node name="OptionsMenu" parent="." instance=ExtResource("2_options")]
