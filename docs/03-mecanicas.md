@@ -159,6 +159,11 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
 - **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; zumbis rápidos, de outros tipos, ficam para a PES-41 (X55-A).
 - **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
+- **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
+  - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
+  - **Num tiro com várias bolinhas**, cada parte atingida balança uma vez (N130-A). A régua balança o tronco (N131-A).
+  - **Todos veem o mesmo balanço** (N111-A), e a área da cabeça que leva tiro acompanha (N132-A).
+  - O tiro que mata também balança, junto com a queda. O Formatar não.
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -169,6 +174,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 | Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
 | Mistura entre animações | 0,25 s | N109-A |
 | Giro do corpo | Até 360° por segundo | N110-A |
+| Balanço da parte atingida | 15° por tiro, até 30° somados; vai em 0,05 s e volta em 0,20 s | N112-A, N128-A, N129-A |
 | Morto na tela | 3 s | X46-B, X51-A |
 
 ## Vida da Bia (M2)
