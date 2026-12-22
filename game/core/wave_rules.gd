@@ -17,8 +17,12 @@ const OCCUPIED_DISTANCE := 1.0  # m: a spawn point with a zombie closer than thi
 ## How many zombies [param wave] has with [param players] players (Z22-A, Z23-A).
 static func total(wave: int, players: int) -> int:
 	var base := FIRST_TOTAL + TOTAL_STEP * (wave - 1)
-	var factor := 1.0 + EXTRA_PLAYER_FACTOR * (maxi(players, 1) - 1)
-	return floori(base * factor)
+	return floori(base * group_factor(players))
+
+
+## How many times bigger a wave is with [param players] players than with one (Z23-A).
+static func group_factor(players: int) -> float:
+	return 1.0 + EXTRA_PLAYER_FACTOR * (maxi(players, 1) - 1)
 
 
 ## How many zombies may be alive at the same time with [param players] players (Z24-A).

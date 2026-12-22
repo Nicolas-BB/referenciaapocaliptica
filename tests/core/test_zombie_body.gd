@@ -15,6 +15,15 @@ func test_every_body_has_every_clip() -> void:
 			assert_true(player.has_animation(clip_name), "kind %d, %s" % [kind, clip_name])
 
 
+func test_the_tank_walks_its_own_way() -> void:
+	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
+		var model: Node3D = autofree(ZombieBody.build(kind))
+		var player := model.get_node("AnimationPlayer") as AnimationPlayer
+		var own := kind == ZombieKinds.Kind.TANK
+		assert_eq(ZombieBody.has_own_walk(kind), own, "kind %d" % kind)
+		assert_eq(player.has_animation(ZombieBody.OWN_WALK), own, "kind %d" % kind)
+
+
 func test_every_body_has_the_bones_the_game_uses() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
 		var model: Node3D = autofree(ZombieBody.build(kind))
@@ -24,3 +33,21 @@ func test_every_body_has_the_bones_the_game_uses() -> void:
 		for limb: Array in Flinch.LIMBS:
 			for bone_name: String in [limb[1], limb[2]]:
 				assert_ne(skeleton.find_bone(bone_name), -1, "kind %d, %s" % [kind, bone_name])
+
+
+func test_the_shots_find_a_wider_and_taller_tank() -> void:
+	var common := ZombieBody.body_shape(ZombieKinds.Kind.COMMON)
+	assert_almost_eq(common.radius, 0.35, 0.001)
+	assert_almost_eq(common.height, 1.45, 0.001)
+	assert_almost_eq(ZombieBody.head_shape(ZombieKinds.Kind.COMMON).radius, 0.15, 0.001)
+	var tank := ZombieBody.body_shape(ZombieKinds.Kind.TANK)
+	assert_almost_eq(tank.radius, 0.45, 0.001)
+	assert_almost_eq(tank.height, 1.7, 0.001)
+	assert_almost_eq(ZombieBody.head_shape(ZombieKinds.Kind.TANK).radius, 0.17, 0.001)
+
+
+func test_the_tank_fits_through_every_entry() -> void:
+	var width := ZombieBody.body_shape(ZombieKinds.Kind.TANK).radius * 2.0
+	for kind: BarricadeRules.Kind in BarricadeRules.Kind.values():
+		assert_lt(width, BarricadeRules.width(kind))
+	assert_lt(ZombieBody.MODELS[ZombieKinds.Kind.TANK].height, BarricadeRules.HEIGHT)

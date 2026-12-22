@@ -145,7 +145,7 @@ func _count_pause(delta: float) -> void:
 		return
 	_fighting = true
 	pause_seconds = 0
-	_to_spawn = ZombieKinds.lineup(wave, WaveRules.total(wave, players.get_child_count()))
+	_to_spawn = ZombieKinds.lineup(wave, players.get_child_count())
 	_spawn_wait = 0.0
 
 
