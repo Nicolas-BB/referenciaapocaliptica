@@ -15,7 +15,7 @@ Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação 
 
 ## Como trabalhar com o usuário
 - Siga a skill **`modo-de-trabalho`** e as regras globais do usuário.
-- **Nenhuma decisão sozinho, nem as pequenas.** Valores de jogo (velocidades, danos, preços, tempos) também são decisões: proponha e pergunte antes de escrever.
+- **Quem decide o quê** (D43-A, 2026-12-22): o usuário decide as ideias, as regras do jogo e os valores principais (dano, preço, duração): proponha e pergunte antes de escrever. Os detalhes pequenos, o agente decide e lista nos "Pontos para revisar" do PR, que continua esperando o OK do usuário. É uma exceção à regra global "nenhuma decisão sozinho, nem as pequenas" e vale só aqui. Na dúvida se é detalhe, pergunte.
 
 ## Regras inegociáveis
 - **A rede vem primeiro:** toda mecânica nasce sincronizada, com o servidor decidindo o que acontece (`docs/04-arquitetura.md`). A única exceção é a posição do próprio jogador, que cada PC calcula (L1-A). Jogar sozinho é hospedar sem ninguém conectado.

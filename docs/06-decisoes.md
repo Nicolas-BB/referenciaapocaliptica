@@ -1470,3 +1470,4 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | X226-A | Sons próprios: um clique de câmera e um gole de café |
 | D41-B | Um PR só, com os dois |
 | D42-A | Publicar sem esperar a gravação do Deploy: a Deadline, a Fotografia e o Café saem juntos (revê a D38-A e a D39-A). O Deploy fica fora da caixa até ter a voz, e a caixa sorteia 40% de Daily, 40% de Sprint e 20% de Deadline |
+| D43-A | Para acelerar: o agente decide os detalhes pequenos e os lista nos Pontos do PR; o usuário decide as ideias, as regras e os valores principais |
