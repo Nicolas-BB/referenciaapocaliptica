@@ -127,6 +127,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Luz piscando (relâmpago e lâmpada que falha)"
 
+[node name="SwaySwitch" type="CheckButton" parent="Center/Panel/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Balanço da câmera (desligue se sentir enjoo)"
+
 [node name="KeysButton" type="Button" parent="Center/Panel/Items"]
 unique_name_in_owner = true
 layout_mode = 2
