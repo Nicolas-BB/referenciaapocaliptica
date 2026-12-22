@@ -1332,3 +1332,9 @@ Pedido do usuário ao responder a rodada 108.
 | X189-A | É um funcionário da copa: muito gordo, avental e camisa estourando, barriga inchada com um brilho verde, sem sangue |
 | X190-A | O nome é "Estufado" |
 | D37-A | Entra num terceiro PR, depois do Segurança (v0.4.23) |
+
+## Rodada 110 · A altura do Estagiário, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X191-A | O Estagiário tem 1,76 m, um pouco mais baixo que o zumbi comum |
