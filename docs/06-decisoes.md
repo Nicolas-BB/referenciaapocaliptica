@@ -1486,3 +1486,4 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N198-A | A arma continua melhorada no chão, e um colega pode pegá-la |
 | X230-A | O nome ganha "2.0", e a arma, um brilho azul |
 | W50-Ok | Observação do usuário: haverá outros mapas e o ônibus, então nada fica centralizado no escritório. Cada mecânica é uma peça que qualquer mapa pode receber |
+| D44-A | O M5 fecha agora: a v0.5.0 sai com o que já existe, e as perguntas do M6 começam. O modelo da impressora e o Deploy entram depois, em versões pequenas |
