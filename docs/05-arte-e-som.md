@@ -137,6 +137,8 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **A textura de cor da régua não usa mipmaps** (as versões menores da imagem, para ver de longe): com elas, o fundo preto da imagem vazava para a emenda da régua e aparecia um risco. Os números da régua saíram errados da Meshy, mas no tamanho do jogo não dá para ler.
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
+- **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
+- **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
 
 ## Fotos e pessoas reais (X20-A)
 
@@ -218,6 +220,8 @@ O repositório é público, então:
 | Power-up | `power_up.ogg` | [220173 · Spacey 1up/Power up](https://freesound.org/s/220173/) | GameAudio | CC0 |
 | Fotografia | `photo.ogg` | [232130 · Vintage Camera Flash Powder and Shutter](https://freesound.org/s/232130/) | Werra | CC0 |
 | Café | `coffee.ogg` | [482887 · coffeedrinking.aif](https://freesound.org/s/482887/) | ssalo | CC0 |
+| Impressora trabalhando | `upgrade_work.ogg` | [258148 · 3D Printer](https://freesound.org/s/258148/) (3 s do original) | reynoldsconor | CC0 |
+| Arma pronta | `upgrade_ready.ogg` | [11587 · microwave ding.WAV](https://freesound.org/s/11587/) | samplecat | CC0 |
 | Tábua arrancada 1 | `board_tear_1.ogg` | [183451 · Wood Crack 4](https://freesound.org/s/183451/) | utsuru | CC0 |
 | Tábua arrancada 2 | `board_tear_2.ogg` | [501302 · Cracking wood](https://freesound.org/s/501302/) | JappeHallunken | CC0 |
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |

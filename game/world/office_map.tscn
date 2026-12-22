@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3]
+[gd_scene load_steps=51 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -14,6 +14,7 @@
 [ext_resource type="Shader" path="res://game/world/brick.gdshader" id="12_brick"]
 [ext_resource type="Script" path="res://game/world/rain.gd" id="13_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="14_rain_sound"]
+[ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
@@ -924,6 +925,9 @@ weapon = 2
 
 [node name="MysteryBox" parent="." instance=ExtResource("4_mystery_box")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)
+
+[node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.05, -0.54, -1.95)
 
 [node name="Doors" type="Node3D" parent="."]
 

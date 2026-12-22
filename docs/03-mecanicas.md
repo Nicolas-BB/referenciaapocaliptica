@@ -511,6 +511,33 @@ As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
 As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
 
+### Refatorar, a máquina de melhorar armas (M5, PES-62)
+
+Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peça solta: qualquer mapa, ou o ônibus, pode ter uma ou mais (W50-Ok).
+
+- **Preço** (G42-A): R$ 2.500 por arma. Cada arma melhora uma vez só (N194-A).
+- **Quais armas** (N196-A): todas, menos a régua. Com a régua na mão, vale a última arma usada, como nas compras (N47-A).
+- **O que melhora** (N195-A): o dano dobra, e o pente e a reserva ficam 50% maiores. O resto não muda (ritmo, recarga, alcance).
+
+| Arma melhorada | Dano (corpo) | Pente / reserva |
+|---|---|---|
+| Grampeador 2.0 | 50 | 18 / ∞ |
+| Daily 2.0 | 30 por bolinha | 9 / 45 |
+| Sprint 2.0 | 60 | 45 / 180 |
+| Deadline 2.0 | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
+
+- **Como funciona** (N197-A): a até 1,5 m, em pé, um toque no E paga e a arma entra na máquina. Ela trabalha por 3 s, e outro toque no E pega a arma de volta, com a munição cheia. Nesse tempo, a pessoa usa a outra arma; se só tinha aquela, fica com a régua (e, se cair, não atira).
+- **Quem pega:** só quem pagou. Depois de 30 s sem ninguém pegar, a arma cai na frente da máquina e segue a regra das armas no chão: qualquer pessoa pega. A máquina atende uma arma por vez.
+- **A arma continua melhorada** (N198-A): no chão e na mão de um colega que a pegar. Quem tem a Sprint comum não pega do chão a Sprint 2.0, como em qualquer arma repetida (N45-A).
+- **Munição:** na parede, custa o mesmo e enche o pente maior. Quem compra a mesma arma enquanto a sua está na máquina fica só com a melhorada ao pegá-la.
+- **Com o Café,** os efeitos somam: na Deadline 2.0, a barra enche 4 vezes mais rápido.
+- **Visual** (X230-A): o nome ganha "2.0", e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
+- **Textos:** **[E]** "Refatorar Sprint · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi refatorada" e "Nenhuma arma para refatorar", sem tecla; para quem pagou, "Refatorando..." e depois **[E]** "Pegar Sprint 2.0"; para os outros, "Impressora ocupada".
+- **No mapa** (W49-A): no escritório 1, encostada no vidro da varanda, depois da P1. O mapa cinza também tem uma, na Sala 1.
+- **Nova partida:** a máquina volta a ficar livre.
+
+As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, com testes no GUT.
+
 ### Power-ups (PES-33, PES-61)
 
 | Nome (X26-A, X224-A) | Cor (X27-Ok, X225-A) | O que faz |
@@ -650,6 +677,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A). Ainda sem a gravação (D42-A) | PES-30 |
 | Bipe da Deadline | Enquanto o laser está grudado, cada vez mais rápido (X218-A, X222) | PES-30 |
 | Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
+| Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
@@ -782,7 +810,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 ```
 
 - **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), entre a parede preta e a mesa, de frente para o salão.
-- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
+- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A impressora "Refatorar" (PES-62) fica no escritório 1, encostada no vidro da varanda (W49-A). ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
 - **Os dois escritórios** (W37-A) são caixas de vidro com molduras pretas, como no escritório de verdade. Elas têm 3,1 m de altura e são abertas em cima (W40-A): um tiro por cima do vidro passa, mas ninguém consegue pular para o outro lado. Entre eles há uma divisória de vidro inteira, sem passagem. Cada um tem uma saída só, para a passagem, então dá para ficar encurralado lá dentro. No escritório 2, os zumbis também entram pela varanda, por um vidro quebrado (W41-A). ~~Uma janela de vidro acima do balcão dele dá para a copa, e deixa ver a caixa misteriosa antes de pagar a P2.~~ (revisto na PES-46) Entre ele e a copa, a divisória é igual à dos escritórios: de vidro, baixa e aberta em cima (W42-A). Ela deixa ver a copa antes de pagar a P2.
 - **A P2** (W42-A) fica no fim da passagem, numa moldura preta da altura dos vidros. Acima dela não há parede, então a porta abre descendo pelo chão.
 - **A parede da varanda, no salão** (W47-A, X107-A), é quase toda de vidro, como no escritório de verdade: 3 portas de correr de 3,4 m de altura, com molduras pretas finas, puxador e pilares cinza-claros entre elas. Cada porta tem uma folha quebrada, por onde os zumbis entram, e uma folha inteira, mais estreita. O vidro fica do lado de fora da parede, e os jogadores param na linha dos pilares. No alto de cada porta há uma persiana preta enrolada, só visual.

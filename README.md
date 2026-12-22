@@ -40,6 +40,8 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Spacey 1up/Power up](https://freesound.org/s/220173/), de GameAudio (CC0): o power-up
 - [Vintage Camera Flash Powder and Shutter](https://freesound.org/s/232130/), de Werra (CC0): a Fotografia
 - [coffeedrinking.aif](https://freesound.org/s/482887/), de ssalo (CC0): o Café
+- [3D Printer](https://freesound.org/s/258148/), de reynoldsconor (CC0): a impressora "Refatorar" trabalhando
+- [microwave ding.WAV](https://freesound.org/s/11587/), de samplecat (CC0): a arma pronta na impressora
 - [Wood Crack 4](https://freesound.org/s/183451/), de utsuru (CC0): uma tábua arrancada
 - [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada
 - [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua

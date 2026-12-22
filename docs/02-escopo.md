@@ -122,7 +122,7 @@ Decisões do M4 na rodada 31:
 
 Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
-- a progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço (E14-A);
+- a progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço (E14-A). Desde a PES-62, é a impressora 3D "Refatorar", uma peça que qualquer mapa pode receber (X229-A, W50-Ok);
 - ~~2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;~~ (revisto em 2026-12-22, E18) 3 tipos de zumbi novos, o rápido, o tanque e o gordo explosivo (RF-28); o rastejante fica para depois;
 - 2 armas novas, ~~o laser "Craudeeeee"~~ (revisto em 2026-12-22, rodada 115) o Deploy, um megafone que grita "Craudeeeee" num cone à frente, e a Deadline, um leitor de código de barras com o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A, X214-A). As duas saem só na caixa misteriosa (G38-A), ~~cada uma no seu PR (D38-A)~~ (revisto em 2026-12-22, D42-A) a Deadline primeiro, junto com os power-ups novos; o Deploy entra na caixa quando a equipe gravar a voz;
 - o gato guia (RF-30) passa para o M7, onde guiar tem um motivo: ele mostra a pista dos puzzles (E17-B, PES-64).

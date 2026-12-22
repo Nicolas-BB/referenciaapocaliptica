@@ -28,6 +28,8 @@ Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda c
 
 Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai a **Deadline**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
 
+Num dos escritórios de vidro, a impressora 3D **Refatorar** melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "2.0" no nome, um brilho azul, o dobro do dano e 50% mais munição.
+
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
 | Power-up | O que faz |
@@ -54,7 +56,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Recarregar | R |
 | Golpe de régua | V |
 | Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
-| Comprar arma, munição ou porta; usar a caixa; pegar arma do chão | E (um toque) |
+| Comprar arma, munição ou porta; usar a caixa e a impressora; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Ligar ou desligar a lanterna | F |
@@ -66,4 +68,4 @@ Dá para trocar quase todas em **Opções** → **Teclas**, no menu principal ou
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia e themfish (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra e ssalo (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia e themfish (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor e samplecat (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

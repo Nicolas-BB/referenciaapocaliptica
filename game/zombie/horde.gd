@@ -98,9 +98,9 @@ func _physics_process(delta: float) -> void:
 
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
-## closed (N32-A), every barricade whole (N34-A), the mystery box free, no gun on the floor
-## (N42-A) and no power-up, on the floor or still lasting (N56-Ok). The chairs and the other
-## objects go back to their places (N87-A).
+## closed (N32-A), every barricade whole (N34-A), the mystery box and the upgrade machine free,
+## no gun on the floor (N42-A) and no power-up, on the floor or still lasting (N56-Ok). The
+## chairs and the other objects go back to their places (N87-A).
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -112,6 +112,8 @@ func _start() -> void:
 		barricade.restore()
 	for box: MysteryBox in get_tree().get_nodes_in_group(MysteryBox.GROUP):
 		box.clear()
+	for machine: UpgradeMachine in get_tree().get_nodes_in_group(UpgradeMachine.GROUP):
+		machine.clear()
 	for drops: Drops in get_tree().get_nodes_in_group(Drops.GROUP):
 		drops.clear()
 	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):

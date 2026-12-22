@@ -23,6 +23,7 @@ const INFINITE := -1  # a reserve that never ends: the pistol (N28-A)
 const MAX_WEAPONS := 2  # the pistol and one more (G9-A)
 const SWITCH_TIME := 0.4  # s to put a gun down and bring the other up (N30-A)
 const BUY_DISTANCE := 1.5  # m from the wall gun, measured from the feet (K6-A)
+const UPGRADED := 10  # added to the number of a gun that went through the machine (PES-62)
 
 ## The values of each gun. "pellets" is how many lines one shot traces (the Daily spreads 8);
 ## "damage" is per line. An automatic gun fires while the button is held. "article" goes before
@@ -111,66 +112,101 @@ const STATS := {
 }
 
 
+## The number of [param weapon] upgraded in the machine (N194-A). It goes everywhere the number of
+## a gun goes: the slots, the hand, the floor and the network.
+static func upgrade(weapon: int) -> int:
+	return base(weapon) + UPGRADED
+
+
+static func is_upgraded(weapon: int) -> bool:
+	return weapon >= UPGRADED
+
+
+## The gun of [enum Weapon] behind [param weapon], upgraded or not: for the values, the models
+## and the sounds. The knife ([constant KnifeRules.HELD]) stays as it is.
+static func base(weapon: int) -> int:
+	return weapon - UPGRADED if is_upgraded(weapon) else weapon
+
+
+## The place in [param guns] of [param weapon], upgraded or not, or -1: nobody has the same gun
+## twice.
+static func find(guns: Array[int], weapon: int) -> int:
+	for index in guns.size():
+		if base(guns[index]) == base(weapon):
+			return index
+	return -1
+
+
+## "Sprint", or "Sprint 2.0" when upgraded (X230-A).
 static func weapon_name(weapon: int) -> String:
-	return STATS[weapon].name
+	var gun_name: String = _stats(weapon).name
+	return "%s 2.0" % gun_name if is_upgraded(weapon) else gun_name
 
 
 ## "Munição da Daily", "Munição do Deploy".
 static func ammo_text(weapon: int) -> String:
-	return "Munição d%s %s" % [STATS[weapon].article, weapon_name(weapon)]
+	return "Munição d%s %s" % [_stats(weapon).article, weapon_name(weapon)]
 
 
 ## The name with its article: "a Daily", "o Deploy".
 static func name_with_article(weapon: int) -> String:
-	return "%s %s" % [STATS[weapon].article, weapon_name(weapon)]
+	return "%s %s" % [_stats(weapon).article, weapon_name(weapon)]
 
 
 static func pellets(weapon: int) -> int:
-	return STATS[weapon].pellets
+	return _stats(weapon).pellets
 
 
 ## True when the gun fires while the button is held; with the [param coffee], the pistol too
 ## (N190-A).
 static func is_automatic(weapon: int, coffee := false) -> bool:
-	return STATS[weapon].automatic or (coffee and weapon == Weapon.PISTOL)
+	return _stats(weapon).automatic or (coffee and base(weapon) == Weapon.PISTOL)
 
 
 ## The shortest time between two shots, in s: half with the [param coffee], but on the pistol,
 ## which fires by itself instead (N189-A, N190-A).
 static func interval(weapon: int, coffee := false) -> float:
-	var time: float = STATS[weapon].interval
-	return time if weapon == Weapon.PISTOL else time / PowerUpRules.pace(coffee)
+	var time: float = _stats(weapon).interval
+	return time if base(weapon) == Weapon.PISTOL else time / PowerUpRules.pace(coffee)
 
 
+## Bigger when upgraded (N195-A).
 static func magazine(weapon: int) -> int:
-	return STATS[weapon].magazine
+	var size: int = _stats(weapon).magazine
+	return roundi(size * UpgradeRules.AMMO) if is_upgraded(weapon) else size
 
 
-## The reserve of a full gun, or [constant INFINITE].
+## The reserve of a full gun, or [constant INFINITE]. Bigger when upgraded (N195-A).
 static func max_reserve(weapon: int) -> int:
-	return STATS[weapon].reserve
+	var reserve: int = _stats(weapon).reserve
+	if reserve == INFINITE or not is_upgraded(weapon):
+		return reserve
+	return roundi(reserve * UpgradeRules.AMMO)
 
 
 static func reload_time(weapon: int) -> float:
-	return STATS[weapon].reload
+	return _stats(weapon).reload
 
 
-## The damage of one line of a shot: double on the head (G3-B, G4-A).
-static func damage(headshot: bool, weapon := Weapon.PISTOL) -> int:
-	var amount: int = STATS[weapon].damage
+## The damage of one line of a shot: double on the head (G3-B, G4-A), and double again when
+## upgraded (N195-A).
+static func damage(headshot: bool, weapon: int = Weapon.PISTOL) -> int:
+	var amount: int = _stats(weapon).damage
+	if is_upgraded(weapon):
+		amount *= UpgradeRules.DAMAGE
 	return amount * HEADSHOT_MULTIPLIER if headshot else amount
 
 
 ## True when the gun fires: loaded, not reloading and not too soon (G5-A, G6-A).
 static func can_shoot(
-	ammo: int, reloading: bool, time_since_shot: float, weapon := Weapon.PISTOL, coffee := false
+	ammo: int, reloading: bool, time_since_shot: float, weapon: int = Weapon.PISTOL, coffee := false
 ) -> bool:
 	return ammo > 0 and not reloading and time_since_shot >= interval(weapon, coffee)
 
 
 ## True when R reloads: a magazine that is not full, with something in the reserve (G6-A).
 static func can_reload(
-	ammo: int, reloading: bool, reserve := INFINITE, weapon := Weapon.PISTOL
+	ammo: int, reloading: bool, reserve := INFINITE, weapon: int = Weapon.PISTOL
 ) -> bool:
 	return ammo < magazine(weapon) and reserve != 0 and not reloading
 
@@ -208,8 +244,8 @@ static func aim_fov(fov: float) -> float:
 
 
 ## The cone of the shot, in degrees (G7-A, G12-A, G13-A).
-static func spread_degrees(aiming: bool, weapon := Weapon.PISTOL) -> float:
-	return STATS[weapon].aim_spread if aiming else STATS[weapon].hip_spread
+static func spread_degrees(aiming: bool, weapon: int = Weapon.PISTOL) -> float:
+	return _stats(weapon).aim_spread if aiming else _stats(weapon).hip_spread
 
 
 ## A direction inside a cone of [param spread_deg] degrees around [param forward].
@@ -239,17 +275,19 @@ static func can_buy(wall: Vector3, player: Vector3, slack := 0.0) -> bool:
 
 ## What the wall asks for [param weapon]: the gun, or its ammo when the player has it (G14-A).
 static func price(weapon: int, owned: Array[int]) -> int:
-	return STATS[weapon].ammo_price if weapon in owned else STATS[weapon].price
+	return _stats(weapon).ammo_price if find(owned, weapon) >= 0 else _stats(weapon).price
 
 
 ## The guns after buying [param weapon]: a free slot takes it; with both slots full, it takes
-## the place of the gun in the hand, [param hand] (G9-A). Buying a gun she has changes nothing.
+## the place of the gun in the hand, [param hand] (G9-A). Buying a gun she has changes nothing,
+## but an upgraded one takes the place of the same gun not upgraded.
 static func after_buying(owned: Array[int], hand: int, weapon: int) -> Array[int]:
 	var result: Array[int] = []
 	result.assign(owned)
-	if weapon in result:
-		return result
-	if result.size() < MAX_WEAPONS:
+	var same := find(result, weapon)
+	if same >= 0:
+		result[same] = maxi(result[same], weapon)
+	elif result.size() < MAX_WEAPONS:
 		result.append(weapon)
 	else:
 		result[hand] = weapon
@@ -262,12 +300,16 @@ static func buy_prompt(key: String, weapon: int, owned: bool, full: bool) -> Pac
 	if owned and full:
 		return ["", "Munição cheia"]
 	if owned:
-		var ammo_price := MoneyRules.format(STATS[weapon].ammo_price)
+		var ammo_price := MoneyRules.format(_stats(weapon).ammo_price)
 		return [key, "%s · %s" % [ammo_text(weapon), ammo_price]]
-	var gun_price := MoneyRules.format(STATS[weapon].price)
+	var gun_price := MoneyRules.format(_stats(weapon).price)
 	return [key, "Comprar %s · %s" % [weapon_name(weapon), gun_price]]
 
 
 ## The reserve on the screen: "∞" on the pistol (H14-A).
 static func reserve_text(reserve: int) -> String:
 	return "∞" if reserve == INFINITE else str(reserve)
+
+
+static func _stats(weapon: int) -> Dictionary:
+	return STATS[base(weapon)]

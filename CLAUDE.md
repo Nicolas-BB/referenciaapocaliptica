@@ -19,6 +19,7 @@ Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação 
 
 ## Regras inegociáveis
 - **A rede vem primeiro:** toda mecânica nasce sincronizada, com o servidor decidindo o que acontece (`docs/04-arquitetura.md`). A única exceção é a posição do próprio jogador, que cada PC calcula (L1-A). Jogar sozinho é hospedar sem ninguém conectado.
+- **Nada centralizado no escritório** (W50-Ok): haverá outros mapas e o ônibus. Toda mecânica nova é uma cena independente, achada pelo grupo, que qualquer mapa pode receber; só o lugar dela fica no arquivo do mapa.
 - **PCs fracos:** nada que exija placa de vídeo dedicada (renderizador Compatibility).
 - **Nada do Call of Duty:** mecânicas do gênero, sim; nomes, arte, músicas e sons, não.
 - Commits e **títulos de PR** em Conventional Commits, pt-BR, com o ID do Linear.

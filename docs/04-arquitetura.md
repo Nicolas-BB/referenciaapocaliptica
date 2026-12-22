@@ -74,6 +74,9 @@ game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, co
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir, o som e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto, os sons e o envio das tábuas
 game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima, a roleta e o envio do estado do sorteio
+game/world/upgrade_machine.tscn a impressora "Refatorar", para qualquer mapa: a arma dentro dela, as luzes, os sons e o envio do estado
+game/player/upgrader.gd     o que o jogador faz na impressora (nó Upgrader da gun.tscn): o texto, o pedido de pagar e o de pegar
+game/player/upgrade_glow.gd o brilho azul das armas melhoradas
 game/zombie/wave_sounds.gd  os sons das ondas (nó WaveSounds da main.tscn): a horda no fim da pausa e a música do fim da onda
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
@@ -367,6 +370,16 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Como o zumbi é achado** (`_knife_target`): uma esfera invisível de 1,5 m, a 1 m dos pés, lista os zumbis por perto (camada 3). Para cada um, uma linha a 1 m do chão, só na camada 1 (o mapa), confere se há parede no caminho; as barricadas ficam em outra camada e não bloqueiam (G24-A). Entre os que sobram, `KnifeRules.pick` escolhe o mais perto, a até 1,5 m e no cone, no plano do chão (G22-A, G23-A).
 - **Teclas novas** no `project.godot`: `weapon_3` (3) e `melee` (V). O 3 e a roda são lidos em `_unhandled_input`, como o 1 e o 2. O V e o clique com a faca são lidos a cada quadro, como o tiro.
 - **Caída** (N51-A): se a caída está com a faca na mão, a `Gun` volta sozinha para a última arma; o servidor também recusa o golpe de quem não está em pé.
+
+#### Máquina de melhorar armas (PES-62)
+
+- **Uma peça para qualquer mapa** (W50-Ok): `game/world/upgrade_machine.tscn`, a classe `UpgradeMachine`, no grupo `upgrade_machines`. A origem fica no chão, encostada na parede, e a frente é o +Z, como na caixa. Ela não conhece o mapa: para usar, basta pôr a cena nele, quantas vezes quiser. Quem procura a máquina (o jogador e o diretor) usa o grupo.
+- **Uma arma melhorada tem outro número:** o da arma comum mais 10 (`WeaponRules.UPGRADED`). Como tudo que guarda ou manda uma arma usa esse número (as vagas, a mão, o chão e os recados), a melhoria viaja junto sem nada novo na rede (N198-A). `WeaponRules.base` devolve a arma comum, para achar o modelo, o som e os papéis. O dano, o pente e a reserva maiores saem das mesmas funções de antes.
+- **O estado** (`UpgradeRules.State`): livre (`IDLE`), trabalhando (`WORKING`) e pronta (`READY`). Só o servidor muda o estado e conta o tempo. O `Synchronizer` manda a arma, quem pagou e o estado, nessa ordem, só quando mudam. A cabeça que vai e volta e os sons são de cada PC.
+- **Pagar e pegar** (`Upgrader`, L15-A): o PC do dono pede (`_request_pay`, `_request_take`), e o servidor confere quem pediu, se está em pé, a distância (com 0,5 m de folga), o estado da máquina, a arma e o dinheiro. Ao pagar, ele tira a arma da lista da pessoa e avisa o PC dela (`_lose_from_server`). Ao pegar, a arma volta pelo caminho das compras (`Gun.give_full`).
+- **Ninguém prende a máquina:** se quem pagou não volta em 30 s, ou saiu da partida, o servidor solta a arma na frente dela pelo `Drops`.
+- **O brilho** (`UpgradeGlow`) é uma camada desenhada por cima do material do modelo (`material_overlay`), sem luz de verdade, para não pesar nos PCs fracos. O menu a prepara junto com os outros efeitos, para o jogo não travar na primeira vez.
+- **Nova partida:** o diretor (`Horde`) libera as máquinas (`UpgradeMachine.clear`).
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

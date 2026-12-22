@@ -27,7 +27,8 @@ var _left := DropRules.LIFETIME  # server only: s until it goes
 
 func _ready() -> void:
 	for index in _models.size():
-		_models[index].visible = index == weapon
+		_models[index].visible = index == WeaponRules.base(weapon)
+	UpgradeGlow.show_on(_models[WeaponRules.base(weapon)], WeaponRules.is_upgraded(weapon))
 	_show()
 
 

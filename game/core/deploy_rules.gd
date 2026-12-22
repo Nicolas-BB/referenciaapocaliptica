@@ -20,7 +20,7 @@ const BODY_STEPS := 7  # points of that line the cone looks at
 
 ## True when [param weapon] charges and screams, instead of firing on the click (N162-A).
 static func screams(weapon: int) -> bool:
-	return weapon == WeaponRules.Weapon.DEPLOY
+	return WeaponRules.base(weapon) == WeaponRules.Weapon.DEPLOY
 
 
 ## How much of the charge is done, from 0 to 1, [param time] s after it started: the ring

@@ -100,7 +100,8 @@ func _report_voice(voice: int) -> void:
 
 ## Server only: tells the others of the voice of the Deploy, if she has it, or that it was cut.
 func _tell_voice(voice: int) -> void:
-	if voice != DeployRules.Voice.NONE and not _player.gun.has(WeaponRules.Weapon.DEPLOY):
+	var has_deploy := _player.gun.version_of(WeaponRules.Weapon.DEPLOY) >= 0
+	if voice != DeployRules.Voice.NONE and not has_deploy:
 		return
 	var owner_id := _player.get_multiplayer_authority()
 	for peer_id in multiplayer.get_peers():
