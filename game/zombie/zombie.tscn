@@ -1,7 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://game/zombie/zombie.gd" id="1_zombie"]
-[ext_resource type="PackedScene" path="res://assets/zombie/zombie.glb" id="2_model"]
 [ext_resource type="Script" path="res://game/zombie/floor_stain.gd" id="3_floor_stain"]
 
 [sub_resource type="Gradient" id="Gradient_stain"]
@@ -52,9 +51,6 @@ script = ExtResource("1_zombie")
 [node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
 shape = SubResource("CapsuleShape3D_body")
-
-[node name="Model" parent="." instance=ExtResource("2_model")]
-transform = Transform3D(-1.0588, 0, 0, 0, 1.0588, 0, 0, 0, -1.0588, 0, 0, 0)
 
 [node name="FloorStain" type="MeshInstance3D" parent="."]
 visible = false

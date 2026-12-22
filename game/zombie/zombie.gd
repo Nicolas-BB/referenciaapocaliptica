@@ -10,16 +10,16 @@ extends CharacterBody3D
 ## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
 ## the entry has boards, it stops in front of it and tears them off, one at a time, at its own
 ## pace (Z30-A, Z31-A); it never hits from outside.
-## It looks like the model of [code]assets/zombie/zombie.glb[/code], made with Meshy (X16-Ok),
-## at 1.8 m (X42-A). Every PC picks the clip from what reaches it (L21-Ok): the walk or the
-## stand by the speed it sees, the attack when [member attacks] changes, and the fall when
-## [member dead] turns true. A shot sees the body up to 1.45 m (X56-A) and, apart, a ball on
-## the head that follows the animation (X52-A, X53-A).
+## [ZombieBody] builds how it looks. Every PC picks the clip from what reaches it (L21-Ok): the
+## walk or the stand by the speed it sees, the attack when [member attacks] changes, and the
+## fall when [member dead] turns true. A shot sees the body up to 1.45 m (X56-A) and, apart, a
+## ball on the head that follows the animation (X52-A, X53-A).
 ## Every PC plays its sounds, in 3D (X140-A, L25-A): a moan now and then while alive, at most
 ## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
-## Its [member kind] says how fast it goes, how hard it hits and how its voice sounds (PES-41).
+## Its [member kind] says its body, how fast it goes, how hard it hits and how its voice
+## sounds (PES-41).
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -78,10 +78,10 @@ var _head_bone := -1
 var _head_top_bone := -1
 var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
+var _clips: AnimationPlayer
+var _skeleton: Skeleton3D
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
-@onready var _clips := $Model/AnimationPlayer as AnimationPlayer
-@onready var _skeleton := $Model/Armature/Skeleton3D as Skeleton3D
 @onready var _head: Area3D = $Head
 @onready var _moan: AudioStreamPlayer3D = $Moan
 @onready var _voice: AudioStreamPlayer3D = $Voice  # the growl and the last moan
@@ -98,11 +98,15 @@ func _ready() -> void:
 		sound.unit_size = SOUND_UNIT_SIZE
 		sound.pitch_scale = ZombieKinds.pitch(kind)  # X188-A
 	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
+	var model := ZombieBody.build(kind)
+	add_child(model)
+	_clips = model.get_node("AnimationPlayer") as AnimationPlayer
+	_skeleton = model.get_node("Armature/Skeleton3D") as Skeleton3D
 	for clip in [ZombieRules.Clip.WALK, ZombieRules.Clip.IDLE, ZombieRules.Clip.RUN]:
 		_clips.get_animation(CLIP_NAMES[clip]).loop_mode = Animation.LOOP_LINEAR
 	_walk_in_place()
 	_head_bone = _skeleton.find_bone("Head")
-	_head_top_bone = _skeleton.find_bone("head_end")
+	_head_top_bone = ZombieBody.head_top(_skeleton)
 	_skeleton.add_child(_flinch)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
 	_skeleton.skeleton_updated.connect(_follow_head)

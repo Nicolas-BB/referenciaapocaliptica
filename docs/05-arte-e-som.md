@@ -98,6 +98,7 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Gerado em duas etapas** (X31-A, X34-Ok): o prompt em inglês, aprovado pelo usuário, gera uma imagem de conceito na Meshy; a imagem escolhida vira o modelo 3D em pose de T (braços abertos), com esqueleto.
 - **No jogo:** 10 mil triângulos, texturas de 1024 px e 1,8 m de altura (X42-A; o arquivo vem com 1,70 m).
 - **Animações** (N57-B): andar, parado, golpear e morrer. Os tipos novos de zumbi (rápido, explosivo, tanque e rastejante) ficam para a PES-41 (X55-A).
+- **Estagiário** (PES-41, X183-A, X184-A): o zumbi rápido, também gerado na Meshy, em `assets/zombie/intern.glb`: 3 mil triângulos, texturas de 1024 px, 0,8 MB. As animações são as do zumbi comum.
 
 ## Personagens (X19-B, X22-A, X23-B, X24)
 

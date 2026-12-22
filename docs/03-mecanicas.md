@@ -187,6 +187,8 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 
 | | Comum | Estagiário (rápido) | Decisão |
 |---|---|---|---|
+| Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá, com as animações do comum | X183-A, X184-A |
+| Altura | 1,8 m | 1,76 m | Proposto |
 | Velocidade | 0,4 m/s | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | N138-A |
 | Vida | A da onda | Metade | N139-A |
 | Golpe | 25 | 15, no mesmo ritmo | N140-A |
