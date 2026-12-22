@@ -221,7 +221,7 @@ func _set_dead(value: bool) -> void:
 	if dead and is_node_ready():
 		_lie_down()
 		_moan.stop()
-		_say(DEATH_SOUND)
+		_say(DEATH_SOUND, SoundRules.DEATH_DB)
 
 
 ## A moan every [method SoundRules.moan_wait] seconds, if not too many are moaning (N103-A).
@@ -239,9 +239,11 @@ func _moan_now_and_then(delta: float) -> void:
 		_moan.play()
 
 
-## The growl and the last moan: one cuts the other, as a voice does.
-func _say(stream: AudioStream) -> void:
+## The growl and the last moan: one cuts the other, as a voice does. The last moan is softer,
+## for the kill sound to stand out (X172-A).
+func _say(stream: AudioStream, volume_db := 0.0) -> void:
 	_voice.stream = stream
+	_voice.volume_db = volume_db
 	_voice.play()
 
 

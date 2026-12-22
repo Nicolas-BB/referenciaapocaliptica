@@ -41,13 +41,11 @@ const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
 const HIT_MARK_SIZE := 16.0  # px: the side of the "x", two lines crossing (H31-A)
-const KILL_MARK_TIME := 0.4  # s: a kill shows the "x" longer (H30-A)
-const KILL_MARK_SIZE := 24.0  # px: and bigger (H29-A, H31-A)
 const MARK_WIDTH := 2.0  # px: the lines of the "x", as thin as the crosshair (H31-A, H32-A)
 const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
-const KILL_MARK_COLOR := Color(1.0, 0.78, 0.2)  # gold (H29-A)
+const KILL_MARK_COLOR := Color(1.0, 0.78, 0.2)  # the skull, gold (H29-A, H35-B)
 const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
 const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
 const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
@@ -76,7 +74,7 @@ var _aim_amount := 0.0  # 0 at the hip, 1 aiming
 var _recoil := 0.0  # 1 right after a shot, back to 0 in RECOIL_TIME
 var _flash_left := 0.0
 var _mark_left := 0.0
-var _kill_mark := false  # the mark on the screen is the one of a kill
+var _since_kill := KillMarkRules.TIME  # s since the last kill of the owner, for the skull
 var _rng := RandomNumberGenerator.new()
 
 @onready var _camera: Camera3D = get_parent()
@@ -87,6 +85,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Control = $Hud/HitMark
+@onready var _kill_mark: TextureRect = $Hud/KillMark
 @onready var _weapon_label: Label = $Hud/Ammo/Name
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
@@ -105,6 +104,7 @@ func _ready() -> void:
 	_hud.visible = is_mine
 	_hit_mark.visible = false
 	_size_mark(HIT_MARK_SIZE)
+	_place_kill_mark()
 	_prompt.visible = false
 	_knife.visible = false
 	_knife_shape.radius = KnifeRules.RANGE
@@ -800,23 +800,30 @@ func _keep_only_the_pistol() -> void:
 	_show_ammo()
 
 
+## The "x" of a hit; it also shows under the skull of a kill (H38-B).
 func _show_hit_mark(headshot: bool) -> void:
-	if _kill_mark and _mark_left > 0.0:
-		return  # the mark of a kill stays its time, over the hits of the next shots
-	_kill_mark = false
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
-	_size_mark(HIT_MARK_SIZE)
 
 
-## Owner: one of her shots or strikes killed a zombie, as the server says: the stamp, and the
-## "x" bigger and gold for a while, in the place of the hit mark (X161-A, H29-A, H30-A).
+## Owner: one of her shots or strikes killed a zombie, as the server says: the kill sound and
+## the gold skull over the crosshair (X161-A, X171, H33-A).
 func _show_kill() -> void:
 	_kill_sound.play()
-	_kill_mark = true
-	_mark_left = KILL_MARK_TIME
-	_hit_mark.modulate = KILL_MARK_COLOR
-	_size_mark(KILL_MARK_SIZE)
+	_since_kill = 0.0
+
+
+## The skull of a kill, [constant KillMarkRules.SIZE] px, on the middle of the crosshair, gold;
+## it grows and shrinks around its middle (H35-B, H40-B).
+func _place_kill_mark() -> void:
+	var half := KillMarkRules.SIZE / 2.0
+	_kill_mark.offset_left = -half
+	_kill_mark.offset_top = -half
+	_kill_mark.offset_right = half
+	_kill_mark.offset_bottom = half
+	_kill_mark.pivot_offset = Vector2(half, half)
+	_kill_mark.modulate = KILL_MARK_COLOR
+	_kill_mark.visible = false
 
 
 ## The two lines of the "x", turned 45° each way in the scene, cross on the middle of the
@@ -861,6 +868,7 @@ func _update_view(delta: float) -> void:
 	_recoil = move_toward(_recoil, 0.0, delta / RECOIL_TIME)
 	_flash_left -= delta
 	_mark_left -= delta
+	_since_kill += delta
 	var drop := 0.0
 	var shown := _held()
 	var stab := KnifeRules.stab(_strike_left) if _strike_left > 0.0 else 0.0
@@ -887,3 +895,7 @@ func _update_view(delta: float) -> void:
 		KNIFE_POSITION + Vector3.DOWN * knife_drop + Vector3.FORWARD * STAB_DISTANCE * stab
 	)
 	_hit_mark.visible = _mark_left > 0.0
+	_kill_mark.visible = KillMarkRules.showing(_since_kill)
+	if _kill_mark.visible:
+		_kill_mark.scale = Vector2.ONE * KillMarkRules.scale_at(_since_kill)
+		_kill_mark.modulate.a = KillMarkRules.alpha_at(_since_kill)

@@ -1167,7 +1167,7 @@ A parte 3 da PES-60 (D27-A), com o som de abate (D29-A).
 | N118-A | A música do fim da onda segue o volume "Música"; a horda e os outros, o volume "Efeitos" |
 | X164-A | A compra, só quem comprou ouve, sem posição |
 | X165-A | Pegar um power-up, todos ouvem, sem posição, porque ele vale para o grupo todo |
-| X166-A | O abate é um carimbo batendo no papel, no tema escritório, sem lembrar o Call of Duty (RNF-06) |
+| X166-A | ~~O abate é um carimbo batendo no papel, no tema escritório, sem lembrar o Call of Duty (RNF-06)~~ (revisto em 2026-12-22, ver X170-A e X171: um som de jogo, não necessariamente de escritório) |
 | X167-B | O sorteio da caixa toca uma roleta, com cliques que vão ficando mais lentos |
 | X168-Ok | As buscas no Freesound: fim da onda (`horror stinger`, `dark music sting`), abate (`rubber stamp`, `stamp paper`), porta (`wooden door slide`, `wood scrape`), compra (`cash register`, `coins`), caixa (`roulette spin`), power-up (`notification chime`, `power up`), tábua arrancada (`wood plank break`, `wood crack`), tábua pregada (`hammer nail wood`) |
 
@@ -1191,8 +1191,8 @@ No teste da v0.4.15, o usuário pediu um efeito na retícula para o abate, além
 | Código | Decisão |
 |---|---|
 | D31-A | Um PR pequeno na PES-60, antes da parte 4 (release v0.4.16) |
-| H29-A | No abate, o "x" da marca de acerto fica maior ~~(de 30 para 44 px)~~ (revisto em 2026-12-21, ver H31-A: de 16 para 24 px) e dourado. Usa o mesmo recado do carimbo (X161-A) |
-| H30-A | A marca do abate fica 0,4 s, o dobro do acerto comum |
+| H29-A | ~~No abate, o "x" da marca de acerto fica maior (de 30 para 44 px) (revisto em 2026-12-21, ver H31-A: de 16 para 24 px) e dourado.~~ (revisto em 2026-12-22, ver H33-A: no abate, uma caveira no lugar do "x"; o dourado continua, H35-B) Usa o mesmo recado do carimbo (X161-A) |
+| H30-A | ~~A marca do abate fica 0,4 s, o dobro do acerto comum~~ (revisto em 2026-12-22, ver H37-B: 0,6 s) |
 
 ## Rodada 100 · Marca de acerto mais fina (2026-12-21)
 
@@ -1200,5 +1200,30 @@ No teste do PR #76, o usuário pediu um "x" mais fino e notou que o "x" do abate
 
 | Código | Decisão |
 |---|---|
-| H31-A | O "x" deixa de ser uma letra e vira duas linhas de 2 px cruzando no centro exato da retícula: 16 px de lado no acerto e 24 px no abate (H29-A) |
+| H31-A | O "x" deixa de ser uma letra e vira duas linhas de 2 px cruzando no centro exato da retícula: 16 px de lado no acerto ~~e 24 px no abate (H29-A)~~ (o abate virou caveira, H33-A) |
 | H32-A | As linhas não têm contorno escuro |
+
+## Rodada 101 · Caveira e som de abate arcade (2026-12-21)
+
+No teste do "x" fino, o usuário pediu uma caveira que aparece rápido, num "drop" com fade, e um som de abate mais arcade, não necessariamente de escritório.
+
+| Código | Decisão |
+|---|---|
+| D32-A | A mudança continua no PR #76; a release v0.4.16 sai com a caveira e o som novo |
+| H33-A | No abate, a caveira substitui o "x" dourado; o "x" fino continua nos acertos |
+| H34-C | A caveira vem de um pacote de ícones livre (CC0 ou CC BY 4.0), escolhida entre candidatos |
+| H35-B | Dourada (a cor do H29-A), com 32 px |
+| H36 | (resposta do usuário) O "drop" é a caveira nascer grande e diminuir até o tamanho normal, sempre no centro. Os valores ficaram para a H40 |
+| H37-B | A caveira fica 0,6 s |
+| H38-B | O "x" fino dos acertos pode aparecer por baixo da caveira |
+| X170-A | O carimbo dá lugar a um som arcade, escolhido no jogo entre candidatos do Freesound (CC0 ou CC BY 4.0, até 0,4 s, nada parecido com o Call of Duty, RNF-06) |
+
+## Rodada 102 · Qual caveira e qual som (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| H39-A | A caveira sólida, com olhos vazados, do Font Awesome Free 6.7.2 (CC BY 4.0, com crédito no README e nas notas da release). Ficaram de fora a caveira com ossos cruzados (Font Awesome), a do emoji (Twemoji) e duas do OpenGameArt (uma em pixel art e uma realista) |
+| H40-B | A caveira nasce com 2 vezes o tamanho e transparente, encolhe até o tamanho normal em 0,1 s enquanto aparece e some aos poucos nos últimos 0,2 s |
+| H41-A | A caveira cobre a cruz da mira enquanto aparece |
+| X171 | (escolhido no teste) O som de abate é o "User Interface Elegant Wooden Confirmation Sound" (Freesound 822568, qubodup, CC0). Antes dele, dois grupos de candidatos não serviram: o primeiro, de moedas e power-ups de 8 bits, era animado demais; o segundo, de batidas e socos de fliperama, era pouco satisfatório |
+| X172-A | O gemido final do zumbi fica 6 dB mais baixo para todos: no teste, ele cobria o som de abate |
