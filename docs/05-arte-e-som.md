@@ -7,7 +7,7 @@ Até 2026-12-11 o estilo era **2.5D**: um mundo 3D com personagens, zumbis e arm
 - **Personagens, zumbis, armas, objetos e cenário são modelos 3D.** Um modelo 3D já mostra o lado certo sozinho, porque gira de verdade: não precisa de um desenho para cada lado.
 - **Modelos leves:** poucos polígonos e texturas pequenas, para rodar nos PCs fracos da empresa (RNF-01).
 - A **arma** é um modelo 3D preso à câmera, no canto de baixo da tela. Mirando, ela desliza para o centro (X10-A). Desde o M4, os colegas veem a arma na mão de cada personagem (X21-A).
-- **Só a interface é 2D:** menus, cruz da mira, marca de acerto e munição.
+- **Só a interface é 2D:** menus, cruz da mira, marca de acerto, caveira do abate e munição.
 - **Até o M4**, tudo é provisório e feito de formas simples: cápsulas para as Bias e os zumbis e uma pistola de caixas cinza (X4-Ok, X10-A). Desde a PES-34, o zumbi é um modelo 3D animado (veja "Zumbi"), e, desde a PES-36, as armas têm os seus modelos (veja "Armas").
 
 ## Direção artística (rodadas 74 a 77, PES-50)
@@ -69,7 +69,7 @@ Com as sombras desligadas nas opções (PES-56), no mesmo PC e também com 12 zu
 
 ## Geração por IA
 
-A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, ~~arte e som vão precisar~~ a arte precisa de outra ferramenta de IA. Os sons não são de IA: vêm do Freesound (X146-B, revisto em 2026-12-21; veja "Sons e música").
+A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, que não gera imagens nem áudio. Por isso, ~~arte e som vão precisar~~ a arte precisa de outra ferramenta de IA. Os sons não são de IA: vêm do Freesound (X146-B, revisto em 2026-12-21; veja "Sons e música"). A caveira do abate também não: é um ícone do Font Awesome Free (CC BY 4.0), escolhido entre candidatos de pacotes livres (H34-C, H39-A), no arquivo `assets/ui/skull.svg`, com o crédito no README e nas notas da release.
 
 - ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
 - ~~**Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).~~ (decidido na PES-34) **Ferramenta: Meshy** (X16-Ok, X38-Ok). O zumbi da Meshy passou nos critérios do teste (X32-Ok), e a Tripo nem precisou entrar. O usuário usa o **plano pago** (revê a X33-A). Um zumbi de outra ferramenta (triverse.ai) ficou de fora: veio comprimido num formato que o Godot não lê, com 50 mil triângulos e sem esqueleto (X37-C).
@@ -195,7 +195,7 @@ O repositório é público, então:
 | Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
 | Horda | `horde.ogg` | [764032 · Crowd Of Zombies Groaning](https://freesound.org/s/764032/) (o trecho de 9 a 17 s, que já sobe de volume, com 3 s de descida no fim, N116-A) | ShangusBurger | CC0 |
 | Fim da onda | `assets/music/wave_end.ogg` | [638397 · Horror Stinger 14_Cruel Fate.wav](https://freesound.org/s/638397/) | Ulrich_Wehner | CC BY 4.0 |
-| Abate | `kill.ogg` | [256763 · piecz_14.wav](https://freesound.org/s/256763/) (só a primeira batida, de 0,28 a 0,73 s do original, para sair junto com o abate) | radwoc | CC0 |
+| Abate | `kill.ogg` | [822568 · User Interface Elegant Wooden Confirmation Sound](https://freesound.org/s/822568/) (no lugar do carimbo, X171) | qubodup | CC0 |
 | Compra | `purchase.ogg` | [184438 · Cash Register Fake.wav](https://freesound.org/s/184438/) | CapsLok | CC0 |
 | Porta | `door_open.ogg` | [346882 · Open/Close Sliding Door1](https://freesound.org/s/346882/) | TheBuilder15 | CC0 |
 | Roleta da caixa | `box_roll.ogg` | [482663 · Roulette Wheel Spin Loop 1_1](https://freesound.org/s/482663/) (em loop) | Joao_Janz | CC0 |

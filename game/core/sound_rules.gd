@@ -11,6 +11,7 @@ const PLAYER_RANGE := 40.0  # m: the hit, the fall and the revive of a colleague
 const STEP_DISTANCE := 2.0  # m walked on the floor for each step (N105-A)
 const STEP_RANGE := 15.0  # m: how far the steps of a colleague are heard (N107-A)
 const CROUCHED_STEP_DB := -8.0  # crouched, a step is this much softer (N106-A)
+const DEATH_DB := -6.0  # the last moan of a zombie is this much softer, under the kill (X172-A)
 ## Crouched and faster than crouched walking by this much (m/s) is a slide: no steps.
 const SLIDE_MARGIN := 0.5
 ## A move longer than this (m) in one frame is a jump of place (respawn, bus): not walked.

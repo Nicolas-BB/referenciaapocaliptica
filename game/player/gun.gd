@@ -18,7 +18,8 @@ extends Node3D
 ## Her own sounds play with no place in the map (X140-A): the shot, the reload, the click of an
 ## empty gun, and the knife in the air and on a zombie (X150-Ok). The others hear her shots from
 ## her body (HeldGun). A kill of hers, which only the server knows, comes in a message of the
-## server and plays a stamp, for her alone (X161-A, X162-A, X166-A).
+## server and plays a stamp, for her alone (X161-A, X162-A, X166-A), and shows the hit mark
+## bigger and gold (H29-A, H30-A).
 
 ## The sound of a shot of each [enum WeaponRules.Weapon], in the order of the enum, and how
 ## loud it plays: the Sprint fires 10 a second, so a little lower.
@@ -39,9 +40,12 @@ const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
 const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
+const HIT_MARK_SIZE := 16.0  # px: the side of the "x", two lines crossing (H31-A)
+const MARK_WIDTH := 2.0  # px: the lines of the "x", as thin as the crosshair (H31-A, H32-A)
 const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
+const KILL_MARK_COLOR := Color(1.0, 0.78, 0.2)  # the skull, gold (H29-A, H35-B)
 const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
 const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
 const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
@@ -70,6 +74,7 @@ var _aim_amount := 0.0  # 0 at the hip, 1 aiming
 var _recoil := 0.0  # 1 right after a shot, back to 0 in RECOIL_TIME
 var _flash_left := 0.0
 var _mark_left := 0.0
+var _since_kill := KillMarkRules.TIME  # s since the last kill of the owner, for the skull
 var _rng := RandomNumberGenerator.new()
 
 @onready var _camera: Camera3D = get_parent()
@@ -79,7 +84,8 @@ var _rng := RandomNumberGenerator.new()
 @onready var _models: Array[Node3D] = [$Model/Pistol, $Model/Daily, $Model/Sprint]
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
-@onready var _hit_mark: Label = $Hud/HitMark
+@onready var _hit_mark: Control = $Hud/HitMark
+@onready var _kill_mark: TextureRect = $Hud/KillMark
 @onready var _weapon_label: Label = $Hud/Ammo/Name
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
@@ -97,6 +103,8 @@ func _ready() -> void:
 	_model.visible = is_mine  # the others see the gun in the hand of the body (X21-A, HeldGun)
 	_hud.visible = is_mine
 	_hit_mark.visible = false
+	_size_mark(HIT_MARK_SIZE)
+	_place_kill_mark()
 	_prompt.visible = false
 	_knife.visible = false
 	_knife_shape.radius = KnifeRules.RANGE
@@ -401,7 +409,7 @@ func _hit(zombie: Zombie, amount: int, headshot: bool) -> void:
 	if power_ups != null:
 		power_ups.on_kill(zombie)
 	if is_multiplayer_authority():
-		_kill_sound.play()
+		_show_kill()
 	else:
 		_kill_from_server.rpc_id(get_multiplayer_authority())
 
@@ -747,7 +755,7 @@ func _reset_from_server() -> void:
 @rpc("any_peer", "call_remote", "reliable")
 func _kill_from_server() -> void:
 	if multiplayer.get_remote_sender_id() == 1:
-		_kill_sound.play()
+		_show_kill()
 
 
 ## Owner: the new gun goes into [param slot], with [param ammo] in the magazine and
@@ -792,9 +800,39 @@ func _keep_only_the_pistol() -> void:
 	_show_ammo()
 
 
+## The "x" of a hit; it also shows under the skull of a kill (H38-B).
 func _show_hit_mark(headshot: bool) -> void:
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
+
+
+## Owner: one of her shots or strikes killed a zombie, as the server says: the kill sound and
+## the gold skull over the crosshair (X161-A, X171, H33-A).
+func _show_kill() -> void:
+	_kill_sound.play()
+	_since_kill = 0.0
+
+
+## The skull of a kill, [constant KillMarkRules.SIZE] px, on the middle of the crosshair, gold;
+## it grows and shrinks around its middle (H35-B, H40-B).
+func _place_kill_mark() -> void:
+	var half := KillMarkRules.SIZE / 2.0
+	_kill_mark.offset_left = -half
+	_kill_mark.offset_top = -half
+	_kill_mark.offset_right = half
+	_kill_mark.offset_bottom = half
+	_kill_mark.pivot_offset = Vector2(half, half)
+	_kill_mark.modulate = KILL_MARK_COLOR
+	_kill_mark.visible = false
+
+
+## The two lines of the "x", turned 45° each way in the scene, cross on the middle of the
+## crosshair for an "x" of [param side] px, always [constant MARK_WIDTH] px thin (H31-A).
+func _size_mark(side: float) -> void:
+	for line: ColorRect in _hit_mark.get_children():
+		line.size = Vector2(side * sqrt(2.0), MARK_WIDTH)
+		line.pivot_offset = line.size / 2.0
+		line.position = -line.size / 2.0
 
 
 ## Bottom right (H25-A): the name of the gun on top, and below it the magazine, big, and the
@@ -830,6 +868,7 @@ func _update_view(delta: float) -> void:
 	_recoil = move_toward(_recoil, 0.0, delta / RECOIL_TIME)
 	_flash_left -= delta
 	_mark_left -= delta
+	_since_kill += delta
 	var drop := 0.0
 	var shown := _held()
 	var stab := KnifeRules.stab(_strike_left) if _strike_left > 0.0 else 0.0
@@ -856,3 +895,7 @@ func _update_view(delta: float) -> void:
 		KNIFE_POSITION + Vector3.DOWN * knife_drop + Vector3.FORWARD * STAB_DISTANCE * stab
 	)
 	_hit_mark.visible = _mark_left > 0.0
+	_kill_mark.visible = KillMarkRules.showing(_since_kill)
+	if _kill_mark.visible:
+		_kill_mark.scale = Vector2.ONE * KillMarkRules.scale_at(_since_kill)
+		_kill_mark.modulate.a = KillMarkRules.alpha_at(_since_kill)
