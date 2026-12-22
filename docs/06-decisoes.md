@@ -1285,3 +1285,56 @@ O que faltava decidir depois da rodada 94. As medidas são de ponta a ponta.
 | H42-A | A arma acompanha a câmera e fica parada na tela |
 | U16-A | O texto da chave é "Balanço da câmera (desligue se sentir enjoo)", logo abaixo de "Luz piscando" |
 | D34-A | Um PR só, com a release v0.4.20 |
+
+## Rodada 107 · Tipos de zumbi: os valores, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| N138-A | O rápido anda a 4 m/s |
+| N139-A | O rápido tem metade da vida do comum da mesma onda |
+| N140-A | O rápido tira 15 por golpe, no ritmo do comum |
+| N141-A | O rápido vem da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, no lugar de comuns |
+| N142-A | O tanque anda a 0,5 m/s |
+| N143-A | O tanque tem 4 vezes a vida do comum da mesma onda |
+| N144-A | O tanque tira 50 por golpe |
+| N145-A | O tanque vem da onda 7 em diante: 1, e mais 1 a cada 3 ondas. Em grupo, aumenta como o total da onda (Z23-A) |
+| G36-A | Os dois pagam igual ao comum |
+| D35-A | Dois PRs: o rápido (v0.4.21), depois o tanque (v0.4.22) |
+
+## Rodada 108 · Tipos de zumbi: visual e comportamento, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X183-A | Um modelo novo na Meshy para cada tipo |
+| X184-A | O rápido é um estagiário: magro e jovem, camisa social rasgada, gravata frouxa e crachá, sem sangue |
+| X185-A | O tanque é um segurança do prédio: enorme e largo, uniforme escuro rasgado e colete |
+| X186-A | O tanque tem 2,10 m |
+| X187-A | Os nomes são "Estagiário" e "Segurança", só nas notas da release e nos docs |
+| X188-A | Os sons atuais em outro tom: mais agudo no rápido, mais grave no tanque |
+| N146-A | O rápido arranca uma tábua em 1,5 s, como o comum; o tanque, em 0,75 s |
+| N147-A | Os rápidos são sorteados no meio dos comuns; os tanques vêm só na segunda metade da onda |
+| D36-A | O código do rápido começa com o modelo atual correndo; o modelo novo entra no mesmo PR, antes da release |
+
+## Rodada 109 · O zumbi gordo explosivo, PES-41 (2026-12-22)
+
+Pedido do usuário ao responder a rodada 108.
+
+| Código | Decisão |
+|---|---|
+| E18 | O zumbi gordo explosivo entra no M5 (revê a E15-A). O rastejante continua para depois |
+| N148-A | Explode perto do jogador (encostou, incha por 1 s e explode) ou na hora, ao morrer |
+| N149-A | A explosão tira 80 no centro, caindo até 20 a 3 m |
+| N150-A | A explosão também atinge outros zumbis, sem pagar dinheiro |
+| N151-A | Anda a 0,8 m/s |
+| N152-A | Tem a mesma vida do comum da onda |
+| N153-A | Vem da onda 5 em diante, 10% da onda, no lugar de comuns e sorteado no meio deles |
+| N154-A | Arranca tábuas como o comum, e a explosão não quebra tábuas |
+| X189-A | É um funcionário da copa: muito gordo, avental e camisa estourando, barriga inchada com um brilho verde, sem sangue |
+| X190-A | O nome é "Estufado" |
+| D37-A | Entra num terceiro PR, depois do Segurança (v0.4.23) |
+
+## Rodada 110 · A altura do Estagiário, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X191-A | O Estagiário tem 1,76 m, um pouco mais baixo que o zumbi comum |

@@ -35,7 +35,7 @@ var _active := false  # true while there are players
 var _halted := false  # true during the end screen (N17-A)
 var _fighting := false  # true during a wave, false during the pause
 var _pause_left := 0.0
-var _to_spawn := 0  # zombies of the wave still to appear
+var _to_spawn: Array[ZombieKinds.Kind] = []  # the zombies of the wave still to appear
 var _spawn_wait := 0.0  # s until the next zombie may appear
 var _time_to_retarget := 0.0
 var _rebuild_earned := {}  # peer id -> money earned rebuilding in this wave (G18-A)
@@ -125,7 +125,7 @@ func _start() -> void:
 func _clear() -> void:
 	_active = false
 	_fighting = false
-	_to_spawn = 0
+	_to_spawn.clear()
 	wave = 0
 	pause_seconds = 0
 	for zombie in zombies.get_children():
@@ -145,19 +145,21 @@ func _count_pause(delta: float) -> void:
 		return
 	_fighting = true
 	pause_seconds = 0
-	_to_spawn = WaveRules.total(wave, players.get_child_count())
+	_to_spawn = ZombieKinds.lineup(wave, WaveRules.total(wave, players.get_child_count()))
 	_spawn_wait = 0.0
 
 
 func _fight(delta: float) -> void:
 	var alive := _alive_zombies()
-	if _to_spawn == 0 and alive.is_empty():
+	if _to_spawn.is_empty() and alive.is_empty():
 		_end_wave()
 		return
 	_spawn_wait -= delta
 	var room := alive.size() < WaveRules.alive_limit(players.get_child_count())
-	if _to_spawn > 0 and room and _spawn_wait <= 0.0 and _spawn_zombie(alive):
-		_to_spawn -= 1
+	if _to_spawn.is_empty() or not room or _spawn_wait > 0.0:
+		return
+	if _spawn_zombie(_to_spawn[0], alive):
+		_to_spawn.pop_front()
 		_spawn_wait = WaveRules.SPAWN_INTERVAL
 
 
@@ -183,9 +185,10 @@ func _alive_zombies() -> Array[Node3D]:
 
 
 ## Picks an entry with its yard free (Z28-A), away from the players (Z7-A), and spawns a zombie
-## in the yard, to come in through it (Z30-A). The entry of a room behind a closed door does
-## not count (Z29-A). False when every yard is taken: the horde tries again in the next frame.
-func _spawn_zombie(alive: Array[Node3D]) -> bool:
+## of [param kind] in the yard, to come in through it (Z30-A). The entry of a room behind a
+## closed door does not count (Z29-A). False when every yard is taken: the horde tries again in
+## the next frame.
+func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	var locked: Array[Barricade] = []
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
 		if not door.opened and door.entry != null:
@@ -210,7 +213,8 @@ func _spawn_zombie(alive: Array[Node3D]) -> bool:
 	var choice: int = choices.pick_random()
 	var data := {
 		"position": free_points[choice],
-		"health": WaveRules.zombie_health(wave),
+		"kind": kind,
+		"health": ZombieKinds.health(kind, wave),
 		"entry": free_entries[choice].get_path(),
 	}
 	spawner.spawn(data)
@@ -221,6 +225,7 @@ func _spawn_zombie(alive: Array[Node3D]) -> bool:
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.position = data.position
+	zombie.kind = data.kind
 	zombie.health = data.health  # only the server uses it (Z26-A)
 	if multiplayer.is_server():
 		zombie.entry = get_node(data.entry) as Barricade  # it walks in first (Z30-A)

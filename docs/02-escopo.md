@@ -108,7 +108,7 @@ Decisões do M4 na rodada 31:
 
 | ID | Requisito | Origem |
 |---|---|---|
-| RF-28 | Mais tipos de inimigos: os simples nas primeiras ondas, os mais complexos depois | E1-A |
+| RF-28 | Mais tipos de inimigos: os simples nas primeiras ondas, os mais complexos depois. No M5, o rápido, o tanque e o gordo explosivo | E1-A, E15-A, E18 |
 | RF-29 | Mais armas e progressão de armas | E1-A |
 | ~~RF-30~~ | ~~Alma de um gato que guia o jogador~~ (passou para o M7, E17-B) | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
@@ -123,7 +123,7 @@ Decisões do M4 na rodada 31:
 Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
 - a progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço (E14-A);
-- 2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;
+- ~~2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;~~ (revisto em 2026-12-22, E18) 3 tipos de zumbi novos, o rápido, o tanque e o gordo explosivo (RF-28); o rastejante fica para depois;
 - 2 armas novas, o laser "Craudeeeee" e o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A);
 - o gato guia (RF-30) passa para o M7, onde guiar tem um motivo: ele mostra a pista dos puzzles (E17-B, PES-64).
 
