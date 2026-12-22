@@ -20,6 +20,14 @@ Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em
 
 Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
 
+O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chegam zumbis diferentes:
+
+| Zumbi | Chega na onda | Cuidado |
+|---|---|---|
+| Estagiário | 4 | Corre: não fique parado nem agachado |
+| Estufado | 5 | A barriga verde explode quando ele chega perto ou morre. Mate de longe |
+| Segurança | 7 | Lento, mas muito resistente. Dois golpes dele derrubam você |
+
 ### Ondas e dinheiro
 
 Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda com tiro na cabeça) e reconstruindo as barricadas. Com um toque no **E**, você compra na parede uma arma ou munição para ela (até 2 armas) e abre as portas para salas novas. Com as duas mãos ocupadas, a arma nova entra no lugar da que você está segurando, que cai no chão e pode ser pega por qualquer um. Para reconstruir uma barricada, segure **E** do lado de dentro: entra uma tábua por segundo.
@@ -65,6 +73,10 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Mostrar ou esconder os FPS | F3 |
 
 Dá para trocar quase todas em **Opções** → **Teclas**, no menu principal ou no menu do Esc.
+
+### Opções
+
+Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de visão e os volumes. **Jogo lento?** Desligue "Sombras". **Enjoo?** Desligue "Balanço da câmera". **Sensibilidade à luz?** Desligue "Luz piscando" antes de começar.
 
 ### Créditos
 
