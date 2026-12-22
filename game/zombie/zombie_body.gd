@@ -3,7 +3,8 @@ extends RefCounted
 ## Builds the 3D body of each kind of zombie (PES-41): the models made with Meshy (X16-Ok,
 ## X183-A), all with the same skeleton, and the shapes the shots hit. Only the file of the
 ## common one has all the clips, and the others borrow them, so every kind hits and falls the
-## same way. The tank walks with the clip of its own file (X192-A).
+## same way. The tank and the one that bursts walk with the clip of their own file (X192-A,
+## X197-A).
 
 ## By kind: the file; the height of the zombie (X42-A, X186-A, X191-A) and of the model in the
 ## file; how high its hips are in the file compared with the common one: the clips move the
@@ -39,14 +40,31 @@ const MODELS := {
 		"body_radius": 0.45,
 		"body_height": 1.7,
 		"head_radius": 0.17,
-		"arm_area": true,  # its arms are too far from the capsule (N157-A)
+		"arm_area": 1.0,  # its arms are too far from the capsule (N157-A): how thick it is
 		"walk": "Mummy_Stagger_inplace",
 		"walk_speed": 1.13,  # its feet go at 0.44 m/s, and the tank at 0.5
+	},
+	ZombieKinds.Kind.BLOATED:
+	{
+		"scene": preload("res://assets/zombie/bloated.glb"),
+		"height": 1.8,  # X196-A
+		"file_height": 1.73,
+		"hips": 0.806,
+		"body_radius": 0.45,  # N161-A
+		"body_height": 1.6,
+		"head_radius": 0.15,
+		"walk": "Walking",
+		"walk_speed": 0.593,  # its feet go at 1.35 m/s, and this one at 0.8
+		"stand": 0.77,  # s of its walk, with both feet on the floor
+		"arm_area": 0.55,  # thinner than on the tank, or it would cover the head
 	},
 }
 ## The bone at the top of the head: Meshy does not always give it the same name.
 const HEAD_TOPS: Array[String] = ["head_end", "HeadEnd"]
 const OWN_WALK := "own/walk"  # the walk of a kind that has its own
+## A kind may also stand in one pose of its walk: the stand of the common one bends the back of
+## the one that bursts until its head sinks into the chest.
+const OWN_STAND := "own/stand"
 const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from the model
 
 static var _clips: AnimationLibrary = null  # the clips of the common one, shared by all
@@ -94,6 +112,10 @@ static func has_own_walk(kind: ZombieKinds.Kind) -> bool:
 	return MODELS[kind].has("walk")
 
 
+static func has_own_stand(kind: ZombieKinds.Kind) -> bool:
+	return MODELS[kind].has("stand")
+
+
 ## The bone at the top of the head of [param skeleton], or -1.
 static func head_top(skeleton: Skeleton3D) -> int:
 	for bone_name in HEAD_TOPS:
@@ -124,5 +146,28 @@ static func _own_walk(kind: ZombieKinds.Kind, player: AnimationPlayer) -> Animat
 		walk.track_set_key_value(track, key, hips / MODELS[kind].hips)
 	var library := AnimationLibrary.new()
 	library.add_animation(&"walk", walk)
+	if has_own_stand(kind):
+		library.add_animation(&"stand", _pose(walk, MODELS[kind].stand))
 	_own_walks[kind] = library
 	return library
+
+
+## A clip that holds [param clip] as it is at [param time].
+static func _pose(clip: Animation, time: float) -> Animation:
+	var pose := Animation.new()
+	pose.loop_mode = Animation.LOOP_LINEAR
+	for track in clip.get_track_count():
+		var type := clip.track_get_type(track)
+		var copy := pose.add_track(type)
+		pose.track_set_path(copy, clip.track_get_path(track))
+		match type:
+			Animation.TYPE_POSITION_3D:
+				var place := clip.position_track_interpolate(track, time)
+				pose.position_track_insert_key(copy, 0.0, place)
+			Animation.TYPE_ROTATION_3D:
+				var turn := clip.rotation_track_interpolate(track, time)
+				pose.rotation_track_insert_key(copy, 0.0, turn)
+			Animation.TYPE_SCALE_3D:
+				var size := clip.scale_track_interpolate(track, time)
+				pose.scale_track_insert_key(copy, 0.0, size)
+	return pose

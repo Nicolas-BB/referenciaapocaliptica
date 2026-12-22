@@ -100,6 +100,7 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Animações** (N57-B): andar, parado, golpear e morrer. Os tipos novos de zumbi (rápido, explosivo, tanque e rastejante) ficam para a PES-41 (X55-A).
 - **Estagiário** (PES-41, X183-A, X184-A): o zumbi rápido, também gerado na Meshy, em `assets/zombie/intern.glb`: 3 mil triângulos, texturas de 1024 px, 0,8 MB. As animações são as do zumbi comum.
 - **Segurança** (PES-41, X185-A, X192-A): o tanque, também da Meshy, em `assets/zombie/guard.glb`: 3 mil triângulos, textura de 1024 px, 1,1 MB. O andar cambaleante é do arquivo dele; as outras animações são as do zumbi comum.
+- **Estufado** (PES-41, X189-A, X197-A): o zumbi que explode, também da Meshy, em `assets/zombie/bloated.glb`: 3 mil triângulos, textura de 1024 px, 0,9 MB. O andar é do arquivo dele; bater e cair são do zumbi comum. O brilho sai só da parte verde da textura.
 
 ## Personagens (X19-B, X22-A, X23-B, X24)
 
@@ -190,6 +191,7 @@ O repositório é público, então:
 | Rosnado do zumbi 2 | `zombie_growl_2.ogg` | [315846 · Zombie Roar](https://freesound.org/s/315846/) | gneube | CC BY 4.0 |
 | Rosnado do zumbi 3 | `zombie_growl_3.ogg` | [555417 · Zombie Growl 5.wav](https://freesound.org/s/555417/) | tonsil5 | CC0 |
 | Morte do zumbi | `zombie_death.ogg` | [555412 · Zombie Death 1.wav](https://freesound.org/s/555412/) | tonsil5 | CC0 |
+| Explosão do Estufado | `burst.ogg` | [237928 · Messy Splat 3a](https://freesound.org/s/237928/) e [191697 · Muffled Boom](https://freesound.org/s/191697/) (os dois misturados, X195) | FoolBoyMedia; UnderlinedDesigns | CC BY 4.0; CC0 |
 | Pancada no jogador | `player_hit.ogg` | [276600 · body_hit.wav](https://freesound.org/s/276600/) | insanity54 | CC0 |
 | Jogador caindo | `player_fall.ogg` | [683472 · Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/) | Twigy233 | CC BY 4.0 |
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |

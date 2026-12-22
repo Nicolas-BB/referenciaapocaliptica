@@ -1,9 +1,11 @@
 extends GutTest
 ## Tests for the kinds of zombie in game/core/zombie_kinds.gd (N138-A to N147-A, N155-A).
+## The one that bursts is in test_blast_rules.gd.
 
 const COMMON := ZombieKinds.Kind.COMMON
 const FAST := ZombieKinds.Kind.FAST
 const TANK := ZombieKinds.Kind.TANK
+const BLOATED := ZombieKinds.Kind.BLOATED
 
 
 func test_the_common_one_did_not_change() -> void:
@@ -49,7 +51,8 @@ func test_the_lineup_keeps_the_total_of_the_wave() -> void:
 	assert_eq(kinds.size(), WaveRules.total(8, 1))
 	assert_eq(kinds.count(TANK), 1)
 	assert_eq(kinds.count(FAST), 10)
-	assert_eq(kinds.count(COMMON), 16)
+	assert_eq(kinds.count(BLOATED), 2)
+	assert_eq(kinds.count(COMMON), 14)
 
 
 func test_the_tank_has_4_times_the_health_of_the_wave() -> void:

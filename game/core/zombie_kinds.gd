@@ -3,8 +3,9 @@ extends RefCounted
 ## Pure rules for the kinds of zombie (RF-28, PES-41): the values of each one, and which ones
 ## come in each wave. The values are proposed, to be tuned by playing.
 
-## The common one, the "Estagiário", who runs, and the "Segurança", the tank (X187-A).
-enum Kind { COMMON, FAST, TANK }
+## The common one, the "Estagiário", who runs, the "Segurança", the tank (X187-A), and the
+## "Estufado", who bursts (E18, X190-A).
+enum Kind { COMMON, FAST, TANK, BLOATED }
 
 ## "speed" is in m/s; "health" is times the health of the common one in the same wave (N139-A);
 ## "damage" is per hit; "tear" is the s to tear off a board (N146-A); "flinch" is times the
@@ -40,6 +41,16 @@ const STATS := {
 		"runs": false,
 		"pitch": 0.75,  # X193-A
 	},
+	Kind.BLOATED:
+	{
+		"speed": 0.8,  # N151-A
+		"health": 1.0,  # N152-A
+		"damage": 0,  # it never hits: it bursts, see BlastRules
+		"tear": BarricadeRules.TEAR_TIME,  # N154-A
+		"flinch": 1.0,
+		"runs": false,
+		"pitch": 0.9,  # X198-A
+	},
 }
 
 ## The fast ones take the place of common ones from this wave on (N141-A).
@@ -50,6 +61,9 @@ const FAST_MAX_PERCENT := 40
 ## The tanks too: one in this wave, and one more every TANK_WAVE_STEP waves (N145-A).
 const TANK_FIRST_WAVE := 7
 const TANK_WAVE_STEP := 3
+## The ones that burst too, always the same share of the wave (N153-A).
+const BLOATED_FIRST_WAVE := 5
+const BLOATED_PERCENT := 10
 
 
 static func speed(kind: Kind) -> float:
@@ -76,6 +90,11 @@ static func pitch(kind: Kind) -> float:
 	return STATS[kind].pitch
 
 
+## True when [param kind] bursts instead of hitting (N148-A).
+static func bursts(kind: Kind) -> bool:
+	return kind == Kind.BLOATED
+
+
 ## The health of a zombie of [param kind] in [param wave]: it grows with the common one.
 static func health(kind: Kind, wave: int) -> int:
 	return roundi(WaveRules.zombie_health(wave) * STATS[kind].health)
@@ -100,17 +119,28 @@ static func tank_count(wave: int, players: int) -> int:
 	return floori(alone * WaveRules.group_factor(players))
 
 
+## How many of the [param total] zombies of [param wave] burst, rounded down (N153-A).
+static func bloated_count(wave: int, total: int) -> int:
+	if wave < BLOATED_FIRST_WAVE:
+		return 0
+	@warning_ignore("integer_division")
+	return total * BLOATED_PERCENT / 100
+
+
 ## The kind of each zombie of [param wave] with [param players] players, in the order they
-## come: the fast ones are drawn among the common ones, and the tanks come only in the second
-## half of the wave (N147-A).
+## come: the fast ones and the ones that burst are drawn among the common ones, and the tanks
+## come only in the second half of the wave (N147-A, N153-A).
 static func lineup(wave: int, players: int) -> Array[Kind]:
 	var total := WaveRules.total(wave, players)
 	var tanks := tank_count(wave, players)
 	var kinds: Array[Kind] = []
 	kinds.resize(total - tanks)
 	kinds.fill(Kind.COMMON)
-	for index in fast_count(wave, total):
+	var fast := fast_count(wave, total)
+	for index in fast:
 		kinds[index] = Kind.FAST
+	for index in bloated_count(wave, total):
+		kinds[fast + index] = Kind.BLOATED
 	kinds.shuffle()
 	var places := range(ceili(total / 2.0), total)
 	places.shuffle()

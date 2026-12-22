@@ -15,11 +15,11 @@ func test_every_body_has_every_clip() -> void:
 			assert_true(player.has_animation(clip_name), "kind %d, %s" % [kind, clip_name])
 
 
-func test_the_tank_walks_its_own_way() -> void:
+func test_the_tank_and_the_bloated_one_walk_their_own_way() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
 		var model: Node3D = autofree(ZombieBody.build(kind))
 		var player := model.get_node("AnimationPlayer") as AnimationPlayer
-		var own := kind == ZombieKinds.Kind.TANK
+		var own := kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED]
 		assert_eq(ZombieBody.has_own_walk(kind), own, "kind %d" % kind)
 		assert_eq(player.has_animation(ZombieBody.OWN_WALK), own, "kind %d" % kind)
 
@@ -59,13 +59,28 @@ func test_a_shot_to_the_arms_hits_the_tank_but_not_its_head() -> void:
 	tank.free()
 
 
-func test_only_the_tank_needs_the_area_of_the_arms() -> void:
+func test_only_the_wide_ones_need_the_area_of_the_arms() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
-		assert_eq(ZombieBody.has_arm_area(kind), kind == ZombieKinds.Kind.TANK, "kind %d" % kind)
+		var wide := kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED]
+		assert_eq(ZombieBody.has_arm_area(kind), wide, "kind %d" % kind)
 
 
-func test_the_tank_fits_through_every_entry() -> void:
-	var width := ZombieBody.body_shape(ZombieKinds.Kind.TANK).radius * 2.0
-	for kind: BarricadeRules.Kind in BarricadeRules.Kind.values():
-		assert_lt(width, BarricadeRules.width(kind))
-	assert_lt(ZombieBody.MODELS[ZombieKinds.Kind.TANK].height, BarricadeRules.HEIGHT)
+func test_the_bloated_one_stands_in_a_pose_of_its_walk() -> void:
+	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
+		var model: Node3D = autofree(ZombieBody.build(kind))
+		var player := model.get_node("AnimationPlayer") as AnimationPlayer
+		var own := kind == ZombieKinds.Kind.BLOATED
+		assert_eq(player.has_animation(ZombieBody.OWN_STAND), own, "kind %d" % kind)
+
+
+func test_the_shots_find_a_belly_90_cm_wide() -> void:
+	var bloated := ZombieBody.body_shape(ZombieKinds.Kind.BLOATED)
+	assert_almost_eq(bloated.radius, 0.45, 0.001)
+
+
+func test_every_zombie_fits_through_every_entry() -> void:
+	for zombie: ZombieKinds.Kind in ZombieKinds.Kind.values():
+		var width := ZombieBody.body_shape(zombie).radius * 2.0
+		for entry: BarricadeRules.Kind in BarricadeRules.Kind.values():
+			assert_lt(width, BarricadeRules.width(entry), "kind %d" % zombie)
+		assert_lt(ZombieBody.MODELS[zombie].height, BarricadeRules.HEIGHT, "kind %d" % zombie)

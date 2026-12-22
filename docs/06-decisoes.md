@@ -1348,3 +1348,17 @@ Pedido do usuário ao responder a rodada 108.
 | X192-A | Ele usa o andar cambaleante do próprio arquivo; bater e cair são os do comum. O grito do arquivo fica de fora |
 | X193-A | A voz é 25% mais grave |
 | N157-A | Uma área extra, só para os tiros, cobre os ombros e os braços: com a N156-A, 62% dos tiros ali passavam direto |
+
+## Rodada 112 · O Estufado, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X194-A | A explosão é uma nuvem verde, de gosma e fumaça, que se espalha até os 3 m e some em cerca de 1 s. Sem clarão e sem sangue |
+| X195-A | O som é um estouro molhado e abafado, escolhido no jogo entre 3 do Freesound. Escolhido: o 3, "Messy Splat 3a" misturado com "Muffled Boom" |
+| X196-A | Ele tem 1,80 m |
+| X197-A | Ele usa o andar do próprio arquivo, mais lento, no passo dos 0,8 m/s |
+| X198-A | A voz é 10% mais grave |
+| N158-A | Paredes e portas fechadas param a explosão |
+| N159-A | Um Estufado morto por uma explosão também explode |
+| N160-A | Com o Formatar, os Estufados só caem |
+| N161-A | A área que leva tiro tem 90 cm de largura |

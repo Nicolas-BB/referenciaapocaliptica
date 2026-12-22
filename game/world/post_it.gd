@@ -47,8 +47,8 @@ func throw(from: Vector3, target: Vector3, normal: Vector3, roll: float, collide
 
 
 func _process(delta: float) -> void:
-	if _sticks and not (is_instance_valid(_anchor) and _anchor.is_inside_tree()):
-		queue_free()  # the zombie it was on went away
+	if _sticks and _anchor_is_gone():
+		queue_free()
 		return
 	var at := _anchor_transform() * _place
 	_time += delta
@@ -63,6 +63,13 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	Papers.fade(self, PaperRules.opacity(_stuck, PostItRules.STICK_TIME))
+
+
+## The zombie it was on went away, or burst.
+func _anchor_is_gone() -> bool:
+	if not (is_instance_valid(_anchor) and _anchor.is_inside_tree()):
+		return true
+	return _bone >= 0 and not _anchor.is_visible_in_tree()
 
 
 func _anchor_transform() -> Transform3D:
