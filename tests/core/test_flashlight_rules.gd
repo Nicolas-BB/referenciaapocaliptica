@@ -6,6 +6,17 @@ const DOWN := DownRules.State.DOWN
 const SPECTATOR := DownRules.State.SPECTATOR
 
 
+func test_turning_it_on_or_off_clicks() -> void:
+	assert_true(FlashlightRules.clicks(true, false, false, 5000))
+	assert_true(FlashlightRules.clicks(false, true, false, 5000))
+	assert_false(FlashlightRules.clicks(true, true, false, 5000))
+
+
+func test_the_light_a_colleague_had_when_i_joined_does_not_click() -> void:
+	assert_false(FlashlightRules.clicks(true, false, false, 100))
+	assert_true(FlashlightRules.clicks(true, false, true, 100), "the own one always clicks")
+
+
 func test_lights_standing_and_down() -> void:
 	assert_true(FlashlightRules.is_lit(true, STANDING))
 	assert_true(FlashlightRules.is_lit(true, DOWN))

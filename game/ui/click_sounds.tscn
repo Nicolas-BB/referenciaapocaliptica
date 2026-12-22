@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/ui/click_sounds.gd" id="1_click_sounds"]
+[ext_resource type="AudioStream" path="res://assets/sounds/menu_click.ogg" id="2_click"]
+
+[node name="ClickSounds" type="AudioStreamPlayer"]
+stream = ExtResource("2_click")
+bus = &"Effects"
+script = ExtResource("1_click_sounds")

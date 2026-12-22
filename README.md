@@ -39,5 +39,10 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada
 - [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua
 - [Hammer on Wood](https://freesound.org/s/707864/), de L.i.Z.e.L.l.E_+ (CC0): a tábua pregada
+- [Gentle rain on metal roof](https://freesound.org/s/509113/), de wlabarron (CC0): a chuva
+- [Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/), de PNMCarrieRailfan ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): os trovões (três trechos)
+- [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
+- [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
+- [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu
 
 A caveira do abate é o ícone [skull](https://fontawesome.com/icons/skull?s=solid) do [Font Awesome Free](https://fontawesome.com) 6.7.2, da Fonticons, Inc. ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), com o preenchimento trocado para branco (no jogo, ela aparece dourada).

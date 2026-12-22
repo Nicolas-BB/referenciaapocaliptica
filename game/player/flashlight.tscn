@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://game/player/flashlight.gd" id="1_flashlight"]
+[ext_resource type="AudioStream" path="res://assets/sounds/flashlight.ogg" id="2_click"]
 
 [node name="Flashlight" type="SpotLight3D"]
 light_color = Color(1, 0.95, 0.85, 1)
@@ -11,3 +12,8 @@ spot_attenuation = 0.5
 spot_angle = 24.0
 spot_angle_attenuation = 0.8
 script = ExtResource("1_flashlight")
+
+[node name="Click" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_click")
+max_db = 0.0
+bus = &"Effects"

@@ -53,7 +53,7 @@ game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à 
 game/player/models/         uma cena para cada arma (pistola, Daily, Sprint e faca), com o modelo de assets/weapons/ no tamanho e na direção certos e o nó Flash na ponta; usadas na mão, na parede, na caixa e no chão
 game/player/held_gun.tscn   a arma que os colegas veem na mão do corpo 3D, com o braço levantado e o clarão
 game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado quando muda, e o aviso de cada tiro
-game/player/flashlight.tscn a lanterna: a tecla F, a luz e, nos outros PCs, para onde ela aponta
+game/player/flashlight.tscn a lanterna: a tecla F, a luz, o clique e, nos outros PCs, para onde ela aponta
 game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador): valores do servidor, enviados quando mudam, e a tela
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/player/player_sounds.gd os sons da Bia (nó Sounds da player.tscn): pancada, cair, reanimado, passos e coração
@@ -66,11 +66,13 @@ game/zombie/wave_sounds.gd  os sons das ondas (nó WaveSounds da main.tscn): a h
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
 game/world/hall_lamp.tscn   uma lâmpada de teto que ainda acende; com "faulty" marcado, ela falha de vez em quando
-game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpago, e todos os PCs mostram o clarão juntos
+game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpago e o trovão, e todos os PCs mostram o clarão e tocam o trovão juntos
+game/world/rain.gd          o som da chuva (nó Rain do mapa), em três pontos da varanda
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
 game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando e teclas)
+game/ui/click_sounds.tscn   autoload ClickSounds: o clique de todos os botões e chaves das telas
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
 game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
@@ -393,6 +395,12 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O power-up pegado** toca no nó `PowerUps/PickedSound`, no mesmo recado que já mostra o nome dele a todos (`_announce`).
 - **O abate** é o único som com recado novo (X161-A): na `Gun`, quando um tiro ou golpe mata (`_hit`), o servidor chama `_kill_from_server` só no PC do dono, que toca `Gun/Sounds/Kill` e mostra a caveira (`_show_kill`, H33-A). Se o dono é o próprio servidor, faz isso direto. A marca de acerto (`Hud/HitMark`) é um `Control` no centro da tela com duas linhas (`ColorRect`) giradas 45° para cada lado; `_size_mark` muda o comprimento delas e as mantém centradas no meio da mira (H31-A). A caveira (`Hud/KillMark`) é um `TextureRect` com o ícone `assets/ui/skull.svg`, desenhado depois da cruz e da marca de acerto, para ficar por cima das duas (H38-B, H41-A). O SVG é importado com escala 0,125 (64 px, o maior tamanho em que ela aparece). As regras puras da animação ficam em `game/core/kill_mark_rules.gd` (`KillMarkRules`): o tamanho e a opacidade a cada momento, pelo tempo desde o abate (H40-B). O gemido final do zumbi toca 6 dB mais baixo (`SoundRules.DEATH_DB`, X172-A).
 - **A compra** toca no PC de quem compra, na hora do E, se o dinheiro dá (N120-A): `Wallet.ring_up()`, chamado pela porta, pela arma da parede e pela caixa, que toca `Wallet/PurchaseSound`.
+- **O trovão** toca no nó `Thunder` da `storm.tscn`, um `AudioStreamPlayer3D` do lado de fora da varanda, sem limite de distância. O servidor sorteia o atraso (`StormRules.thunder_delay`) e qual dos três trovões, e manda os dois no aviso do relâmpago que já existia (`_strike`). Cada PC conta o atraso e toca (N122-A, a segunda exceção à L25-A).
+- **A chuva** (`Rain`, no `office_map.tscn`) são três `AudioStreamPlayer3D` ao longo da varanda, com o mesmo arquivo em loop. Cada um começa num momento diferente (`StormRules.rain_start`), para não soar como um só. O alcance é de 25 m, em `StormRules`. Cada PC toca a sua, sem nada na rede.
+- **O clique da lanterna** toca no nó `Click` da `flashlight.tscn`, quando `on` muda; esse valor já chegava aos colegas. `FlashlightRules.clicks` deixa a lanterna dos colegas muda no primeiro segundo depois de entrar, quando chega o estado da partida. Para o dono, toca sem lado.
+- **O clique dos menus** é o autoload `ClickSounds`: ele vê cada nó que entra no jogo e, se for um botão (`BaseButton`), toca quando ele é apertado. Assim, um botão novo já nasce com som. Por ficar fora das cenas, o clique não é cortado quando a partida fecha.
+- **A música do menu** toca no nó `MenuMusic` da `main.tscn`, no canal `Music`. Quando a partida começa, a `main.gd` baixa o volume até zero em 1 s e para a música (N125-A). Voltar ao menu recarrega a cena, e a música começa de novo.
+- **No servidor dedicado sem janela**, nada disso se ouve; no dedicado com janela, a música some do mesmo jeito.
 
 ### Ônibus (teste, PES-49)
 

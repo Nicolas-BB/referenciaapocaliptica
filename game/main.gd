@@ -11,6 +11,7 @@ const PING_MODE := "res://game/dev/ping_mode.tscn"
 ## The hall with the bus, in the place of the office (PES-49). Only the path: the normal game
 ## never loads it.
 const BUS_TEST_MAP := "res://game/world/bus_test_map.tscn"
+const MUSIC_FADE_TIME := 1.0  # s for the music of the menu to go away in a match (N125-A)
 
 ## True when the game was opened with the command of the bus test (F26-A).
 var _bus_test := BusRules.test_requested(OS.get_cmdline_user_args())
@@ -23,6 +24,7 @@ var _bus_test := BusRules.test_requested(OS.get_cmdline_user_args())
 @onready var _server_panel: Control = $ServerPanel
 @onready var _menu: MainMenu = $MainMenu
 @onready var _backdrop: MenuBackdrop = $MenuBackdrop  # the office behind the menu (X133-C)
+@onready var _menu_music: AudioStreamPlayer = $MenuMusic
 @onready var _horde: Horde = $Horde
 @onready var _game_over: GameOver = $GameOver
 
@@ -81,6 +83,7 @@ func _start_headless_server() -> void:
 func _on_match_started() -> void:
 	_menu.hide()
 	_backdrop.stop()
+	_fade_menu_music()
 	if multiplayer.is_server():
 		if not _bus_test:  # no zombies in the test of the bus (W45-A)
 			_horde.open()
@@ -92,6 +95,14 @@ func _on_match_started() -> void:
 	_esc_menu.enabled = true
 	if multiplayer.is_server():
 		_show_host_address()
+
+
+## The music of the menu goes away little by little. Leaving the match loads this scene again,
+## and the music starts with it (X139-A, N125-A).
+func _fade_menu_music() -> void:
+	var tween := create_tween()
+	tween.tween_property(_menu_music, "volume_linear", 0.0, MUSIC_FADE_TIME)
+	tween.tween_callback(_menu_music.stop)
 
 
 ## Only the host sees its own IP, so the others can type it (O4-Ok).

@@ -20,6 +20,7 @@ Network="*res://game/network/network.gd"
 WindowMode="*res://game/ui/window_mode.gd"
 FpsCounter="*res://game/ui/fps_counter.tscn"
 Options="*res://game/ui/options.gd"
+ClickSounds="*res://game/ui/click_sounds.tscn"
 
 [editor_plugins]
 
