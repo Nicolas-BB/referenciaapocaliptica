@@ -183,7 +183,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 
 ### Tipos de zumbi (M5, PES-41, RF-28)
 
-Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Estufado (gordo explosivo) já está decidido, na rodada 109, e entra no próximo PR.
+Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Estufado (gordo explosivo) tem uma tabela só dele, mais abaixo.
 
 | | Comum | Estagiário (rápido) | Segurança (tanque) | Decisão |
 |---|---|---|---|---|
@@ -201,6 +201,29 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 
 - **A área dos ombros e dos braços do Segurança** é só para os tiros: vale como corpo, acompanha a animação e não esbarra em nada, então ele passa pelas entradas (N157-A).
 - **Correndo, o Estagiário larga o golpe:** se o alvo foge no meio da animação de golpe, ele volta a correr na hora, para não deslizar golpeando o ar.
+
+#### Estufado, o zumbi que explode (E18, X190-A)
+
+Ele não golpeia: quando alcança o alvo, para, rosna e incha por 1 s, e então explode. Se morrer antes, explode na hora.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | Funcionário da copa, muito gordo, de barriga verde que brilha no escuro, sem sangue; 1,80 m | X189-A, X196-A |
+| Velocidade | 0,8 m/s, com o andar do próprio arquivo | N151-A, X197-A |
+| Vida | A do comum da mesma onda | N152-A |
+| Quando vem | Da onda 5 em diante: 10% da onda, arredondado para baixo e sorteado no meio dos comuns | N153-A |
+| Tábuas e reação ao tiro | Iguais às do comum | N154-A |
+| Quando explode | 1 s depois de chegar a 1,5 m do alvo (o alcance do golpe), ou na hora, ao morrer | N148-A |
+| Dano da explosão | 80 no centro, caindo até 20 a 3 m; nada além disso | N149-A |
+| Quem ela atinge | Jogadores e outros zumbis; ninguém ganha dinheiro pelos zumbis que ela mata, e eles não deixam power-up | N150-A |
+| O que ela não atravessa | Paredes e portas fechadas. As tábuas não a param, e ela não as quebra | N158-A, N154-A |
+| Em cadeia | Um Estufado morto por uma explosão também explode | N159-A |
+| Com o Formatar | Ele só cai, sem explodir | N160-A |
+| Corpo que leva tiro | 90 cm de largura, até 1,60 m; cabeça de 15 cm de raio; e uma área fina nos ombros e nos braços, só para os tiros | N161-A |
+| Na tela | Uma nuvem verde de gosma e fumaça até os 3 m, que some em cerca de 1 s, sem clarão; o corpo some junto | X194-A |
+| Voz | Os mesmos sons, 10% mais graves | X198-A |
+
+Matar um Estufado com um tiro ou com a faca paga como qualquer abate (G36-A).
 
 ## Vida da Bia (M2)
 

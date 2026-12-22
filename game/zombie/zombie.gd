@@ -19,7 +19,8 @@ extends CharacterBody3D
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
-## boards, how much a hit swings it and how its voice sounds (PES-41).
+## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
+## instead of hitting: see [Burster].
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -80,6 +81,7 @@ var _flinch := Flinch.new()
 var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
 var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
+var _burster: Burster = null  # only for the kind that bursts (N148-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -116,7 +118,12 @@ func _ready() -> void:
 	if ZombieBody.has_arm_area(kind):
 		_arms = ArmArea.new()
 		add_child(_arms)
-		_arms.build(_skeleton)
+		_arms.build(_skeleton, ZombieBody.MODELS[kind].arm_area)
+	if ZombieKinds.bursts(kind):
+		_burster = Burster.new()
+		_burster.name = "Burster"  # the same on every PC, for its messages
+		add_child(_burster)
+		_burster.build(self, _skeleton)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
 	_skeleton.skeleton_updated.connect(_follow_bones)
 	_last_position = global_position
@@ -142,12 +149,15 @@ func _process(delta: float) -> void:
 ## Server only. With no health left, the zombie falls on every PC, and the server removes it
 ## after [constant ZombieRules.DEATH_TIME] (N57-B; was at once, Z15-A). The horde brings the
 ## next one of the wave, if there is one (Z25-A).
+## With [param bursts] false, the kind that bursts when it dies just falls (N160-A).
 ## Returns true when this hit killed it, for the money of the shot (G10-A).
-func take_damage(amount: int) -> bool:
+func take_damage(amount: int, bursts := true) -> bool:
 	if not is_alive():
 		return false  # already dead, lying on the floor
 	health -= amount
 	if health <= 0:
+		if _burster != null and not bursts:
+			_burster.defuse()
 		dead = true
 		_dead_left = ZombieRules.DEATH_TIME
 		return true
@@ -175,6 +185,22 @@ func flinch(parts: Array, direction: Vector3) -> void:
 		_flinch.hit(part, direction)
 
 
+## The sound of an attack, on this PC.
+func growl() -> void:
+	_say(GROWLS.pick_random())
+
+
+## It burst, on this PC: nothing of the body is left, and its voice stops. The sticky notes on
+## it go away too.
+func vanish() -> void:
+	set_process(false)
+	_clips.pause()
+	$Model.hide()
+	$FloorStain.queue_free()
+	_moan.stop()
+	_voice.stop()
+
+
 ## The bones of its body, for the sticky notes to go along with them (N78-A).
 func skeleton() -> Skeleton3D:
 	return _skeleton
@@ -196,12 +222,17 @@ static func is_head(collider: Object) -> bool:
 
 func _physics_process(delta: float) -> void:
 	if dead:
+		if _burster != null:
+			_burster.burst()  # here, and not in take_damage: the shot that killed it ends first
 		_dead_left -= delta
 		if _dead_left <= 0.0:
 			queue_free()
 		return
 	var walk := Vector3.ZERO
-	if entry != null:
+	if _burster != null and _burster.is_lit():
+		if _burster.burn(delta):
+			take_damage(health)  # nobody earns for it
+	elif entry != null:
 		walk = _come_in(delta)
 	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
@@ -217,7 +248,8 @@ func _physics_process(delta: float) -> void:
 
 ## Server only. Hits only its target: the first hit comes
 ## [constant HealthRules.FIRST_ATTACK_DELAY] after it gets within reach, then one every
-## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A).
+## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A). The kind that
+## bursts lights its fuse instead (N148-A).
 func _attack(delta: float) -> void:
 	var target_health: Health = null
 	if is_instance_valid(target):
@@ -230,6 +262,9 @@ func _attack(delta: float) -> void:
 	)
 	if not in_reach:
 		_was_in_reach = false
+		return
+	if _burster != null:
+		_burster.light()
 		return
 	if not _was_in_reach:
 		_was_in_reach = true
@@ -250,7 +285,7 @@ func _set_attacks(value: int) -> void:
 	_attack_left = ZombieRules.ATTACK_TIME
 	_shown = -1  # a hit while the last attack still shows plays it from the start
 	if is_node_ready():
-		_say(GROWLS.pick_random())
+		growl()
 
 
 func _set_dead(value: bool) -> void:
@@ -260,7 +295,8 @@ func _set_dead(value: bool) -> void:
 	if dead and is_node_ready():
 		_lie_down()
 		_moan.stop()
-		_say(DEATH_SOUND, SoundRules.DEATH_DB)
+		if $Model.visible:  # it did not burst
+			_say(DEATH_SOUND, SoundRules.DEATH_DB)
 
 
 ## A moan every [method SoundRules.moan_wait] seconds, if not too many are moaning (N103-A).
@@ -299,6 +335,8 @@ func _play(clip: ZombieRules.Clip) -> void:
 	match clip:
 		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
 			_clips.play(ZombieBody.OWN_WALK, BLEND, ZombieBody.MODELS[kind].walk_speed)
+		ZombieRules.Clip.IDLE when ZombieBody.has_own_stand(kind):
+			_clips.play(ZombieBody.OWN_STAND, BLEND)
 		ZombieRules.Clip.WALK:
 			_clips.play_section(clip_name, WALK_START, WALK_END, BLEND)
 		ZombieRules.Clip.ATTACK:

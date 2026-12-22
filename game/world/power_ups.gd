@@ -112,11 +112,11 @@ func _apply(kind: int, player: Player) -> void:
 
 ## Every zombie alive dies at once, the ones in the yard too, leaving no power-up and paying
 ## nobody for the kills; each player earns the prize instead (G27-A, N54-Ok, G34-A). The ones
-## still to come in the wave keep coming.
+## still to come in the wave keep coming. None of them bursts (N160-A).
 func _format() -> void:
 	for zombie: Zombie in zombies.get_children():
 		if zombie.is_alive():
-			zombie.take_damage(zombie.health)
+			zombie.take_damage(zombie.health, false)
 	_pay_everyone(PowerUpRules.FORMAT_PAY)
 
 

@@ -23,6 +23,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Zombie Roar](https://freesound.org/s/315846/), de gneube ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): um rosnado do zumbi
 - [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
 - [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
+- [Messy Splat 3a](https://freesound.org/s/237928/), de FoolBoyMedia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), misturado com [Muffled Boom](https://freesound.org/s/191697/), de UnderlinedDesigns (CC0): a explosão do Estufado
 - [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
 - [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
 - [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado
