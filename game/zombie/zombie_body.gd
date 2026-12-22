@@ -39,6 +39,7 @@ const MODELS := {
 		"body_radius": 0.45,
 		"body_height": 1.7,
 		"head_radius": 0.17,
+		"arm_area": true,  # its arms are too far from the capsule (N157-A)
 		"walk": "Mummy_Stagger_inplace",
 		"walk_speed": 1.13,  # its feet go at 0.44 m/s, and the tank at 0.5
 	},
@@ -82,6 +83,11 @@ static func head_shape(kind: ZombieKinds.Kind) -> SphereShape3D:
 	var shape := SphereShape3D.new()
 	shape.radius = MODELS[kind].head_radius
 	return shape
+
+
+## True when [param kind] needs an [ArmArea] for the shots to its arms.
+static func has_arm_area(kind: ZombieKinds.Kind) -> bool:
+	return MODELS[kind].has("arm_area")
 
 
 static func has_own_walk(kind: ZombieKinds.Kind) -> bool:

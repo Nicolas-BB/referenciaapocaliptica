@@ -183,20 +183,24 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 
 ### Tipos de zumbi (M5, PES-41, RF-28)
 
-Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Segurança (tanque) e o Estufado (gordo explosivo) já estão decididos, nas rodadas 107 a 109, e entram nos próximos PRs.
+Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Estufado (gordo explosivo) já está decidido, na rodada 109, e entra no próximo PR.
 
-| | Comum | Estagiário (rápido) | Decisão |
-|---|---|---|---|
-| Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá, com as animações do comum | X183-A, X184-A |
-| Altura | 1,8 m | 1,76 m | X191-A |
-| Velocidade | 0,4 m/s | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | N138-A |
-| Vida | A da onda | Metade | N139-A |
-| Golpe | 25 | 15, no mesmo ritmo | N140-A |
-| Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | N141-A, N147-A |
-| Tábuas | Uma a cada 1,5 s | Igual | N146-A |
-| Voz | A dos arquivos | Os mesmos sons, 25% mais agudos | X188-A |
+| | Comum | Estagiário (rápido) | Segurança (tanque) | Decisão |
+|---|---|---|---|---|
+| Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá | Enorme e largo, de uniforme escuro rasgado e colete | X183-A, X184-A, X185-A |
+| Animações | As dele | As do comum | O andar cambaleante é próprio; o resto é do comum | X192-A |
+| Altura | 1,8 m | 1,76 m | 2,10 m | X186-A, X191-A |
+| Velocidade | 0,4 m/s | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N138-A, N142-A |
+| Vida | A da onda | Metade | 4 vezes | N139-A, N143-A |
+| Golpe | 25 | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N140-A, N144-A |
+| Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | Da onda 7 em diante: 1, e mais 1 a cada 3 ondas, só na segunda metade da onda. Em grupo, aumenta como o total (Z23-A), arredondado para baixo | N141-A, N145-A, N147-A |
+| Tábuas | Uma a cada 1,5 s | Igual | Uma a cada 0,75 s | N146-A |
+| Reação ao tiro | 15° por tiro, até 30° | Igual | 5° por tiro, até 10° | N155-A |
+| Corpo que leva tiro | 70 cm de largura, até 1,45 m; cabeça de 15 cm de raio | Igual | 90 cm de largura, até 1,70 m; cabeça de 17 cm de raio; e uma área nos ombros e nos braços | N156-A, N157-A |
+| Voz | A dos arquivos | Os mesmos sons, 25% mais agudos | Os mesmos sons, 25% mais graves | X188-A, X193-A |
 
-- **Correndo, ele larga o golpe:** se o alvo foge no meio da animação de golpe, ele volta a correr na hora, para não deslizar golpeando o ar.
+- **A área dos ombros e dos braços do Segurança** é só para os tiros: vale como corpo, acompanha a animação e não esbarra em nada, então ele passa pelas entradas (N157-A).
+- **Correndo, o Estagiário larga o golpe:** se o alvo foge no meio da animação de golpe, ele volta a correr na hora, para não deslizar golpeando o ar.
 
 ## Vida da Bia (M2)
 

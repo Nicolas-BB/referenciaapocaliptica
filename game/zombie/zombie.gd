@@ -79,6 +79,7 @@ var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
 var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
+var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -112,8 +113,12 @@ func _ready() -> void:
 	_head_top_bone = ZombieBody.head_top(_skeleton)
 	_flinch.strength = ZombieKinds.flinch(kind)
 	_skeleton.add_child(_flinch)
+	if ZombieBody.has_arm_area(kind):
+		_arms = ArmArea.new()
+		add_child(_arms)
+		_arms.build(_skeleton)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
-	_skeleton.skeleton_updated.connect(_follow_head)
+	_skeleton.skeleton_updated.connect(_follow_bones)
 	_last_position = global_position
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
@@ -175,7 +180,7 @@ func skeleton() -> Skeleton3D:
 	return _skeleton
 
 
-## The zombie a line of a shot hit, through its body or the ball of its head, or null.
+## The zombie a line of a shot hit, through its body, its arms or the ball of its head, or null.
 static func hit_by(collider: Object) -> Zombie:
 	if collider is Zombie:
 		return collider
@@ -186,7 +191,7 @@ static func hit_by(collider: Object) -> Zombie:
 
 ## True when a line of a shot hit the ball of the head of a zombie (X52-A).
 static func is_head(collider: Object) -> bool:
-	return collider is Area3D and (collider as Node).get_parent() is Zombie
+	return collider is Area3D and not collider is ArmArea and hit_by(collider) != null
 
 
 func _physics_process(delta: float) -> void:
@@ -285,6 +290,8 @@ func _say(stream: AudioStream, volume_db := 0.0) -> void:
 func _lie_down() -> void:
 	$Shape.set_deferred("disabled", true)
 	$Head/Shape.set_deferred("disabled", true)
+	if _arms != null:
+		_arms.turn_off()
 
 
 func _play(clip: ZombieRules.Clip) -> void:
@@ -324,14 +331,17 @@ func _walk_in_place() -> void:
 		walk.track_set_key_value(track, key, hips)
 
 
-## Moves the ball of the head to the middle of the head of the animation, with the swing of a
-## hit (N132-A), on every PC: the server decides the shots with its own (X52-A).
-func _follow_head() -> void:
+## Moves the ball of the head to the middle of the head of the animation, and the area of the
+## arms along them, with the swing of a hit (N132-A), on every PC: the server decides the shots
+## with its own (X52-A).
+func _follow_bones() -> void:
 	if not is_inside_tree() or not _skeleton.is_inside_tree():
 		return  # the skeleton may still update once while the zombie goes away
 	var bottom := _skeleton.get_bone_global_pose(_head_bone).origin
 	var top := _skeleton.get_bone_global_pose(_head_top_bone).origin
 	_head.global_position = _skeleton.global_transform * ((bottom + top) / 2.0)
+	if _arms != null:
+		_arms.follow()
 
 
 ## Until it is [constant ZombieRules.STOP_DISTANCE] away from the target, returns the

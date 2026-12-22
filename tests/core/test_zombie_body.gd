@@ -46,6 +46,24 @@ func test_the_shots_find_a_wider_and_taller_tank() -> void:
 	assert_almost_eq(ZombieBody.head_shape(ZombieKinds.Kind.TANK).radius, 0.17, 0.001)
 
 
+func test_a_shot_to_the_arms_hits_the_tank_but_not_its_head() -> void:
+	var tank := Zombie.new()
+	var arms := ArmArea.new()
+	var head := Area3D.new()
+	tank.add_child(arms)
+	tank.add_child(head)
+	assert_eq(Zombie.hit_by(arms), tank)
+	assert_false(Zombie.is_head(arms))
+	assert_true(Zombie.is_head(head))
+	tank._flinch.free()  # outside the tree, no skeleton holds it
+	tank.free()
+
+
+func test_only_the_tank_needs_the_area_of_the_arms() -> void:
+	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
+		assert_eq(ZombieBody.has_arm_area(kind), kind == ZombieKinds.Kind.TANK, "kind %d" % kind)
+
+
 func test_the_tank_fits_through_every_entry() -> void:
 	var width := ZombieBody.body_shape(ZombieKinds.Kind.TANK).radius * 2.0
 	for kind: BarricadeRules.Kind in BarricadeRules.Kind.values():
