@@ -124,7 +124,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
 - **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s. Enquanto ainda está lá fora, entrando, não persegue ninguém (Z30-A).
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
-- **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele.
+- **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele. Ele vira aos poucos, até 360° por segundo: meia volta leva 0,5 s (N110-A). Enquanto o corpo vira, os pés já vão na direção nova, e o ataque não espera (N127-A).
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
 - **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
 - **O golpe é visível** (X11-A): ~~ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.~~ (revisto na PES-34) ao golpear, o zumbi faz a animação de golpe, para todos. Arrancar uma tábua também mostra o golpe (N58-A).
@@ -156,7 +156,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - **andar ou parado:** pela velocidade que o PC vê, numa média de cerca de 0,2 s; acima de 0,1 m/s, anda;
   - **golpear:** quando o número de golpes muda; o golpe mostra só o primeiro 1 s do clipe, em que os braços descem (X45-B);
   - **morrer:** quando o servidor avisa que o zumbi morreu.
-- **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por 0,1 s.
+- **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
 - **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; zumbis rápidos, de outros tipos, ficam para a PES-41 (X55-A).
 - **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
 
@@ -167,7 +167,8 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 | Corpo que leva tiro | Do chão até 1,45 m | X56-A |
 | Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
 | Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
-| Mistura entre animações | 0,1 s | X50-A |
+| Mistura entre animações | 0,25 s | N109-A |
+| Giro do corpo | Até 360° por segundo | N110-A |
 | Morto na tela | 3 s | X46-B, X51-A |
 
 ## Vida da Bia (M2)

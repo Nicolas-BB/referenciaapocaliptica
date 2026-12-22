@@ -8,6 +8,7 @@ extends RefCounted
 enum Clip { IDLE, WALK, ATTACK, DEATH }
 
 const SPEED := 0.4  # m/s in every wave: the pace of the walk clip (X49; was 4, Z9-B, Z27-A)
+const TURN_SPEED := TAU  # rad/s: a full turn in 1 s, half a turn in 0.5 s (N110-A)
 const STOP_DISTANCE := 1.0  # m: stops this close to the target, facing it (Z12-A)
 const TARGET_INTERVAL := 0.5  # s between two choices of the nearest player (Z10-A)
 const SAFE_SPAWN_DISTANCE := 10.0  # m: spawn points closer to a player are avoided (Z7-A)
@@ -47,6 +48,18 @@ static func spawn_choices(points: Array[Vector3], players: Array[Vector3]) -> Ar
 	if choices.is_empty() and farthest != -1:
 		choices.append(farthest)
 	return choices
+
+
+## The turn of a zombie, in radians, that faces [param direction] on the floor. The front of a
+## node is -Z.
+static func facing(direction: Vector3) -> float:
+	return atan2(-direction.x, -direction.z)
+
+
+## The turn of a zombie after [param delta] s of turning from [param current] towards
+## [param goal], by the shorter side and at most at [constant TURN_SPEED] (N110-A).
+static func turned(current: float, goal: float, delta: float) -> float:
+	return rotate_toward(current, goal, TURN_SPEED * delta)
 
 
 ## The clip a zombie shows (N57-B, L21-Ok): dead, it falls and lies; then a hit or a board

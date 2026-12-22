@@ -1131,7 +1131,7 @@ No teste da v0.4.13, o usuário notou o tiro do Grampeador cerca de 1 s atrasado
 |---|---|
 | X160-B | O tiro do Grampeador fica só com a batida principal, um "clac" seco de cerca de 0,2 s |
 | D28-A | A correção do tiro sai num PR pequeno (release v0.4.14); as animações e o balanço viram uma issue nova no M5, "Zumbi: animações mais suaves e reação ao tiro", com o RF-58 |
-| N109-A | A mistura entre as animações do zumbi passa de 0,1 s para 0,25 s, e o ataque passa a misturar de verdade, sem pular para o começo. ~~X50-A (0,1 s)~~ |
+| N109-A | A mistura entre as animações do zumbi passa de 0,1 s para 0,25 s, ~~e o ataque passa a misturar de verdade, sem pular para o começo~~ (medido em 2026-12-22: o ataque já misturava; só o tempo era curto). ~~X50-A (0,1 s)~~ |
 | N110-A | O servidor gira o zumbi aos poucos, até 360° por segundo (meia volta em 0,5 s), sem mudar a rede |
 | N111-A | A cada acerto, o servidor manda a todos um recado pequeno com o zumbi e o osso atingido |
 | N112-A | O osso atingido (cabeça, tronco, braço ou perna) gira cerca de 15° para trás, na direção do tiro, e volta em 0,25 s; vários tiros somam até um limite |
@@ -1255,3 +1255,18 @@ A parte 4 da PES-60 (D27-A), a última dos sons.
 | X180 | Lanterna: "Small_Flashlight_Click_on_Fast.wav" (502506, Rudmer_Rotteveel, CC0) |
 | X181 | Menus: "UI Click Soft Tap" (878237, Qvantor, CC0) |
 | X182 | A emenda da música do menu (155139, burning-mir, CC0) está boa |
+
+## Rodada 105 · Zumbi mais vivo, PES-65 (2026-12-22)
+
+O que faltava decidir depois da rodada 93.
+
+| Código | Decisão |
+|---|---|
+| D33-A | Dois PRs: primeiro a mistura das animações e o giro (v0.4.18), depois a reação ao tiro (v0.4.19) |
+| N127-A | Enquanto o corpo gira, os pés já vão na direção nova, e o ataque não espera o giro |
+| N128-A | Os balanços de vários tiros somam até 30° |
+| N129-A | O balanço vai em 0,05 s e volta em 0,20 s, como um tranco |
+| N130-A | Num tiro com várias bolinhas, cada parte atingida balança uma vez |
+| N131-A | A régua balança o tronco para trás |
+| N132-A | A área da cabeça que leva tiro acompanha o balanço |
+| L26-A | Quem atira também espera o recado do servidor para ver o balanço |
