@@ -9,7 +9,16 @@ extends SpotLight3D
 const OWN_PLACE := Vector3(-0.2, -0.15, 0.0)  # m from the camera: aside, for the shadows to show
 const OTHERS_FORWARD := 0.35  # m in front of the body, so it does not light its own body
 
-var on := true
+## Every PC hears the click when this changes, with nothing new on the network (N124-A).
+var on := true:
+	set(value):
+		var clicks := (
+			is_node_ready()
+			and FlashlightRules.clicks(on, value, _is_mine, Time.get_ticks_msec() - _ready_at)
+		)
+		on = value
+		if clicks:
+			_click.play()
 ## How far up she looks, in radians. The owner reads it from the camera; the others, from here.
 var pitch: float:
 	get:
@@ -19,13 +28,20 @@ var pitch: float:
 
 var _is_mine := false
 var _shown_pitch := 0.0
+var _ready_at := 0  # Time.get_ticks_msec() when the player appeared on this PC
 
 @onready var _player: Player = get_parent()
 @onready var _camera: Camera3D = _player.get_node("Camera3D")
+@onready var _click: AudioStreamPlayer3D = $Click
 
 
 func _ready() -> void:
 	_is_mine = is_multiplayer_authority()
+	_ready_at = Time.get_ticks_msec()
+	_click.max_distance = FlashlightRules.CLICK_RANGE
+	_click.unit_size = FlashlightRules.CLICK_UNIT_SIZE
+	if _is_mine:
+		_click.panning_strength = 0.0  # the own one has no side, like the other own sounds
 	spot_range = FlashlightRules.light_range(_is_mine)
 	Options.changed.connect(_apply_options)
 	_apply_options()

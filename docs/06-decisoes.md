@@ -969,7 +969,7 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | F27-A | O F3 mostra e esconde os FPS no canto da tela, também no `.exe`. Sai num PR próprio, antes da lanterna |
 | N95-A | Quem caiu continua com a lanterna ligada; quem morre e vira espectador fica sem ela |
 | N96-A | Sem aviso na tela para a lanterna; a tecla F entra nos controles das notas da release |
-| N97-A | O som do clique da lanterna fica para quando entrarem os sons (RF-32) |
+| N97-A | O som do clique da lanterna fica para quando entrarem os sons (RF-32). Entrou na PES-60 (N124-A) |
 
 ## Rodada 79 · Detalhes da noite, PES-53 (2026-12-16)
 
@@ -1069,7 +1069,7 @@ O usuário marcou um quinto ping, nas entradas da varanda do salão: elas devem 
 | X138-A | ~~O teste compara a ElevenLabs e o Stable Audio, que fazem efeitos e música; a vencedora faz todos os sons~~ (revista na rodada 89 pela X146-B) |
 | X139-A | Música no menu e um trecho curto quando a onda começa e quando termina. Na partida, só a chuva e o trovão. Nada que lembre o Call of Duty (RNF-06). ~~O trecho do começo da onda~~ (revisto pela N99-A) |
 | X140-A | Os sons do mundo são 3D (zumbis, tiros dos colegas, portas, caixa, power-ups, trovão); a própria arma, a interface e a música tocam sem posição |
-| L25-A | Cada PC toca os sons a partir do que já chega pela rede (tiro, golpe, morte, porta), sem nada novo na rede, como as animações (L16-Ok) |
+| L25-A | Cada PC toca os sons a partir do que já chega pela rede (tiro, golpe, morte, porta), sem nada novo na rede, como as animações (L16-Ok). Exceções: o abate (X161-A) e o trovão (N122-A) |
 | F29-B | Dois controles de volume nas opções: "Efeitos" e "Música" |
 | D27-A | 4 PRs, cada um com a sua release: (1) base, volume e armas; (2) zumbis e jogador; (3) mundo e as músicas da onda; (4) clima, lanterna, menus e a música do menu |
 | X141-A | Efeitos em `.ogg` até 300 KB cada e músicas até 3 MB, em `assets/sounds/` e `assets/music/` |
@@ -1227,3 +1227,31 @@ No teste do "x" fino, o usuário pediu uma caveira que aparece rápido, num "dro
 | H41-A | A caveira cobre a cruz da mira enquanto aparece |
 | X171 | (escolhido no teste) O som de abate é o "User Interface Elegant Wooden Confirmation Sound" (Freesound 822568, qubodup, CC0). Antes dele, dois grupos de candidatos não serviram: o primeiro, de moedas e power-ups de 8 bits, era animado demais; o segundo, de batidas e socos de fliperama, era pouco satisfatório |
 | X172-A | O gemido final do zumbi fica 6 dB mais baixo para todos: no teste, ele cobria o som de abate |
+
+## Rodada 103 · Clima, lanterna e menus, PES-60 (2026-12-22)
+
+A parte 4 da PES-60 (D27-A), a última dos sons.
+
+| Código | Decisão |
+|---|---|
+| X173-A | Entram a chuva, o trovão, a lanterna, o clique dos menus e a música do menu. O zumbido da lâmpada que falha fica de fora |
+| N121-A | A chuva é em 3D, vinda da varanda, até 25 m |
+| X174-A | Três trovões de até 9 s, sorteados |
+| N122-A | O trovão vem de 1 a 3 s depois do relâmpago, igual para todos: o servidor manda o atraso e qual trovão no aviso do relâmpago, que já existia. É uma exceção à L25-A |
+| N123-A | Com "Luz piscando" desligada, o trovão toca mesmo assim |
+| N124-A | O clique da lanterna toca sem posição para o dono e em 3D, até 10 m, para os colegas |
+| X175-A | Nos menus, som só ao clicar em botões e chaves |
+| N125-A | A música do menu some em 1 s quando a partida começa e volta no menu principal |
+| X176-A | A chuva e o trovão tocam também no menu principal, junto com a música |
+| X177-Ok | As buscas no Freesound para a chuva, a lanterna e o clique dos menus |
+
+## Rodada 104 · Os sons escolhidos no teste, PES-60 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X178 | Chuva: "Gentle rain on metal roof" (509113, wlabarron, CC0) |
+| N126 | A chuva toca no volume do arquivo (0 dB) |
+| X179 | Os três trechos do trovão (681517, PNMCarrieRailfan, CC BY-NC 4.0) servem |
+| X180 | Lanterna: "Small_Flashlight_Click_on_Fast.wav" (502506, Rudmer_Rotteveel, CC0) |
+| X181 | Menus: "UI Click Soft Tap" (878237, Qvantor, CC0) |
+| X182 | A emenda da música do menu (155139, burning-mir, CC0) está boa |

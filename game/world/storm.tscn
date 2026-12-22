@@ -4,3 +4,8 @@
 
 [node name="Storm" type="Node"]
 script = ExtResource("1_storm")
+
+[node name="Thunder" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 6, 2)
+unit_size = 30.0
+bus = &"Effects"

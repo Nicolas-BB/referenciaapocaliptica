@@ -105,7 +105,7 @@ Cada jogador tem uma lanterna (RF-54). Desde a noite (PES-53), o mapa fica muito
 - **Sem bateria** (N91-A): ela nunca acaba.
 - **Tecla F** liga e desliga, e a partida começa com ela ligada (N92-A). Ela também volta ligada quando a partida recomeça e quando o espectador volta.
 - **Quem caiu** continua com ela, e pode ligar e desligar; quem vira espectador fica sem (N95-A).
-- **Sem aviso na tela** (N96-A). O som do clique fica para quando entrarem os sons (N97-A).
+- **Sem aviso na tela** (N96-A). Ligar e desligar faz um clique, que os colegas ouvem até 10 m (N124-A).
 - **Todos veem as lanternas de todos** (N93-A), para saber para onde cada um aponta. Só a própria faz sombra, porque as sombras pesam. Por isso, a luz de um colega atravessa as paredes, e o alcance dela é menor.
 - **Os zumbis não reagem à luz** (N94-A).
 
@@ -488,8 +488,8 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 
 Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licenças e os créditos ficam no [05-arte-e-som.md](05-arte-e-som.md), em "Sons e música".
 
-- **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, as tábuas e o trovão. A própria arma, a interface e a música tocam sem posição, e também a horda, a compra, o abate e o power-up pegado (X164-A, X165-A).
-- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com uma exceção: o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A).
+- **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, as tábuas, a lanterna dos colegas, a chuva e o trovão. A própria arma, a interface e a música tocam sem posição, e também a horda, a compra, o abate e o power-up pegado (X164-A, X165-A).
+- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com duas exceções: o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A); e o aviso do relâmpago leva também quanto falta para o trovão e qual dos três toca, para todos ouvirem o mesmo (N122-A).
 - **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. No começo da onda, em vez de música, toca uma horda de zumbis gemendo cada vez mais alto, sem posição. Durante a partida, só a chuva e o trovão.
 - **Volume:** dois controles nas opções, "Efeitos" e "Música" (F29-B, F30-A; veja "Tela de opções").
 - **Saem em 4 partes** (D27-A), cada uma com a sua release: as armas; os zumbis e o jogador; o mundo e a música da onda; o clima, a lanterna, os menus e a música do menu.
@@ -516,8 +516,13 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Caixa misteriosa | Uma roleta enquanto a caixa sorteia, mais lenta e grave no último segundo, até parar com a arma (X167-B, N119-A) | PES-60, parte 3 |
 | Power-up | Um toque curto quando alguém pega um power-up; para todos, sem posição (X165-A) | PES-60, parte 3 |
 | Tábuas | Um estalo a cada tábua arrancada, sorteado entre dois; a madeira quebrando na última; um martelo a cada tábua pregada (X169-Ok) | PES-60, parte 3 |
+| Chuva | Sempre, em loop, vinda da varanda: mais alta perto dela (N121-A). Também no menu principal (X176-A) | PES-60, parte 4 |
+| Trovão | De 1 a 3 s depois de cada relâmpago, sorteado entre três, igual para todos (X174-A, N122-A). Toca também com "Luz piscando" desligada (N123-A) e no menu principal (X176-A) | PES-60, parte 4 |
+| Lanterna | Um clique ao ligar e ao desligar (N124-A) | PES-60, parte 4 |
+| Menus | Um clique em cada botão e chave das telas; passar o mouse não faz som (X175-A) | PES-60, parte 4 |
+| Música do menu | Em loop no menu principal, no volume "Música"; some em 1 s quando a partida começa e volta quando o jogador volta ao menu (N125-A) | PES-60, parte 4 |
 
-**Até onde se ouve** (3D): os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
+**Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
 Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
 
