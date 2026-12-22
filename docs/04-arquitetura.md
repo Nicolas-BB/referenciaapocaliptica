@@ -161,6 +161,7 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 #### Ondas (PES-24, F12-A)
 
 - **As ondas ficam no próprio diretor** (`Horde`), que já cria os zumbis. As contas (total da onda, limite de vivos, vida, pontos livres) ficam em `game/core/wave_rules.gd`, com testes.
+- **Os tipos de zumbi** (PES-41): os valores de cada tipo e a fila da onda ficam em `game/core/zombie_kinds.gd` (`ZombieKinds`), com testes. No começo da onda, o diretor monta a fila inteira, já sorteada (`lineup`), e tira dela um zumbi por vez. O tipo vai no pacote que cria o zumbi em todos os PCs e nunca muda, então não há nada novo a cada quadro. A cena é a mesma para todos os tipos.
 - **O ciclo:** pausa de 10 s → onda (um zumbi por segundo, enquanto há vaga e faltam zumbis) → a onda acaba quando não falta nenhum e não há vivos → nova pausa, com a onda seguinte. O total é contado no fim da pausa, com o número de jogadores daquele momento; o limite de vivos usa o número atual a cada quadro.
 - **No fim da onda**, o diretor devolve cada espectador: vida e estado "em pé" na peça `Health` (do servidor) e o recado "volte para a sua vaga" ao dono (`Player.respawn`), como no recomeço do fim de jogo.
 - **O carteiro do diretor** (um `MultiplayerSynchronizer` filho dele, `Horde/Synchronizer`) manda a onda (`wave`) e os segundos da pausa (`pause_seconds`, inteiro) do servidor para todos, **só quando mudam**. Quem entra com a partida rolando já recebe os valores atuais.

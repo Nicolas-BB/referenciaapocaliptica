@@ -161,13 +161,28 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - **golpear:** quando o número de golpes muda; o golpe mostra só o primeiro 1 s do clipe, em que os braços descem (X45-B);
   - **morrer:** quando o servidor avisa que o zumbi morreu.
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
-- **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; zumbis rápidos, de outros tipos, ficam para a PES-41 (X55-A).
+- **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; os zumbis rápidos são de outro tipo (veja "Tipos de zumbi").
 - **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
 - **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
   - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
   - **Num tiro com várias bolinhas**, cada parte atingida balança uma vez (N130-A). A régua balança o tronco (N131-A).
   - **Todos veem o mesmo balanço** (N111-A), e a área da cabeça que leva tiro acompanha (N132-A).
   - O tiro que mata também balança, junto com a queda. O Formatar não.
+
+### Tipos de zumbi (M5, PES-41, RF-28)
+
+Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Segurança (tanque) e o Estufado (gordo explosivo) já estão decididos, nas rodadas 107 a 109, e entram nos próximos PRs.
+
+| | Comum | Estagiário (rápido) | Decisão |
+|---|---|---|---|
+| Velocidade | 0,4 m/s | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | N138-A |
+| Vida | A da onda | Metade | N139-A |
+| Golpe | 25 | 15, no mesmo ritmo | N140-A |
+| Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | N141-A, N147-A |
+| Tábuas | Uma a cada 1,5 s | Igual | N146-A |
+| Voz | A dos arquivos | Os mesmos sons, 25% mais agudos | X188-A |
+
+- **Correndo, ele larga o golpe:** se o alvo foge no meio da animação de golpe, ele volta a correr na hora, para não deslizar golpeando o ar.
 
 | O quê | Valor | Decisão |
 |---|---|---|
