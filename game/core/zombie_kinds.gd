@@ -3,17 +3,20 @@ extends RefCounted
 ## Pure rules for the kinds of zombie (RF-28, PES-41): the values of each one, and which ones
 ## come in each wave. The values are proposed, to be tuned by playing.
 
-## The common one, and the "Estagiário", who runs (X187-A).
-enum Kind { COMMON, FAST }
+## The common one, the "Estagiário", who runs, and the "Segurança", the tank (X187-A).
+enum Kind { COMMON, FAST, TANK }
 
 ## "speed" is in m/s; "health" is times the health of the common one in the same wave (N139-A);
-## "damage" is per hit; "pitch" is how high its voice is (X188-A).
+## "damage" is per hit; "tear" is the s to tear off a board (N146-A); "flinch" is times the
+## swing of a hit on the common one (N155-A); "pitch" is how high its voice is (X188-A).
 const STATS := {
 	Kind.COMMON:
 	{
 		"speed": ZombieRules.SPEED,
 		"health": 1.0,
 		"damage": HealthRules.ZOMBIE_DAMAGE,
+		"tear": BarricadeRules.TEAR_TIME,
+		"flinch": 1.0,
 		"runs": false,
 		"pitch": 1.0,
 	},
@@ -22,8 +25,20 @@ const STATS := {
 		"speed": 4.0,  # N138-A
 		"health": 0.5,  # N139-A
 		"damage": 15,  # N140-A
+		"tear": BarricadeRules.TEAR_TIME,
+		"flinch": 1.0,
 		"runs": true,
 		"pitch": 1.25,
+	},
+	Kind.TANK:
+	{
+		"speed": 0.5,  # N142-A
+		"health": 4.0,  # N143-A
+		"damage": 50,  # N144-A
+		"tear": 0.75,
+		"flinch": 1.0 / 3.0,
+		"runs": false,
+		"pitch": 0.75,  # X193-A
 	},
 }
 
@@ -32,6 +47,9 @@ const FAST_FIRST_WAVE := 4
 const FAST_FIRST_PERCENT := 20  # % of that wave
 const FAST_PERCENT_STEP := 5  # % more in each wave
 const FAST_MAX_PERCENT := 40
+## The tanks too: one in this wave, and one more every TANK_WAVE_STEP waves (N145-A).
+const TANK_FIRST_WAVE := 7
+const TANK_WAVE_STEP := 3
 
 
 static func speed(kind: Kind) -> float:
@@ -40,6 +58,14 @@ static func speed(kind: Kind) -> float:
 
 static func damage(kind: Kind) -> int:
 	return STATS[kind].damage
+
+
+static func tear_time(kind: Kind) -> float:
+	return STATS[kind].tear
+
+
+static func flinch(kind: Kind) -> float:
+	return STATS[kind].flinch
 
 
 static func runs(kind: Kind) -> bool:
@@ -64,13 +90,32 @@ static func fast_count(wave: int, total: int) -> int:
 	return total * mini(percent, FAST_MAX_PERCENT) / 100
 
 
-## The kind of each of the [param total] zombies of [param wave], in the order they come: the
-## fast ones are drawn among the common ones (N147-A).
-static func lineup(wave: int, total: int) -> Array[Kind]:
+## How many tanks come in [param wave] with [param players] players: they grow with the group
+## as the total of the wave does, rounded down (N145-A).
+static func tank_count(wave: int, players: int) -> int:
+	if wave < TANK_FIRST_WAVE:
+		return 0
+	@warning_ignore("integer_division")
+	var alone := 1 + (wave - TANK_FIRST_WAVE) / TANK_WAVE_STEP
+	return floori(alone * WaveRules.group_factor(players))
+
+
+## The kind of each zombie of [param wave] with [param players] players, in the order they
+## come: the fast ones are drawn among the common ones, and the tanks come only in the second
+## half of the wave (N147-A).
+static func lineup(wave: int, players: int) -> Array[Kind]:
+	var total := WaveRules.total(wave, players)
+	var tanks := tank_count(wave, players)
 	var kinds: Array[Kind] = []
-	kinds.resize(total)
+	kinds.resize(total - tanks)
 	kinds.fill(Kind.COMMON)
 	for index in fast_count(wave, total):
 		kinds[index] = Kind.FAST
 	kinds.shuffle()
+	var places := range(ceili(total / 2.0), total)
+	places.shuffle()
+	places = places.slice(0, tanks)
+	places.sort()  # from the first on, so each one lands exactly on its place
+	for place: int in places:
+		kinds.insert(place, Kind.TANK)
 	return kinds

@@ -12,14 +12,14 @@ extends CharacterBody3D
 ## pace (Z30-A, Z31-A); it never hits from outside.
 ## [ZombieBody] builds how it looks. Every PC picks the clip from what reaches it (L21-Ok): the
 ## walk or the stand by the speed it sees, the attack when [member attacks] changes, and the
-## fall when [member dead] turns true. A shot sees the body up to 1.45 m (X56-A) and, apart, a
-## ball on the head that follows the animation (X52-A, X53-A).
+## fall when [member dead] turns true. A shot sees the body up to the neck (X56-A) and, apart,
+## a ball on the head that follows the animation (X52-A, X53-A).
 ## Every PC plays its sounds, in 3D (X140-A, L25-A): a moan now and then while alive, at most
 ## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
-## Its [member kind] says its body, how fast it goes, how hard it hits and how its voice
-## sounds (PES-41).
+## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
+## boards, how much a hit swings it and how its voice sounds (PES-41).
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -44,7 +44,6 @@ const CLIP_NAMES := {
 }
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
-const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from the model
 const BLEND := 0.25  # s of the mix from one clip into the next (X50-A, N109-A)
 
 ## Which zombie it is, on every PC: it comes in the package that creates it, and never changes.
@@ -80,6 +79,7 @@ var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
 var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
+var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -98,6 +98,10 @@ func _ready() -> void:
 		sound.unit_size = SOUND_UNIT_SIZE
 		sound.pitch_scale = ZombieKinds.pitch(kind)  # X188-A
 	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
+	var body: CapsuleShape3D = ZombieBody.body_shape(kind)
+	$Shape.shape = body
+	$Shape.position.y = body.height / 2.0
+	$Head/Shape.shape = ZombieBody.head_shape(kind)
 	var model := ZombieBody.build(kind)
 	add_child(model)
 	_clips = model.get_node("AnimationPlayer") as AnimationPlayer
@@ -107,9 +111,14 @@ func _ready() -> void:
 	_walk_in_place()
 	_head_bone = _skeleton.find_bone("Head")
 	_head_top_bone = ZombieBody.head_top(_skeleton)
+	_flinch.strength = ZombieKinds.flinch(kind)
 	_skeleton.add_child(_flinch)
+	if ZombieBody.has_arm_area(kind):
+		_arms = ArmArea.new()
+		add_child(_arms)
+		_arms.build(_skeleton)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
-	_skeleton.skeleton_updated.connect(_follow_head)
+	_skeleton.skeleton_updated.connect(_follow_bones)
 	_last_position = global_position
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
@@ -171,7 +180,7 @@ func skeleton() -> Skeleton3D:
 	return _skeleton
 
 
-## The zombie a line of a shot hit, through its body or the ball of its head, or null.
+## The zombie a line of a shot hit, through its body, its arms or the ball of its head, or null.
 static func hit_by(collider: Object) -> Zombie:
 	if collider is Zombie:
 		return collider
@@ -182,7 +191,7 @@ static func hit_by(collider: Object) -> Zombie:
 
 ## True when a line of a shot hit the ball of the head of a zombie (X52-A).
 static func is_head(collider: Object) -> bool:
-	return collider is Area3D and (collider as Node).get_parent() is Zombie
+	return collider is Area3D and not collider is ArmArea and hit_by(collider) != null
 
 
 func _physics_process(delta: float) -> void:
@@ -281,11 +290,15 @@ func _say(stream: AudioStream, volume_db := 0.0) -> void:
 func _lie_down() -> void:
 	$Shape.set_deferred("disabled", true)
 	$Head/Shape.set_deferred("disabled", true)
+	if _arms != null:
+		_arms.turn_off()
 
 
 func _play(clip: ZombieRules.Clip) -> void:
 	var clip_name: String = CLIP_NAMES[clip]
 	match clip:
+		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
+			_clips.play(ZombieBody.OWN_WALK, BLEND, ZombieBody.MODELS[kind].walk_speed)
 		ZombieRules.Clip.WALK:
 			_clips.play_section(clip_name, WALK_START, WALK_END, BLEND)
 		ZombieRules.Clip.ATTACK:
@@ -303,7 +316,7 @@ func _play(clip: ZombieRules.Clip) -> void:
 ## fixes it, and the next ones find no drift left.
 func _walk_in_place() -> void:
 	var walk := _clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK])
-	var track := walk.find_track(HIPS_TRACK, Animation.TYPE_POSITION_3D)
+	var track := walk.find_track(ZombieBody.HIPS_TRACK, Animation.TYPE_POSITION_3D)
 	if track == -1:
 		return
 	var drift := (
@@ -318,14 +331,17 @@ func _walk_in_place() -> void:
 		walk.track_set_key_value(track, key, hips)
 
 
-## Moves the ball of the head to the middle of the head of the animation, with the swing of a
-## hit (N132-A), on every PC: the server decides the shots with its own (X52-A).
-func _follow_head() -> void:
+## Moves the ball of the head to the middle of the head of the animation, and the area of the
+## arms along them, with the swing of a hit (N132-A), on every PC: the server decides the shots
+## with its own (X52-A).
+func _follow_bones() -> void:
 	if not is_inside_tree() or not _skeleton.is_inside_tree():
 		return  # the skeleton may still update once while the zombie goes away
 	var bottom := _skeleton.get_bone_global_pose(_head_bone).origin
 	var top := _skeleton.get_bone_global_pose(_head_top_bone).origin
 	_head.global_position = _skeleton.global_transform * ((bottom + top) / 2.0)
+	if _arms != null:
+		_arms.follow()
 
 
 ## Until it is [constant ZombieRules.STOP_DISTANCE] away from the target, returns the
@@ -349,7 +365,7 @@ func _walk_towards(goal: Vector3) -> Vector3:
 ## Server only, outside: straight to the front of the entry, then through the opening to the
 ## inside, where it starts to chase (Z30-A). While the entry has boards, it keeps going to the
 ## front and, within [constant BarricadeRules.TEAR_REACH] of it, tears one off every
-## [constant BarricadeRules.TEAR_TIME]; a zombie stuck behind another one tears too (Z31-A).
+## [method ZombieKinds.tear_time]; a zombie stuck behind another one tears too (Z31-A).
 ## Returns the velocity, facing where it walks.
 func _come_in(delta: float) -> Vector3:
 	if entry.boards > 0:
@@ -373,11 +389,11 @@ func _come_in(delta: float) -> Vector3:
 ## Each board torn off counts as a hit, for the attack on the screen (N58-A).
 func _tear(delta: float) -> void:
 	if not BarricadeRules.can_tear(global_position, entry.outside_position()):
-		_tear_wait = BarricadeRules.TEAR_TIME
+		_tear_wait = ZombieKinds.tear_time(kind)
 		return
 	_tear_wait -= delta
 	if _tear_wait <= 0.0:
-		_tear_wait += BarricadeRules.TEAR_TIME
+		_tear_wait += ZombieKinds.tear_time(kind)
 		entry.tear_off()
 		attacks += 1
 

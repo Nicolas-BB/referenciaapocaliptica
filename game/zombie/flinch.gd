@@ -29,6 +29,9 @@ const LIMBS := [
 	[FlinchRules.Part.RIGHT_LEG, "RightLowerLeg", "RightFoot", 0.07],
 ]
 
+## Times the swing of a hit: less than 1 for a heavy zombie (N155-A).
+var strength := 1.0
+
 ## Part -> its hits still swinging, each one Vector4(axis in the skeleton, s since the hit).
 var _hits := {}
 
@@ -76,7 +79,7 @@ func _process_modification_with_delta(delta: float) -> void:
 			_hits.erase(part)
 			continue
 		_hits[part] = still
-		var swing := FlinchRules.added(swings)
+		var swing := FlinchRules.added(swings) * strength
 		if swing.is_zero_approx():
 			continue
 		var bone := skeleton.find_bone(JOINTS[part][0])

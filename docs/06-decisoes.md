@@ -1338,3 +1338,13 @@ Pedido do usuário ao responder a rodada 108.
 | Código | Decisão |
 |---|---|
 | X191-A | O Estagiário tem 1,76 m, um pouco mais baixo que o zumbi comum |
+
+## Rodada 111 · O Segurança, PES-41 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| N155-A | A reação ao tiro é um terço da do comum: 5° por tiro, até 10° |
+| N156-A | A área que leva tiro cresce com o corpo: 90 cm de largura, até 1,70 m, e 17 cm de raio na cabeça |
+| X192-A | Ele usa o andar cambaleante do próprio arquivo; bater e cair são os do comum. O grito do arquivo fica de fora |
+| X193-A | A voz é 25% mais grave |
+| N157-A | Uma área extra, só para os tiros, cobre os ombros e os braços: com a N156-A, 62% dos tiros ali passavam direto |
