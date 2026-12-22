@@ -169,6 +169,18 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - **Todos veem o mesmo balanço** (N111-A), e a área da cabeça que leva tiro acompanha (N132-A).
   - O tiro que mata também balança, junto com a queda. O Formatar não.
 
+| O quê | Valor | Decisão |
+|---|---|---|
+| Altura | 1,8 m | X42-A |
+| Velocidade | 0,4 m/s | X49 |
+| Corpo que leva tiro | Do chão até 1,45 m | X56-A |
+| Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
+| Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
+| Mistura entre animações | 0,25 s | N109-A |
+| Giro do corpo | Até 360° por segundo | N110-A |
+| Balanço da parte atingida | 15° por tiro, até 30° somados; vai em 0,05 s e volta em 0,20 s | N112-A, N128-A, N129-A |
+| Morto na tela | 3 s | X46-B, X51-A |
+
 ### Tipos de zumbi (M5, PES-41, RF-28)
 
 Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vida de cada um acompanha a do comum da mesma onda, e todos pagam o mesmo dinheiro (G36-A). Os nomes ficam só nos docs e nas notas da release (X187-A). O Segurança (tanque) e o Estufado (gordo explosivo) já estão decididos, nas rodadas 107 a 109, e entram nos próximos PRs.
@@ -183,18 +195,6 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 | Voz | A dos arquivos | Os mesmos sons, 25% mais agudos | X188-A |
 
 - **Correndo, ele larga o golpe:** se o alvo foge no meio da animação de golpe, ele volta a correr na hora, para não deslizar golpeando o ar.
-
-| O quê | Valor | Decisão |
-|---|---|---|
-| Altura | 1,8 m | X42-A |
-| Velocidade | 0,4 m/s | X49 |
-| Corpo que leva tiro | Do chão até 1,45 m | X56-A |
-| Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
-| Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
-| Mistura entre animações | 0,25 s | N109-A |
-| Giro do corpo | Até 360° por segundo | N110-A |
-| Balanço da parte atingida | 15° por tiro, até 30° somados; vai em 0,05 s e volta em 0,20 s | N112-A, N128-A, N129-A |
-| Morto na tela | 3 s | X46-B, X51-A |
 
 ## Vida da Bia (M2)
 
