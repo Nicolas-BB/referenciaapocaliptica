@@ -20,7 +20,9 @@ var _time := 0.0  # s since it appeared on this PC: the clock of the arc and of 
 var _left := DropRules.LIFETIME  # server only: s until it goes
 
 @onready var _spinner: Node3D = $Spinner
-@onready var _models: Array[Node3D] = [$Spinner/Pistol, $Spinner/Daily, $Spinner/Sprint]
+@onready var _models: Array[Node3D] = [
+	$Spinner/Pistol, $Spinner/Daily, $Spinner/Sprint, $Spinner/Deploy, $Spinner/Deadline
+]
 
 
 func _ready() -> void:

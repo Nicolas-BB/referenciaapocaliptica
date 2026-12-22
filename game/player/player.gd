@@ -228,7 +228,9 @@ func _physics_process(delta: float) -> void:
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var sprint_held := playing and Input.is_action_pressed("sprint") and not gun.aiming
+	# No running while aiming, with the voice of the Deploy or the laser on (G8-A, N170-A, N179-A).
+	var gun_busy := gun.aiming or gun.megaphone.is_on() or gun.scanner.on
+	var sprint_held := playing and Input.is_action_pressed("sprint") and not gun_busy
 	var crouch_held := playing and Input.is_action_pressed("crouch")
 	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
 	var jump_pressed := playing and Input.is_action_just_pressed("jump")

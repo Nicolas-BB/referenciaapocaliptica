@@ -1,11 +1,12 @@
 class_name WeaponRules
 extends RefCounted
-## Pure rules for the guns and the zombie health (Z3-Ok, F14-A): the pistol of M2 and the two
-## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A).
+## Pure rules for the guns and the zombie health (Z3-Ok, F14-A): the pistol of M2, the two
+## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A), and the two
+## of the mystery box (G38-A): the megaphone, Deploy (N164-A), and the scanner, Deadline (N169-A).
 ## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
-enum Weapon { PISTOL, DAILY, SPRINT }
+enum Weapon { PISTOL, DAILY, SPRINT, DEPLOY, DEADLINE }
 
 const ZOMBIE_HEALTH := 100  # G3-B
 const DAMAGE := 25  # the pistol, per shot: 4 to the body, 2 to the head (G3-B)
@@ -24,11 +25,13 @@ const SWITCH_TIME := 0.4  # s to put a gun down and bring the other up (N30-A)
 const BUY_DISTANCE := 1.5  # m from the wall gun, measured from the feet (K6-A)
 
 ## The values of each gun. "pellets" is how many lines one shot traces (the Daily spreads 8);
-## "damage" is per line. An automatic gun fires while the button is held.
+## "damage" is per line. An automatic gun fires while the button is held. "article" goes before
+## the name in the texts. The Deploy and the Deadline are not on the wall: no price (G38-A).
 const STATS := {
 	Weapon.PISTOL:
 	{
 		"name": "Grampeador",
+		"article": "o",
 		"damage": DAMAGE,
 		"pellets": 1,
 		"interval": SHOT_INTERVAL,
@@ -44,6 +47,7 @@ const STATS := {
 	Weapon.DAILY:
 	{
 		"name": "Daily",
+		"article": "a",
 		"damage": 15,
 		"pellets": 8,
 		"interval": 0.8,
@@ -59,6 +63,7 @@ const STATS := {
 	Weapon.SPRINT:
 	{
 		"name": "Sprint",
+		"article": "a",
 		"damage": 30,
 		"pellets": 1,
 		"interval": 0.1,
@@ -71,6 +76,38 @@ const STATS := {
 		"price": 1250,
 		"ammo_price": 500,
 	},
+	Weapon.DEPLOY:
+	{
+		"name": "Deploy",
+		"article": "o",
+		"damage": 50,  # each hit of the scream, 4 per second (N175-A)
+		"pellets": 1,
+		"interval": 0.0,  # the charge already spaces the screams (N162-A)
+		"automatic": false,
+		"magazine": 4,
+		"reserve": 20,
+		"reload": 3.0,
+		"hip_spread": 0.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.DEADLINE:
+	{
+		"name": "Deadline",
+		"article": "a",
+		"damage": 0,  # the laser does not hurt: only the blast does (N182-A, DeadlineRules)
+		"pellets": 1,
+		"interval": 0.0,
+		"automatic": true,
+		"magazine": 10,  # s of laser stuck to a zombie (N169-A, N181-A)
+		"reserve": 40,
+		"reload": 3.0,  # N180-A
+		"hip_spread": 0.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
 }
 
 
@@ -78,12 +115,31 @@ static func weapon_name(weapon: int) -> String:
 	return STATS[weapon].name
 
 
+## "Munição da Daily", "Munição do Deploy".
+static func ammo_text(weapon: int) -> String:
+	return "Munição d%s %s" % [STATS[weapon].article, weapon_name(weapon)]
+
+
+## The name with its article: "a Daily", "o Deploy".
+static func name_with_article(weapon: int) -> String:
+	return "%s %s" % [STATS[weapon].article, weapon_name(weapon)]
+
+
 static func pellets(weapon: int) -> int:
 	return STATS[weapon].pellets
 
 
-static func is_automatic(weapon: int) -> bool:
-	return STATS[weapon].automatic
+## True when the gun fires while the button is held; with the [param coffee], the pistol too
+## (N190-A).
+static func is_automatic(weapon: int, coffee := false) -> bool:
+	return STATS[weapon].automatic or (coffee and weapon == Weapon.PISTOL)
+
+
+## The shortest time between two shots, in s: half with the [param coffee], but on the pistol,
+## which fires by itself instead (N189-A, N190-A).
+static func interval(weapon: int, coffee := false) -> float:
+	var time: float = STATS[weapon].interval
+	return time if weapon == Weapon.PISTOL else time / PowerUpRules.pace(coffee)
 
 
 static func magazine(weapon: int) -> int:
@@ -107,9 +163,9 @@ static func damage(headshot: bool, weapon := Weapon.PISTOL) -> int:
 
 ## True when the gun fires: loaded, not reloading and not too soon (G5-A, G6-A).
 static func can_shoot(
-	ammo: int, reloading: bool, time_since_shot: float, weapon := Weapon.PISTOL
+	ammo: int, reloading: bool, time_since_shot: float, weapon := Weapon.PISTOL, coffee := false
 ) -> bool:
-	return ammo > 0 and not reloading and time_since_shot >= STATS[weapon].interval
+	return ammo > 0 and not reloading and time_since_shot >= interval(weapon, coffee)
 
 
 ## True when R reloads: a magazine that is not full, with something in the reserve (G6-A).
@@ -207,7 +263,7 @@ static func buy_prompt(key: String, weapon: int, owned: bool, full: bool) -> Pac
 		return ["", "Munição cheia"]
 	if owned:
 		var ammo_price := MoneyRules.format(STATS[weapon].ammo_price)
-		return [key, "Munição da %s · %s" % [weapon_name(weapon), ammo_price]]
+		return [key, "%s · %s" % [ammo_text(weapon), ammo_price]]
 	var gun_price := MoneyRules.format(STATS[weapon].price)
 	return [key, "Comprar %s · %s" % [weapon_name(weapon), gun_price]]
 

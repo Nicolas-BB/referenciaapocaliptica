@@ -58,3 +58,15 @@ visible = false
 layout_mode = 2
 theme_type_variation = &"HudSmall"
 text = "Overclock · 30 s"
+
+[node name="Photo" type="Label" parent="Counters"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"HudSmall"
+text = "Fotografia · 10 s"
+
+[node name="Coffee" type="Label" parent="Counters"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"HudSmall"
+text = "Café · 30 s"

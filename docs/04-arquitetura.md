@@ -50,7 +50,12 @@ game/main.tscn              a partida, com o menu por cima
   └─ MainMenu               o menu (game/ui/main_menu.tscn)
 game/player/player.tscn     a Bia: corpo (cápsula), câmera (e a do espectador), nome e envio da posição, do agachado e do "segurando E"
 game/player/gun.tscn        as armas da Bia (a pistola e a comprada), presas à câmera: botões, troca, munição, compra, modelos 3D e a mira na tela
-game/player/models/         uma cena para cada arma (pistola, Daily, Sprint e faca), com o modelo de assets/weapons/ no tamanho e na direção certos e o nó Flash na ponta; usadas na mão, na parede, na caixa e no chão
+game/player/megaphone.gd    o Deploy (nó Megaphone da gun.tscn): a carga, o grito, a voz e o dano no cone, no servidor
+game/player/scream_waves.gd as ondas laranja do grito (nó Waves do modelo do Deploy)
+game/player/charge_ring.gd  o anel da carga em volta da mira
+game/player/scanner.gd      a Deadline (nó Scanner da gun.tscn): em qual zumbi o laser está grudado, a munição e os bipes
+game/player/laser_beam.gd   o laser vermelho e o vidro aceso (nó Beam do modelo da Deadline)
+game/player/models/         uma cena para cada arma (pistola, Daily, Sprint, Deploy, Deadline e faca), com o modelo de assets/weapons/ no tamanho e na direção certos e o nó Flash na ponta; usadas na mão, na parede, na caixa e no chão
 game/player/held_gun.tscn   a arma que os colegas veem na mão do corpo 3D, com o braço levantado e o clarão
 game/player/hand.tscn       o que a Bia tem na mão: valor do servidor, enviado quando muda, e o aviso de cada tiro
 game/player/flashlight.tscn a lanterna: a tecla F, a luz, o clique e, nos outros PCs, para onde ela aponta
@@ -63,6 +68,8 @@ game/zombie/zombie_body.gd  o corpo de cada tipo de zumbi: o modelo, as animaç�
 game/zombie/arm_area.gd     os ombros e os braços do Segurança e do Estufado, só para os tiros
 game/zombie/burster.gd      a explosão do Estufado: o pavio e o dano no servidor, a barriga que incha e o som em todos os PCs
 game/zombie/burst_cloud.gd  a nuvem verde da explosão
+game/zombie/overload.gd     a barra que a Deadline enche em cima do zumbi e a explosão, com o dano no servidor
+game/zombie/paper_blast.gd  os papéis que voam na explosão da Deadline
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir, o som e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto, os sons e o envio das tábuas
@@ -72,11 +79,12 @@ game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do ar
 game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
 game/world/hall_lamp.tscn   uma lâmpada de teto que ainda acende; com "faulty" marcado, ela falha de vez em quando
 game/world/storm.tscn       a tempestade: o servidor sorteia a hora do relâmpago e o trovão, e todos os PCs mostram o clarão e tocam o trovão juntos
+game/world/photo_look.gd    o preto e branco da Fotografia e a volta da cor (nó PhotoLook da main.tscn)
 game/world/rain.gd          o som da chuva (nó Rain do mapa), em três pontos da varanda
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
-game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando, balanço da câmera e teclas)
+game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando, balanço da câmera, palavrão do Deploy e teclas)
 game/ui/click_sounds.tscn   autoload ClickSounds: o clique de todos os botões e chaves das telas
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
@@ -198,6 +206,29 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 - **No recomeço do fim de jogo**, o servidor devolve cada jogador só à pistola (`Gun.reset`, com o recado `_reset_from_server`), antes do recado "volte para a sua vaga". Esse recado enche toda a munição de todas as vagas (`Gun.refill`), no fim de jogo e na volta do espectador.
 - **Teclas novas** no `project.godot`: `weapon_1` (1), `weapon_2` (2) e `switch_weapon` (roda do mouse para cima e para baixo). A troca é lida em `_unhandled_input`, porque a roda manda só um "apertou e soltou" no mesmo quadro, que a leitura por quadro pode perder.
 
+#### Deploy (PES-30)
+
+- **Fora da caixa por enquanto** (D42-A): faltam os três arquivos da voz (veja o [05-arte-e-som.md](05-arte-e-som.md)). Para ligar: pôr os arquivos em `assets/sounds/`, devolver o Deploy às listas `PRIZES` e `CHANCES` do `game/core/box_rules.gd`, mostrar a chave `WordSwitch` na tela de opções e pôr o crédito da voz.
+
+- **O grito é uma peça à parte**, o `Megaphone` (`game/player/megaphone.gd`), dentro da `Gun`. A `Gun` diz a cada quadro se o botão está apertado (`advance`) e o interrompe (`stop`) na troca, na recarga, na régua e na queda. As contas (tempos, cone, golpes) ficam em `game/core/deploy_rules.gd` (`DeployRules`), com testes.
+- **Como o grito causa dano:** ele é dividido em 8 golpes, um a cada 0,25 s.
+  1. O PC do dono manda ao servidor, em cada golpe, de onde e para onde está gritando e o número do golpe (`_report_hurt`). É por isso que o cone segue a mira.
+  2. O servidor confere se o recado veio do dono e se ela tem o Deploy, e procura os zumbis no cone. Para cada um, uma linha até o corpo procura paredes e portas fechadas no caminho.
+  3. Cada zumbi alcançado leva 50 de dano, balança e paga pelo mesmo caminho do tiro (`Gun.hit`). O servidor guarda quem já pagou o acerto naquele grito (`_paid`), para pagar só uma vez.
+- **A voz vai pela rede num recado próprio** (L27-A), no `Hand`: "começou a carregar", "começou a gritar" ou "parou". O fim natural do grito não manda nada, porque o áudio acaba sozinho. Nos outros PCs, a `HeldGun` toca a voz em 3D e mostra as ondas. Cada PC escolhe a primeira palavra pela própria opção (`Options.strong_word`), então ela não vai pela rede.
+- **As ondas** (`ScreamWaves`) são 5 anéis que crescem e somem, feitos no próprio jogo.
+
+#### Deadline (PES-30)
+
+- **Duas peças:** o `Scanner` (`game/player/scanner.gd`), dentro da `Gun`, sabe em qual zumbi o laser está grudado; o `Overload` (`game/zombie/overload.gd`), dentro de cada zumbi, cuida da barra e da explosão. As contas ficam em `game/core/deadline_rules.gd` (`DeadlineRules`), com testes.
+- **A barra não passa pela rede enquanto enche:**
+  1. O PC do dono escolhe o zumbi e manda um recado ao servidor só quando algo muda: "meu laser está ligado e grudado neste zumbi" (`_report`).
+  2. O servidor confere se o recado veio do dono, se ela tem a Deadline e se o zumbi está ao alcance, e avisa os outros (`_see`).
+  3. Sabendo quem está grudado em quem, cada PC enche a barra sozinho, no mesmo ritmo.
+- **Só o servidor explode o zumbi.** Quando a barra dele enche, ele avisa a todos (`_burst`), que mostram os papéis e tocam o estouro, e aplica o dano e o dinheiro pelo mesmo caminho do tiro (`Gun.hit`). Ele também guarda quanto cada laser encheu, para pagar a quem encheu mais.
+- **Quem entra no meio da partida** não vê as barras que já estavam enchendo; vê as que começarem depois.
+- **Os papéis** (`PaperBlast`) são 36 folhas desenhadas de uma vez só (`MultiMesh`), para não pesar nos PCs fracos. O menu prepara os papéis e a barra antes, junto com a nuvem do Estufado, porque a primeira explosão congelava o jogo por cerca de 0,6 s.
+
 #### Portas (PES-27, F15-A)
 
 - **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e ~~o ponto de surgimento~~ (desde a PES-28) a entrada da sala de trás (`entry`, antes `spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
@@ -312,7 +343,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **A animação é de cada PC** (L16-Ok): quando o estado muda, cada PC zera o próprio relógio e mostra, a cada quadro, a arma da vez (`BoxRules.shown_weapon`). As viradas ficam cada vez mais devagar e param na arma sorteada um pouco antes do fim. Na espera, a arma pisca nos últimos 2 s (`BoxRules.shows_waiting_gun`). Sem recado novo para a animação.
 - **A compra e o pegar ficam na `Gun`** (F17-Ok), que já guarda as armas de cada jogador:
   1. O PC do dono procura a caixa mais perto a até 1,5 m (`BoxRules.can_use`), sem uma placa de arma mais perto, e mostra o texto no mesmo lugar do texto da parede.
-  2. Com a caixa livre, um toque no E pede ao servidor: "quero sortear" (`_request_box_buy`). O servidor confere se o pedido veio do dono, se ela está em pé, a distância (com 0,5 m de folga), se a caixa está livre e o dinheiro (`Wallet.spend`). Depois sorteia (`BoxRules.pick`) e começa o sorteio (`MysteryBox.start`).
+  2. Com a caixa livre, um toque no E pede ao servidor: "quero sortear" (`_request_box_buy`). O servidor confere se o pedido veio do dono, se ela está em pé, a distância (com 0,5 m de folga), se a caixa está livre e o dinheiro (`Wallet.spend`). Depois sorteia (`BoxRules.pick`, com a chance de cada arma em `BoxRules.CHANCES`) e começa o sorteio (`MysteryBox.start`).
   3. Com a arma esperando, um toque no E pede: "quero pegar; a arma da minha mão está nesta vaga" (`_request_box_take`). O servidor confere a mesma coisa, libera a caixa (`MysteryBox.clear`) e entrega a arma, ou enche a munição dela, pelo mesmo caminho da parede (`_give`, com `_take_from_server` ou `_fill_from_server`).
   4. No anfitrião, não há recado. Se dois jogadores pedem ao mesmo tempo, o primeiro pedido que chega ao servidor leva, e o outro não faz nada.
 - **O corpo da caixa** (`Body`) fica na camada 1, como o mapa: segura as Bias, os zumbis e os tiros. Ele está no grupo do mapa de caminhos (`navigation_mesh_source_group`), então os zumbis o contornam. As armas por cima ficam fora desse grupo.
@@ -347,7 +378,9 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
   - **Hotfix:** usa o `Barricade.restore` de cada barricada.
   - **Backup:** a `Gun` de cada jogador manda ao dono o recado "encha as armas" (`fill_up`, com `_refill_from_server`), porque a munição fica no PC do dono (L12-A).
   - **PLR em Dobro e Overclock:** o servidor guarda quanto falta de cada um. A `Gun` pergunta antes de cada acerto (`PowerUps.doubled` e `PowerUps.overclock`), e o diretor pergunta antes de pagar uma tábua.
-- **O carteiro dos contadores** (`PowerUps/Synchronizer`, L20-A) manda do servidor para todos, só quando mudam, os segundos inteiros que faltam (`double_seconds` e `overclock_seconds`). Quem entra no meio da partida já recebe os valores.
+  - **Fotografia** (PES-61): todos os PCs sabem que ela está valendo (`PowerUps.photo_on`). No servidor, o zumbi para de andar, de atacar e de queimar o pavio, e o diretor não cria zumbis; em cada PC, a animação do zumbi para no quadro em que está (`Zombie.is_still`). O `PhotoLook` baixa a saturação do ambiente do mapa, um ajuste de cor que já estava ligado, então não pesa nos PCs fracos.
+  - **Café** (PES-61): as armas são contadas no PC do dono, então cada PC pergunta `PowerUps.coffee_on` e acelera o tempo entre os tiros, a recarga, a carga do Deploy e a barra da Deadline.
+- **O carteiro dos contadores** (`PowerUps/Synchronizer`, L20-A) manda do servidor para todos, só quando mudam, os segundos inteiros que faltam (`double_seconds`, `overclock_seconds`, `photo_seconds` e `coffee_seconds`). Na Fotografia, cada PC conta entre um segundo e outro (`photo_left`), para a cor voltar sem degraus. Quem entra no meio da partida já recebe os valores.
 - **O aviso:** quando alguém pega, o servidor manda a todos o recado `_announce` com o nome de quem pegou e o tipo, que também toca o som do power-up. A tela dos power-ups (`game/ui/power_up_hud.tscn`) mostra o texto grande, o piscar branco do Formatar e os contadores. Ela fica abaixo dos menus e não aparece no servidor dedicado.
 - **Nova partida** (N56-Ok): o diretor (`Horde`) limpa os power-ups (`PowerUps.clear`), junto com a caixa, as portas, as tábuas e as armas do chão.
 
@@ -409,7 +442,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **As regras dos sons do mundo e das ondas** ficam em `game/core/world_sound_rules.gd` (`WorldSoundRules`), com testes: o alcance de 25 m, quando a horda começa, o que é o fim de uma onda, a velocidade da roleta e o som de cada mudança das tábuas.
 - **As ondas** tocam no nó `WaveSounds` da `main.tscn` (`game/zombie/wave_sounds.gd`), sem posição: `Horde`, no volume "Efeitos", quando os segundos da pausa chegam a 5, e `WaveEnd`, no volume "Música", quando a onda sobe 1. Os dois vêm do que o carteiro da horda já manda (`wave` e `pause_seconds`). Uma partida nova (onda volta a 1) e um PC que acabou de entrar (a onda vem de 0) não contam como fim de onda.
 - **A porta, a caixa e as tábuas** têm um `AudioStreamPlayer3D` cada (`Sound` na porta e na barricada, `Roll` na caixa), com alcance de 25 m. Todo PC toca a partir do valor que já chega: a porta quando `opened` vira verdadeiro com animação, a caixa enquanto `state` é o sorteio (a velocidade cai no último segundo), e a barricada quando `boards` muda de 1 em 1. Como na porta, a barricada fica muda no primeiro segundo depois de entrar, quando chega o estado da partida.
-- **O power-up pegado** toca no nó `PowerUps/PickedSound`, no mesmo recado que já mostra o nome dele a todos (`_announce`).
+- **O power-up pegado** toca no nó `PowerUps/PickedSound` (a Fotografia e o Café, no `PhotoSound` e no `CoffeeSound`), no mesmo recado que já mostra o nome dele a todos (`_announce`).
 - **O abate** é o único som com recado novo (X161-A): na `Gun`, quando um tiro ou golpe mata (`_hit`), o servidor chama `_kill_from_server` só no PC do dono, que toca `Gun/Sounds/Kill` e mostra a caveira (`_show_kill`, H33-A). Se o dono é o próprio servidor, faz isso direto. A marca de acerto (`Hud/HitMark`) é um `Control` no centro da tela com duas linhas (`ColorRect`) giradas 45° para cada lado; `_size_mark` muda o comprimento delas e as mantém centradas no meio da mira (H31-A). A caveira (`Hud/KillMark`) é um `TextureRect` com o ícone `assets/ui/skull.svg`, desenhado depois da cruz e da marca de acerto, para ficar por cima das duas (H38-B, H41-A). O SVG é importado com escala 0,125 (64 px, o maior tamanho em que ela aparece). As regras puras da animação ficam em `game/core/kill_mark_rules.gd` (`KillMarkRules`): o tamanho e a opacidade a cada momento, pelo tempo desde o abate (H40-B). O gemido final do zumbi toca 6 dB mais baixo (`SoundRules.DEATH_DB`, X172-A).
 - **A compra** toca no PC de quem compra, na hora do E, se o dinheiro dá (N120-A): `Wallet.ring_up()`, chamado pela porta, pela arma da parede e pela caixa, que toca `Wallet/PurchaseSound`.
 - **O trovão** toca no nó `Thunder` da `storm.tscn`, um `AudioStreamPlayer3D` do lado de fora da varanda, sem limite de distância. O servidor sorteia o atraso (`StormRules.thunder_delay`) e qual dos três trovões, e manda os dois no aviso do relâmpago que já existia (`_strike`). Cada PC conta o atraso e toca (N122-A, a segunda exceção à L25-A).

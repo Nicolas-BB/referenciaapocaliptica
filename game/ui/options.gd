@@ -36,6 +36,11 @@ var camera_sway := OptionsRules.DEFAULT_CAMERA_SWAY:
 	set(value):
 		camera_sway = value
 		changed.emit()
+## Off, this PC hears a light word in the charge of every Deploy (X210-A).
+var strong_word := OptionsRules.DEFAULT_STRONG_WORD:
+	set(value):
+		strong_word = value
+		changed.emit()
 ## %, of the bus of the sounds of the game (F29-B, F30-A). Each change goes to the bus at once;
 ## _ready sets both, saved or not.
 var effects_volume := OptionsRules.DEFAULT_EFFECTS:
@@ -78,6 +83,9 @@ func _ready() -> void:
 	camera_sway = OptionsRules.clean_switch(
 		settings.get_value(SECTION, "camera_sway", camera_sway), camera_sway
 	)
+	strong_word = OptionsRules.clean_switch(
+		settings.get_value(SECTION, "strong_word", strong_word), strong_word
+	)
 	effects_volume = settings.get_value(SECTION, "effects_volume", effects_volume)
 	music_volume = settings.get_value(SECTION, "music_volume", music_volume)
 
@@ -88,6 +96,7 @@ func restore_defaults() -> void:
 	shadows = OptionsRules.DEFAULT_SHADOWS
 	flashing = OptionsRules.DEFAULT_FLASHING
 	camera_sway = OptionsRules.DEFAULT_CAMERA_SWAY
+	strong_word = OptionsRules.DEFAULT_STRONG_WORD
 	effects_volume = OptionsRules.DEFAULT_EFFECTS
 	music_volume = OptionsRules.DEFAULT_MUSIC
 
@@ -114,6 +123,7 @@ func save() -> void:
 	settings.set_value(SECTION, "shadows", shadows)
 	settings.set_value(SECTION, "flashing", flashing)
 	settings.set_value(SECTION, "camera_sway", camera_sway)
+	settings.set_value(SECTION, "strong_word", strong_word)
 	settings.set_value(SECTION, "effects_volume", effects_volume)
 	settings.set_value(SECTION, "music_volume", music_volume)
 	# Only the changed keys, so whoever never changed one follows the defaults of the game.

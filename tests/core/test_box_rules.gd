@@ -4,6 +4,8 @@ extends GutTest
 
 const DAILY := WeaponRules.Weapon.DAILY
 const SPRINT := WeaponRules.Weapon.SPRINT
+const DEPLOY := WeaponRules.Weapon.DEPLOY
+const DEADLINE := WeaponRules.Weapon.DEADLINE
 
 
 func test_the_box_costs_950() -> void:
@@ -29,20 +31,29 @@ func test_the_slack_of_the_server_widens_the_distance() -> void:
 	assert_true(BoxRules.can_use(box, player, 0.5))
 
 
-func test_the_draw_is_only_between_daily_and_sprint() -> void:
-	assert_eq(BoxRules.PRIZES, [DAILY, SPRINT] as Array[int])
-	assert_false(WeaponRules.Weapon.PISTOL in BoxRules.PRIZES)
+func test_the_draw_has_neither_the_pistol_nor_the_deploy_with_no_voice_yet() -> void:  # D42-A
+	assert_eq(BoxRules.PRIZES, [DAILY, SPRINT, DEADLINE] as Array[int])
 
 
-func test_each_gun_is_as_likely() -> void:
+func test_the_deadline_comes_in_20_of_100_draws_and_the_others_in_40() -> void:  # D42-A
 	assert_eq(BoxRules.pick(0.0), DAILY)
-	assert_eq(BoxRules.pick(0.49), DAILY)
-	assert_eq(BoxRules.pick(0.5), SPRINT)
-	assert_eq(BoxRules.pick(0.99), SPRINT)
+	assert_eq(BoxRules.pick(0.39), DAILY)
+	assert_eq(BoxRules.pick(0.41), SPRINT)
+	assert_eq(BoxRules.pick(0.79), SPRINT)
+	assert_eq(BoxRules.pick(0.81), DEADLINE)
+	assert_eq(BoxRules.pick(0.99), DEADLINE)
+
+
+func test_every_prize_has_a_chance_and_they_add_up_to_1() -> void:
+	assert_eq(BoxRules.CHANCES.size(), BoxRules.PRIZES.size())
+	var total := 0.0
+	for chance in BoxRules.CHANCES:
+		total += chance
+	assert_almost_eq(total, 1.0, 0.0001)
 
 
 func test_a_roll_out_of_range_still_gives_a_gun() -> void:
-	assert_eq(BoxRules.pick(1.0), SPRINT)
+	assert_eq(BoxRules.pick(1.0), DEADLINE)
 	assert_eq(BoxRules.pick(-0.1), DAILY)
 
 
@@ -115,6 +126,8 @@ func test_the_waiting_gun_is_taken_with_the_key_to_interact() -> void:
 func test_the_waiting_gun_she_has_fills_its_ammo() -> void:
 	var prompt := BoxRules.prompt("E", BoxRules.State.READY, DAILY, true, true, false)
 	assert_eq(prompt, PackedStringArray(["E", "Munição da Daily"]))
+	prompt = BoxRules.prompt("E", BoxRules.State.READY, DEPLOY, true, true, false)
+	assert_eq(prompt, PackedStringArray(["E", "Munição do Deploy"]))
 
 
 func test_the_waiting_gun_she_has_with_full_ammo_does_nothing() -> void:

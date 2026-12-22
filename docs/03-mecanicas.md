@@ -298,7 +298,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 ## Armas na parede (M3)
 
 - **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão. Desde a PES-39, a arma da mão cai no chão, com a munição que tinha (N39, N43-A; veja "Armas no chão").
-- **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Daily**, uma espingarda, e a **Sprint**, um fuzil automático. Os nomes brincam com a rotina do time. Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A).
+- **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Daily**, uma espingarda, e a **Sprint**, um fuzil automático. Os nomes brincam com a rotina do time. Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A). São duas, que só saem na caixa: o Deploy (veja "Deploy, o megafone") e a Deadline, a que explode o zumbi (veja "Deadline, o leitor de código de barras").
 - **Trocar de arma** (N30-A): o **1** pega a primeira vaga, o **2** a segunda, e a roda do mouse alterna. A troca leva 0,4 s: uma arma desce e a outra sobe, e nesse tempo não dá para atirar. Trocar cancela a recarga.
 - **A munição de reserva das armas da parede acaba** (G9-A); a da pistola, não (N28-A). A munição é comprada na mesma parede da arma e enche o pente e a reserva. Com tudo cheio, o E não faz nada (G14-A).
 - **Bolinhas da Daily** (N29-A): cada tiro solta 8 bolinhas. Cada zumbi atingido paga uma vez por tiro (o acerto, ou o abate no lugar dele), na cabeça se alguma bolinha pegou na cabeça.
@@ -333,6 +333,61 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 **[E]** é a tecla num quadrado vermelho, com o texto ao lado (H28-A). Todos os avisos com tecla seguem esse desenho.
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
+
+### Deadline, o leitor de código de barras (PES-30, X214-A, X215-A)
+
+Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras com um laser que **gruda** num zumbi e enche uma barra em cima dele. Com a barra cheia, o zumbi explode em papéis.
+
+- **Grudar** (N166-A): com o botão esquerdo segurado, o laser gruda no zumbi mais perto da mira, até 20 m, e o segue enquanto ele estiver perto dela e sem parede no meio. Com dois na mesma linha, gruda no da frente.
+- **A barra** (N165-A, H44-A): enche num tempo fixo para cada tipo de zumbi, em qualquer onda, e vai do amarelo ao vermelho. Todos os jogadores a veem. Ela não tira vida enquanto enche: o zumbi que morre antes, por outro tiro, cai sem explodir (N182-A).
+- **Soltar** (N167-A): sem laser, a barra espera 2 s e depois esvazia aos poucos.
+- **Em grupo** (N167-A, G41-A): dois lasers no mesmo zumbi enchem a barra 2 vezes mais rápido. Quem encheu a maior parte recebe o dinheiro dele e o dos mortos na explosão.
+- **A explosão** (N168-A, X217-A): 200 de dano no centro, caindo até 50 a 3 m, só em zumbis. Paredes e portas fechadas protegem. O Estufado morto assim também solta a explosão verde dele.
+- **Munição** (N169-A, N181-A): conta em segundos, e só gasta com o laser grudado num zumbi.
+- **Andando** (N179-A): com o laser ligado, dá para andar e pular, mas não correr.
+- **Dinheiro** (G37-A): R$ 50 por morte; o acerto não paga.
+- **O que se vê** (X216-A, X221-A, L28-A): um laser vermelho, fino e brilhante, e o vidro do leitor aceso enquanto ele está ligado. Os colegas também os veem.
+- **O que se ouve** (X218-A, X219-A, L28-A): bipes cada vez mais rápidos conforme a barra enche, que os colegas ouvem até 25 m, e um estouro curto com papéis na explosão.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança) | N165-A |
+| Alcance | 20 m | N166-A |
+| Distância da mira | 3° para grudar, 10° para continuar grudado, contados da borda do corpo | (proposto) |
+| Barra sem laser | Espera 2 s e esvazia em 3 s, se estiver cheia | N167-A (os 3 s: proposto) |
+| Explosão | 200 no centro, 50 a 3 m | N168-A |
+| Pente / reserva | 10 s / 40 s | N169-A |
+| Recarga | 3 s | N180-A |
+| Bipes | Um a cada 0,4 s com a barra vazia, até um a cada 0,07 s com ela cheia | X218-A (os tempos: proposto) |
+
+As contas ficam em `game/core/deadline_rules.gd`, com testes.
+
+### Deploy, o megafone (PES-30, X199-A, X200-A)
+
+Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na primeira palavra e depois **grita** "...Craudeeeee", causando dano num cone à frente enquanto o grito dura (rodada 115). "Craudeeeee" é só o apelido; na tela, ela se chama "Deploy".
+
+**Ainda não sai no jogo** (D42-A): o código está pronto, mas ela só entra na caixa quando a equipe gravar a voz. Até lá, a chave do palavrão fica escondida nas Opções.
+
+- **Carregar** (N162-A): segurar o botão esquerdo por 1 s, e o grito sai sozinho. Soltar antes cancela, sem gastar munição. Um anel em volta da mira enche nesse tempo (H43-A). Para gritar de novo, é preciso soltar e apertar outra vez.
+- **O que cancela a carga** (N170-A): trocar de arma, usar a régua ou cair. O R também cancela, e recarrega. Abrir o menu cancela.
+- **Gritar** (N173-A, N176-A): o grito dura 2 s, mesmo soltando o botão, e o cone segue a mira. Trocar de arma, usar a régua ou cair corta o grito, e a munição dele se perde (N177-A). O R não faz nada até ele acabar (N178-A), e abrir o menu não o corta.
+- **Andando** (N170-A): dá para andar e pular, mas não correr, na carga e no grito.
+- **Quem leva dano** (N174-A, N175-A): todos os zumbis no cone, sem bônus na cabeça. Paredes e portas fechadas protegem; colegas não levam dano, e os objetos soltos não se mexem.
+- **Dinheiro** (G40-A, G37-A): R$ 10 por zumbi atingido, uma vez por grito, e R$ 50 por morte.
+- **O que se vê** (X207-A): ondas laranja saindo do megafone. Os colegas também as veem.
+- **O que se ouve** (L27-A, X209-A): só a voz, com efeito de megafone (X208-A). Todos por perto ouvem, até 40 m, e a voz para se a carga for cancelada ou o grito, cortado.
+- **A primeira palavra** (X210-A, X211-A): "Caralho..." de fábrica, ou "Caraca..." com a chave "Palavrão no grito do Deploy" desligada nas Opções. A chave vale para tudo o que aquele PC toca, inclusive o grito dos colegas.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Carga | 1 s | N162-A |
+| Grito | 2 s | N173-A |
+| Cone | 8 m de alcance e 40° de abertura | N174-A |
+| Dano | 200 por segundo (400 no grito inteiro), em 8 golpes de 50, um a cada 0,25 s | N175-A |
+| Pente / reserva | 4 / 20, um por grito | N164-A |
+| Recarga | 3 s | N172-A |
+
+As contas ficam em `game/core/deploy_rules.gd`, com testes no GUT.
 
 ## Portas e barricadas (M3)
 
@@ -405,8 +460,8 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 
 ## Caixa misteriosa e power-ups (M4)
 
-- **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Armas novas chegam no M5 (RF-29). ~~Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.~~ (decidido na rodada 29, veja "Caixa misteriosa (PES-32)" abaixo)
-- **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Os nomes são próprios, sem nada do Call of Duty. ~~Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.~~ (decidido nas rodadas 33 e 34, veja "Power-ups (PES-33)" abaixo)
+- **Caixa misteriosa** (RF-26, N35-B): vende uma arma aleatória por um preço, sorteada entre as armas que já existem (a Daily e a Sprint). Desde a PES-30, também a Deadline e, quando tiver a voz (D42-A), o Deploy (RF-29). ~~Preço, animação, lugar e o que acontece com a arma da mão ficam para a rodada da PES-32.~~ (decidido na rodada 29, veja "Caixa misteriosa (PES-32)" abaixo)
+- **Power-ups** (RF-27, N36-B): caem dos zumbis e valem para o grupo todo. São 5: explosão que mata todos os zumbis, conserto de todas as barricadas, munição cheia, dinheiro em dobro por alguns segundos e abate com 1 tiro por alguns segundos. Desde a PES-61, são 7, com a Fotografia e o Café. Os nomes são próprios, sem nada do Call of Duty. ~~Chance de cair, tempos, visual e nomes ficam para a rodada da PES-33.~~ (decidido nas rodadas 33 e 34, veja "Power-ups (PES-33)" abaixo)
 - **Quem decide é o servidor** (L16-Ok): o sorteio da caixa, a queda dos power-ups e quem pega cada um, como nas compras do M3 (L15-A).
 
 ### Caixa misteriosa (PES-32)
@@ -416,10 +471,10 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
-- **O que sai** (N38-B): a Daily ou a Sprint, com a mesma chance, mesmo que você já tenha uma delas. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) a Daily (40%), a Sprint (40%) ou a Deadline (20%), mesmo que você já tenha a arma. Quando o Deploy entrar: Daily 35%, Sprint 35%, Deploy 15% e Deadline 15%. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
-- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, a Daily e a Sprint se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
-- **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Sprint" (ou Daily), **[E]** "Munição da Daily" para quem já tem a arma, ou "Munição cheia", sem tecla.
+- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
+- **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Sprint" (ou o nome da que saiu), **[E]** "Munição da Daily" (ou "do Deploy") para quem já tem a arma, ou "Munição cheia", sem tecla.
 - **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
 - **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
 
@@ -456,26 +511,41 @@ As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
 As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
 
-### Power-ups (PES-33)
+### Power-ups (PES-33, PES-61)
 
-| Nome (X26-A) | Cor (X27-Ok) | O que faz |
+| Nome (X26-A, X224-A) | Cor (X27-Ok, X225-A) | O que faz |
 |---|---|---|
 | **Formatar** | Vermelho | Mata na hora todos os zumbis vivos, inclusive os do pátio. Os que ainda faltam na onda continuam vindo. Cada jogador ganha R$ 400 (G27-A) |
 | **Hotfix** | Laranja | Todas as barricadas ficam inteiras. Cada jogador ganha R$ 200 (G28-B) |
 | **Backup** | Amarelo | Enche o pente e a reserva de todas as armas de todos os jogadores, inclusive dos caídos (G29-Ok) |
 | **PLR em Dobro** | Verde | Por 30 s, o dinheiro dos zumbis (acerto e abate, por tiro ou faca) e o das tábuas vale o dobro (G30-A, G31-A) |
 | **Overclock** | Roxo | Por 30 s, qualquer acerto mata: cada bala, cada bolinha da Daily e a faca. Paga como abate (G30-A, G32-Ok) |
+| **Fotografia** | Branco | Por 10 s, congela todos os zumbis (N183-A). Veja abaixo |
+| **Café** | Café com leite | Por 30 s, as armas trabalham em dobro (N188-A, N189-A). Veja abaixo |
 
-- **Quando cai** (N52-A, N53-A): cada zumbi morto por tiro ou faca tem 4% de chance de deixar um power-up, no máximo 2 por onda. Os 5 têm a mesma chance.
+- **Quando cai** (N52-A, N53-A, N193-A): cada zumbi morto por tiro ou faca tem 4% de chance de deixar um power-up, no máximo 2 por onda. ~~Os 5~~ (desde a PES-61) Os 7 têm a mesma chance.
 - **O que não deixa** (W17-A, N54-Ok): um zumbi morto no pátio, antes de entrar, porque ninguém alcança o pátio; e os zumbis mortos pelo Formatar.
 - **Pegar** (K16-A): passando por cima, a até 1 m, sem apertar nada. Só quem está em pé.
 - **Tempo no chão** (N55-B): 30 s, piscando nos últimos 3 s; depois, ele some.
-- **Pegar de novo** (G30-A): pegar a PLR ou o Overclock enquanto ainda valem reinicia os 30 s, sem somar.
+- **Pegar de novo** (G30-A): pegar a PLR, o Overclock, a Fotografia ou o Café enquanto ainda valem reinicia o tempo, sem somar.
 - **Dinheiro em dobro e o teto das tábuas** (G33-A): o teto continua R$ 100 por onda, contando o valor já dobrado. Com a PLR, ele só é alcançado mais rápido.
 - **Prêmios que não dobram** (G34-A): os R$ 400 do Formatar e os R$ 200 do Hotfix.
 - **Nova partida** (N56-Ok): os power-ups do chão somem e os efeitos acabam. A conta de "2 por onda" zera a cada onda.
-- **Visual provisório** (X27-Ok): um cubo aceso de 0,35 m, flutuando a 1 m do chão e girando, com o nome em cima, na cor do power-up. No Formatar, a tela pisca branco por 0,3 s para todos.
-- **Textos** (H22-A, H23-Ok): quem pega aparece para todos, grande, no alto, por 2 s: "Ana pegou: PLR em Dobro!". Enquanto a PLR ou o Overclock valem, um contador fica no canto de baixo à esquerda, acima do dinheiro: "PLR em Dobro · 23 s".
+- **Visual provisório** (X27-Ok): um cubo aceso de 0,35 m, flutuando a 1 m do chão e girando, com o nome em cima, na cor do power-up. No Formatar e na Fotografia, a tela pisca branco por 0,3 s para todos.
+- **Textos** (H22-A, H23-Ok): quem pega aparece para todos, grande, no alto, por 2 s: "Ana pegou: PLR em Dobro!". Enquanto um dos que duram ainda vale, um contador fica no canto de baixo à esquerda, acima do dinheiro: "PLR em Dobro · 23 s" (na Fotografia e no Café também, H46-A).
+
+**Fotografia** (PES-61):
+- **A cor** (N183-A, H45-A): um clarão branco, 6 s em preto e branco e 4 s com a cor voltando aos poucos, como uma foto sendo revelada. Só o cenário 3D perde a cor; vida, munição e textos continuam coloridos.
+- **Os zumbis** (N184-A): viram estátuas: não andam, não giram, não atacam e não arrancam tábuas. Voltam a andar quando a cor volta por completo.
+- **Dano** (N185-A): normal, com o dinheiro normal. O congelado balança com o tiro, e o morto cai.
+- **Zumbis novos** (N186-A): nenhum chega; depois, a onda continua de onde parou. A contagem entre as ondas não para.
+- **Estufado** (N187-A): o pavio também para e depois continua. Morto por um tiro, ele explode na hora, como sempre.
+
+**Café** (PES-61):
+- **Tiros e recarga** (N189-A): em dobro: a Daily a cada 0,4 s, a Sprint a cada 0,05 s, e cada recarga na metade do tempo. A régua não muda.
+- **Grampeador** (N190-A): segurar o botão atira sozinho, a cada 0,15 s.
+- **Deploy** (N191-A): a carga cai para 0,5 s, com a voz acelerada; o grito não muda.
+- **Deadline** (N192-A): a barra enche na metade do tempo, com o mesmo gasto de munição por segundo.
 
 As contas ficam em `game/core/power_up_rules.gd`, com testes no GUT (F21-A).
 
@@ -544,7 +614,7 @@ As contas ficam em `game/core/down_rules.gd`, com testes no GUT (Z3-Ok, F10-A).
 Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licenças e os créditos ficam no [05-arte-e-som.md](05-arte-e-som.md), em "Sons e música".
 
 - **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, as tábuas, a lanterna dos colegas, a chuva e o trovão. A própria arma, a interface e a música tocam sem posição, e também a horda, a compra, o abate e o power-up pegado (X164-A, X165-A).
-- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com duas exceções: o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A); e o aviso do relâmpago leva também quanto falta para o trovão e qual dos três toca, para todos ouvirem o mesmo (N122-A).
+- **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com três exceções: a voz do Deploy, num recado quando a carga ou o grito começa ou é interrompido (L27-A); o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A); e o aviso do relâmpago leva também quanto falta para o trovão e qual dos três toca, para todos ouvirem o mesmo (N122-A).
 - **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. No começo da onda, em vez de música, toca uma horda de zumbis gemendo cada vez mais alto, sem posição. Durante a partida, só a chuva e o trovão.
 - **Volume:** dois controles nas opções, "Efeitos" e "Música" (F29-B, F30-A; veja "Tela de opções").
 - **Saem em 4 partes** (D27-A), cada uma com a sua release: as armas; os zumbis e o jogador; o mundo e a música da onda; o clima, a lanterna, os menus e a música do menu.
@@ -570,16 +640,20 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Porta | A madeira deslizando, quando a porta abre (X163-A) | PES-60, parte 3 |
 | Caixa misteriosa | Uma roleta enquanto a caixa sorteia, mais lenta e grave no último segundo, até parar com a arma (X167-B, N119-A) | PES-60, parte 3 |
 | Power-up | Um toque curto quando alguém pega um power-up; para todos, sem posição (X165-A) | PES-60, parte 3 |
+| Fotografia e Café | No lugar do toque do power-up: um clique de câmera com flash e um gole de café (X226-A) | PES-61 |
 | Tábuas | Um estalo a cada tábua arrancada, sorteado entre dois; a madeira quebrando na última; um martelo a cada tábua pregada (X169-Ok) | PES-60, parte 3 |
 | Chuva | Sempre, em loop, vinda da varanda: mais alta perto dela (N121-A). Também no menu principal (X176-A) | PES-60, parte 4 |
 | Trovão | De 1 a 3 s depois de cada relâmpago, sorteado entre três, igual para todos (X174-A, N122-A). Toca também com "Luz piscando" desligada (N123-A) e no menu principal (X176-A) | PES-60, parte 4 |
 | Lanterna | Um clique ao ligar e ao desligar (N124-A) | PES-60, parte 4 |
 | Menus | Um clique em cada botão e chave das telas; passar o mouse não faz som (X175-A) | PES-60, parte 4 |
 | Música do menu | Em loop no menu principal, no volume "Música"; some em 1 s quando a partida começa e volta quando o jogador volta ao menu (N125-A) | PES-60, parte 4 |
+| Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A). Ainda sem a gravação (D42-A) | PES-30 |
+| Bipe da Deadline | Enquanto o laser está grudado, cada vez mais rápido (X218-A, X222) | PES-30 |
+| Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
 
-**Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros dos colegas até 40 m (N101-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
+**Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
-Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
+Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da Deadline uns dos outros: a recarga, o clique e a régua de um colega não chegam pela rede (L25-A).
 
 ## Tela e menus (M1)
 
@@ -673,6 +747,7 @@ Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o c
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
   | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
+  | Palavrão no grito do Deploy | Ligado ou desligado. Desligado, a primeira palavra vira "Caraca...", só neste PC | Ligado | X210-A, X211-A, X212-A |
   | Teclas | Abre a tela de teclas | | U13-A |
   | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).

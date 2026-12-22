@@ -2,7 +2,8 @@ class_name HeldGun
 extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
 ## Hand node says, and the flash (N70-A) or the papers (N79-A, X94-A) of each shot.
-## A reload shows nothing (N71-A).
+## A reload shows nothing (N71-A). The Deploy sounds and shows its waves from her hand (L27-A),
+## and the Deadline, its laser and its beeps (L28-A).
 ## Each shot also sounds from her body, in 3D, up to [member AudioStreamPlayer3D.max_distance]
 ## (X140-A, N101-A), from what already comes over the network (L25-A).
 ## The clips of the characters have loose arms, so the right arm is raised over them, with the
@@ -30,6 +31,10 @@ var _flash_left := 0.0
 @onready var _elbow_target: Node3D = $ElbowTarget
 @onready var _models: Node3D = $Models
 @onready var _shot_sound: AudioStreamPlayer3D = $ShotSound
+@onready var _voice: AudioStreamPlayer3D = $Voice
+@onready var _waves: ScreamWaves = $Models/Deploy/Waves
+@onready var _beam: LaserBeam = $Models/Deadline/Beam
+@onready var _beep: AudioStreamPlayer3D = $Beep
 
 
 func _ready() -> void:
@@ -58,6 +63,9 @@ func build(player: Player, skeleton: Skeleton3D, height: float) -> void:
 	skeleton.skeleton_updated.connect(_place_gun)
 	player.hand.shot_seen.connect(_flash)
 	player.hand.papers_seen.connect(_throw_papers)
+	player.hand.voice_heard.connect(_speak)
+	_beep.stream = Scanner.BEEP
+	player.gun.scanner.beeped.connect(_beep.play)
 	visible = true
 	set_process(true)
 
@@ -65,12 +73,24 @@ func build(player: Player, skeleton: Skeleton3D, height: float) -> void:
 func _process(delta: float) -> void:
 	_flash_left -= delta
 	_place_targets()
+	_waves.rotation.x = _player.flashlight.pitch  # the scream goes where she looks (N174-A)
 	for index in _models.get_child_count():  # in the order of the enum, and then the knife
 		var model := _models.get_child(index)
 		model.visible = index == _player.hand.held
 		var flash := model.get_node_or_null("Flash") as Node3D
 		if flash != null:
 			flash.visible = _flash_left > 0.0
+	_show_laser()
+
+
+## The laser of the Deadline from the gun in her hand, to the zombie or where she looks (L28-A).
+func _show_laser() -> void:
+	var scanner := _player.gun.scanner
+	if not scanner.on:
+		_beam.turn_off()
+		return
+	var way := _player.global_basis * Basis(Vector3.RIGHT, _player.flashlight.pitch)
+	_beam.point_at(scanner.end(_beam.global_position, -way.z))
 
 
 ## The targets follow the chest of the clip, so the arm goes along when the body crouches,
@@ -102,7 +122,21 @@ func _bone_position(bone: int) -> Vector3:
 	return to_local(_skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin)
 
 
-## Only the pistol shows a flash; the other guns throw papers.
+## The voice of the Deploy, as [enum DeployRules.Voice]: the word of the charge, the scream with
+## its waves, or neither at once when it was cut (L27-A, N177-A).
+func _speak(voice: int) -> void:
+	_voice.stop()
+	_waves.stop()
+	if voice == DeployRules.Voice.NONE:
+		return
+	_voice.stream = Megaphone.sound_of(voice)
+	_voice.pitch_scale = Megaphone.pace_of(voice, get_tree())
+	_voice.play()
+	if voice == DeployRules.Voice.SCREAM:
+		_waves.start(DeployRules.SCREAM_TIME)
+
+
+## Only the pistol shows a flash; the Daily and the Sprint throw papers.
 func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
 	_play_shot(WeaponRules.Weapon.PISTOL)

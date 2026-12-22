@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/office_map.tscn" id="2_map"]
@@ -19,6 +19,9 @@
 [ext_resource type="AudioStream" path="res://assets/music/wave_end.ogg" id="17_wave_end"]
 [ext_resource type="AudioStream" path="res://assets/sounds/power_up.ogg" id="18_power_up_sound"]
 [ext_resource type="AudioStream" path="res://assets/music/menu.ogg" id="19_menu_music"]
+[ext_resource type="AudioStream" path="res://assets/sounds/photo.ogg" id="20_photo_sound"]
+[ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="21_coffee_sound"]
+[ext_resource type="Script" path="res://game/world/photo_look.gd" id="22_photo_look"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -27,6 +30,12 @@ properties/0/replication_mode = 2
 properties/1/path = NodePath(".:overclock_seconds")
 properties/1/spawn = true
 properties/1/replication_mode = 2
+properties/2/path = NodePath(".:photo_seconds")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:coffee_seconds")
+properties/3/spawn = true
+properties/3/replication_mode = 2
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_horde"]
 properties/0/path = NodePath(".:wave")
@@ -86,6 +95,18 @@ replication_config = SubResource("SceneReplicationConfig_power_ups")
 [node name="PickedSound" type="AudioStreamPlayer" parent="PowerUps"]
 stream = ExtResource("18_power_up_sound")
 bus = &"Effects"
+
+[node name="PhotoSound" type="AudioStreamPlayer" parent="PowerUps"]
+stream = ExtResource("20_photo_sound")
+bus = &"Effects"
+
+[node name="CoffeeSound" type="AudioStreamPlayer" parent="PowerUps"]
+stream = ExtResource("21_coffee_sound")
+bus = &"Effects"
+
+[node name="PhotoLook" type="Node" parent="." node_paths=PackedStringArray("power_ups")]
+script = ExtResource("22_photo_look")
+power_ups = NodePath("../PowerUps")
 
 [node name="PowerUpSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../PowerUps")

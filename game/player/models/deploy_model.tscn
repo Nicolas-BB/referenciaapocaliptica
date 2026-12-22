@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/deploy.glb" id="1_deploy"]
+[ext_resource type="Script" path="res://game/player/scream_waves.gd" id="2_waves"]
+
+[node name="DeployModel" type="Node3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_deploy")]
+transform = Transform3D(0, 0, 0.354, 0, 0.354, 0, -0.354, 0, 0, 0, -0.055, -0.04)
+
+[node name="Flash" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.215)
+visible = false
+
+[node name="Waves" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.215)
+script = ExtResource("2_waves")

@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/weapons/deadline.glb" id="1_deadline"]
+[ext_resource type="Script" path="res://game/player/laser_beam.gd" id="2_beam"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+shading_mode = 0
+albedo_color = Color(1, 0.1, 0.06, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_glass"]
+material = SubResource("StandardMaterial3D_glass")
+size = Vector2(0.088, 0.024)
+
+[node name="DeadlineModel" type="Node3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_deadline")]
+transform = Transform3D(-0.125, 0, 0, 0, 0.125, 0, 0, 0, -0.125, 0, -0.05, 0)
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+editor_description = "O vidro aceso (X221-A): só aparece com o laser ligado."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.029, -0.118)
+visible = false
+cast_shadow = 0
+mesh = SubResource("QuadMesh_glass")
+
+[node name="Flash" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, -0.12)
+visible = false
+
+[node name="Beam" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, -0.12)
+visible = false
+script = ExtResource("2_beam")

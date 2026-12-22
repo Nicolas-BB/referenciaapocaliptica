@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -13,6 +13,11 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/ruler_hit.ogg" id="11_hit"]
 [ext_resource type="AudioStream" path="res://assets/sounds/kill.ogg" id="12_kill"]
 [ext_resource type="Texture2D" path="res://assets/ui/skull.svg" id="13_skull"]
+[ext_resource type="PackedScene" path="res://game/player/models/deploy_model.tscn" id="14_deploy"]
+[ext_resource type="Script" path="res://game/player/charge_ring.gd" id="15_ring"]
+[ext_resource type="Script" path="res://game/player/megaphone.gd" id="16_megaphone"]
+[ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="17_deadline"]
+[ext_resource type="Script" path="res://game/player/scanner.gd" id="18_scanner"]
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -29,6 +34,26 @@ visible = false
 [node name="Sprint" parent="Model" instance=ExtResource("4_sprint")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05)
 visible = false
+
+[node name="Deploy" parent="Model" instance=ExtResource("14_deploy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, -0.05)
+visible = false
+
+[node name="Deadline" parent="Model" instance=ExtResource("17_deadline")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.02)
+visible = false
+
+[node name="Scanner" type="Node" parent="."]
+script = ExtResource("18_scanner")
+
+[node name="Beep" type="AudioStreamPlayer" parent="Scanner"]
+bus = &"Effects"
+
+[node name="Megaphone" type="Node" parent="."]
+script = ExtResource("16_megaphone")
+
+[node name="Voice" type="AudioStreamPlayer" parent="Megaphone"]
+bus = &"Effects"
 
 [node name="Knife" parent="." instance=ExtResource("5_knife")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.2, -0.4)
@@ -77,6 +102,16 @@ offset_top = 4.0
 offset_right = 1.0
 offset_bottom = 10.0
 mouse_filter = 2
+
+[node name="ChargeRing" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+mouse_filter = 2
+script = ExtResource("15_ring")
 
 [node name="HitMark" type="Control" parent="Hud"]
 visible = false

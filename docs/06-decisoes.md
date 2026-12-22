@@ -1362,3 +1362,112 @@ Pedido do usuário ao responder a rodada 108.
 | N159-A | Um Estufado morto por uma explosão também explode |
 | N160-A | Com o Formatar, os Estufados só caem |
 | N161-A | A área que leva tiro tem 90 cm de largura |
+
+## Rodada 113 · Os dois lasers, PES-30 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| N162-A | O "Craudeeeee" carrega por 1 s, segurando o botão, e dispara sozinho. Soltar antes cancela, sem gastar munição |
+| N163-A | ~~O raio atravessa todos os zumbis da linha~~ (revisto na rodada 115: é um cone) |
+| N164-A | ~~300 de dano, 600 na cabeça~~ (revisto na rodada 115, N175-A); pente de 4 e reserva de 20 |
+| N165-A | O laser que gruda enche a barra em 1,5 s no comum e no Estufado, 0,75 s no Estagiário e 6 s no Segurança |
+| N166-A | Ele gruda a até 20 m, enquanto o botão está segurado |
+| N167-A | Solto, a barra espera 2 s e esvazia. Dois jogadores no mesmo zumbi enchem 2 vezes mais rápido |
+| N168-A | Com a barra cheia, o zumbi explode: 200 de dano no centro, caindo até 50 a 3 m, só em zumbis |
+| N169-A | O laser que gruda tem um pente de 10 s de uso e uma reserva de 40 s |
+| G37-A | R$ 50 por zumbi morto, inclusive os da explosão do laser. O que gruda só paga a morte; o "Craudeeeee" paga também o acerto (R$ 10) ~~e o abate na cabeça (R$ 80)~~ (revisto na rodada 115, G40-A) |
+| G38-A | Os dois saem só na caixa misteriosa: 15% cada um, 35% a Daily e 35% a Sprint |
+| D38-A | Dois PRs: o "Craudeeeee" (v0.4.24) e o laser que gruda (v0.4.25) |
+
+## Rodada 114 · O Deploy, PES-30 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X199-A | O nome na tela é "Deploy"; "Craudeeeee" fica só como apelido |
+| X200-A | A arma é um megafone |
+| X201-A | ~~O raio é laranja, grosso e some rápido~~ (revisto na rodada 115, X207-A: ondas de som) |
+| X202-A | Um grito gravado pela equipe ~~e sons do Freesound na carga e no disparo~~ (revisto na rodada 115, X209-A: só a voz) |
+| L27-A | Todos por perto ouvem a voz, que é cortada se a carga for cancelada |
+| N170-A | Carregando, dá para andar e pular, mas não correr. Trocar de arma, usar a régua ou cair cancela |
+| N171-A | ~~O raio sai exato no centro da mira~~ (revisto na rodada 115: é um cone) |
+| N172-A | A recarga leva 3 s |
+| H43-A | Um anel em volta da mira enche no 1 s da carga |
+| G39-A | Enquanto o laser que gruda não chega (v0.4.24), a caixa sorteia 15% de Deploy, 42,5% de Daily e 42,5% de Sprint |
+| X203-Ok | O prompt do megafone para a Meshy, na issue |
+
+## Rodada 115 · O Deploy vira um grito em cone, PES-30 (2026-12-22)
+
+Depois do primeiro teste, o raio virou um grito: a carga toca a primeira palavra ("Caralho..."), e o ataque é o "...Craudeeeee", um cone que causa dano enquanto dura.
+
+| Código | Decisão |
+|---|---|
+| X204-A | A equipe grava a própria imitação do grito; o áudio original do meme não entra |
+| N173-A | O grito dura 2 s |
+| N174-A | O cone tem 8 m de alcance e 40° de abertura. Ele segue a mira, as paredes protegem e os colegas não levam dano |
+| N175-A | 200 de dano por segundo (400 no grito inteiro), sem bônus na cabeça |
+| N176-A | Soltar o botão não corta o grito |
+| N177-A | Trocar de arma, usar a régua ou cair corta o grito, e a munição dele se perde |
+| G40-A | R$ 10 por zumbi atingido, uma vez por grito, e R$ 50 por morte |
+| X207-A | Ondas de som laranja saem do megafone |
+| X208-A | A voz tem efeito de megafone |
+| X209-A | Só a voz, sem outros sons na carga e no disparo |
+| X210-A | Duas versões da primeira palavra, "Caralho..." e "Caraca...", com uma chave nas Opções |
+
+As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com a X209-A.
+
+**Depois do teste do grito** (2026-12-22):
+
+| Código | Decisão |
+|---|---|
+| X211-A | A chave do palavrão vem ligada de fábrica |
+| X212-A | O texto da chave é "Palavrão no grito do Deploy" |
+| N178-A | O R durante o grito não faz nada até ele acabar |
+| X213-A | O crédito da voz é "Voz do Deploy: equipe da Referência Digital", sem o nome de quem gravou |
+
+## Rodada 116 · A Deadline, PES-30 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X214-A | O laser que gruda se chama "Deadline" na tela |
+| X215-A | A arma é um leitor de código de barras |
+| X216-A | O laser é vermelho, fino e brilhante |
+| X217-A | Na explosão, voam papéis: as tarefas do zumbi |
+| H44-A | A barra fica em cima do zumbi, e todos a veem |
+| X218-A | Bipes cada vez mais rápidos conforme a barra enche |
+| X219-A | A explosão é um estouro curto com papéis. Os sons vêm do Freesound, escolhidos no jogo |
+| L28-A | Os colegas veem o laser e ouvem os bipes até 25 m |
+| N179-A | Com o laser ligado, dá para andar e pular, mas não correr |
+| N180-A | A recarga leva 3 s |
+| N181-A | A munição só gasta com o laser grudado num zumbi |
+| N182-A | A barra não tira vida. Quem morre antes por outro tiro cai sem explodir |
+| G41-A | Com dois lasers no mesmo zumbi, quem encheu a maior parte recebe os R$ 50 dele e os dos mortos na explosão |
+| X220-Ok | O prompt do leitor para a Meshy, na issue |
+| X221-A | O vidro da frente fica escuro parado e acende em vermelho com o laser ligado |
+| D39-A | O código começa antes de o Deploy sair, numa branch feita a partir da dele. O Deploy continua saindo primeiro |
+| X222 | (escolhido no teste) O bipe é o 1, "Barcode Scanner Beep" (Freesound 883510, Qvantor, CC0) |
+| X223 | (escolhido no teste) O estouro é o 1, "paper explosion.wav" (264167, Reitanna, CC0) misturado com "paper_debris.wav" (45825, themfish, CC BY 4.0) |
+
+## Rodada 117 · Fotografia e Café, PES-61 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| D40-A | As perguntas da PES-61 começam enquanto a gravação do Deploy não chega |
+| N183-A | A Fotografia dura 10 s: 6 s em preto e branco e 4 s com a cor voltando |
+| N184-A | Os zumbis voltam a andar quando a cor volta por completo |
+| N185-A | Os congelados levam dano e pagam dinheiro normais |
+| N186-A | A chegada de zumbis novos pausa e depois continua de onde parou |
+| N187-A | O pavio do Estufado também congela e depois continua |
+| H45-A | Só o cenário 3D perde a cor |
+| N188-A | O Café dura 30 s |
+| N189-A | O Café dobra a velocidade dos tiros e da recarga; a régua não muda |
+| N190-A | No Grampeador, segurar o botão atira sozinho, a cada 0,15 s |
+| N191-A | No Deploy, a carga cai para 0,5 s, com a voz acelerada; o grito não muda |
+| N192-A | Na Deadline, a barra enche na metade do tempo |
+| X224-A | Os nomes na tela são "Fotografia" e "Café" |
+| X225-A | As cores são branco (Fotografia) e café com leite (Café) |
+| N193-A | Os 7 power-ups têm a mesma chance |
+| H46-A | Contador na tela nos dois |
+| X226-A | Sons próprios: um clique de câmera e um gole de café |
+| D41-B | Um PR só, com os dois |
+| D42-A | Publicar sem esperar a gravação do Deploy: a Deadline, a Fotografia e o Café saem juntos (revê a D38-A e a D39-A). O Deploy fica fora da caixa até ter a voz, e a caixa sorteia 40% de Daily, 40% de Sprint e 20% de Deadline |
+| D43-A | Para acelerar: o agente decide os detalhes pequenos e os lista nos Pontos do PR; o usuário decide as ideias, as regras e os valores principais |

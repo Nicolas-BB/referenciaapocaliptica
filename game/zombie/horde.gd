@@ -154,6 +154,8 @@ func _fight(delta: float) -> void:
 	if _to_spawn.is_empty() and alive.is_empty():
 		_end_wave()
 		return
+	if PowerUps.photo_on(get_tree()):
+		return  # nobody comes in during the photo (N186-A)
 	_spawn_wait -= delta
 	var room := alive.size() < WaveRules.alive_limit(players.get_child_count())
 	if _to_spawn.is_empty() or not room or _spawn_wait > 0.0:

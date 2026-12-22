@@ -1,8 +1,8 @@
 class_name BoxRules
 extends RefCounted
 ## Pure rules for the mystery box (RF-26, F17-Ok): the price, the draw between the guns of the
-## wall, the times, the turns of the guns over the box and the texts. The server draws and
-## charges (L16-Ok); every PC animates on its own.
+## wall and the Deadline, the times, the turns of the guns over the box and the texts. The server
+## draws and charges (L16-Ok); every PC animates on its own.
 
 ## Free; the draw running; the gun waiting over the box to be taken (K9-B).
 enum State { IDLE, ROLLING, READY }
@@ -13,8 +13,15 @@ const TAKE_TIME := 8.0  # s the gun waits to be taken; then it goes, with the mo
 const BLINK_TIME := 2.0  # s: the waiting gun blinks at the end, to warn that it goes (H19-Ok)
 const BLINK_PERIOD := 0.25  # s it shows, then the same hidden
 const FLIPS := 12  # turns of the guns over the box in a draw, slower and slower (H17-Ok)
-## The guns the box draws from: the ones of the wall (N35-B).
-const PRIZES: Array[int] = [WeaponRules.Weapon.DAILY, WeaponRules.Weapon.SPRINT]
+## The guns the box draws from: the ones of the wall (N35-B) and the Deadline (G38-A). The Deploy
+## waits for the voice the team is going to record (D42-A); with it, the chances go back to 35%,
+## 35%, 15% and 15%.
+const PRIZES: Array[int] = [
+	WeaponRules.Weapon.DAILY,
+	WeaponRules.Weapon.SPRINT,
+	WeaponRules.Weapon.DEADLINE,
+]
+const CHANCES: Array[float] = [0.4, 0.4, 0.2]  # of each prize, in order (D42-A)
 
 
 ## True when the feet of the player are close enough to the box, as by a wall gun (K9-B).
@@ -23,10 +30,15 @@ static func can_use(box: Vector3, player: Vector3, slack := 0.0) -> bool:
 	return box.distance_to(player) <= WeaponRules.BUY_DISTANCE + slack
 
 
-## The gun of a draw, from a random [param roll] from 0 to 1: each one as likely (N38-B).
+## The gun of a draw, from a random [param roll] from 0 to 1, by the [constant CHANCES] of each
+## one, no matter which guns the player has (N38-B, G39-A).
 static func pick(roll: float) -> int:
-	var index := clampi(floori(roll * PRIZES.size()), 0, PRIZES.size() - 1)
-	return PRIZES[index]
+	var edge := 0.0
+	for index in PRIZES.size():
+		edge += CHANCES[index]
+		if roll < edge:
+			return PRIZES[index]
+	return PRIZES[-1]
 
 
 ## The gun over the box [param time] s into the draw: they take turns, slower and slower, and
@@ -60,6 +72,6 @@ static func prompt(
 			if owned and full:
 				return ["", "Munição cheia"]
 			if owned:
-				return [key, "Munição da %s" % WeaponRules.weapon_name(prize)]
+				return [key, WeaponRules.ammo_text(prize)]
 			return [key, "Pegar %s" % WeaponRules.weapon_name(prize)]
 	return [key, "Caixa misteriosa · %s" % MoneyRules.format(PRICE)]

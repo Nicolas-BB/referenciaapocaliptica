@@ -59,8 +59,7 @@ static func prompt(
 ) -> PackedStringArray:
 	var weapon_name := WeaponRules.weapon_name(weapon)
 	if owned:
-		var article := "o" if weapon == WeaponRules.Weapon.PISTOL else "a"
-		return ["", "Você já tem %s %s" % [article, weapon_name]]
+		return ["", "Você já tem %s" % WeaponRules.name_with_article(weapon)]
 	var reserve_text := WeaponRules.reserve_text(reserve)
 	return [key, "Pegar %s · %d / %s" % [weapon_name, ammo, reserve_text]]
 

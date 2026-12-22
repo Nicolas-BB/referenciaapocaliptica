@@ -21,6 +21,8 @@ extends CharacterBody3D
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
 ## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
 ## instead of hitting: see [Burster].
+## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
+## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -61,6 +63,8 @@ var attacks := 0:
 ## removes it after [constant ZombieRules.DEATH_TIME] (N57-B). Sent like [member attacks].
 var dead := false:
 	set = _set_dead
+## The bar of the Deadline over it, and its blast (H44-A).
+var overload := Overload.new()
 ## Server only: the entry it comes in through, while it is still outside (Z30-A); null once
 ## inside. Set by the horde.
 var entry: Barricade = null
@@ -124,6 +128,9 @@ func _ready() -> void:
 		_burster.name = "Burster"  # the same on every PC, for its messages
 		add_child(_burster)
 		_burster.build(self, _skeleton)
+	overload.name = "Overload"  # the same on every PC, for its message
+	overload.build(self, _head)
+	add_child(overload)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
 	_skeleton.skeleton_updated.connect(_follow_bones)
 	_last_position = global_position
@@ -137,6 +144,10 @@ func _process(delta: float) -> void:
 	var moved := global_position - _last_position
 	moved.y = 0.0
 	_last_position = global_position
+	var still := is_still()
+	_clips.speed_scale = 0.0 if still else 1.0
+	if still:
+		return
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
 	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.runs(kind))
@@ -168,6 +179,11 @@ func take_damage(amount: int, bursts := true) -> bool:
 ## does not count as alive for the wave (N57-B).
 func is_alive() -> bool:
 	return health > 0
+
+
+## On every PC: true while the photo holds it. A dead one falls all the same (N185-A).
+func is_still() -> bool:
+	return not dead and PowerUps.photo_on(get_tree())
 
 
 ## Server only: the [enum FlinchRules.Part] that the line of a shot got, when it hit
@@ -227,6 +243,8 @@ func _physics_process(delta: float) -> void:
 		_dead_left -= delta
 		if _dead_left <= 0.0:
 			queue_free()
+		return
+	if is_still():
 		return
 	var walk := Vector3.ZERO
 	if _burster != null and _burster.is_lit():
