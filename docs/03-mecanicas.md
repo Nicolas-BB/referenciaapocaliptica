@@ -41,6 +41,8 @@ O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na jane
 | Agachar | Fica mais baixa e mais lenta enquanto a tecla estiver apertada. Não levanta se tiver algo em cima da cabeça | N2-B, K2-A, Q2-Ok |
 | Slide | Apertar Ctrl (ou C) correndo, no chão: desliza em linha reta, perdendo velocidade, e termina agachada. Soltar a tecla ou sair do chão acaba o slide. Na descida, a gravidade empurra (dura mais e pode ganhar velocidade); na subida, para antes | N2-B, Q4-Ok, Q5-B, Q10-A |
 | Pulo com impulso | Pular durante o slide levanta a Bia e sai com a velocidade do deslize. No ar, as teclas só mudam a direção, sem frear. Ao cair, solta e aperta Ctrl de novo para encadear outro slide | N2-B, Q6-Ok |
+| Balanço da câmera | A câmera balança de leve no ritmo dos passos: mais baixa a cada passo, mais alta entre dois, e um pouco para o lado de cada pé. Parada, no ar, deslizando, caída ou mirando, não balança. A arma vai junto, e a mira não sai do lugar. Cada um vê só o seu, e dá para desligar nas opções (RF-59) | N113-A, N114-A, N135-A, H42-A |
+| Inclinação no slide | A câmera inclina para a esquerda durante o slide e volta quando ele acaba, também ao sair dele pulando. Sai junto com o balanço, nas opções | N114-A, N115-A, N137-A |
 | O que os outros veem | A Bia agachada fica mais baixa, e o nome desce junto | Q7-Ok |
 
 ### Valores iniciais (proposto, a ajustar jogando; M1-Ok, P1-Ok, rodada 11)
@@ -59,6 +61,8 @@ O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na jane
 | Gravidade | 20 m/s² | O dobro da real. Pulo mais "seco", comum em FPS |
 | Corpo da Bia | Cápsula de 1,8 m de altura (1,2 m agachada) e 0,35 m de raio | Uma pessoa |
 | Altura da câmera | 1,6 m em pé, 1,0 m agachada. Desce e sobe em ~0,1 s | — |
+| Balanço da câmera | De ponta a ponta: **2 cm** de altura e **1 cm** de lado andando, 3 cm e 1,5 cm correndo, 1 cm e 0,5 cm agachada (N113-A, N133-A, N134-A). Cresce e some em 0,2 s (N136-A) | Um passo a cada 2 m, junto com o som |
+| Inclinação no slide | **6°** para a esquerda em 0,15 s, e o mesmo tempo para voltar (N115-A, N137-A) | — |
 | Campo de visão (FOV) | 75° na vertical; cada jogador escolhe de 60° a 90° nas opções (K20-A). Abre **5°** a mais (80°, no padrão) correndo para a frente no chão ou no slide; no ar, fica como estava. A mudança leva ~0,2 s | ≈ 106° na horizontal numa tela 16:9; a abertura dá a sensação de velocidade |
 | Sensibilidade do mouse | 0,1° por pixel | Arrastar o mouse 900 pixels gira 90° |
 | Olhar para cima e para baixo | Até 89° | Não deixa "dar cambalhota" com a câmera |
@@ -624,6 +628,7 @@ Dos sons das armas, os colegas ouvem só os tiros uns dos outros: a recarga, o c
   | Música | O volume da música, de 0% a 100%, de 5 em 5% | 50% | F29-B, F30-A |
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
+  | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
   | Teclas | Abre a tela de teclas | | U13-A |
   | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).

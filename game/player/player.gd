@@ -85,6 +85,8 @@ var _time_since_slide := Movement.SLIDE_COOLDOWN  # seconds since the last slide
 var _fast_view := false  # the wider field of view while running or sliding (Q11-Ok)
 var _crouch_needs_new_press := false  # after a jump, a held crouch key only counts again pressed
 var _headroom := CylinderShape3D.new()
+var _camera_height := Movement.STAND_CAMERA_HEIGHT  # m, before the sway
+var _sway := CameraSway.new()  # how the camera follows the body (RF-59)
 
 ## Her health and her state: standing, down or spectator. Belongs to the server (L13-A).
 @onready var health: Health = $Health
@@ -97,6 +99,7 @@ var _headroom := CylinderShape3D.new()
 ## Her flashlight, turned on and off with F (N92-A).
 @onready var flashlight: Flashlight = $Flashlight
 @onready var _camera: Camera3D = $Camera3D
+@onready var _sounds: PlayerSounds = $Sounds
 @onready var _body: MeshInstance3D = $Body
 @onready var _character: CharacterModel = $Character
 @onready var _name_tag: Label3D = $NameTag
@@ -350,7 +353,27 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 	var target_height := Movement.CROUCH_CAMERA_HEIGHT if crouched else Movement.STAND_CAMERA_HEIGHT
 	if health.state == DownRules.State.DOWN:
 		target_height = DownRules.DOWN_CAMERA_HEIGHT  # X12-A
-	_camera.position.y = move_toward(_camera.position.y, target_height, height_rate * delta)
+	_camera_height = move_toward(_camera_height, target_height, height_rate * delta)
+	_update_sway(on_floor, sprinting, delta)
+
+
+## The camera sways with the steps and tilts in the slide, only on the own PC (RF-59). Still,
+## in the air, sliding, down or aiming, there is no sway (N113-A, N135-A); with the option off,
+## no tilt either (N114-A). The gun goes along, so it stays still on the screen (H42-A).
+func _update_sway(on_floor: bool, sprinting: bool, delta: float) -> void:
+	var size := Vector2.ZERO
+	if (
+		Options.camera_sway
+		and on_floor
+		and not _sliding
+		and not gun.aiming
+		and health.is_standing()
+	):
+		var speed := Vector2(velocity.x, velocity.z).length()
+		size = CameraSway.size_for(speed, sprinting, crouched)
+	_sway.update(_sounds.stride(), size, _sliding and Options.camera_sway, delta)
+	_camera.position = Vector3(_sway.offset.x, _camera_height + _sway.offset.y, 0.0)
+	_camera.rotation.z = _sway.tilt
 
 
 ## Owner only: the colleague down closest to her within reach to revive, or null (N14-A).
@@ -418,7 +441,9 @@ func _apply_state() -> void:
 	if _is_mine and _camera.top_level != watching:
 		_camera.top_level = watching
 		if not watching:  # back from watching: the camera goes back to her head
-			_camera.position = Vector3(0.0, Movement.STAND_CAMERA_HEIGHT, 0.0)
+			_sway.reset()
+			_camera_height = Movement.STAND_CAMERA_HEIGHT
+			_camera.position = Vector3(0.0, _camera_height, 0.0)
 			_camera.rotation = Vector3.ZERO
 	_apply_crouched()
 

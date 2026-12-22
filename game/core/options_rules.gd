@@ -13,6 +13,7 @@ const DEFAULT_FOV := Movement.FOV
 
 const DEFAULT_SHADOWS := true  # X131-A
 const DEFAULT_FLASHING := true  # the lightning and the lamp that fails (X114-A, X115-A)
+const DEFAULT_CAMERA_SWAY := true  # N114-A
 
 const MIN_VOLUME := 0  # % (F30-A)
 const MAX_VOLUME := 100

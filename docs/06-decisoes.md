@@ -1270,3 +1270,18 @@ O que faltava decidir depois da rodada 93.
 | N131-A | A régua balança o tronco para trás |
 | N132-A | A área da cabeça que leva tiro acompanha o balanço |
 | L26-A | Quem atira também espera o recado do servidor para ver o balanço |
+
+## Rodada 106 · Câmera, PES-66 (2026-12-22)
+
+O que faltava decidir depois da rodada 94. As medidas são de ponta a ponta.
+
+| Código | Decisão |
+|---|---|
+| N133-A | Correndo, o balanço é de 3 cm de altura e 1,5 cm de lado (andando, 2 cm e 1 cm) |
+| N134-A | Agachada, 1 cm de altura e 0,5 cm de lado |
+| N135-A | Mirando, sem balanço |
+| N136-A | O balanço cresce e some aos poucos, em 0,2 s, também ao pular e ao mirar |
+| N137-A | Depois do slide, a câmera volta em 0,15 s, também ao sair dele pulando |
+| H42-A | A arma acompanha a câmera e fica parada na tela |
+| U16-A | O texto da chave é "Balanço da câmera (desligue se sentir enjoo)", logo abaixo de "Luz piscando" |
+| D34-A | Um PR só, com a release v0.4.20 |

@@ -23,6 +23,7 @@ var _last_place := Vector3.ZERO  # on the map or, riding, inside the bus
 var _was_riding := false
 var _motion := Vector3.ZERO  # m/s seen by this PC, averaged
 var _walked := 0.0  # m walked on the floor since the last step
+var _foot := 0  # 0 or 1: the foot of the last step
 
 @onready var _hit: AudioStreamPlayer3D = $Hit
 @onready var _fall: AudioStreamPlayer3D = $Fall
@@ -53,6 +54,12 @@ func _process(delta: float) -> void:
 	if _is_mine:
 		_beat_heart()
 	_walk(delta)
+
+
+## How far she is into a pair of steps, from 0 to 2; 0 and 1 are the moments a step sounds.
+## The camera sways with it (N113-A).
+func stride() -> float:
+	return _foot + _walked / SoundRules.STEP_DISTANCE
 
 
 func _on_state_changed() -> void:
@@ -92,6 +99,7 @@ func _walk(delta: float) -> void:
 	if _walked < SoundRules.STEP_DISTANCE:
 		return
 	_walked -= SoundRules.STEP_DISTANCE
+	_foot = 1 - _foot
 	_step.pitch_scale = 1.0 + randf_range(-STEP_PITCH, STEP_PITCH)
 	_step.volume_db = SoundRules.step_db(_player.crouched) - randf() * STEP_SOFTER_DB
 	_step.play()

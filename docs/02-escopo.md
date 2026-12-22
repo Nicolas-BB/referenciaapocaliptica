@@ -113,12 +113,12 @@ Decisões do M4 na rodada 31:
 | ~~RF-30~~ | ~~Alma de um gato que guia o jogador~~ (passou para o M7, E17-B) | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
 | RF-32 | Sons e música | Fases |
-| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras e desligar a luz piscando. Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A |
+| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras, desligar a luz piscando e desligar o balanço da câmera. Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A, N114-A |
 | RF-54 | Lanterna: cada jogador tem a sua, e o mapa fica muito escuro | X112-C |
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |
 | RF-58 | Zumbi mais vivo: trocas de animação e de direção suaves, e o membro atingido por um tiro balança para trás | D28-A, N109-A a N112-A |
-| RF-59 | Câmera que acompanha o corpo: um balanço leve ao andar e uma inclinação ao deslizar, com uma chave nas Opções para desligar | D29-A, N113-A a N115-A |
+| RF-59 | Câmera que acompanha o corpo: um balanço leve ao andar e uma inclinação ao deslizar, com uma chave nas Opções para desligar | D29-A, N113-A a N115-A, N133-A a N137-A |
 
 Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;

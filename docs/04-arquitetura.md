@@ -72,12 +72,12 @@ game/world/rain.gd          o som da chuva (nó Rain do mapa), em três pontos d
 game/network/network.gd     autoload Network: hospedar, servidor dedicado, entrar, versão e a lista de jogadores
 game/ui/window_mode.gd      autoload WindowMode: tela cheia e Alt+Enter em todas as telas
 game/ui/fps_counter.tscn    autoload FpsCounter: o contador de FPS do F3, em todas as telas
-game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando e teclas)
+game/ui/options.gd          autoload Options: as opções deste PC (sensibilidade, campo de visão, volumes, sombras, luz piscando, balanço da câmera e teclas)
 game/ui/click_sounds.tscn   autoload ClickSounds: o clique de todos os botões e chaves das telas
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
 game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
-game/core/                  regras puras com testes: movimento, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão, sons
+game/core/                  regras puras com testes: movimento, balanço da câmera, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão, sons
 ```
 
 - Um **autoload** é uma peça que o Godot carrega ao abrir o jogo e que fica viva o tempo todo, por cima das telas (F1-A).
@@ -94,6 +94,7 @@ game/core/                  regras puras com testes: movimento, nome e vaga, IP 
 - O `MultiplayerSynchronizer` da Bia manda **posição e rotação** do dono para os outros a cada quadro, sem suavização (F2-A). Desde a PES-49, elas vão como `place` e `turn`, porque dentro do ônibus são medidas em relação a ele (veja "Ônibus"). O servidor repassa para os demais.
 - O "agachado" vai pelo mesmo `MultiplayerSynchronizer`, mas só **quando muda** (Q7-Ok). Quem entra com a partida rolando já recebe o estado atual. O slide em si não é enviado: os outros veem a Bia baixa se movendo rápido, porque a posição já chega a cada quadro.
 - A **lanterna** também é do dono e vai pelo mesmo `MultiplayerSynchronizer`: `pitch` (o quanto ele olha para cima ou para baixo) a cada quadro, e `on` (ligada ou desligada) só quando muda (N93-A). Ela só ilumina, sem efeito nas regras do jogo, então o servidor não precisa decidir nada. Só a própria faz sombra, porque cada luz com sombra obriga o PC a desenhar o mapa mais uma vez (RNF-01).
+- O **balanço da câmera** (RF-59, PES-66) não passa pela rede: só o dono usa a câmera. As contas ficam em `game/core/camera_sway.gd` (`CameraSway`), com testes. O ritmo vem do `PlayerSounds.stride()`, o mesmo contador que toca os passos, então o ponto mais baixo cai junto com o som. O balanço só desloca a câmera, e a inclinação do slide gira em volta da mira: nenhum dos dois muda para onde ela aponta.
 - Antes de hospedar ou entrar, o jogo fica no **modo offline** do Godot (G1-A), que não abre porta nenhuma.
 - **Servidor dedicado** (A2-A): o mapa fica carregado, mas o Godot desliga o desenho 3D da janela (`disable_3d`), e o painel aparece no lugar. Ao voltar ao menu, o desenho é religado. Rodando com `--headless`, a partida abre o servidor dedicado sozinha (B1-A); os scripts de teste (`-s`) ficam de fora dessa regra.
 - **Menu do Esc** (U6-Ok): enquanto ele está aberto, a chave `Player.controls_enabled` fica desligada, e a própria Bia ignora teclado e mouse.

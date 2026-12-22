@@ -1,9 +1,9 @@
 class_name OptionsMenu
 extends Control
-## The options screen (RF-44): the mouse, the field of view, the volumes (F29-B), the shadows
-## and the flashing lights. The main menu and the Esc menu open the same one (U12-A). Each
-## change counts at once (Y13-A), and the file is written when the screen closes. The keys have
-## a screen of their own (U13-A).
+## The options screen (RF-44): the mouse, the field of view, the volumes (F29-B), the shadows,
+## the flashing lights and the sway of the camera (N114-A). The main menu and the Esc menu open
+## the same one (U12-A). Each change counts at once (Y13-A), and the file is written when the
+## screen closes. The keys have a screen of their own (U13-A).
 
 signal closed
 
@@ -20,6 +20,7 @@ signal closed
 @onready var _music_value: Label = %MusicValue
 @onready var _shadows_switch: CheckButton = %ShadowsSwitch
 @onready var _flashing_switch: CheckButton = %FlashingSwitch
+@onready var _sway_switch: CheckButton = %SwaySwitch
 @onready var _restore_button: Button = %RestoreButton
 @onready var _back_button: Button = %BackButton
 
@@ -47,6 +48,7 @@ func _ready() -> void:
 	)
 	_shadows_switch.toggled.connect(func(on: bool) -> void: Options.shadows = on)
 	_flashing_switch.toggled.connect(func(on: bool) -> void: Options.flashing = on)
+	_sway_switch.toggled.connect(func(on: bool) -> void: Options.camera_sway = on)
 	_keys_button.pressed.connect(_center.hide)
 	_keys_button.pressed.connect(_keys_menu.open)
 	_keys_menu.closed.connect(_center.show)
@@ -89,3 +91,4 @@ func _show_values() -> void:
 	_music_value.text = OptionsRules.volume_text(Options.music_volume)
 	_shadows_switch.set_pressed_no_signal(Options.shadows)
 	_flashing_switch.set_pressed_no_signal(Options.flashing)
+	_sway_switch.set_pressed_no_signal(Options.camera_sway)
