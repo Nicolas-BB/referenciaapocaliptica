@@ -58,6 +58,7 @@ game/player/health.tscn     a vida e o estado da Bia (em pé, caída, espectador
 game/player/wallet.tscn     o dinheiro da Bia: valor do servidor, enviado quando muda, e a tela
 game/player/player_sounds.gd os sons da Bia (nó Sounds da player.tscn): pancada, cair, reanimado, passos e coração
 game/zombie/zombie.tscn     um zumbi: o modelo 3D animado, o corpo e a cabeça que levam tiro, guia de caminho, golpe, morte, sons e envio da posição, dos golpes e do "morto"
+game/zombie/flinch.gd       o balanço da parte do zumbi que levou um tiro, por cima da animação
 game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, colocada no mapa
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir, o som e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto, os sons e o envio das tábuas
@@ -348,7 +349,13 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Andar no lugar** (X59-A): o clipe de andar leva o quadril 19 cm para frente no trecho (*root motion*), e cada repetição voltava o corpo de uma vez. Ao montar o zumbi, o código desconta esse avanço das chaves de posição do quadril, aos poucos ao longo do trecho (`ZombieRules.walk_drift`), só no sentido do chão: o sobe e desce do passo fica. O clipe é o mesmo para todos os zumbis; o primeiro o corrige, e os seguintes não acham mais avanço para tirar.
 - **Arrancar tábua conta como golpe** (N58-A): a cada tábua, o zumbi soma 1 em `attacks`, e todos os PCs mostram o golpe.
 - **O "morto" na rede** (N57-B, L21-Ok): o carteiro do zumbi manda `dead` **só quando muda**, como os golpes. Em cada PC, o morto desliga as formas do corpo e da cabeça (nada esbarra nele e nenhum tiro o vê) e mostra a queda.
-- **A cabeça que leva tiro** (X52-A, X53-A): um nó `Head` (uma `Area3D`, uma "área" que não empurra nada) com uma esfera de 15 cm, na camada 3 (zumbis). A cada quadro, cada PC a põe no meio da cabeça da animação, entre os ossos `Head` e `head_end`. O tiro passa a enxergar áreas (`collide_with_areas`): acertar a área vale cabeça, acertar o corpo vale corpo (`Zombie.hit_by` e `Zombie.is_head`). O servidor decide com a animação dele; a do PC de quem atira só desenha o "x". A decisão falava num `BoneAttachment3D` (um nó preso ao osso), mas o esqueleto do arquivo tem escala de 0,01, e uma forma de colisão dentro dele encolheria junto; por isso o código copia a posição do osso.
+- **A cabeça que leva tiro** (X52-A, X53-A): um nó `Head` (uma `Area3D`, uma "área" que não empurra nada) com uma esfera de 15 cm, na camada 3 (zumbis). A cada quadro, cada PC a põe no meio da cabeça da animação, entre os ossos `Head` e `head_end`. O tiro passa a enxergar áreas (`collide_with_areas`): acertar a área vale cabeça, acertar o corpo vale corpo (`Zombie.hit_by` e `Zombie.is_head`). O servidor decide com a animação dele; a do PC de quem atira só desenha o "x". A decisão falava num `BoneAttachment3D` (um nó preso ao osso), mas o esqueleto do arquivo tem escala de 0,01, e uma forma de colisão dentro dele encolheria junto; por isso o código copia a posição do osso. Desde a PES-65, ele a copia no sinal `skeleton_updated`, para a área acompanhar também o balanço de um tiro (N132-A).
+- **A reação ao tiro** (RF-58, PES-65) é um `Flinch` (`game/zombie/flinch.gd`), um `SkeletonModifier3D`: uma peça que o Godot chama depois da animação e antes de desenhar, para mexer nos ossos por cima dela. O zumbi a põe no esqueleto ao ser montado, e ela só trabalha enquanto algo balança.
+  - **O servidor decide a parte** (N111-A): na esfera da cabeça, é a cabeça. No corpo, é o membro mais perto da linha do tiro (`FlinchRules.closest_limb`), porque a cápsula que leva tiro é mais larga que o corpo, e o ponto do acerto não diz qual foi.
+  - **O recado** é o `flinch` do zumbi: um por tiro e por zumbi, com a lista das partes e a direção. Quem atira também espera por ele (L26-A).
+  - **O giro** acontece no osso de cima da parte: `Spine` (tronco), `Neck` (cabeça), `UpperArm` ou `UpperLeg`; o que está pendurado nele vai junto. O tronco e a cabeça sempre tombam para trás, porque o zumbi anda curvado, e pela linha do pescoço o tiro abaixaria a cabeça.
+  - **As contas** ficam em `game/core/flinch_rules.gd`, com testes.
+  - Os ossos só têm o balanço durante o sinal `skeleton_updated`; fora dele, o Godot devolve a pose da animação.
 - **O corpo que leva tiro** (X56-A): a cápsula vai do chão até 1,45 m. É a mesma forma que esbarra nas paredes e nas Bias.
 - A faca continua achando o zumbi pela cápsula do corpo, sem a cabeça (G19-B: sem bônus na cabeça).
 
@@ -378,7 +385,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O caminho pela rede:** o dono solta os seus na hora do tiro. Ao receber o tiro, o servidor manda aos outros PCs a arma, a origem e as direções (`_see_papers`, no `Hand`), no lugar do recado do clarão e também sem reenvio. Com as mesmas linhas, cada PC chega aos mesmos pontos na parede. A cor e o ângulo do post-it e a direção do primeiro quique são calculados a partir da direção do tiro, então também saem iguais sem ir pela rede.
 - **As bolinhas quicam sem a física do Godot** (N81-A): o código soma a gravidade e traça uma linha curta até o próximo passo; se ela bate no mapa, a bolinha quica mais devagar, até parar no chão. É mais leve que 200 corpos físicos. O lugar exato onde cada uma para pode variar um pouco entre os PCs. No zumbi, o ponto pode variar um pouco, porque cada PC vê o zumbi com um pequeno atraso.
 - **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele se move junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
-- **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai.
+- **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai. Ele lê o osso no sinal `skeleton_updated`, para acompanhar também o balanço de um tiro.
 
 ### Sons (M5, PES-60)
 

@@ -18,6 +18,7 @@ extends CharacterBody3D
 ## Every PC plays its sounds, in 3D (X140-A, L25-A): a moan now and then while alive, at most
 ## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
+## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -72,6 +73,7 @@ var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one fr
 var _head_bone := -1
 var _head_top_bone := -1
 var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
+var _flinch := Flinch.new()
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _clips := $Model/AnimationPlayer as AnimationPlayer
@@ -96,6 +98,9 @@ func _ready() -> void:
 	_walk_in_place()
 	_head_bone = _skeleton.find_bone("Head")
 	_head_top_bone = _skeleton.find_bone("head_end")
+	_skeleton.add_child(_flinch)
+	# The bones only have the swing of a hit during this signal, after the clip and the swing.
+	_skeleton.skeleton_updated.connect(_follow_head)
 	_last_position = global_position
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
@@ -112,7 +117,6 @@ func _process(delta: float) -> void:
 	var clip := ZombieRules.clip(dead, _attack_left, _speed)
 	if clip != _shown:
 		_play(clip)
-	_follow_head()
 	if not dead:
 		_moan_now_and_then(delta)
 
@@ -136,6 +140,21 @@ func take_damage(amount: int) -> bool:
 ## does not count as alive for the wave (N57-B).
 func is_alive() -> bool:
 	return health > 0
+
+
+## Server only: the [enum FlinchRules.Part] that the line of a shot got, when it hit
+## [param collider], the body or the ball of the head of this zombie.
+func part_hit(collider: Object, from: Vector3, to: Vector3) -> int:
+	return FlinchRules.Part.HEAD if is_head(collider) else _flinch.part_at(from, to)
+
+
+## From the server to every PC, once per shot: the [param parts] it got, each one a
+## [enum FlinchRules.Part], swing the way of the shot (N111-A, N130-A). Whoever shot waits for
+## it too (L26-A).
+@rpc("authority", "call_local", "reliable")
+func flinch(parts: Array, direction: Vector3) -> void:
+	for part: int in parts:
+		_flinch.hit(part, direction)
 
 
 ## The bones of its body, for the sticky notes to go along with them (N78-A).
@@ -290,9 +309,11 @@ func _walk_in_place() -> void:
 		walk.track_set_key_value(track, key, hips)
 
 
-## Moves the ball of the head to the middle of the head of the animation, on every PC: the
-## server decides the shots with its own (X52-A).
+## Moves the ball of the head to the middle of the head of the animation, with the swing of a
+## hit (N132-A), on every PC: the server decides the shots with its own (X52-A).
 func _follow_head() -> void:
+	if not is_inside_tree() or not _skeleton.is_inside_tree():
+		return  # the skeleton may still update once while the zombie goes away
 	var bottom := _skeleton.get_bone_global_pose(_head_bone).origin
 	var top := _skeleton.get_bone_global_pose(_head_top_bone).origin
 	_head.global_position = _skeleton.global_transform * ((bottom + top) / 2.0)

@@ -13,6 +13,7 @@ const BODY_RADIUS := 0.15
 var _from := Vector3.ZERO
 var _anchor: Node3D = null  # what it goes along with: a Skeleton3D, or what the shot hit
 var _bone := -1  # the bone of the skeleton, or -1
+var _bone_pose := Transform3D.IDENTITY  # of that bone, with the swing of a hit (N112-A)
 var _place := Transform3D.IDENTITY  # where it sticks, seen from the anchor
 var _distance := 0.0
 var _time := 0.0  # s in the air
@@ -30,7 +31,10 @@ func throw(from: Vector3, target: Vector3, normal: Vector3, roll: float, collide
 	var zombie := Zombie.hit_by(collider)
 	if zombie != null:
 		_anchor = zombie.skeleton()
-		_bone = _closest_bone(_anchor as Skeleton3D, target)
+		var skeleton := _anchor as Skeleton3D
+		_bone = _closest_bone(skeleton, target)
+		_follow_bone()
+		skeleton.skeleton_updated.connect(_follow_bone)
 		var middle := _anchor_transform().origin
 		target = middle + (target - middle).limit_length(BODY_RADIUS)
 	var up := Vector3.RIGHT if absf(normal.y) > 0.9 else Vector3.UP
@@ -43,7 +47,7 @@ func throw(from: Vector3, target: Vector3, normal: Vector3, roll: float, collide
 
 
 func _process(delta: float) -> void:
-	if _sticks and not is_instance_valid(_anchor):
+	if _sticks and not (is_instance_valid(_anchor) and _anchor.is_inside_tree()):
 		queue_free()  # the zombie it was on went away
 		return
 	var at := _anchor_transform() * _place
@@ -65,8 +69,17 @@ func _anchor_transform() -> Transform3D:
 	if _anchor == null:
 		return Transform3D.IDENTITY
 	if _bone >= 0:
-		return _anchor.global_transform * (_anchor as Skeleton3D).get_bone_global_pose(_bone)
+		return _anchor.global_transform * _bone_pose
 	return _anchor.global_transform
+
+
+## The bones only have the swing of a hit during the signal of the skeleton, so the place of
+## the bone is kept from there.
+func _follow_bone() -> void:
+	_bone_pose = (_anchor as Skeleton3D).get_bone_global_pose(_bone)
+	if _stuck > 0.0 and is_inside_tree() and _anchor.is_inside_tree():
+		var at := _anchor_transform() * _place
+		global_transform = Transform3D(at.basis.orthonormalized(), at.origin)
 
 
 func _closest_bone(skeleton: Skeleton3D, point: Vector3) -> int:

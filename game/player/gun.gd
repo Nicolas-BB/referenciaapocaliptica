@@ -332,10 +332,12 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## pellet hit the head (G10-A, N23-A, N29-A). Down, she earns the same (N24-A).
 ## The others see the flash of the gun, or its papers (N70-A, N79-A, X94-A).
 ## The objects on the way, up to the wall or the zombie it hit, take a push (N86-B).
+## Each part of a zombie that a pellet got swings once (N130-A).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	_player.hand.tell_shot(weapon, origin, directions)
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
+	var parts := {}  # Zombie -> the parts its pellets got, each one once
 	var space := get_world_3d().direct_space_state
 	for direction in directions:
 		var hit := _cast(origin, direction)
@@ -349,7 +351,11 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 		var headshot := Zombie.is_head(hit.collider)
 		damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
 		head[zombie] = head.get(zombie, false) or headshot
+		var part := zombie.part_hit(hit.collider, origin, origin + direction * WeaponRules.RANGE)
+		if not part in parts.get_or_add(zombie, []):
+			parts[zombie].append(part)
 	for zombie: Zombie in damage:
+		zombie.flinch.rpc(parts[zombie], directions[0])
 		_hit(zombie, damage[zombie], head[zombie])
 
 
@@ -386,12 +392,14 @@ func _report_strike(origin: Vector3, forward: Vector3) -> void:
 
 
 ## Server only: the closest zombie within reach takes the damage, and she earns as on a shot:
-## the hit, or the kill in its place (G19-B, G21-A). Down, she only shoots (N48-A).
+## the hit, or the kill in its place (G19-B, G21-A). Down, she only shoots (N48-A). The body of
+## the zombie swings back, away from her (N131-A).
 func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 	if not _player.health.is_standing():
 		return
 	var zombie := _knife_target(origin, forward)
 	if zombie != null:
+		zombie.flinch.rpc([FlinchRules.Part.BODY], Vector3(forward.x, 0.0, forward.z))
 		_hit(zombie, KnifeRules.DAMAGE, false)
 
 
