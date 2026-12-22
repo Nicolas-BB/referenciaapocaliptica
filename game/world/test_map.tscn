@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
 [ext_resource type="PackedScene" path="res://game/world/barricade.tscn" id="3_barricade"]
 [ext_resource type="PackedScene" path="res://game/world/mystery_box.tscn" id="4_mystery_box"]
+[ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="5_upgrade_machine"]
 
 [sub_resource type="Environment" id="Environment_grey"]
 background_mode = 1
@@ -223,6 +224,9 @@ weapon = 2
 
 [node name="MysteryBox" parent="." instance=ExtResource("4_mystery_box")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 29, 0, 20)
+
+[node name="UpgradeMachine" parent="." instance=ExtResource("5_upgrade_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -20)
 
 [node name="Doors" type="Node3D" parent="."]
 

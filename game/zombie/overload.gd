@@ -72,10 +72,11 @@ func _physics_process(delta: float) -> void:
 			_shares[laser] *= fill / before if before > 0.0 else 0.0
 	else:
 		var pace := PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N192-A
-		var amount := DeadlineRules.filled(_zombie.kind, delta * pace)
 		for laser in _lasers:
+			var power := UpgradeRules.PACE if laser.gun.shows_upgraded() else 1.0  # N195-A
+			var amount := DeadlineRules.filled(_zombie.kind, delta * pace * power)
 			_shares[laser] = _shares.get(laser, 0.0) + amount
-		fill = minf(1.0, fill + amount * _lasers.size())
+			fill = minf(1.0, fill + amount)
 		if fill >= 1.0 and multiplayer.is_server():
 			_blow()
 			return
@@ -94,13 +95,15 @@ func _blow() -> void:
 		if not is_instance_valid(laser):  # she left the match
 			_shares.erase(laser)
 	var best: Scanner = DeadlineRules.biggest(_shares)
+	var upgraded := WeaponRules.is_upgraded(best.gun.version_of(WeaponRules.Weapon.DEADLINE))
+	var power := UpgradeRules.DAMAGE if upgraded else 1  # N195-A
 	var feet := _zombie.global_position
 	var hurt := {}  # Zombie -> damage
 	for other: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if other != _zombie and other.is_alive():
 			var amount := DeadlineRules.blast_damage(feet.distance_to(other.global_position))
 			if amount > 0 and not _wall_between(feet, other.global_position):
-				hurt[other] = amount
+				hurt[other] = amount * power
 	_burst.rpc()
 	best.gun.hit(_zombie, _zombie.health, false)
 	for other: Zombie in hurt:

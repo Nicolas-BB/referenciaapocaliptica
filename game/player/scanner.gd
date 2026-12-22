@@ -141,7 +141,7 @@ func _report(is_on: bool, zombie_name: String) -> void:
 	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
 		return
 	var zombie := _find(zombie_name)
-	if is_on and not gun.has(WeaponRules.Weapon.DEADLINE):
+	if is_on and gun.version_of(WeaponRules.Weapon.DEADLINE) < 0:
 		return
 	if zombie != null:
 		var distance := zombie.global_position.distance_to(_camera.global_position)

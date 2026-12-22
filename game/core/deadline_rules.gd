@@ -27,7 +27,7 @@ const FILL_TIMES := {
 
 ## True when [param weapon] has a laser that sticks, instead of firing on the click.
 static func sticks(weapon: int) -> bool:
-	return weapon == WeaponRules.Weapon.DEADLINE
+	return WeaponRules.base(weapon) == WeaponRules.Weapon.DEADLINE
 
 
 ## How much of the bar of a zombie of this [param kind] one laser fills in [param delta] s.

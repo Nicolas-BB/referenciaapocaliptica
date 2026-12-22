@@ -1,0 +1,171 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://game/world/upgrade_machine.gd" id="1_machine"]
+[ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
+[ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="3_daily"]
+[ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="4_sprint"]
+[ext_resource type="PackedScene" path="res://game/player/models/deploy_model.tscn" id="5_deploy"]
+[ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="6_deadline"]
+[ext_resource type="AudioStream" path="res://assets/sounds/upgrade_work.ogg" id="7_work"]
+[ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="8_ready"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.17, 0.18, 0.2, 1)
+metallic = 0.3
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
+albedo_color = Color(0.05, 0.15, 0.3, 1)
+emission_enabled = true
+emission = Color(0.15, 0.5, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabinet"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(1.2, 0.75, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(1.2, 0.75, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(0.06, 0.65, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(1.2, 0.1, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_strip"]
+material = SubResource("StandardMaterial3D_strip")
+size = Vector3(1.08, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_head"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(0.12, 0.16, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tip"]
+material = SubResource("StandardMaterial3D_strip")
+size = Vector3(0.03, 0.04, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.2, 1.5, 0.6)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_machine"]
+properties/0/path = NodePath(".:weapon")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:buyer")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:state")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="UpgradeMachine" type="Node3D" groups=["upgrade_machines"]]
+script = ExtResource("1_machine")
+
+[node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.3)
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BoxShape3D_body")
+
+[node name="Frame" type="Node3D" parent="."]
+editor_description = "Blocos provisórios, até o modelo da Meshy (X229-A)."
+
+[node name="Cabinet" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.3)
+mesh = SubResource("BoxMesh_cabinet")
+
+[node name="Back" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0.02)
+mesh = SubResource("BoxMesh_back")
+
+[node name="Left" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 1.075, 0.32)
+mesh = SubResource("BoxMesh_side")
+
+[node name="Right" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 1.075, 0.32)
+mesh = SubResource("BoxMesh_side")
+
+[node name="Top" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.32)
+mesh = SubResource("BoxMesh_top")
+
+[node name="StripTop" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0.58)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_strip")
+
+[node name="StripBottom" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.58)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_strip")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.32)
+
+[node name="Block" type="MeshInstance3D" parent="Head"]
+mesh = SubResource("BoxMesh_head")
+
+[node name="Tip" type="MeshInstance3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_tip")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+editor_description = "Mostra onde a máquina está no escuro, como a fresta da caixa."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.8)
+light_color = Color(0.3, 0.6, 1, 1)
+light_energy = 0.4
+omni_range = 2.5
+
+[node name="Light" type="OmniLight3D" parent="."]
+editor_description = "Acende com uma arma dentro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.5)
+visible = false
+light_color = Color(0.5, 0.75, 1, 1)
+light_energy = 0.25
+omni_range = 1.5
+
+[node name="Guns" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.34)
+
+[node name="Pistol" parent="Guns" instance=ExtResource("2_pistol")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Daily" parent="Guns" instance=ExtResource("3_daily")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Sprint" parent="Guns" instance=ExtResource("4_sprint")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+visible = false
+
+[node name="Deploy" parent="Guns" instance=ExtResource("5_deploy")]
+transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Deadline" parent="Guns" instance=ExtResource("6_deadline")]
+transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Front" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.65)
+
+[node name="WorkSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.3)
+stream = ExtResource("7_work")
+bus = &"Effects"
+
+[node name="ReadySound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.3)
+stream = ExtResource("8_ready")
+bus = &"Effects"
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_machine")

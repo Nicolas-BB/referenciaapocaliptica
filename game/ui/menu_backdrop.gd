@@ -102,7 +102,10 @@ func show_character(character: int) -> void:
 ## stops for a moment while the video card gets ready for it. Draws tiny ones here, with the
 ## screen still dark, so that it does not happen in the first blast of a match.
 func _prepare_effects() -> void:
-	var effects: Array[Node3D] = [BurstCloud.new(), PaperBlast.new(), Overload.make_bar()]
+	var glow := MeshInstance3D.new()  # the shine of an upgraded gun
+	glow.mesh = BoxMesh.new()
+	glow.material_overlay = UpgradeGlow.material()
+	var effects: Array[Node3D] = [BurstCloud.new(), PaperBlast.new(), Overload.make_bar(), glow]
 	for effect in effects:
 		effect.position = Vector3.FORWARD * EFFECT_DISTANCE
 		effect.scale = Vector3.ONE * EFFECT_SCALE

@@ -122,7 +122,7 @@ func _report_hurt(origin: Vector3, forward: Vector3, tick: int) -> void:
 		return
 	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
 		return
-	if not _gun.has(WeaponRules.Weapon.DEPLOY) or tick < 0 or tick >= DeployRules.ticks():
+	if _gun.version_of(WeaponRules.Weapon.DEPLOY) < 0 or tick < 0 or tick >= DeployRules.ticks():
 		return
 	if origin.is_finite() and forward.is_finite() and not forward.is_zero_approx():
 		_apply(origin, forward.normalized(), tick)
@@ -133,12 +133,13 @@ func _report_hurt(origin: Vector3, forward: Vector3, tick: int) -> void:
 func _apply(origin: Vector3, forward: Vector3, tick: int) -> void:
 	if tick == 0:
 		_paid.clear()
+	var damage := WeaponRules.damage(false, _gun.version_of(WeaponRules.Weapon.DEPLOY))
 	for zombie in _zombies_in_cone(origin, forward):
 		if not zombie.is_alive():
 			continue  # one that burst in this same hit took it
 		zombie.flinch.rpc([FlinchRules.Part.BODY], forward)
 		var id := zombie.get_instance_id()
-		_gun.hit(zombie, WeaponRules.damage(false, WeaponRules.Weapon.DEPLOY), false, id in _paid)
+		_gun.hit(zombie, damage, false, id in _paid)
 		_paid[id] = true
 
 

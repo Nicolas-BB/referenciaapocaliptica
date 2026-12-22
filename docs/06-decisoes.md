@@ -1471,3 +1471,18 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | D41-B | Um PR só, com os dois |
 | D42-A | Publicar sem esperar a gravação do Deploy: a Deadline, a Fotografia e o Café saem juntos (revê a D38-A e a D39-A). O Deploy fica fora da caixa até ter a voz, e a caixa sorteia 40% de Daily, 40% de Sprint e 20% de Deadline |
 | D43-A | Para acelerar: o agente decide os detalhes pequenos e os lista nos Pontos do PR; o usuário decide as ideias, as regras e os valores principais |
+
+## Rodada 118 · A máquina de melhorar armas, PES-62 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| X229-A | A máquina é uma impressora 3D, "Refatorar" |
+| W49-A | Ela fica num dos escritórios de vidro, depois da P1 |
+| G42-A | Melhorar uma arma custa R$ 2.500 |
+| N194-A | Cada arma melhora uma vez só |
+| N195-A | Dano em dobro, pente e reserva 50% maiores. Na Deadline, a barra enche na metade do tempo e a explosão causa o dobro |
+| N196-A | Todas as armas melhoram, menos a régua |
+| N197-A | A pessoa paga, espera 3 s e pega a arma de volta; nesse tempo, usa a outra |
+| N198-A | A arma continua melhorada no chão, e um colega pode pegá-la |
+| X230-A | O nome ganha "2.0", e a arma, um brilho azul |
+| W50-Ok | Observação do usuário: haverá outros mapas e o ônibus, então nada fica centralizado no escritório. Cada mecânica é uma peça que qualquer mapa pode receber |
