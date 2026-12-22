@@ -19,6 +19,7 @@ extends CharacterBody3D
 ## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
+## Its [member kind] says how fast it goes, how hard it hits and how its voice sounds (PES-41).
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -39,12 +40,15 @@ const CLIP_NAMES := {
 	ZombieRules.Clip.WALK: "Zombie_walking",
 	ZombieRules.Clip.ATTACK: "Zombie_attack",
 	ZombieRules.Clip.DEATH: "Zombie_death",
+	ZombieRules.Clip.RUN: "Running",  # its feet go at 4 m/s, the speed of the fast one (N138-A)
 }
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
 const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from the model
 const BLEND := 0.25  # s of the mix from one clip into the next (X50-A, N109-A)
 
+## Which zombie it is, on every PC: it comes in the package that creates it, and never changes.
+var kind := ZombieKinds.Kind.COMMON
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
 ## Server only (G3-B). The horde sets it by the wave (Z26-A); the others never need it.
@@ -92,9 +96,10 @@ func _ready() -> void:
 	for sound in [_moan, _voice]:
 		sound.max_distance = SoundRules.ZOMBIE_RANGE
 		sound.unit_size = SOUND_UNIT_SIZE
+		sound.pitch_scale = ZombieKinds.pitch(kind)  # X188-A
 	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
-	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK]).loop_mode = Animation.LOOP_LINEAR
-	_clips.get_animation(CLIP_NAMES[ZombieRules.Clip.IDLE]).loop_mode = Animation.LOOP_LINEAR
+	for clip in [ZombieRules.Clip.WALK, ZombieRules.Clip.IDLE, ZombieRules.Clip.RUN]:
+		_clips.get_animation(CLIP_NAMES[clip]).loop_mode = Animation.LOOP_LINEAR
 	_walk_in_place()
 	_head_bone = _skeleton.find_bone("Head")
 	_head_top_bone = _skeleton.find_bone("head_end")
@@ -114,7 +119,7 @@ func _process(delta: float) -> void:
 	_last_position = global_position
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
-	var clip := ZombieRules.clip(dead, _attack_left, _speed)
+	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.runs(kind))
 	if clip != _shown:
 		_play(clip)
 	if not dead:
@@ -220,7 +225,7 @@ func _attack(delta: float) -> void:
 	if _attack_wait > 0.0:
 		return
 	_attack_wait += HealthRules.ATTACK_INTERVAL
-	target_health.take_damage(HealthRules.ZOMBIE_DAMAGE)
+	target_health.take_damage(ZombieKinds.damage(kind))
 	attacks += 1
 
 
@@ -334,7 +339,7 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	_face(to_corner)
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
-	return to_corner.normalized() * ZombieRules.SPEED
+	return to_corner.normalized() * ZombieKinds.speed(kind)
 
 
 ## Server only, outside: straight to the front of the entry, then through the opening to the
@@ -378,7 +383,7 @@ func _walk_straight(point: Vector3) -> Vector3:
 	var to_point := point - global_position
 	to_point.y = 0.0
 	_face(to_point)
-	return to_point.normalized() * ZombieRules.SPEED
+	return to_point.normalized() * ZombieKinds.speed(kind)
 
 
 ## Server only, once per physics frame: turns the body little by little (N110-A). The feet

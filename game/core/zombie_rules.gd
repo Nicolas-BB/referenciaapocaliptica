@@ -2,10 +2,11 @@ class_name ZombieRules
 extends RefCounted
 ## Pure rules for the zombies (Z3-Ok). Only the server applies them (L10-A), except the clip
 ## shown and the speed seen, which every PC works out from what reaches it (L21-Ok).
-## The values are proposed, to be tuned by playing. How many come is in [WaveRules].
+## The values are proposed, to be tuned by playing. How many come is in [WaveRules], and what
+## changes from one kind to another in [ZombieKinds].
 
 ## What a zombie shows on each PC (N57-B, L21-Ok).
-enum Clip { IDLE, WALK, ATTACK, DEATH }
+enum Clip { IDLE, WALK, ATTACK, DEATH, RUN }
 
 const SPEED := 0.4  # m/s in every wave: the pace of the walk clip (X49; was 4, Z9-B, Z27-A)
 const TURN_SPEED := TAU  # rad/s: a full turn in 1 s, half a turn in 0.5 s (N110-A)
@@ -15,6 +16,7 @@ const SAFE_SPAWN_DISTANCE := 10.0  # m: spawn points closer to a player are avoi
 const DEATH_TIME := 3.0  # s the dead zombie stays: it falls, lies, then goes (N57-B, X46-B, X51-A)
 const ATTACK_TIME := 1.0  # s of the attack shown at each hit and each board torn (X45-B, N58-A)
 const MOVING_SPEED := 0.1  # m/s: above it, the zombie shows the walk; below, it stands (L21-Ok)
+const RUNNING_SPEED := 1.0  # m/s: above it, a zombie that runs shows the run (PES-41)
 const SPEED_WINDOW := 0.2  # s: each PC averages the speed it sees over about this (L21-Ok)
 
 
@@ -64,10 +66,14 @@ static func turned(current: float, goal: float, delta: float) -> float:
 
 ## The clip a zombie shows (N57-B, L21-Ok): dead, it falls and lies; then a hit or a board
 ## plays the attack to its end ([param attack_left] s still to go); else it walks while the
-## speed seen by this PC is over [constant MOVING_SPEED], and stands below it.
-static func clip(dead: bool, attack_left: float, speed: float) -> Clip:
+## speed seen by this PC is over [constant MOVING_SPEED], and stands below it. One that
+## [param runs] shows the run over [constant RUNNING_SPEED], even with an attack still to end:
+## else it would slide along the floor, hitting nobody.
+static func clip(dead: bool, attack_left: float, speed: float, runs := false) -> Clip:
 	if dead:
 		return Clip.DEATH
+	if runs and speed > RUNNING_SPEED:
+		return Clip.RUN
 	if attack_left > 0.0:
 		return Clip.ATTACK
 	return Clip.WALK if speed > MOVING_SPEED else Clip.IDLE
