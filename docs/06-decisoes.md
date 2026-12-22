@@ -1487,3 +1487,41 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | X230-A | O nome ganha "2.0", e a arma, um brilho azul |
 | W50-Ok | Observação do usuário: haverá outros mapas e o ônibus, então nada fica centralizado no escritório. Cada mecânica é uma peça que qualquer mapa pode receber |
 | D44-A | O M5 fecha agora: a v0.5.0 sai com o que já existe, e as perguntas do M6 começam. O modelo da impressora e o Deploy entram depois, em versões pequenas |
+
+## Rodada 119 · A cidade do ônibus, PES-48 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| E19-A | Os outros mapas são regiões da cidade, na mesma partida, ligadas pelo ônibus |
+| W51-B | 4 paradas: a rua do escritório e 3 regiões |
+| W52-A | O ônibus dá uma volta fixa, sempre no mesmo sentido |
+| N199-C | Ele só parte quando alguém manda |
+| N200-A | Andar nele é de graça |
+| N201-A | Quem fica para trás espera a próxima volta ou vai a pé pela névoa, com risco |
+| N202-A | A névoa tira a visão e traz zumbis que só existem nela |
+| N203-A | Alguns zumbis sobem no ônibus durante a viagem |
+| N204-A | A onda é uma só para todos, e os zumbis chegam perto de cada jogador |
+
+## Rodada 120 · Como o ônibus anda, PES-48 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| N205-A | Um toque no E no painel da frente: o ônibus buzina e sai 5 s depois |
+| N206-A | Cada parada tem um botão para chamar o ônibus: ele buzina, espera 10 s e vai até lá sem parar no caminho |
+| N207-A | Outro toque no E cancela a saída |
+| W55-A | Cerca de 30 s entre as paradas (uns 220 m) |
+| X231-A | Ninguém dirige: o ônibus é automático, com voz de GPS |
+| D45-A | Tudo em blocos cinza primeiro (térreo e rua → ônibus com 4 paradas → zumbis no ônibus → névoa), depois a arte de cada região |
+| W53-Ok | As regiões: posto de gasolina, data center e shopping |
+| W54-Ok | O andar de baixo é uma recepção pequena, com portas de vidro para a rua |
+
+## Rodada 121 · O andar de baixo e a rua, PES-47 (2026-12-22)
+
+| Código | Decisão |
+|---|---|
+| G43-A | Uma porta nova, a P3, de R$ 1.500, no lugar da entrada de zumbis da escada |
+| W56-A | Até a P3 abrir, nenhum zumbi vem dali. Depois, eles sobem e descem a escada livremente |
+| W57-A | A recepção tem 2 janelas com tábuas |
+| N208-A | Na rua, os zumbis saem do chão perto do jogador, sem tábuas |
+| W58-A | A rua é curta, de 15 × 40 m, com carros parados |
+| N209-A | Uma arma na parede da recepção; o resto fica nas regiões |

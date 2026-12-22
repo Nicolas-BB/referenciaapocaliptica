@@ -234,7 +234,7 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 
 #### Portas (PES-27, F15-A)
 
-- **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e ~~o ponto de surgimento~~ (desde a PES-28) a entrada da sala de trás (`entry`, antes `spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
+- **A porta cuida de si:** `game/world/door.tscn`, a classe `Door`, no grupo `doors`. A origem fica no chão, no meio da passagem. O preço (`price`) e ~~o ponto de surgimento~~ (desde a PES-28) as entradas da sala de trás (`entries`, desde a PES-47; antes `entry` e `spawn_point`) são valores de cada porta no mapa. As contas (distância e texto) ficam em `game/core/door_rules.gd`, com testes.
 - **A passagem na parede** é um bloco de **subtração** do CSG (`DoorwayRoom1` e `DoorwayRoom2` no `Geometry`): uma "forma que recorta" as paredes, como um molde de biscoito. A porta é uma peça à parte (corpo, forma de colisão e caixa marrom), que fecha esse buraco.
 - **No PC de cada jogador**, a porta acha a Bia local pelo grupo `players` (desde a PES-27, toda Bia entra nele), mostra o texto quando ela está perto e, com o E, pede ao servidor: "quero abrir esta porta" (`_request_open`, uma RPC). No anfitrião, não há recado.
 - **No servidor**, ela confere se o pedido veio de uma Bia em pé, a distância (com 0,5 m de folga, como nas armas) e o dinheiro (`Wallet.spend`), e marca `opened`.
@@ -242,6 +242,16 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 - **Ao mudar `opened`, cada PC aplica na porta:** desliga a colisão na hora, tira a porta do grupo do mapa de caminhos (`navigation_mesh_source_group`) e move a porta em 0,5 s até a altura de aberta (`open_height`, um valor de cada porta no mapa): para cima, por dentro da parede, ou para baixo, por dentro do chão, como a P2 do escritório (W42-A). Fechar volta tudo na hora, sem animação. No PC que acabou de entrar (até 1 s depois de conectar), a porta já aberta aparece no lugar, sem se mover.
 - **O diretor dos zumbis** (`Horde`) ouve o sinal `opened_changed` de cada porta e refaz o mapa de caminhos, só no servidor. Ao sortear o surgimento, ele ignora a entrada de uma sala com a porta fechada. No começo de cada partida (o primeiro jogador entrou ou a tela de fim acabou), ele fecha todas as portas (`Door.close`).
 - **As portas ficam longe das armas na parede** (mais de 4 m), para os dois textos nunca disputarem o mesmo E. No mapa do escritório, a Sprint fica a menos de 4 m da P1, mas do lado de dentro: só se chega a ela com a P1 já aberta.
+
+#### Andar de baixo e rua (PES-47)
+
+- **Cenas soltas** (W50-Ok): `reception.tscn` (a escada e a recepção), `office_street.tscn` (a rua) e `parked_car.tscn` (um carro parado). O mapa do escritório só diz onde elas ficam.
+- **A porta agora tem uma lista de entradas:** `Door.entries`, no lugar de `entry`. A P3 tranca as 2 janelas da recepção, que ficam em outra cena. Aberta, a porta some depois do movimento, para a P2 não ficar pendurada no teto da recepção.
+- **Lugar a céu aberto:** `OpenArea` (`game/world/open_area.gd`), no grupo `open_areas`, é um retângulo no chão. Qualquer mapa pode ter um ou mais. O diretor dos zumbis o acha pelo grupo e pede um lugar livre perto do jogador; o mapa de caminhos diz o que é chão livre e o que é carro.
+- **O zumbi que sai do chão** não tem `entry` no pacote que o cria. Cada PC vê isso e mostra a subida sozinho (`Zombie.rise_left`), sem gastar rede. O corpo que leva o tiro sobe junto com o desenho, e o servidor só o faz andar no fim.
+- **A escada no mapa de caminhos:** cada lance é uma rampa invisível, mais íngreme que a do corredor, então o `agent_max_climb` do `NavigationMesh` passou de 0,1 para 0,2. Com 0,1, os zumbis não achavam o caminho entre os andares.
+- **Comprar na parede:** com duas placas da mesma arma no mapa, o servidor usa a mais perto de quem compra (`Gun._wall_of`).
+- **Desempenho:** a rua só é desenhada quando a câmera está no andar de baixo (`FloorView`, `game/world/floor_view.gd`). As colisões, os zumbis e os sons continuam. Os prédios não fazem sombra, para a lua ainda chegar à varanda.
 
 #### Mapa do escritório (PES-37)
 
@@ -252,7 +262,8 @@ game/core/                  regras puras com testes: movimento, balanço da câm
   - `Glass/Office2WestBroken`: o vidro quebrado da varanda (W41-A), um desenho em zigue-zague com colisão. O buraco deixa livre a abertura inteira da entrada (1,6 × 2,2 m). Ao mudar o desenho, mude também o `Mullions/Office2WestCracks`, que são as bordas claras e as rachaduras, só visuais;
   - `Mullions`: as divisões pretas do vidro, só visuais;
   - `Steps` e `StepsRamp`: os degraus, só visuais, e a rampa invisível que segura quem anda (W22-A);
-  - `Outside`: a varanda, o banheiro e a escada, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada;
+  - `Outside`: a varanda e o banheiro, só visuais. Quem segura os zumbis lá fora é o pátio de cada entrada. A escada saiu daqui na PES-47;
+  - `Reception` e `Street`: o andar de baixo (PES-47), em duas cenas próprias; veja "Andar de baixo e rua";
   - `BalconyScreen`: a chapa furada que fecha a varanda, com os postes, só visual (W27-Ok);
   - `Furniture`: os móveis, numa cena própria, `game/world/office_furniture.tscn`;
   - `Lights`: as luzes da noite (PES-53), numa cena própria, `game/world/office_lights.tscn`;

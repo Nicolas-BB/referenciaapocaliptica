@@ -32,6 +32,8 @@ O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chega
 
 Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda com tiro na cabeça) e reconstruindo as barricadas. Com um toque no **E**, você compra na parede uma arma ou munição para ela (até 2 armas) e abre as portas para salas novas. Com as duas mãos ocupadas, a arma nova entra no lugar da que você está segurando, que cai no chão e pode ser pega por qualquer um. Para reconstruir uma barricada, segure **E** do lado de dentro: entra uma tábua por segundo.
 
+A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não há tábuas: os zumbis saem do chão perto de você.
+
 ### Caixa e power-ups
 
 Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai a **Deadline**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.

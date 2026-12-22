@@ -1,0 +1,196 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://game/world/open_area.gd" id="1_open_area"]
+[ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="2_car"]
+[ext_resource type="Script" path="res://game/world/rain.gd" id="3_rain"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="4_rain_sound"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="5_floor_view"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
+albedo_color = Color(0.45, 0.45, 0.46, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
+albedo_color = Color(0.4, 0.4, 0.43, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamp"]
+albedo_color = Color(1, 0.8, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sidewalk"]
+material = SubResource("StandardMaterial3D_sidewalk")
+size = Vector2(3, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("StandardMaterial3D_post")
+size = Vector3(0.14, 5, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+material = SubResource("StandardMaterial3D_post")
+size = Vector3(1.6, 0.1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+material = SubResource("StandardMaterial3D_lamp")
+size = Vector3(0.5, 0.08, 0.24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_post"]
+size = Vector3(0.14, 5, 0.14)
+
+[node name="OfficeStreet" type="Node3D"]
+script = ExtResource("5_floor_view")
+editor_description = "A rua do escritório, a primeira parada do ônibus (W51-B, W58-A), em blocos cinza (D45-A). A origem fica no chão, no meio da rua; o escritório é o lado +X."
+
+[node name="Ground" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Road" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(15, 1, 40)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="SidewalkOffice" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="SidewalkAcross" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.01, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="Buildings" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+editor_description = "Sem sombra: a lua vem do outro lado da rua e precisa chegar à varanda."
+cast_shadow = 0
+use_collision = true
+
+[node name="Across" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 0)
+size = Vector3(1, 12, 42)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="EndNorth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -20.5)
+size = Vector3(15, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="EndSouth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 20.5)
+size = Vector3(15, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="GroundNorth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.475, -16.75)
+size = Vector3(1, 2.95, 8.5)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="GroundSouth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.75, 9.5)
+size = Vector3(1, 3.5, 23)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="SideNorth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 5.87, -16.85)
+size = Vector3(1, 5.84, 8.3)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="SideSouth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6.145, 17.1)
+size = Vector3(1, 5.29, 7.8)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="Upper" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 10.6, 0)
+size = Vector3(9.2, 3.6, 42)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="Cars" type="Node3D" parent="."]
+
+[node name="Car1" parent="Cars" instance=ExtResource("2_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 2)
+
+[node name="Car2" parent="Cars" instance=ExtResource("2_car")]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 3, 0, 12)
+
+[node name="Car3" parent="Cars" instance=ExtResource("2_car")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.3, 0, -4)
+
+[node name="Car4" parent="Cars" instance=ExtResource("2_car")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -1.5, 0, -14)
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Lamp1" type="StaticBody3D" parent="Lamps" groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -9)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Post" type="MeshInstance3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Arm" type="MeshInstance3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4.95, 0)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Lamp" type="MeshInstance3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.86, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.6, 0)
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 5.0
+omni_range = 14.0
+
+[node name="Lamp2" type="StaticBody3D" parent="Lamps" groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 9)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_post")
+
+[node name="Post" type="MeshInstance3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Arm" type="MeshInstance3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 4.95, 0)
+mesh = SubResource("BoxMesh_arm")
+
+[node name="Lamp" type="MeshInstance3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.86, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Lamps/Lamp2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.6, 0)
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 5.0
+omni_range = 14.0
+
+[node name="OpenArea" type="Node3D" parent="."]
+script = ExtResource("1_open_area")
+size = Vector2(15, 40)
+
+[node name="Rain" type="Node3D" parent="."]
+script = ExtResource("3_rain")
+
+[node name="North" type="AudioStreamPlayer3D" parent="Rain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, -12)
+stream = ExtResource("4_rain_sound")
+bus = &"Effects"
+
+[node name="South" type="AudioStreamPlayer3D" parent="Rain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 12)
+stream = ExtResource("4_rain_sound")
+bus = &"Effects"

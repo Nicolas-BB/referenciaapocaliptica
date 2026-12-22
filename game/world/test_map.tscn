@@ -230,12 +230,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -20)
 
 [node name="Doors" type="Node3D" parent="."]
 
-[node name="Room1" parent="Doors" node_paths=PackedStringArray("entry") instance=ExtResource("2_door")]
+[node name="Room1" parent="Doors" node_paths=PackedStringArray("entries") instance=ExtResource("2_door")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.5, 0, -10)
 price = 750
-entry = NodePath("../../Barricades/Room1North")
+entries = [NodePath("../../Barricades/Room1North")]
 
-[node name="Room2" parent="Doors" node_paths=PackedStringArray("entry") instance=ExtResource("2_door")]
+[node name="Room2" parent="Doors" node_paths=PackedStringArray("entries") instance=ExtResource("2_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
 price = 1000
-entry = NodePath("../../Barricades/Room2East")
+entries = [NodePath("../../Barricades/Room2East")]

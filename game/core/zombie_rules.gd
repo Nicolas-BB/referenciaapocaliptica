@@ -18,19 +18,44 @@ const ATTACK_TIME := 1.0  # s of the attack shown at each hit and each board tor
 const MOVING_SPEED := 0.1  # m/s: above it, the zombie shows the walk; below, it stands (L21-Ok)
 const RUNNING_SPEED := 1.0  # m/s: above it, a zombie that runs shows the run (PES-41)
 const SPEED_WINDOW := 0.2  # s: each PC averages the speed it sees over about this (L21-Ok)
+const FLOOR_HEIGHT := 2.6  # m: a bigger difference of height is another floor (PES-47)
+const STAIRS_DISTANCE := 30.0  # m added to a target on another floor, for the way by the stairs
+const ENTRY_RANGE := 30.0  # m: the entries farther than this from the player do not count (N204-A)
+
+
+## True when two heights are on different floors of a building.
+static func other_floor(height: float, other: float) -> bool:
+	return absf(height - other) > FLOOR_HEIGHT
 
 
 ## The index of the target in [param targets] nearest to [param from], in a straight line
-## (Z10-A), or -1 when there is no target.
+## (Z10-A), or -1 when there is no target. Someone on another floor counts as
+## [constant STAIRS_DISTANCE] farther: right under the feet is still a long way by the stairs.
 static func nearest_target(from: Vector3, targets: Array[Vector3]) -> int:
 	var nearest := -1
 	var nearest_distance := INF
 	for index in targets.size():
 		var distance := from.distance_to(targets[index])
+		if other_floor(from.y, targets[index].y):
+			distance += STAIRS_DISTANCE
 		if distance < nearest_distance:
 			nearest = index
 			nearest_distance = distance
 	return nearest
+
+
+## The indexes of the entries near [param player] (N204-A): on the same floor, up to
+## [constant ENTRY_RANGE]. With none, every entry.
+static func near_entries(points: Array[Vector3], player: Vector3) -> Array[int]:
+	var near: Array[int] = []
+	var all: Array[int] = []
+	for index in points.size():
+		all.append(index)
+		var point := points[index]
+		var flat := Vector2(point.x - player.x, point.z - player.z).length()
+		if flat <= ENTRY_RANGE and not other_floor(point.y, player.y):
+			near.append(index)
+	return all if near.is_empty() else near
 
 
 ## The indexes of the spawn points a new zombie may use (Z7-A): the ones farther than
