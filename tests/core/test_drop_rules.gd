@@ -102,6 +102,10 @@ func test_a_gun_she_has_cannot_be_picked_and_shows_no_key() -> void:
 	assert_eq(daily, PackedStringArray(["", "Você já tem a Daily"]))
 	var pistol := DropRules.prompt("E", PISTOL, true, 12, WeaponRules.INFINITE)
 	assert_eq(pistol, PackedStringArray(["", "Você já tem o Grampeador"]))
+	var deploy := DropRules.prompt("E", WeaponRules.Weapon.DEPLOY, true, 4, 20)
+	assert_eq(deploy, PackedStringArray(["", "Você já tem o Deploy"]))
+	var deadline := DropRules.prompt("E", WeaponRules.Weapon.DEADLINE, true, 10, 40)
+	assert_eq(deadline, PackedStringArray(["", "Você já tem a Deadline"]))
 
 
 func test_the_ammo_said_by_the_player_stays_inside_the_gun() -> void:

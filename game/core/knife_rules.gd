@@ -5,7 +5,7 @@ extends RefCounted
 ## The server finds the zombie hit and applies the damage, as on a shot (L18-A).
 
 const HAND := 2  # Gun.hand with the knife in the hand, after the slots 0 and 1 (N49-A)
-const HELD := 3  # the knife among what a hand holds, after the guns of WeaponRules.Weapon
+const HELD := 5  # the knife among what a hand holds, after the guns of WeaponRules.Weapon
 const NAME := "Régua"  # the ammo count shows only this (X25-Ok, H24-A)
 const DAMAGE := 150  # one strike kills up to wave 3; no bonus on the head (G19-B)
 const RANGE := 1.5  # m from feet to feet, on the floor plane (G20-A, G23-A)

@@ -129,8 +129,10 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 | Daily | Uma lixeira de escritório que atira 8 bolinhas de papel amassado | X86, X94-A |
 | Sprint | Um bloco de post-its coloridos, atirados um por um (feito no próprio jogo, sem a Meshy) | N79-A, X95-A |
 | Faca ("Régua" na tela, H24-A) | ~~Uma régua de metal com a ponta afiada~~ (revisto em 2026-12-15) Uma régua de madeira de 30 cm | X88-C, X99-A |
+| Deploy (PES-30) | Um megafone, com ondas laranja saindo da boca durante o grito (as ondas são feitas no próprio jogo) | X200-A, X207-A |
+| Deadline (PES-30) | Um leitor de código de barras cinza-escuro com bordas vermelhas. O vidro da frente acende com o laser, que é vermelho, fino e brilhante. Na explosão, voam folhas de papel (o laser, a barra e as folhas são feitos no próprio jogo) | X215-A, X216-A, X217-A, X221-A |
 
-- **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear.
+- **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear (os do megafone e do leitor, na PES-30).
 - ~~**Até os modelos chegarem**, as armas continuam de caixas (X90-B).~~ (os modelos chegaram em 2026-12-15) **Tamanhos no jogo:** o grampeador tem 23 cm, a lixeira 80 cm e a régua 30 cm. Cada arquivo tem no máximo 0,4 MB.
 - **A textura de cor da régua não usa mipmaps** (as versões menores da imagem, para ver de longe): com elas, o fundo preto da imagem vazava para a emenda da régua e aparecia um risco. Os números da régua saíram errados da Meshy, mas no tamanho do jogo não dá para ler.
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
@@ -174,6 +176,14 @@ O repositório é público, então:
   4. o agente converte o escolhido para `.ogg` com o `ffmpeg`, em mono e com o mesmo pico (−1 dB), em `assets/sounds/` (as músicas em `assets/music/`).
 - **Peso** (X141-A): efeitos até 300 KB cada e músicas até 3 MB, em `.ogg`.
 
+### A voz do Deploy (PES-30)
+
+- **A equipe grava a própria imitação do grito** (X204-A). O áudio original do meme não entra no jogo, porque não tem uma licença aberta.
+- **Três arquivos**, com efeito de megafone (X208-A): `deploy_word.ogg` ("Caralho...", 1 s), `deploy_word_light.ogg` ("Caraca...", 1 s) e `deploy_scream.ogg` ("...Craudeeeee", 2 s). A primeira palavra tem duas versões por causa da chave nas Opções (X210-A).
+- **Quem grava precisa saber** que o repositório e o jogo são públicos: a voz fica disponível para qualquer pessoa.
+- **Crédito** (X213-A): "Voz do Deploy: equipe da Referência Digital", no README e nas notas da release, sem o nome de quem gravou.
+- **Ainda não gravada** (D42-A): até lá, o Deploy fica fora da caixa, e o crédito também espera.
+
 ### Sons em uso
 
 | Som | Arquivo | Freesound | Autor | Licença |
@@ -192,6 +202,8 @@ O repositório é público, então:
 | Rosnado do zumbi 3 | `zombie_growl_3.ogg` | [555417 · Zombie Growl 5.wav](https://freesound.org/s/555417/) | tonsil5 | CC0 |
 | Morte do zumbi | `zombie_death.ogg` | [555412 · Zombie Death 1.wav](https://freesound.org/s/555412/) | tonsil5 | CC0 |
 | Explosão do Estufado | `burst.ogg` | [237928 · Messy Splat 3a](https://freesound.org/s/237928/) e [191697 · Muffled Boom](https://freesound.org/s/191697/) (os dois misturados, X195) | FoolBoyMedia; UnderlinedDesigns | CC BY 4.0; CC0 |
+| Bipe da Deadline | `deadline_beep.ogg` | [883510 · Barcode Scanner Beep](https://freesound.org/s/883510/) (X222) | Qvantor | CC0 |
+| Estouro da Deadline | `deadline_blast.ogg` | [264167 · paper explosion.wav](https://freesound.org/s/264167/) e [45825 · paper_debris.wav](https://freesound.org/s/45825/) (os dois misturados, X223) | Reitanna; themfish | CC0; CC BY 4.0 |
 | Pancada no jogador | `player_hit.ogg` | [276600 · body_hit.wav](https://freesound.org/s/276600/) | insanity54 | CC0 |
 | Jogador caindo | `player_fall.ogg` | [683472 · Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/) | Twigy233 | CC BY 4.0 |
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
@@ -204,6 +216,8 @@ O repositório é público, então:
 | Porta | `door_open.ogg` | [346882 · Open/Close Sliding Door1](https://freesound.org/s/346882/) | TheBuilder15 | CC0 |
 | Roleta da caixa | `box_roll.ogg` | [482663 · Roulette Wheel Spin Loop 1_1](https://freesound.org/s/482663/) (em loop) | Joao_Janz | CC0 |
 | Power-up | `power_up.ogg` | [220173 · Spacey 1up/Power up](https://freesound.org/s/220173/) | GameAudio | CC0 |
+| Fotografia | `photo.ogg` | [232130 · Vintage Camera Flash Powder and Shutter](https://freesound.org/s/232130/) | Werra | CC0 |
+| Café | `coffee.ogg` | [482887 · coffeedrinking.aif](https://freesound.org/s/482887/) | ssalo | CC0 |
 | Tábua arrancada 1 | `board_tear_1.ogg` | [183451 · Wood Crack 4](https://freesound.org/s/183451/) | utsuru | CC0 |
 | Tábua arrancada 2 | `board_tear_2.ogg` | [501302 · Cracking wood](https://freesound.org/s/501302/) | JappeHallunken | CC0 |
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |

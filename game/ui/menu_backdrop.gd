@@ -42,9 +42,9 @@ const SHOTS: Array[Dictionary] = [
 	},
 ]
 
-const CLOUD_DISTANCE := 3.0  # m in front of the camera
-const CLOUD_SCALE := 0.02
-const CLOUD_TIME := 0.2  # s
+const EFFECT_DISTANCE := 3.0  # m in front of the camera
+const EFFECT_SCALE := 0.02
+const EFFECT_TIME := 0.2  # s
 
 var _time := 0.0  # s since the tour started
 var _body: Node3D  # the model of the character
@@ -67,7 +67,7 @@ func start(character: int) -> void:
 	_stand.show()
 	_show_time()
 	set_process(true)
-	_prepare_cloud()
+	_prepare_effects()
 
 
 ## The match started: the camera, the character and the dark leave the screen.
@@ -98,16 +98,18 @@ func show_character(character: int) -> void:
 	clips.play(idle_name)
 
 
-## The first time a PC draws a [BurstCloud], the game stops for a moment while the video card
-## gets ready for it. Draws a tiny one here, with the screen still dark, so that it does not
-## happen in the first blast of a match.
-func _prepare_cloud() -> void:
-	var cloud := BurstCloud.new()
-	cloud.position = Vector3.FORWARD * CLOUD_DISTANCE
-	cloud.scale = Vector3.ONE * CLOUD_SCALE
-	_camera.add_child(cloud)
-	await get_tree().create_timer(CLOUD_TIME).timeout
-	cloud.queue_free()
+## The first time a PC draws a [BurstCloud], or the bar and the papers of an [Overload], the game
+## stops for a moment while the video card gets ready for it. Draws tiny ones here, with the
+## screen still dark, so that it does not happen in the first blast of a match.
+func _prepare_effects() -> void:
+	var effects: Array[Node3D] = [BurstCloud.new(), PaperBlast.new(), Overload.make_bar()]
+	for effect in effects:
+		effect.position = Vector3.FORWARD * EFFECT_DISTANCE
+		effect.scale = Vector3.ONE * EFFECT_SCALE
+		_camera.add_child(effect)
+	await get_tree().create_timer(EFFECT_TIME).timeout
+	for effect in effects:
+		effect.queue_free()
 
 
 func _process(delta: float) -> void:

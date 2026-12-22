@@ -20,9 +20,11 @@ extends Node3D
 ## her body (HeldGun). A kill of hers, which only the server knows, comes in a message of the
 ## server and plays a stamp, for her alone (X161-A, X162-A, X166-A), and shows the hit mark
 ## bigger and gold (H29-A, H30-A).
+## The Deploy does not shoot: it charges and screams, in the Megaphone node (N162-A, N173-A). Nor
+## does the Deadline: its laser sticks to a zombie, in the Scanner node (N166-A).
 
-## The sound of a shot of each [enum WeaponRules.Weapon], in the order of the enum, and how
-## loud it plays: the Sprint fires 10 a second, so a little lower.
+## The sound of a shot of each [enum WeaponRules.Weapon] but the two lasers, in that order, and
+## how loud it plays: the Sprint fires 10 a second, so a little lower.
 const SHOT_SOUNDS: Array[AudioStream] = [
 	preload("res://assets/sounds/stapler_shot.ogg"),
 	preload("res://assets/sounds/daily_shot.ogg"),
@@ -77,11 +79,16 @@ var _mark_left := 0.0
 var _since_kill := KillMarkRules.TIME  # s since the last kill of the owner, for the skull
 var _rng := RandomNumberGenerator.new()
 
+@onready var megaphone: Megaphone = $Megaphone
+@onready var scanner: Scanner = $Scanner
+
 @onready var _camera: Camera3D = get_parent()
 @onready var _player: Player = _camera.get_parent()
 @onready var _model: Node3D = $Model
 ## The 3D gun of each [enum WeaponRules.Weapon], in the order of the enum.
-@onready var _models: Array[Node3D] = [$Model/Pistol, $Model/Daily, $Model/Sprint]
+@onready var _models: Array[Node3D] = [
+	$Model/Pistol, $Model/Daily, $Model/Sprint, $Model/Deploy, $Model/Deadline
+]
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Control = $Hud/HitMark
@@ -110,6 +117,9 @@ func _ready() -> void:
 	_knife_shape.radius = KnifeRules.RANGE
 	set_physics_process(is_mine)
 	set_process_unhandled_input(is_mine)
+	if is_mine:
+		# The variables of the player are not ready yet: its children come first.
+		(_player.get_node("Health") as Health).state_changed.connect(_on_state_changed)
 	_show_ammo()
 
 
@@ -180,9 +190,14 @@ func _physics_process(delta: float) -> void:
 	_update_reload(delta)
 	# No shot, reload or strike while switching or striking (N30-A, G20-A, G25-A).
 	var can_act := playing and _switch_left <= 0.0 and _strike_left <= 0.0
+	if megaphone.is_on() and megaphone.advance(delta, Input.is_action_pressed("shoot"), can_act):
+		_spend_shot()
+	if scanner.advance(delta, can_act and not knife and _scans()):
+		_ammo[hand] -= 1
+		_show_ammo()
 	if can_act and _player.health.is_standing() and _strikes(knife):
 		_strike(not knife)
-	elif can_act and not knife:
+	elif can_act and not knife and megaphone.voice != DeployRules.Voice.SCREAM:
 		_use_gun()
 	_update_prompt(playing)
 	_player.hand.report(_held())  # the others see it in her hand (X21-A, L24-B)
@@ -197,13 +212,32 @@ func _use_gun() -> void:
 		if WeaponRules.can_reload(_ammo[hand], reloading, _reserve[hand], weapon):
 			_start_reload()
 	elif _trigger(weapon):
-		if WeaponRules.can_shoot(_ammo[hand], reloading, _time_since_shot, weapon):
-			_shoot()
+		var coffee := PowerUps.coffee_on(get_tree())
+		if WeaponRules.can_shoot(_ammo[hand], reloading, _time_since_shot, weapon, coffee):
+			if DeployRules.screams(weapon):
+				megaphone.charge()
+			elif not DeadlineRules.sticks(weapon):
+				_shoot()
 		elif Input.is_action_just_pressed("shoot"):
 			if WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand]):
 				_start_reload()
 			elif WeaponRules.dry_fires(_ammo[hand], reloading, _reserve[hand]):
 				_dry_fire_sound.play()
+
+
+## Owner, with a gun in the hand: true while the laser of the Deadline is on. It needs ammo, even
+## though only a stuck laser spends it (N181-A).
+func _scans() -> bool:
+	if not DeadlineRules.sticks(slots[hand]) or not Input.is_action_pressed("shoot"):
+		return false
+	return _ammo[hand] > 0 and _reload_left <= 0.0
+
+
+## Owner: a fall cancels the charge of the Deploy, or cuts its scream (N170-A, N177-A). Down,
+## she may charge again, as she may shoot.
+func _on_state_changed() -> void:
+	if not _player.health.is_standing():
+		megaphone.stop()
 
 
 ## True on V, or on a click with the knife in the hand: once per press (K15-A, G26-Ok).
@@ -213,9 +247,10 @@ func _strikes(knife: bool) -> bool:
 	return knife and Input.is_action_just_pressed("shoot")
 
 
-## An automatic gun fires while the button is held; the others, once per click (G5-A, G13-A).
+## An automatic gun fires while the button is held; the others, once per click (G5-A, G13-A). With
+## the coffee, the pistol is automatic too (N190-A).
 func _trigger(weapon: int) -> bool:
-	if WeaponRules.is_automatic(weapon):
+	if WeaponRules.is_automatic(weapon, PowerUps.coffee_on(get_tree())):
 		return Input.is_action_pressed("shoot")
 	return Input.is_action_just_pressed("shoot")
 
@@ -223,7 +258,7 @@ func _trigger(weapon: int) -> bool:
 func _update_reload(delta: float) -> void:
 	if _reload_left <= 0.0:
 		return
-	_reload_left -= delta
+	_reload_left -= delta * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N189-A
 	if _reload_left <= 0.0:
 		var after := WeaponRules.after_reload(_ammo[hand], _reserve[hand], slots[hand])
 		_ammo[hand] = after.x
@@ -232,6 +267,7 @@ func _update_reload(delta: float) -> void:
 
 
 func _start_reload() -> void:
+	megaphone.stop()
 	_reload_left = WeaponRules.reload_time(slots[hand])
 	_reload_sound.play()
 	_show_ammo()
@@ -244,6 +280,7 @@ func _switch_to(slot: int, again := false) -> void:
 	var valid := (slot >= 0 and slot < slots.size()) or slot == KnifeRules.HAND
 	if not valid or (slot == hand and not again):
 		return
+	megaphone.stop()
 	_previous = _held()
 	hand = slot
 	if slot != KnifeRules.HAND:
@@ -253,14 +290,19 @@ func _switch_to(slot: int, again := false) -> void:
 	_show_ammo()
 
 
-## Fires one shot from the middle of the screen: each pellet inside the cone of the spread
-## (G7-A, G12-A).
-func _shoot() -> void:
-	var weapon := slots[hand]
+## One shot less in the magazine, with the kick of the gun.
+func _spend_shot() -> void:
 	_ammo[hand] -= 1
 	_time_since_shot = 0.0
 	_recoil = 1.0
 	_show_ammo()
+
+
+## Fires one shot from the middle of the screen: each pellet inside the cone of the spread
+## (G7-A, G12-A).
+func _shoot() -> void:
+	var weapon := slots[hand]
+	_spend_shot()
 	_play_shot(weapon)
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
@@ -276,7 +318,7 @@ func _shoot() -> void:
 			hit_any = true
 			head_any = head_any or Zombie.is_head(hit.collider)
 	if hit_any:
-		_show_hit_mark(head_any)
+		show_hit_mark(head_any)
 	_show_shot(origin, directions, weapon)
 	if multiplayer.is_server():
 		_apply_shot(origin, directions, weapon)
@@ -356,7 +398,7 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 			parts[zombie].append(part)
 	for zombie: Zombie in damage:
 		zombie.flinch.rpc(parts[zombie], directions[0])
-		_hit(zombie, damage[zombie], head[zombie])
+		hit(zombie, damage[zombie], head[zombie])
 
 
 ## Owner: one strike of the knife, with the knife in the hand or quick on V (K15-A). The hit
@@ -366,12 +408,13 @@ func _strike(quick: bool) -> void:
 	_strike_left = KnifeRules.STRIKE_TIME
 	_quick = quick
 	_reload_left = 0.0  # V stops a reload (G25-A)
+	megaphone.stop()  # and the Deploy (N170-A, N177-A)
 	_show_ammo()
 	var origin := _player.global_position
 	var forward := -_camera.global_basis.z
 	_swing_sound.play()
 	if _knife_target(origin, forward) != null:
-		_show_hit_mark(false)  # always white: no bonus on the head (H21-Ok)
+		show_hit_mark(false)  # always white: no bonus on the head (H21-Ok)
 		_hit_sound.play()
 	if multiplayer.is_server():
 		_apply_strike(origin, forward)
@@ -400,18 +443,20 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 	var zombie := _knife_target(origin, forward)
 	if zombie != null:
 		zombie.flinch.rpc([FlinchRules.Part.BODY], Vector3(forward.x, 0.0, forward.z))
-		_hit(zombie, KnifeRules.DAMAGE, false)
+		hit(zombie, KnifeRules.DAMAGE, false)
 
 
 ## Server only: [param zombie] takes [param amount], or dies with the one-shot kills (G32-Ok),
 ## and she earns the hit or the kill, doubled while the double money lasts (G10-A, G31-A). A
-## kill may leave a power-up (N52-A), and plays the stamp on her PC (X161-A).
-func _hit(zombie: Zombie, amount: int, headshot: bool) -> void:
+## kill may leave a power-up (N52-A), and plays the stamp on her PC (X161-A). When
+## [param only_kill], a hit that does not kill pays nothing (G40-A).
+func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> void:
 	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
 	var overclock := power_ups != null and power_ups.overclock()
 	var doubled := power_ups != null and power_ups.doubled()
 	var killed := zombie.take_damage(PowerUpRules.damage(amount, zombie.health, overclock))
-	_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
+	if killed or not only_kill:
+		_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
 	if not killed:
 		return
 	if power_ups != null:
@@ -796,6 +841,7 @@ func _fill(weapon: int) -> void:
 
 
 func _keep_only_the_pistol() -> void:
+	megaphone.stop()
 	slots = [WeaponRules.Weapon.PISTOL]
 	_ammo = [WeaponRules.MAGAZINE]
 	_reserve = [WeaponRules.INFINITE]
@@ -809,7 +855,7 @@ func _keep_only_the_pistol() -> void:
 
 
 ## The "x" of a hit; it also shows under the skull of a kill (H38-B).
-func _show_hit_mark(headshot: bool) -> void:
+func show_hit_mark(headshot: bool) -> void:
 	_mark_left = HIT_MARK_TIME
 	_hit_mark.modulate = HEAD_MARK_COLOR if headshot else BODY_MARK_COLOR
 

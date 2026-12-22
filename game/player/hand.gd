@@ -5,12 +5,15 @@ extends Node
 ## the PC of the owner says what came to the hand, the server checks that she has it, and the
 ## Synchronizer sends it to every PC when it changes, and to who joins later (L24-B).
 ## The server also tells the others of each shot, for the flash of the gun (N70-A) or the
-## papers of the Daily and of the Sprint (N79-A, X94-A).
+## papers of the Daily and of the Sprint (N79-A, X94-A), and of the voice of the Deploy (L27-A).
 
 ## On every PC but the owner's, at each shot of this player that shows a flash (N70-A).
 signal shot_seen
 ## On every PC but the owner's, at each shot that throws papers: their lines (N79-A, X94-A).
 signal papers_seen(weapon: int, origin: Vector3, directions: PackedVector3Array)
+## On every PC but the owner's: the Deploy charges, screams or was cut, as
+## [enum DeployRules.Voice] (L27-A). A scream that ends by itself says nothing.
+signal voice_heard(voice: int)
 
 ## A gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD]. Set by the server only.
 var held: int = WeaponRules.Weapon.PISTOL
@@ -35,6 +38,14 @@ func report(what: int) -> void:
 		_hold(what)
 	else:
 		_report_held.rpc_id(1, what)
+
+
+## Owner: the Deploy charges, screams or was cut, for the others to hear (L27-A).
+func report_voice(voice: DeployRules.Voice) -> void:
+	if multiplayer.is_server():
+		_tell_voice(voice)
+	else:
+		_report_voice.rpc_id(1, voice)
 
 
 ## Server only, at a new match: the pistol again (N31-A).
@@ -76,6 +87,32 @@ func _report_held(what: int) -> void:
 func _hold(what: int) -> void:
 	if _player.gun.has(what):
 		held = what
+
+
+## Sent by the PC of the player to the server: "my Deploy does this now" (L27-A).
+@rpc("any_peer", "call_remote", "reliable")
+func _report_voice(voice: int) -> void:
+	if not multiplayer.is_server():
+		return
+	if multiplayer.get_remote_sender_id() == _player.get_multiplayer_authority():
+		_tell_voice(voice)
+
+
+## Server only: tells the others of the voice of the Deploy, if she has it, or that it was cut.
+func _tell_voice(voice: int) -> void:
+	if voice != DeployRules.Voice.NONE and not _player.gun.has(WeaponRules.Weapon.DEPLOY):
+		return
+	var owner_id := _player.get_multiplayer_authority()
+	for peer_id in multiplayer.get_peers():
+		if peer_id != owner_id:
+			_hear_voice.rpc_id(peer_id, voice)
+	if owner_id != multiplayer.get_unique_id():
+		voice_heard.emit(voice)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _hear_voice(voice: int) -> void:
+	voice_heard.emit(voice)
 
 
 @rpc("authority", "call_remote", "unreliable")

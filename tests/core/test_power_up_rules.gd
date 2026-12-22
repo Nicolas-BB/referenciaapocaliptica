@@ -20,14 +20,16 @@ func test_a_zombie_still_in_the_yard_leaves_none() -> void:
 	assert_false(PowerUpRules.drops(0.0, 0, false))
 
 
-func test_the_5_are_as_likely() -> void:
+func test_the_7_are_as_likely() -> void:  # N53-A, N193-A
 	assert_eq(PowerUpRules.pick(0.0), KIND.FORMAT)
-	assert_eq(PowerUpRules.pick(0.19), KIND.FORMAT)
-	assert_eq(PowerUpRules.pick(0.2), KIND.HOTFIX)
-	assert_eq(PowerUpRules.pick(0.5), KIND.BACKUP)
-	assert_eq(PowerUpRules.pick(0.7), KIND.DOUBLE_MONEY)
-	assert_eq(PowerUpRules.pick(0.99), KIND.OVERCLOCK)
-	assert_eq(PowerUpRules.pick(1.0), KIND.OVERCLOCK)
+	assert_eq(PowerUpRules.pick(0.14), KIND.FORMAT)
+	assert_eq(PowerUpRules.pick(0.15), KIND.HOTFIX)
+	assert_eq(PowerUpRules.pick(0.4), KIND.BACKUP)
+	assert_eq(PowerUpRules.pick(0.5), KIND.DOUBLE_MONEY)
+	assert_eq(PowerUpRules.pick(0.7), KIND.OVERCLOCK)
+	assert_eq(PowerUpRules.pick(0.8), KIND.PHOTO)
+	assert_eq(PowerUpRules.pick(0.99), KIND.COFFEE)
+	assert_eq(PowerUpRules.pick(1.0), KIND.COFFEE)
 
 
 func test_the_names() -> void:
@@ -36,15 +38,50 @@ func test_the_names() -> void:
 	assert_eq(PowerUpRules.kind_name(KIND.BACKUP), "Backup")
 	assert_eq(PowerUpRules.kind_name(KIND.DOUBLE_MONEY), "PLR em Dobro")
 	assert_eq(PowerUpRules.kind_name(KIND.OVERCLOCK), "Overclock")
+	assert_eq(PowerUpRules.kind_name(KIND.PHOTO), "Fotografia")  # X224-A
+	assert_eq(PowerUpRules.kind_name(KIND.COFFEE), "Café")
 
 
-func test_only_the_double_money_and_the_overclock_last() -> void:
-	assert_true(PowerUpRules.is_timed(KIND.DOUBLE_MONEY))
-	assert_true(PowerUpRules.is_timed(KIND.OVERCLOCK))
-	assert_false(PowerUpRules.is_timed(KIND.FORMAT))
-	assert_false(PowerUpRules.is_timed(KIND.HOTFIX))
-	assert_false(PowerUpRules.is_timed(KIND.BACKUP))
-	assert_eq(PowerUpRules.EFFECT_TIME, 30.0)
+func test_each_one_has_a_name_and_a_color() -> void:
+	assert_eq(PowerUpRules.NAMES.size(), KIND.size())
+	assert_eq(PowerUpRules.COLORS.size(), KIND.size())
+
+
+func test_how_long_each_one_lasts() -> void:
+	assert_eq(PowerUpRules.effect_time(KIND.DOUBLE_MONEY), 30.0)
+	assert_eq(PowerUpRules.effect_time(KIND.OVERCLOCK), 30.0)
+	assert_eq(PowerUpRules.effect_time(KIND.PHOTO), 10.0)  # N183-A
+	assert_eq(PowerUpRules.effect_time(KIND.COFFEE), 30.0)  # N188-A
+	assert_eq(PowerUpRules.effect_time(KIND.FORMAT), 0.0)
+	assert_eq(PowerUpRules.effect_time(KIND.HOTFIX), 0.0)
+	assert_eq(PowerUpRules.effect_time(KIND.BACKUP), 0.0)
+
+
+func test_the_photo_has_6_s_with_no_color_and_4_s_of_it_coming_back() -> void:  # N183-A
+	assert_eq(PowerUpRules.photo_color(10.0), 0.0)
+	assert_eq(PowerUpRules.photo_color(4.0), 0.0)
+	assert_eq(PowerUpRules.photo_color(2.0), 0.5)
+	assert_eq(PowerUpRules.photo_color(0.0), 1.0)
+
+
+func test_the_coffee_doubles_the_pace() -> void:  # N189-A
+	assert_eq(PowerUpRules.pace(true), 2.0)
+	assert_eq(PowerUpRules.pace(false), 1.0)
+
+
+func test_the_coffee_halves_the_time_between_two_shots() -> void:  # N189-A
+	var daily := WeaponRules.Weapon.DAILY
+	assert_false(WeaponRules.can_shoot(6, false, 0.39, daily, true))
+	assert_true(WeaponRules.can_shoot(6, false, 0.4, daily, true))
+	assert_true(WeaponRules.can_shoot(30, false, 0.05, WeaponRules.Weapon.SPRINT, true))
+	assert_false(WeaponRules.is_automatic(daily, true))
+
+
+func test_the_coffee_makes_the_pistol_automatic_at_the_same_rate() -> void:  # N190-A
+	var pistol := WeaponRules.Weapon.PISTOL
+	assert_false(WeaponRules.is_automatic(pistol))
+	assert_true(WeaponRules.is_automatic(pistol, true))
+	assert_eq(WeaponRules.interval(pistol, true), 0.15)
 
 
 func test_it_is_picked_from_up_to_1_m_away() -> void:

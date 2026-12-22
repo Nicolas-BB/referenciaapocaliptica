@@ -4,7 +4,7 @@ extends RefCounted
 ## the whole group (N36-B). The server decides when one falls, who picks it up and what it does
 ## (L19-A). The values are proposed, to be tuned by playing.
 
-enum Kind { FORMAT, HOTFIX, BACKUP, DOUBLE_MONEY, OVERCLOCK }
+enum Kind { FORMAT, HOTFIX, BACKUP, DOUBLE_MONEY, OVERCLOCK, PHOTO, COFFEE }
 
 const CHANCE := 0.04  # of each kill by a shot or the knife (N52-A, N54-Ok)
 const WAVE_LIMIT := 2  # power-ups that may fall in one wave (N52-A)
@@ -12,20 +12,28 @@ const LIFETIME := 30.0  # s on the floor; then it goes (N55-B)
 const BLINK_TIME := 3.0  # s: it blinks at the end, to warn that it goes (N55-B)
 const BLINK_PERIOD := 0.25  # s it shows, then the same hidden, as the guns on the floor
 const PICK_DISTANCE := 1.0  # m from the feet of the player to the power-up (K16-A)
-const EFFECT_TIME := 30.0  # s of the double money and of the one-shot kills (G30-A)
+const EFFECT_TIME := 30.0  # s of the money, the one-shot kills (G30-A) and the coffee (N188-A)
+const PHOTO_TIME := 10.0  # s the zombies stay still (N183-A)
+const PHOTO_COLOR_TIME := 4.0  # s, the last ones of the photo: the color comes back (N183-A)
+const COFFEE_PACE := 2.0  # times faster: the shots, the reloads and the two lasers (N189-A)
 const FORMAT_PAY := 400  # to each player, never doubled (G27-A, G34-A)
 const HOTFIX_PAY := 200  # to each player, never doubled (G28-B, G34-A)
 const ANNOUNCE_TIME := 2.0  # s the big text stays on the screen (H22-A)
-const FLASH_TIME := 0.3  # s of the white flash of the format (X27-Ok)
+const FLASH_TIME := 0.3  # s of the white flash of the format (X27-Ok) and of the photo
 
-## The names (X26-A) and the colors of the cubes (X27-Ok), in the order of [enum Kind].
-const NAMES: Array[String] = ["Formatar", "Hotfix", "Backup", "PLR em Dobro", "Overclock"]
+## The names (X26-A, X224-A) and the colors of the cubes (X27-Ok, X225-A), in the order of
+## [enum Kind].
+const NAMES: Array[String] = [
+	"Formatar", "Hotfix", "Backup", "PLR em Dobro", "Overclock", "Fotografia", "Café"
+]
 const COLORS: Array[Color] = [
 	Color(0.9, 0.15, 0.15),  # red
 	Color(1.0, 0.55, 0.1),  # orange
 	Color(1.0, 0.85, 0.15),  # yellow
 	Color(0.2, 0.8, 0.3),  # green
 	Color(0.6, 0.3, 0.9),  # purple
+	Color(1.0, 1.0, 1.0),  # white
+	Color(0.8, 0.6, 0.42),  # coffee with milk
 ]
 
 
@@ -37,7 +45,7 @@ static func drops(roll: float, dropped: int, inside: bool) -> bool:
 
 
 ## The power-up that falls, all of them as likely: [param roll] is a random number from 0 to 1
-## (N53-A).
+## (N53-A, N193-A).
 static func pick(roll: float) -> int:
 	return clampi(floori(roll * Kind.size()), 0, Kind.size() - 1)
 
@@ -46,9 +54,25 @@ static func kind_name(kind: int) -> String:
 	return NAMES[kind]
 
 
-## True for the power-ups that last [constant EFFECT_TIME] s (G30-A).
-static func is_timed(kind: int) -> bool:
-	return kind == Kind.DOUBLE_MONEY or kind == Kind.OVERCLOCK
+## How long [param kind] lasts, in s; 0 for the ones that do all they do at once.
+static func effect_time(kind: int) -> float:
+	match kind:
+		Kind.DOUBLE_MONEY, Kind.OVERCLOCK, Kind.COFFEE:
+			return EFFECT_TIME
+		Kind.PHOTO:
+			return PHOTO_TIME
+	return 0.0
+
+
+## How much of its color the map has, from 0 (black and white) to 1, with [param time_left] s of
+## the photo to go: none at first, and then it comes back little by little (N183-A).
+static func photo_color(time_left: float) -> float:
+	return clampf(1.0 - time_left / PHOTO_COLOR_TIME, 0.0, 1.0)
+
+
+## How many times faster the guns work (N189-A).
+static func pace(coffee: bool) -> float:
+	return COFFEE_PACE if coffee else 1.0
 
 
 ## True when the feet of the player are close enough to the power-up on the floor (K16-A).

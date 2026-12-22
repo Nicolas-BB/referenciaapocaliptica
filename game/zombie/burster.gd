@@ -77,9 +77,9 @@ func burst() -> void:
 
 
 ## Only from the start of the swelling on. A dead one that did not burst stops growing, and the
-## belly goes along with the fall.
+## belly goes along with the fall. It also stops during the photo, as the fuse does (N187-A).
 func _process(delta: float) -> void:
-	if not _zombie.dead:
+	if not _zombie.dead and not _zombie.is_still():
 		_swell_time += delta
 	_belly.set_shader_parameter("swelling", BlastRules.swelling(_swell_time))
 	var middle := _skeleton.get_bone_global_pose(_belly_bone) * BELLY_PLACE

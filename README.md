@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai).
+Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai).
 
 Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
@@ -24,6 +24,8 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
 - [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
 - [Messy Splat 3a](https://freesound.org/s/237928/), de FoolBoyMedia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), misturado com [Muffled Boom](https://freesound.org/s/191697/), de UnderlinedDesigns (CC0): a explosão do Estufado
+- [Barcode Scanner Beep](https://freesound.org/s/883510/), de Qvantor (CC0): o bipe da Deadline
+- [paper explosion.wav](https://freesound.org/s/264167/), de Reitanna (CC0), misturado com [paper_debris.wav](https://freesound.org/s/45825/), de themfish ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o estouro da Deadline
 - [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
 - [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
 - [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado
@@ -36,6 +38,8 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Open/Close Sliding Door1](https://freesound.org/s/346882/), de TheBuilder15 (CC0): a porta
 - [Roulette Wheel Spin Loop 1_1](https://freesound.org/s/482663/), de Joao_Janz (CC0): a roleta da caixa misteriosa
 - [Spacey 1up/Power up](https://freesound.org/s/220173/), de GameAudio (CC0): o power-up
+- [Vintage Camera Flash Powder and Shutter](https://freesound.org/s/232130/), de Werra (CC0): a Fotografia
+- [coffeedrinking.aif](https://freesound.org/s/482887/), de ssalo (CC0): o Café
 - [Wood Crack 4](https://freesound.org/s/183451/), de utsuru (CC0): uma tábua arrancada
 - [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada
 - [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua

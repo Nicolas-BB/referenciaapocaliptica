@@ -7,6 +7,8 @@ func test_the_daily_and_the_sprint_throw_papers() -> void:
 	assert_true(PaperRules.throws(WeaponRules.Weapon.DAILY))
 	assert_true(PaperRules.throws(WeaponRules.Weapon.SPRINT))
 	assert_false(PaperRules.throws(WeaponRules.Weapon.PISTOL))
+	assert_false(PaperRules.throws(WeaponRules.Weapon.DEPLOY))
+	assert_false(PaperRules.throws(WeaponRules.Weapon.DEADLINE))
 
 
 func test_a_paper_crosses_10_m_in_an_eighth_of_a_second() -> void:
