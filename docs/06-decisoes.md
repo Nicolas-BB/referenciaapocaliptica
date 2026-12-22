@@ -1525,3 +1525,4 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N208-A | Na rua, os zumbis saem do chão perto do jogador, sem tábuas |
 | W58-A | A rua é curta, de 15 × 40 m, com carros parados |
 | N209-A | Uma arma na parede da recepção; o resto fica nas regiões |
+| N210-A | Depois do teste: na rua, os zumbis saem do chão a 10 a 15 m do jogador (eram 5 a 8 m, muito perto) |

@@ -24,12 +24,14 @@ func has(point: Vector3) -> bool:
 ## the cars and the walls.
 func rise_point(player: Vector3, players: Array[Vector3], zombies: Array[Vector3]) -> Vector3:
 	var map := get_world_3d().navigation_map
+	var points: Array[Vector3] = []
 	for attempt in RiseRules.TRIES:
 		var point := RiseRules.candidate(player, randf(), randf())
 		point.y = global_position.y
-		if not has(point) or not RiseRules.can_rise(point, players, zombies):
+		if not has(point):
 			continue
 		var ground := NavigationServer3D.map_get_closest_point(map, point)
 		if Vector2(ground.x - point.x, ground.z - point.z).length() <= MAP_SLACK:
-			return point
-	return Vector3.INF
+			points.append(point)
+	var picked := RiseRules.pick(points, players, zombies)
+	return points[picked] if picked != -1 else Vector3.INF

@@ -844,7 +844,7 @@ O caminho do escritório até o ônibus (RF-47), por enquanto em blocos cinza (D
 - **A escada** tem dois lances, com um patamar no meio, onde ela dobra. Quem anda sobe e desce sem pular.
 - **A recepção** (W54-Ok) tem 6 × 8,5 m e fica embaixo da copa e dos escritórios. Tem 2 janelas com tábuas, a norte e a sul (W57-A), que só valem depois da P3, um balcão, a **Daily** na parede (N209-A) e portas de vidro sempre abertas para a rua.
 - **A rua** (W58-A) tem 15 × 40 m, com 4 carros parados e 2 postes de luz. Os carros seguram jogadores, zumbis e tiros, e ninguém consegue subir neles. A rua é fechada nas duas pontas até o ônibus chegar (PES-48).
-- **Zumbis que saem do chão** (N208-A): na rua não há entradas nem tábuas. O zumbi sai do chão em 1,5 s, a 5 a 8 m do jogador, nunca a menos de 5 m de outro nem dentro de um carro. Enquanto sai, não anda nem ataca, mas já leva tiro na parte que aparece.
+- **Zumbis que saem do chão** (N208-A): na rua não há entradas nem tábuas. O zumbi sai do chão em 1,5 s, a 10 a 15 m do jogador (N210-A), longe também dos outros jogadores e nunca dentro de um carro. Com o grupo espalhado pela rua, pode não haver um lugar a 10 m de todos: aí vale o mais longe possível, como nas entradas (Z7-A), nunca a menos de 5 m de alguém. Enquanto sai, não anda nem ataca, mas já leva tiro na parte que aparece.
 - **Perto de cada jogador** (N204-A): para cada zumbi novo, o jogo sorteia um jogador em pé. Se ele está na rua, o zumbi sai do chão perto dele; senão, vem por uma entrada do mesmo andar, a até 30 m. Do meio da escada, valem os dois andares. Com o grupo dividido, os zumbis se dividem também.
 - **Quem o zumbi persegue** continua sendo o jogador mais perto, mas quem está em outro andar conta como 30 m mais longe. Assim ele não troca alguém do mesmo andar por alguém logo embaixo dos pés dele.
 
@@ -854,7 +854,7 @@ O caminho do escritório até o ônibus (RF-47), por enquanto em blocos cinza (D
 | Rua | 15 × 40 m | W58-A |
 | Altura entre os andares | 4 m | — |
 | Subida do chão | 1,5 s | proposto |
-| Distância do jogador ao sair do chão | 5 a 8 m | proposto |
+| Distância do jogador ao sair do chão | 10 a 15 m | N210-A |
 
 As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com testes no GUT.
 
