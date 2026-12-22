@@ -42,7 +42,7 @@ const CLIP_NAMES := {
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
 const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from the model
-const BLEND := 0.1  # s of the mix from one clip into the next (X50-A)
+const BLEND := 0.25  # s of the mix from one clip into the next (X50-A, N109-A)
 
 ## The player this zombie chases, or null. Set by the horde (Z10-A), on the server only.
 var target: Node3D = null
@@ -97,6 +97,8 @@ func _ready() -> void:
 	_head_bone = _skeleton.find_bone("Head")
 	_head_top_bone = _skeleton.find_bone("head_end")
 	_last_position = global_position
+	if entry != null:  # server only: it appears already facing its way in
+		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
 	if dead:
 		_lie_down()
 
@@ -358,6 +360,9 @@ func _walk_straight(point: Vector3) -> Vector3:
 	return to_point.normalized() * ZombieRules.SPEED
 
 
+## Server only, once per physics frame: turns the body little by little (N110-A). The feet
+## already go the new way, and the attack does not wait for the turn (N127-A).
 func _face(direction: Vector3) -> void:
 	if not direction.is_zero_approx():
-		rotation.y = atan2(-direction.x, -direction.z)  # the front of a node is -Z
+		var goal := ZombieRules.facing(direction)
+		rotation.y = ZombieRules.turned(rotation.y, goal, get_physics_process_delta_time())
