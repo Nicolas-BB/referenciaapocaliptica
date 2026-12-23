@@ -1,16 +1,15 @@
 class_name Field
 extends Node3D
 ## The open ground around the road (W63-A), all of it built by code from two rectangles: the
-## ground, what stops the players at its end, the pieces of the navigation map and the places where
-## the zombies come out of the ground. The regions of the city only lie on it, turned to any side.
+## ground, the [Corn] on it, the fence at its end (see [FieldEdge]), the pieces of the navigation
+## map and the places where the zombies come out of the ground. The regions of the city only lie on
+## it, turned to any side.
 ## The origin of the node is on the ground, in the middle of the city.
 
 const TILE := 32.0  # m: each tile of the picture only gets the light of 8 lamps
 const PIECE := 56.0  # m of each piece of the navigation map
 ## m under the ground: the picture stays under the floors that lie on it, and never flickers.
 const SUNK := 0.03
-const LIMIT_HEIGHT := 3.0  # m
-const LIMIT_WIDTH := 1.0  # m
 const LAYER_WORLD := 1
 
 ## Where it goes, (x, z) in m.
@@ -19,12 +18,17 @@ const LAYER_WORLD := 1
 ## piece of the navigation map and its own places for the zombies to come out.
 @export var first_stop := Rect2(100.6, -20, 38, 40)
 @export var ground: Material
-@export var limit: Material
+@export var wood: Material  # of the fence
 
 
 func _ready() -> void:
 	_build_ground()
-	_build_limits()
+	var edge := FieldEdge.new()
+	edge.surround(bounds, wood, ground)
+	add_child(edge)
+	var corn := Corn.new()
+	corn.grow(bounds)
+	add_child(corn)
 	for part in around(bounds, first_stop):
 		_add_area(part)
 		for piece in split(part, PIECE):
@@ -63,30 +67,6 @@ func _build_ground() -> void:
 		picture.position = _middle(tile, -SUNK)
 		add_child(picture)
 	_add_box(_middle(bounds, -0.5), Vector3(bounds.size.x, 1.0, bounds.size.y))
-
-
-## Grey walls, for now: the fence and the bank come with the corn (W65-A).
-func _build_limits() -> void:
-	var size := bounds.size
-	var along_x := Vector3(size.x + 2.0 * LIMIT_WIDTH, LIMIT_HEIGHT, LIMIT_WIDTH)
-	var along_z := Vector3(LIMIT_WIDTH, LIMIT_HEIGHT, size.y)
-	for side: float in [-1.0, 1.0]:
-		var middle := _middle(bounds, LIMIT_HEIGHT / 2.0)
-		var out_x := Vector3(side * (size.x + LIMIT_WIDTH) / 2.0, 0.0, 0.0)
-		var out_z := Vector3(0.0, 0.0, side * (size.y + LIMIT_WIDTH) / 2.0)
-		_add_wall(middle + out_x, along_z)
-		_add_wall(middle + out_z, along_x)
-
-
-func _add_wall(middle: Vector3, size: Vector3) -> void:
-	_add_box(middle, size)
-	var box := BoxMesh.new()
-	box.size = size
-	var picture := MeshInstance3D.new()
-	picture.mesh = box
-	picture.material_override = limit
-	picture.position = middle
-	add_child(picture)
 
 
 func _add_box(middle: Vector3, size: Vector3) -> void:

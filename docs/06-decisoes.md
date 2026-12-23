@@ -1648,8 +1648,12 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | N244-A | As classes: Bia é Suporte, Jobis é Dev, João é Infra e Coronel é Comercial (completa a N234-B) |
 | N245-A | No teste, o usuário achou que o ritmo subia rápido demais: na onda 3 o zumbi já corria. O comum passa a começar a 1 m/s, ganhar 0,35 por onda e chegar a 4,5 m/s na onda 11; corre da onda 6 em diante (revê a N226-A) |
 
-## Rodada 128 · Rota nova e velocidade do ônibus (2026-12-23)
+## Rodada 128 · Rota nova, velocidade do ônibus e milharal (2026-12-23)
 
 | Código | Decisão |
 |---|---|
 | N246-B | O ônibus anda a 14 m/s (era 9, a mesma velocidade de quem corre), para que perdê-lo faça falta. A arrancada continua em 5 s (revê a W43-B) |
+| W76-A | O milho cobre quase todo o descampado, com uma faixa livre dos lados da estrada e uma clareira em cada parada |
+| N247-A | O milho não atrasa ninguém |
+| N248-A | Os tiros atravessam o milho |
+| N249-A | As plantas balançam e farfalham por onde um zumbi passa |

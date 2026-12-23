@@ -1,0 +1,213 @@
+class_name Corn
+extends Node3D
+## The corn that covers the open ground (W64-A, W76-A). Where it grows is in [CornRules]. The
+## field is divided in square patches, and all of them draw the same few plants, turned; the
+## shader hides the ones that fall on the road or on a clearing. Far patches draw simpler plants.
+##
+## The plants bend and rustle around the players and the zombies (N249-A), on every PC, only from
+## where they already are: nothing goes through the network, and nobody bumps into the corn.
+## The origin of the node is on the ground, in the middle of the city.
+
+const SHADER := preload("res://game/world/corn.gdshader")
+const RUSTLE := preload("res://assets/sounds/corn_rustle.ogg")
+const PATCH := 12.0  # m
+const SPACES: Array[float] = [0.55, 1.0, 2.0]  # m between two plants, from close by to afar
+const ENDS: Array[float] = [20.0, 52.0, 150.0]  # m from the camera where each kind ends
+const DEEP := 10.0  # m of corn all around the camera: from there, nobody sees the far plants
+const BODIES := 16  # the shader moves the plants around this many, the nearest ones
+const BODY_RANGE := 30.0  # m from the camera
+const BEND := 0.55  # m at the top of the plants
+const SHAKE := 0.13  # m
+const VOICES := 5  # how many rustle at once, the nearest ones
+const SMOOTH := 8.0  # 1/s: how fast the speed of a body follows what this PC sees
+const JUMP := 3.0  # m in one frame: it was put somewhere else, and did not walk
+
+var _bounds: Rect2
+var _cells: PackedByteArray
+var _close: ShaderMaterial  # of the whole plants, the only ones that bend around the bodies
+var _places := {}  # body -> where it was in the last frame
+var _speeds := {}  # body -> m/s seen by this PC
+var _voices: Array[AudioStreamPlayer3D] = []
+var _far := Node3D.new()  # the plants seen from afar
+
+
+## Before entering the tree: [param bounds] is the field, as (x, z).
+func grow(bounds: Rect2) -> void:
+	_bounds = bounds
+	_cells = CornRules.grid(bounds)
+
+
+func _ready() -> void:
+	var sound := RUSTLE as AudioStreamOggVorbis
+	sound.loop = true
+	for index in VOICES:
+		var voice := AudioStreamPlayer3D.new()
+		voice.stream = sound
+		voice.bus = &"Effects"
+		voice.max_distance = CornRules.RUSTLE_RANGE
+		voice.unit_size = 4.0
+		voice.pitch_scale = 0.92 + 0.05 * index
+		add_child(voice)
+		_voices.append(voice)
+	add_child(_far)
+	_plant()
+
+
+func _process(delta: float) -> void:
+	if not is_visible_in_tree():
+		_hush(0)
+		return
+	_move_plants(_bodies(delta))
+	_far.visible = not _is_deep(to_local(get_viewport().get_camera_3d().global_position))
+
+
+## True when the camera at [param local] is lower than the plants, with corn all around it.
+func _is_deep(local: Vector3) -> bool:
+	if local.y > CornPlant.HEIGHT * 0.8:
+		return false
+	for side in 8:
+		var out := Vector2.RIGHT.rotated(side * TAU / 8.0) * DEEP
+		if not CornRules.grows_at(_cells, _bounds, Vector2(local.x, local.z) + out):
+			return false
+	return true
+
+
+## One plant alone, for the menu to draw before the match (see [MenuBackdrop]).
+static func sample() -> MultiMeshInstance3D:
+	var image := Image.create(1, 1, false, Image.FORMAT_L8)
+	image.fill(Color.WHITE)
+	var everywhere := Vector4(-1000.0, -1000.0, 2000.0, 2000.0)
+	var plant := CornPlant.whole()
+	plant.surface_set_material(0, material(ImageTexture.create_from_image(image), everywhere))
+	var patch := MultiMesh.new()
+	patch.transform_format = MultiMesh.TRANSFORM_3D
+	patch.mesh = plant
+	patch.instance_count = 1
+	patch.set_instance_transform(0, Transform3D.IDENTITY)
+	var picture := MultiMeshInstance3D.new()
+	picture.multimesh = patch
+	return picture
+
+
+## The material of the plants, over the grid of the field.
+static func material(cells: Texture2D, area: Vector4) -> ShaderMaterial:
+	var made := ShaderMaterial.new()
+	made.shader = SHADER
+	made.set_shader_parameter("cells", cells)
+	made.set_shader_parameter("area", area)
+	return made
+
+
+func _plant() -> void:
+	var size := CornRules.grid_size(_bounds)
+	var image := Image.create_from_data(size.x, size.y, false, Image.FORMAT_L8, _cells)
+	var cells := ImageTexture.create_from_image(image)
+	var corner := global_transform * Vector3(_bounds.position.x, 0.0, _bounds.position.y)
+	var area := Vector4(corner.x, corner.z, size.x * CornRules.CELL, size.y * CornRules.CELL)
+	_close = material(cells, area)
+	var still := material(cells, area)
+	var plants: Array[ArrayMesh] = [CornPlant.whole(), CornPlant.clump(), CornPlant.hedge()]
+	var kinds: Array[MultiMesh] = []
+	for kind in plants.size():
+		plants[kind].surface_set_material(0, _close if kind == 0 else still)
+		kinds.append(_scatter(plants[kind], SPACES[kind]))
+	var count := Vector2i((_bounds.size / PATCH).ceil())
+	for row in count.y:
+		for column in count.x:
+			var part := Rect2(_bounds.position + Vector2(column, row) * PATCH, Vector2.ONE * PATCH)
+			if CornRules.grows_in(_cells, _bounds, part):
+				_add_patch(part, kinds, (row * 7 + column * 3) % 4)
+
+
+## One patch of plants, [param space] m apart, more or less. Always the same ones, on every PC.
+func _scatter(plant: ArrayMesh, space: float) -> MultiMesh:
+	var random := RandomNumberGenerator.new()
+	random.seed = 404
+	var side := roundi(PATCH / space)
+	var patch := MultiMesh.new()
+	patch.transform_format = MultiMesh.TRANSFORM_3D
+	patch.mesh = plant
+	patch.instance_count = side * side
+	for index in side * side:
+		var cell := Vector2(index % side, floori(index / float(side)))
+		var place := (cell + Vector2(random.randf(), random.randf())) / side - Vector2.ONE * 0.5
+		var turned := Basis(Vector3.UP, random.randf() * TAU)
+		var tall := Vector3(1.0, random.randf_range(0.86, 1.1), 1.0)
+		var at := Vector3(place.x, 0.0, place.y) * PATCH
+		patch.set_instance_transform(index, Transform3D(turned.scaled(tall), at))
+	return patch
+
+
+func _add_patch(part: Rect2, kinds: Array[MultiMesh], quarter: int) -> void:
+	var middle := part.get_center()
+	for kind in kinds.size():
+		var patch := MultiMeshInstance3D.new()
+		patch.multimesh = kinds[kind]
+		patch.position = Vector3(middle.x, 0.0, middle.y)
+		patch.rotation.y = quarter * PI / 2.0
+		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		patch.visibility_range_begin = 0.0 if kind == 0 else ENDS[kind - 1]
+		patch.visibility_range_end = ENDS[kind]
+		if kind == kinds.size() - 1:
+			_far.add_child(patch)
+		else:
+			add_child(patch)
+
+
+## The players and the zombies in the corn, near the camera, the nearest ones first.
+func _bodies(delta: float) -> Array[Node3D]:
+	var camera := get_viewport().get_camera_3d().global_position
+	var found: Array[Node3D] = []
+	var places := {}
+	var speeds := {}
+	var all := get_tree().get_nodes_in_group(Player.GROUP)
+	all.append_array(get_tree().get_nodes_in_group(Zombie.GROUP))
+	for body: Node3D in all:
+		var at := body.global_position
+		if at.distance_to(camera) > BODY_RANGE:
+			continue
+		places[body] = at
+		var moved: float = at.distance_to(_places.get(body, at))
+		var now := moved / maxf(delta, 0.001) if moved < JUMP else 0.0
+		speeds[body] = lerpf(_speeds.get(body, 0.0), now, minf(1.0, SMOOTH * delta))
+		var local := to_local(at)
+		if absf(local.y) < 1.5 and CornRules.grows_at(_cells, _bounds, Vector2(local.x, local.z)):
+			found.append(body)
+	_places = places
+	_speeds = speeds
+	found.sort_custom(
+		func(a: Node3D, b: Node3D) -> bool:
+			return places[a].distance_squared_to(camera) < places[b].distance_squared_to(camera)
+	)
+	return found
+
+
+func _move_plants(found: Array[Node3D]) -> void:
+	var values := PackedVector4Array()
+	values.resize(BODIES)
+	var rustling := 0
+	for index in mini(found.size(), BODIES):
+		var body := found[index]
+		var amount := CornRules.shake(_speeds[body])
+		var at := body.global_position
+		values[index] = Vector4(at.x, at.z, BEND, SHAKE * amount)
+		if amount > 0.0 and rustling < VOICES:
+			_rustle(_voices[rustling], at, amount)
+			rustling += 1
+	_close.set_shader_parameter("bodies", values)
+	_close.set_shader_parameter("body_count", mini(found.size(), BODIES))
+	_hush(rustling)
+
+
+func _rustle(voice: AudioStreamPlayer3D, at: Vector3, amount: float) -> void:
+	voice.global_position = at + Vector3.UP
+	voice.volume_db = CornRules.rustle_db(amount)
+	if not voice.playing:
+		voice.play(randf() * RUSTLE.get_length())
+
+
+## Stops the voices from [param first] on.
+func _hush(first: int) -> void:
+	for index in range(first, VOICES):
+		if _voices[index].playing:
+			_voices[index].stop()
