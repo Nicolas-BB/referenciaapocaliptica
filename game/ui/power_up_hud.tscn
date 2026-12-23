@@ -17,23 +17,8 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0.8)
 
-[node name="Announce" type="Label" parent="."]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -360.0
-offset_top = 72.0
-offset_right = 360.0
-offset_bottom = 120.0
-grow_horizontal = 2
-mouse_filter = 2
-theme = ExtResource("2_theme")
-theme_type_variation = &"HudAnnounce"
-text = "Ana pegou: PLR em Dobro!"
-horizontal_alignment = 1
-
 [node name="Counters" type="VBoxContainer" parent="."]
+editor_description = "Os ícones dos power-ups, um por linha. O código cria as linhas."
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -44,29 +29,5 @@ offset_bottom = -168.0
 grow_vertical = 0
 mouse_filter = 2
 theme = ExtResource("2_theme")
-theme_override_constants/separation = 0
+theme_override_constants/separation = 4
 alignment = 2
-
-[node name="Double" type="Label" parent="Counters"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"HudSmall"
-text = "PLR em Dobro · 30 s"
-
-[node name="Overclock" type="Label" parent="Counters"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"HudSmall"
-text = "Overclock · 30 s"
-
-[node name="Photo" type="Label" parent="Counters"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"HudSmall"
-text = "Fotografia · 10 s"
-
-[node name="Coffee" type="Label" parent="Counters"]
-visible = false
-layout_mode = 2
-theme_type_variation = &"HudSmall"
-text = "Café · 30 s"

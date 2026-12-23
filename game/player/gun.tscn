@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="17_deadline"]
 [ext_resource type="Script" path="res://game/player/scanner.gd" id="18_scanner"]
 [ext_resource type="Script" path="res://game/player/upgrader.gd" id="19_upgrader"]
+[ext_resource type="Script" path="res://game/player/weapon_name.gd" id="20_name"]
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -170,8 +171,8 @@ alignment = 2
 [node name="Name" type="Label" parent="Hud/Ammo"]
 layout_mode = 2
 theme_type_variation = &"HudCaption"
-text = "GRAMPEADOR"
 horizontal_alignment = 2
+script = ExtResource("20_name")
 
 [node name="Count" type="HBoxContainer" parent="Hud/Ammo"]
 layout_mode = 2

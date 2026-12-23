@@ -8,8 +8,9 @@ const TANK := ZombieKinds.Kind.TANK
 const BLOATED := ZombieKinds.Kind.BLOATED
 
 
-func test_the_common_one_did_not_change() -> void:
+func test_the_common_one_has_the_values_of_the_wave() -> void:
 	assert_eq(ZombieKinds.speed(COMMON), ZombieRules.SPEED)
+	assert_eq(ZombieKinds.speed(COMMON, 4), ZombieRules.common_speed(4))
 	assert_eq(ZombieKinds.damage(COMMON), HealthRules.ZOMBIE_DAMAGE)
 	assert_eq(ZombieKinds.health(COMMON, 4), WaveRules.zombie_health(4))
 
@@ -20,8 +21,8 @@ func test_the_fast_one_reaches_who_crouches_but_not_who_walks() -> void:
 
 
 func test_the_fast_one_has_half_the_health_of_the_wave() -> void:
-	assert_eq(ZombieKinds.health(FAST, 4), 80)
-	assert_eq(ZombieKinds.health(FAST, 8), 120)
+	assert_eq(ZombieKinds.health(FAST, 4), 50)
+	assert_eq(ZombieKinds.health(FAST, 8), 70)
 
 
 func test_a_player_falls_after_7_hits_of_the_fast_one() -> void:
@@ -42,17 +43,18 @@ func test_the_share_of_fast_ones_grows_up_to_40_percent() -> void:
 
 
 func test_the_fast_ones_with_one_player() -> void:
-	assert_eq(ZombieKinds.fast_count(4, WaveRules.total(4, 1)), 3)
-	assert_eq(ZombieKinds.fast_count(8, WaveRules.total(8, 1)), 10)
+	assert_eq(ZombieKinds.fast_count(4, WaveRules.total(4, 1)), 5)
+	assert_eq(ZombieKinds.fast_count(8, WaveRules.total(8, 1)), 18)
 
 
 func test_the_lineup_keeps_the_total_of_the_wave() -> void:
 	var kinds := ZombieKinds.lineup(8, 1)
 	assert_eq(kinds.size(), WaveRules.total(8, 1))
 	assert_eq(kinds.count(TANK), 1)
-	assert_eq(kinds.count(FAST), 10)
-	assert_eq(kinds.count(BLOATED), 2)
-	assert_eq(kinds.count(COMMON), 14)
+	assert_eq(kinds.count(FAST), 18)
+	var others := kinds.count(TANK) + kinds.count(FAST) + kinds.count(BLOATED)
+	assert_eq(kinds.count(COMMON), kinds.size() - others)
+	assert_gt(kinds.count(COMMON), kinds.count(FAST), "most of them are the common one")
 
 
 func test_the_tank_has_4_times_the_health_of_the_wave() -> void:
@@ -96,19 +98,32 @@ func test_the_tanks_come_only_in_the_second_half() -> void:
 		assert_true(kinds.find(TANK) >= kinds.size() / 2.0)
 
 
-func test_the_fast_one_runs_and_the_common_one_never_does() -> void:
+func test_the_common_one_walks_in_the_first_waves_and_runs_later() -> void:
+	var run_from := ZombieKinds.run_from(COMMON)
+	assert_eq(_moving(ZombieKinds.speed(COMMON, 1), run_from), ZombieRules.Clip.WALK)
+	assert_eq(_moving(ZombieKinds.speed(COMMON, 6), run_from), ZombieRules.Clip.RUN)
+
+
+func test_the_fast_one_always_runs_and_the_heavy_ones_never_do() -> void:
 	var fast := ZombieKinds.speed(FAST)
-	assert_eq(ZombieRules.clip(false, 0.0, fast, true), ZombieRules.Clip.RUN)
-	assert_eq(ZombieRules.clip(false, 0.0, fast, false), ZombieRules.Clip.WALK)
+	assert_eq(_moving(fast, ZombieKinds.run_from(FAST)), ZombieRules.Clip.RUN)
+	assert_eq(_moving(fast, ZombieKinds.run_from(TANK)), ZombieRules.Clip.WALK)
+	assert_eq(_moving(fast, ZombieKinds.run_from(BLOATED)), ZombieRules.Clip.WALK)
 
 
 func test_the_fast_one_walks_when_held_back_and_stands_when_stopped() -> void:
-	assert_eq(ZombieRules.clip(false, 0.0, ZombieRules.SPEED, true), ZombieRules.Clip.WALK)
-	assert_eq(ZombieRules.clip(false, 0.0, 0.0, true), ZombieRules.Clip.IDLE)
+	var run_from := ZombieKinds.run_from(FAST)
+	assert_eq(_moving(run_from * 0.9, run_from), ZombieRules.Clip.WALK)
+	assert_eq(_moving(0.0, run_from), ZombieRules.Clip.IDLE)
 
 
-func test_going_after_the_player_again_cuts_the_attack_of_the_fast_one() -> void:
+func test_going_after_the_player_again_cuts_the_attack_of_a_runner() -> void:
 	var fast := ZombieKinds.speed(FAST)
-	assert_eq(ZombieRules.clip(false, 0.5, 0.0, true), ZombieRules.Clip.ATTACK)
-	assert_eq(ZombieRules.clip(false, 0.5, fast, true), ZombieRules.Clip.RUN)
-	assert_eq(ZombieRules.clip(true, 0.5, fast, true), ZombieRules.Clip.DEATH)
+	var run_from := ZombieKinds.run_from(FAST)
+	assert_eq(ZombieRules.clip(false, 0.5, 0.0, run_from), ZombieRules.Clip.ATTACK)
+	assert_eq(ZombieRules.clip(false, 0.5, fast, run_from), ZombieRules.Clip.RUN)
+	assert_eq(ZombieRules.clip(true, 0.5, fast, run_from), ZombieRules.Clip.DEATH)
+
+
+func _moving(speed: float, run_from: float) -> ZombieRules.Clip:
+	return ZombieRules.clip(false, 0.0, speed, run_from)

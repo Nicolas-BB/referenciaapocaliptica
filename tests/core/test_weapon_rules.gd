@@ -11,9 +11,9 @@ func test_headshot_does_double_damage() -> void:
 	assert_eq(WeaponRules.damage(true), 50)
 
 
-func test_four_body_shots_kill_a_zombie() -> void:
-	assert_lt(WeaponRules.damage(false) * 3, WeaponRules.ZOMBIE_HEALTH)
-	assert_gte(WeaponRules.damage(false) * 4, WeaponRules.ZOMBIE_HEALTH)
+func test_three_body_shots_kill_a_zombie() -> void:
+	assert_lt(WeaponRules.damage(false) * 2, WeaponRules.ZOMBIE_HEALTH)
+	assert_gte(WeaponRules.damage(false) * 3, WeaponRules.ZOMBIE_HEALTH)
 
 
 func test_two_headshots_kill_a_zombie() -> void:

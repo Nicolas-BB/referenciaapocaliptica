@@ -7,12 +7,12 @@ extends RefCounted
 enum Clip { IDLE, WALK, WALK_BACK, RUN, CROUCH_IDLE, CROUCH_WALK, JUMP, DOWN }
 
 const MOVING_SPEED := 0.5  # m/s: above it, the body walks; below, it stands
-## m/s: above it, going forward, the body runs. Between walking (5) and running (8).
+## m/s: above it, going forward, the body runs. Between walking (6) and running (9).
 const RUN_SPEED := (Movement.WALK_SPEED + Movement.RUN_SPEED) / 2.0
 ## m/s up or down: above it, the body is in the air (N65-A). A jump leaves the floor at
-## ~6.6 m/s; walking up the steepest slope (45°) at 5 m/s climbs at ~3.5 m/s, so a run up a
+## ~6.6 m/s; walking up the steepest slope (45°) at 6 m/s climbs at ~4.2 m/s, so a run up a
 ## steep ramp may show the jump.
-const AIR_SPEED := 4.0
+const AIR_SPEED := 4.3
 ## s in the air of a jump from the floor: the jump clip fits in it.
 const JUMP_TIME := 2.0 * sqrt(2.0 * Movement.GRAVITY * Movement.JUMP_HEIGHT) / Movement.GRAVITY
 const MAX_PLAY_SPEED := 2.5  # the clips speed up to the pace of the game, at most this (N63-C)

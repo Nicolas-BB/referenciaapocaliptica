@@ -49,8 +49,8 @@ O Esc abre o menu do Esc (veja "Tela e menus"). Desde a PES-13, o clique na jane
 
 | O quê | Valor | Para comparar |
 |---|---|---|
-| Andar | 5 m/s | Uma pessoa caminhando rápido |
-| Correr | 8 m/s | Uma corrida forte |
+| Andar | 6 m/s (era 5; N229-A) | Uma corrida leve |
+| Correr | 9 m/s (era 8; N229-A) | Uma corrida muito forte |
 | Agachado | 2,5 m/s | — |
 | Slide | Começa a **11 m/s** e cai em linha reta até **2,5 m/s** em **0,8 s**, no plano | Precisa estar no chão, segurando Shift e acima de 5 m/s, com intervalo de 0,5 s entre slides |
 | Slide em ladeira | Além do freio fixo, soma a gravidade inteira (20 m/s²) na descida e subtrai na subida. Termina a 2,5 m/s, e o máximo é **16 m/s** | Na ladeira de ~8° do mapa cinza, dura ~1,1 s descendo e ~0,6 s subindo; na rampa de 20°, ~2,2 s descendo |
@@ -76,7 +76,7 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 
 - Primeira pessoa. ~~A arma é uma **imagem 2D na parte de baixo da tela**, com quadros de animação para atirar e recarregar (N3-B).~~ (revisto em 2026-12-11, ver X9-A) A arma é um **modelo 3D preso à câmera**, no canto inferior direito da tela (X9-A, X10-A).
 - **Mira com o botão direito:** a câmera dá um zoom leve, o tiro fica mais preciso e a arma desliza para o centro de baixo da tela (N3-B, X10-A).
-- **Mirando, a Bia não corre:** o Shift é ignorado e ela anda a 5 m/s. Sem correr, também não começa um slide. O mouse fica mais lento, na mesma proporção do zoom (G8-A).
+- **Mirando, a Bia não corre:** o Shift é ignorado e ela anda a 6 m/s. Sem correr, também não começa um slide. O mouse fica mais lento, na mesma proporção do zoom (G8-A).
 - **Tiro instantâneo (hitscan):** no clique, o jogo traça uma linha reta invisível a partir da mira, e o primeiro alvo tocado leva o dano. Armas especiais, como um lança-granadas, podem usar projéteis que viajam pelo mapa (N4-A).
 - **Quem decide o acerto é o servidor** (L10-A): o PC de quem atirou avisa "atirei daqui, nesta direção", e o servidor traça a linha nos zumbis dele. O efeito do tiro (clarão e marca de acerto) aparece na hora em quem atirou; só o dano espera a resposta.
 - **Sem fogo amigo** (N8-A): o tiro atravessa os colegas, sem dano, e acerta o que estiver atrás.
@@ -90,8 +90,8 @@ Quando um valor mudar depois de testar, a tabela é atualizada e a mudança fica
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Vida do zumbi | 100 | G3-B |
-| Dano por tiro | 25 no corpo (4 tiros), 50 na cabeça (2 tiros) | G3-B, G4-A |
+| Vida do zumbi na onda 1 | 70 (era 100) | ~~G3-B~~ N228-A |
+| Dano por tiro | 25 no corpo (3 tiros), 50 na cabeça (2 tiros) | G3-B, G4-A |
 | Intervalo mínimo entre tiros | 0,15 s (até ~6 por segundo) | G5-A |
 | Pente | 12 balas; reserva infinita no M2 | G6-A |
 | Recarga | 1,5 s | G6-A |
@@ -133,7 +133,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 - **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
 - **O golpe é visível** (X11-A): ~~ao golpear, a cápsula do zumbi inclina para a frente e volta, para todos.~~ (revisto na PES-34) ao golpear, o zumbi faz a animação de golpe, para todos. Arrancar uma tábua também mostra o golpe (N58-A).
 - **Só com jogadores** (A5-A): no servidor dedicado, as ondas começam quando entra o primeiro jogador; quando o último sai, os zumbis somem todos, e a contagem volta à onda 1.
-- **Vida** (G3-B, Z15-A, Z26-A): 100 na onda 1, e mais a cada onda. ~~Com a vida zerada, o zumbi some na hora.~~ (revisto na rodada 35, N57-B) Com a vida zerada, o zumbi **cai** e fica no chão; 3 s depois do golpe fatal, some. Caído, não colide, não leva tiro e não conta como vivo para a onda (N57-B, X46-B, X51-A).
+- **Vida** (N228-A): 70 na onda 1, e mais 10 a cada onda. ~~Com a vida zerada, o zumbi some na hora.~~ (revisto na rodada 35, N57-B) Com a vida zerada, o zumbi **cai** e fica no chão; 3 s depois do golpe fatal, some. Caído, não colide, não leva tiro e não conta como vivo para a onda (N57-B, X46-B, X51-A).
 - ~~**Visual provisório até a arte do M4** (X4-Ok): uma cápsula verde-escura, do mesmo jeito das Bias. A arte final é um modelo 3D (X9-A, veja o 05).~~ (substituído na PES-34) **Visual** (X16-Ok, X42-A): um zumbi 3D animado, gerado na Meshy, com 1,8 m. Veja "Zumbi em 3D".
 
 ### Valores iniciais dos zumbis (proposto, a ajustar jogando; rodada 15)
@@ -141,7 +141,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 | O quê | Valor | Decisão |
 |---|---|---|
 | Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
-| Velocidade | ~~4 m/s em todas as ondas~~ (revisto na rodada 37) 0,4 m/s em todas as ondas, o passo da animação de andar (a Bia anda a 5 m/s) | ~~Z9-B, Z27-A~~ X49 |
+| Velocidade | ~~4 m/s; depois, 0,4 m/s em todas as ondas~~ (revisto na rodada 125, ver "Ondas") | ~~Z9-B, Z27-A, X49~~ N226-A |
 | Pontos de surgimento | ~~4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta~~ (substituído na rodada 26) Os pátios das 6 entradas, do lado de fora; os das salas só valem com a sala aberta (veja "Entradas e barricadas") | ~~Z6-A~~, Z29-A, W9-A |
 | Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe. Desde a PES-28, vale o mesmo para os pátios. Desde a PES-47, só contam as entradas perto do jogador sorteado (N204-A) | Z7-A, Z28-A, N204-A |
 | Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
@@ -162,7 +162,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - ~~**morrer:** quando o servidor avisa que o zumbi morreu~~ (revisto em 2026-12-23: o corpo cai mole, X239-Ok).
 - **Olhos** (X240-Ok): dois brilhos amarelos pequenos, em todos os tipos, que ajudam a vê-los no escuro. Apagam quando o zumbi morre.
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
-- **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; os zumbis rápidos são de outro tipo (veja "Tipos de zumbi").
+- **Velocidade** (N226-A; era 0,4 m/s, o passo do próprio clipe, X49): o comum começa a 1,5 m/s na onda 1 e acelera até 4,5 m/s na onda 6. Nas ondas 1 e 2 ele anda, com o andar do Estufado, porque o dele é lento demais; da 3 em diante, ele corre. As pernas aceleram junto com o corpo, para o pé não escorregar.
 - **Morte** (N57-B, X46-B, X51-A; revisto em 2026-12-23, X239-Ok): em vez de uma animação pronta, o corpo fica mole e cai de um jeito diferente a cada vez, empurrado pelo tiro que o matou. Fica no chão até completar 3 s; depois, some. É só visual, e cada PC calcula a sua queda.
 - **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
   - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
@@ -173,7 +173,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 | O quê | Valor | Decisão |
 |---|---|---|
 | Altura | 1,8 m | X42-A |
-| Velocidade | 0,4 m/s | X49 |
+| Velocidade | 1,5 m/s na onda 1, mais 0,6 por onda, até 4,5 m/s na onda 6 | N226-A |
 | Corpo que leva tiro | Do chão até 1,45 m | X56-A |
 | Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
 | Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
@@ -189,9 +189,9 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 | | Comum | Estagiário (rápido) | Segurança (tanque) | Decisão |
 |---|---|---|---|---|
 | Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá | Enorme e largo, de uniforme escuro rasgado e colete | X183-A, X184-A, X185-A |
-| Animações | As dele | As do comum | O andar cambaleante é próprio; o resto é do comum | X192-A |
+| Animações | As dele, com o andar do Estufado | As do comum | O andar cambaleante é próprio; o resto é do comum | X192-A |
 | Altura | 1,8 m | 1,76 m | 2,10 m | X186-A, X191-A |
-| Velocidade | 0,4 m/s | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N138-A, N142-A |
+| Velocidade | 1,5 a 4,5 m/s, conforme a onda | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N226-A, N138-A, N142-A |
 | Vida | A da onda | Metade | 4 vezes | N139-A, N143-A |
 | Golpe | 25 | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N140-A, N144-A |
 | Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | Da onda 7 em diante: 1, e mais 1 a cada 3 ondas, só na segunda metade da onda. Em grupo, aumenta como o total (Z23-A), arredondado para baixo | N141-A, N145-A, N147-A |
@@ -230,7 +230,7 @@ Matar um Estufado com um tiro ou com a faca paga como qualquer abate (G36-A).
 
 - **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100.
 - **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
-- **Na tela, só para o dono** (H4-A): ~~uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro~~ (desde a PES-57, H25-A, H27-B) no canto inferior esquerdo, o número grande com "VIDA" ao lado e, embaixo, uma barra fina branca, que fica vermelha (sem piscar) quando a vida baixa de 30. A munição fica no canto inferior direito (veja a pistola).
+- **Na tela, só para o dono** (H4-A): ~~uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro~~ (desde a PES-57, H25-A, H27-B) no canto inferior esquerdo, o número grande (sem a palavra "VIDA" ao lado desde a H55-A) e, embaixo, uma barra fina branca, que fica vermelha (sem piscar) quando a vida baixa de 30. A munição fica no canto inferior direito (veja a pistola).
 - **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
 - ~~**Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.~~ (substituído na rodada 18) Com a vida zerada, a Bia **cai** (veja "Cair e reanimar"). Caída ou espectadora, a vida não volta sozinha.
 
@@ -243,31 +243,30 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 - Quem não encontrar o puzzle secreto joga para ver até que onda chega. O puzzle leva ao Fabiano e à fuga (N5-A, M8), e só é liberado depois de religar a internet (E13-A).
 - **Como uma onda funciona** (N19-A): cada onda tem um total de zumbis, que surgem aos poucos, com um limite de vivos ao mesmo tempo. A onda acaba quando o último morre. Depois vem uma pausa curta, e a onda seguinte tem mais zumbis, com mais vida. As ondas substituem o número fixo de zumbis do M2 (W2-A).
 - **A partida começa com uma pausa** (N20-A): quando entra o primeiro jogador, vêm 10 s de pausa antes da onda 1, para o grupo se espalhar.
-- **Os zumbis surgem um por segundo** (Z25-A), enquanto houver vaga abaixo do limite de vivos e ainda faltarem zumbis na onda. Quem entra no meio de uma onda aumenta o limite na hora; o total da onda é contado quando ela começa.
+- **Os zumbis surgem dois por segundo** (N227-A; era um, Z25-A), enquanto houver vaga abaixo do limite de vivos e ainda faltarem zumbis na onda. Quem entra no meio de uma onda aumenta o limite na hora; o total da onda é contado quando ela começa.
 - **Mais jogadores, mais zumbis** (Z23-A, Z24-A): o total da onda e o limite de vivos crescem com o número de jogadores.
 - **Quem está caído no fim da onda continua caído** (N21-A), com o relógio correndo: o colega ainda precisa reanimar.
 - **O espectador volta no fim da onda** (N7, N22-A): em pé, com vida 100 e pente cheio, na sua vaga (N1 a N4), no começo da pausa.
 - **Um zumbi não surge em cima de outro** (Z21-A, Z28-A): um ponto de surgimento com um zumbi a menos de 1 m fica de fora do sorteio. Com todos ocupados, o diretor espera e tenta de novo no quadro seguinte.
-- **Na tela** (H8-A, H25-A): "ONDA" e o número grande, em vermelho, no canto superior direito, a partida inteira; durante a pausa, "Próxima onda em 10" no centro de cima, com a contagem. Durante a pausa, o canto já mostra a onda que vem. O painel do servidor dedicado ganha a linha "Onda 3".
+- **Na tela** (H8-A, H25-A): "ONDA" e o número grande, em vermelho, no canto superior direito, a partida inteira. Durante a pausa, o canto já mostra a onda que vem, e o som de suspense avisa que ela está chegando (H51-A; antes havia a contagem "Próxima onda em 10"). O painel do servidor dedicado ganha a linha "Onda 3".
 - **No fim de jogo** (N16-A, H9-A): a tela mostra a onda alcançada, e o recomeço volta à onda 1. Se todos caírem durante a pausa, conta a última onda enfrentada.
 
-### Valores iniciais das ondas (proposto, a ajustar jogando; rodada 22)
+### Valores das ondas (rodada 22, revistos na 125 para o ritmo de FPS frenético)
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Zumbis por onda, com 1 jogador | 6 na onda 1, mais 3 a cada onda (onda 10: 33) | Z22-A |
+| Zumbis por onda, com 1 jogador | 10 na onda 1, mais 5 a cada onda (onda 10: 55) | ~~Z22-A~~ N227-A |
 | Com mais jogadores | O total vezes 1,5 com 2 jogadores, 2 com 3 e 2,5 com 4, arredondado para baixo | Z23-A |
-| Zumbis vivos ao mesmo tempo | 6 com 1 jogador, mais 2 por jogador a mais (12 com 4) | Z24-A |
-| Ritmo de surgimento | Um por segundo | Z25-A |
-| Vida do zumbi | 100 na onda 1, mais 20 a cada onda (onda 10: 280) | Z26-A |
-| Velocidade | ~~4 m/s em todas as ondas~~ (revisto na rodada 37) 0,4 m/s em todas as ondas | ~~Z27-A~~ X49 |
+| Zumbis vivos ao mesmo tempo | 14 com 1 jogador, mais 2 por jogador a mais (20 com 4) | ~~Z24-A~~ N227-A |
+| Ritmo de surgimento | Dois por segundo | ~~Z25-A~~ N227-A |
+| Vida do zumbi | 70 na onda 1, mais 10 a cada onda (onda 10: 160) | ~~Z26-A~~ N228-A |
+| Velocidade do comum | 1,5 m/s na onda 1, mais 0,6 por onda, até 4,5 m/s na onda 6 | ~~Z27-A, X49~~ N226-A |
 | Pausa | 10 s entre as ondas e antes da onda 1 | N20-A |
 | Ponto ocupado | Um zumbi a menos de 1 m | Z28-A |
 
 | Quando | Texto |
 |---|---|
 | A partida inteira (canto superior direito) | "ONDA **3**", com o número grande em vermelho (H25-A) |
-| Durante a pausa (centro de cima) | "Próxima onda em 10", com a contagem |
 | Painel do servidor dedicado | "Onda 3" |
 | Fim de jogo (centro da tela) | "Vocês chegaram à onda 7" |
 
@@ -279,7 +278,7 @@ As contas ficam em `game/core/wave_rules.gd`, com testes no GUT (F11-A).
 - **Quem decide é o servidor** (L15-A): ele traça o tiro e paga quem atirou.
 - **Acerto e abate** (G10-A, N23-A): cada tiro que acerta um zumbi paga um valor. O tiro que mata paga o abate no lugar do acerto, e o abate vai só para quem deu esse tiro. Um tiro num zumbi que já morreu não paga nada.
 - **A caída também ganha** (N24-A): ela atira como em pé (N12-A), e o tiro vale igual. Cair não custa dinheiro (N27-A).
-- **Nas ondas altas, cada zumbi rende mais:** ele tem mais vida (Z26-A), leva mais tiros, e cada tiro paga o acerto.
+- **Nas ondas altas, cada zumbi rende mais:** ele tem mais vida (N228-A), leva mais tiros, e cada tiro paga o acerto.
 - **Começo e recomeço** (G11-A, N25-A, N26-A): todos começam com o dinheiro inicial. No fim de jogo, todos voltam a ele. Quem entra no meio da partida também começa com ele, e quem sai e volta recomeça do inicial.
 - **Na tela, só para o dono** (H10-A, H11-A, H12-A, H26-B): "R$ 1.250", com ponto nos milhares, no canto inferior esquerdo, logo acima da vida, em branco e grande. Ao ganhar, "+50" aparece ao lado, em verde, por 1 s; ganhos seguidos nesse tempo se somam ("+80" depois de 3 acertos e o abate). No M3, cada um vê só o seu dinheiro, e o painel do servidor dedicado não muda.
 
@@ -291,8 +290,10 @@ As contas ficam em `game/core/wave_rules.gd`, com testes no GUT (F11-A).
 | Acerto (tiro que não mata) | 10 | G10-A |
 | Abate no corpo | 50, no lugar do acerto | G10-A |
 | Abate com tiro na cabeça | 80, no lugar do acerto | G10-A |
-| Zumbi da onda 1, no corpo (3 acertos e o abate) | 80 | G10-A |
-| Zumbi da onda 10, no corpo (280 de vida: 11 acertos e o abate) | 160 | G10-A, Z26-A |
+| Zumbi da onda 1, no corpo (70 de vida: 2 acertos e o abate) | 70 (era 80) | G10-A, N228-A |
+| Zumbi da onda 10, no corpo (160 de vida: 6 acertos e o abate) | 110 (era 160) | G10-A, N228-A |
+
+Cada zumbi rende menos, mas vêm mais: a onda 1 inteira, no corpo, paga R$ 700 (eram R$ 480), e a onda 10, R$ 6.050 (eram R$ 5.280), contando só comuns.
 
 As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 
@@ -329,7 +330,7 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 | Perto de uma arma que não tem (centro de baixo) | **[E]** "Comprar Daily · R$ 750", em vermelho sem dinheiro |
 | Perto de uma arma que já tem | **[E]** "Munição da Daily · R$ 300", em vermelho sem dinheiro |
 | Perto, com a munição cheia | "Munição cheia", sem tecla |
-| Munição (canto inferior direito, H25-A) | "DAILY" em cima e "**6** / 30" embaixo, com o pente grande; a pistola é "GRAMPEADOR" e "**12** / ∞" (H24-A). A reserva fica vermelha quando zera, e o nome vira "DAILY · RECARREGANDO" durante a recarga |
+| Munição (canto inferior direito, H25-A) | "DAILY" em cima e "**6** / 30" embaixo, com o pente grande; a pistola é "GRAMPEADOR" e "**12** / ∞" (H24-A). A reserva fica vermelha quando zera. O nome some 2 s depois de a arma vir para a mão, e a recarga já não tem texto: a arma mostra (H55-A) |
 
 **[E]** é a tecla num quadrado vermelho, com o texto ao lado (H28-A). Todos os avisos com tecla seguem esse desenho.
 
@@ -560,7 +561,7 @@ As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, c
 - **Prêmios que não dobram** (G34-A): os R$ 400 do Formatar e os R$ 200 do Hotfix.
 - **Nova partida** (N56-Ok): os power-ups do chão somem e os efeitos acabam. A conta de "2 por onda" zera a cada onda.
 - **Visual provisório** (X27-Ok): um cubo aceso de 0,35 m, flutuando a 1 m do chão e girando, com o nome em cima, na cor do power-up. No Formatar e na Fotografia, a tela pisca branco por 0,3 s para todos.
-- **Textos** (H22-A, H23-Ok): quem pega aparece para todos, grande, no alto, por 2 s: "Ana pegou: PLR em Dobro!". Enquanto um dos que duram ainda vale, um contador fica no canto de baixo à esquerda, acima do dinheiro: "PLR em Dobro · 23 s" (na Fotografia e no Café também, H46-A).
+- **Ícones** (H53-A; no lugar dos textos da H22-A, da H23-Ok e da H46-A): cada power-up tem um ícone na cor dele, no canto de baixo à esquerda, acima do dinheiro. Os que duram mostram os segundos ao lado, até acabar; os que agem na hora (Formatar, Hotfix e Backup) mostram só o ícone, por 2 s. O nome continua em cima do cubo, no chão.
 
 **Fotografia** (PES-61):
 - **A cor** (N183-A, H45-A): um clarão branco, 6 s em preto e branco e 4 s com a cor voltando aos poucos, como uma foto sendo revelada. Só o cenário 3D perde a cor; vida, munição e textos continuam coloridos.
@@ -689,18 +690,19 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
 - **A tela da partida, a HUD** (RF-31, PES-57), no estilo "emergência" do protótipo (X117-B, H25-A):
 
   ```
-   Seu IP: ...                 Próxima onda em 6          ONDA 7
-                            Ana pegou: PLR em Dobro!
+   Seu IP: ...                                            ONDA 7
 
-   PLR em Dobro · 30 s
+
+   (×2) 30
    R$ 1.250 +50                [E] Comprar Daily · R$ 1.000       GRAMPEADOR
-   72 VIDA                                                          12 / ∞
+   72                                                               12 / ∞
    ▬▬▬▬▬▬▬▬▬▬
   ```
 
   - O dinheiro em branco, com o ganho em verde (H26-B); a barra de vida branca, vermelha abaixo de 30 (H27-B).
   - Os avisos com tecla mostram a tecla num quadrado vermelho (H28-A).
-  - O aviso e os contadores dos power-ups, o "Você caiu!", a barra de reanimar, a contagem da onda, o IP de quem hospeda, o contador de FPS e o nome sobre a cabeça dos colegas usam a mesma letra (U15-A). A mira, o "x" de acerto e o clarão vermelho de dano não mudam.
+  - **Tela limpa** (RF-68, H56-Ok): só fica na tela o que não dá para ver jogando. Saíram a contagem da próxima onda, o texto de quem pegou o power-up, a próxima parada do ônibus, os textos do botão da parada sem ação, a palavra "VIDA" e o "RECARREGANDO"; o nome da arma some em 2 s. Os textos de ação, com a tecla, ficam.
+  - Os segundos dos power-ups, o "Você caiu!", a barra de reanimar, o IP de quem hospeda, o contador de FPS e o nome sobre a cabeça dos colegas usam a mesma letra (U15-A). A mira, o "x" de acerto e o clarão vermelho de dano não mudam.
 
 - **Menu principal** (H1-A), no visual padrão do Godot até a arte do M4/M5. No M5, ganha o estilo novo (X117-B): os itens ficam numa coluna à esquerda, sobre uma faixa escura (X132-A), e o escritório em 3D aparece no resto da tela, com a câmera passeando e o personagem escolhido parado em cada cena (X118-B, X133-C a X137-Ok). Veja o [05-arte-e-som.md](05-arte-e-som.md), em "Direção artística". No M4, ganha a escolha do personagem (X23-B, U8-A, U10-A): uma lista que abre ao clicar, logo abaixo do nome, lembrada da última vez como o nome. Quem nunca escolheu começa com a Bia. O servidor dedicado ignora a escolha, porque não tem jogador próprio.
 
@@ -865,12 +867,12 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 
 - **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório. De uma à outra são uns 220 m, ou cerca de 30 s de ônibus (W55-A).
 - **Partir** (N199-C, N200-A, N205-A, N207-A): ele fica parado até alguém mandar, e é de graça. No painel da frente, um toque no **E** faz o ônibus buzinar e sair 5 s depois, para a próxima parada. Outro toque no E, antes de sair, cancela.
-- **Chamar** (N206-A): cada parada tem uma placa com um botão. Com o ônibus parado em outra, o **E** o chama: ele buzina, espera 10 s e vem direto, sem parar no caminho, com quem estiver dentro. Perto do botão, o texto mostra em quantos segundos ele chega. Com o ônibus em viagem para outro lugar, não dá para chamar.
-- **Avisos** (X231-A, X232-A): ninguém dirige. Quem está dentro vê a próxima parada na tela, com um sinal sonoro na partida. A voz de GPS entra quando a equipe gravar. Na frente, acima do vidro, uma placa luminosa mostra o destino, com o texto correndo da direita para a esquerda (X241-Ok).
+- **Chamar** (N206-A): cada parada tem uma placa com um botão. Com o ônibus parado em outra, o **E** o chama: ele buzina, espera 10 s e vem direto, sem parar no caminho, com quem estiver dentro. A **luz do botão** diz o resto (H54-A): verde, dá para chamar; amarela, ele está vindo para cá; vermelha, está em viagem para outro lugar; apagada, está parado aqui.
+- **Avisos** (X231-A, X232-A, H52-A): ninguém dirige. Uma placa luminosa dentro do ônibus, acima do vidro da frente, mostra "PRÓXIMA PARADA" (antes, era um texto na tela), com um sinal sonoro na partida. A voz de GPS entra quando a equipe gravar. Na frente, acima do vidro, uma placa luminosa mostra o destino, com o texto correndo da direita para a esquerda (X241-Ok).
 
 - **Entrar e sair** (K19-Ok, W44-A): é só andar, sem tecla. O ônibus tem duas aberturas sem porta, do lado direito, e dá para usá-las com ele andando.
 - **Lá dentro**, o jogador anda, corre, pula e atira como sempre, e o ônibus o leva junto. Nas curvas, a câmera vira com o ônibus. As janelas não têm vidro, então os tiros passam.
-- **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 8 m/s, a velocidade de quem corre. Quem ficou até uns 15 m para trás ainda alcança correndo.
+- **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 9 m/s, a velocidade de quem corre (eram 8, até a N229-A). Quem ficou até uns 15 m para trás ainda alcança correndo.
 - **Pular para fora com ele andando:** o embalo continua por um instante, e o jogador para em seguida.
 - **Quem está na frente:** os jogadores são empurrados, sem dano (N90-A). Os zumbis morrem, e ninguém ganha dinheiro por eles (N212-A); o Estufado cai sem explodir.
 - **Zumbis que sobem na viagem** (N203-A, N214-A; revisto em 2026-12-23, N224-Ok): com o ônibus andando, alguns se agarram do lado de fora, ficam **pendurados numa janela**, vão até a porta ao lado e entram, em 5,7 s (eram 2 s). Dá para atirar neles o tempo todo. Uma batida na lataria, do lado certo, e um rosnado avisam (X233-A). Eles preferem a porta sem ninguém na frente, e até dois sobem ao mesmo tempo, um por janela. Com alguém no caminho, o zumbi espera na porta e ataca dali. O que morre subindo cai na estrada.
@@ -893,16 +895,16 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | O quê | Valor | Decisão |
 |---|---|---|
 | Tamanho | 3 × 9 m, corredor livre, sem bancos | W46-Ok |
-| Velocidade | 8 m/s | W43-B |
+| Velocidade | 9 m/s, a de quem corre | W43-B, N229-A |
 | Arrancada e freada | 5 s para chegar à velocidade; 2,5 s para parar | W43-B |
-| Entre as paradas | 220 m, cerca de 31 s | W55-A |
+| Entre as paradas | 220 m, cerca de 28 s | W55-A |
 | Espera depois da buzina | 5 s pelo painel; 10 s pelo botão da parada | N205-A, N206-A |
 | Aberturas | 2, de 1,6 m | W44-A |
 | Zumbi deixado para trás | mais de 60 m de todos | N211-A |
 | Zumbis que sobem por viagem | 3, mais 1 por jogador extra a bordo | N215-A |
 | Tempo para subir | ~~2 s~~ 5,7 s: 1 s para se agarrar, 3 s pendurado, 1 s até a porta e 0,7 s para entrar | N214-A, N224-Ok |
 
-As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem e os textos) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
+As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem, os textos e a luz do botão) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
 
 ## Mapa cinza (M1)
 

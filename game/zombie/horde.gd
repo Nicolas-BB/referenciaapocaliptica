@@ -201,7 +201,9 @@ func _send_aboard(delta: float) -> void:
 		return
 	var kind: ZombieKinds.Kind = _to_spawn.pop_at(next)
 	var door: int = doors.pick_random()
-	spawner.spawn({"kind": kind, "health": ZombieKinds.health(kind, wave), "door": door})
+	var data := _package(kind)
+	data.door = door
+	spawner.spawn(data)
 	_boarded += 1
 	_board_wait = BoardingRules.GAP
 
@@ -286,7 +288,7 @@ func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	if drawn == null:
 		return false
 	var player := drawn.global_position
-	var data := {"kind": kind, "health": ZombieKinds.health(kind, wave)}
+	var data := _package(kind)
 	for area: OpenArea in get_tree().get_nodes_in_group(OpenArea.GROUP):
 		if area.has(player):
 			data.position = area.rise_point(player, _player_positions(), zombie_positions)
@@ -301,6 +303,15 @@ func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	data.entry = entry.get_path()
 	spawner.spawn(data)
 	return true
+
+
+## What the package of a new zombie of [param kind] always has, for [method _create_zombie].
+func _package(kind: ZombieKinds.Kind) -> Dictionary:
+	return {
+		"kind": kind,
+		"health": ZombieKinds.health(kind, wave),
+		"speed": ZombieKinds.speed(kind, wave),
+	}
 
 
 ## The player the next zombie comes for: any one standing, but not in the bus on its way, which
@@ -348,7 +359,8 @@ func _pick_entry(player: Vector3, zombie_positions: Array[Vector3]) -> Barricade
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.kind = data.kind
-	zombie.health = data.health  # only the server uses it (Z26-A)
+	zombie.health = data.health  # only the server uses these two (Z26-A, N226-A)
+	zombie.speed = data.speed
 	if data.has("door"):
 		zombie.board_door = data.door
 		return zombie

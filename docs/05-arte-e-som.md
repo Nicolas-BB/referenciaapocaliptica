@@ -36,6 +36,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 
 - **Já nas telas de menu** (PES-56, U14-A): menu principal, opções, teclas, Esc, fim de jogo e servidor dedicado. Os botões são faixas escuras com uma borda vermelha à esquerda; com o mouse em cima, ficam vinho, e ao clicar, vermelhos. As telas por cima do jogo ficam num painel quase preto, com uma linha vermelha em cima. Os interruptores ficam vermelhos quando ligados.
 - **Já na HUD** (PES-57, H25-A a U15-A): como no protótipo. Dinheiro e vida embaixo à esquerda, com números grandes; munição embaixo à direita, com o pente grande e o nome da arma em cima; "ONDA" em cima à direita, com o número grande em vermelho. O ganho de dinheiro aparece em verde; a barra de vida é branca e fica vermelha, sem piscar, abaixo de 30. Os avisos mostram a tecla num quadrado vermelho. Todo texto tem um contorno preto, para ser lido por cima do 3D. O clarão de dano continua sendo a tela inteira num vermelho transparente, bem diferente do vermelho sólido da interface.
+- **Tela limpa** (H56-Ok, H51-A a H55-A): o que dá para ver jogando não vira texto. Os power-ups aparecem como ícones, na cor de cada um: 7 desenhos em SVG feitos por código, em `assets/ui/power_ups/`. O nome da arma some em 2 s, e a palavra "VIDA" saiu.
 - **As cores:** vermelho `#E0302B`, branco quente `#F2F0EC`, cinza `#999A9E` nas dicas e fundo `#0A0A0D`.
 - **A letra** fica em `assets/fonts/`, com a licença (`OFL.txt`). É a única peça do jogo que não foi gerada por IA: foi escolhida pelo usuário (X117-B).
 

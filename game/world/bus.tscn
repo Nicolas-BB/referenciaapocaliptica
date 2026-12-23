@@ -1,8 +1,7 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://game/world/bus.gd" id="1_bus"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
-[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="3_theme"]
 [ext_resource type="AudioStream" path="res://assets/sounds/bus_horn.ogg" id="4_horn"]
 [ext_resource type="AudioStream" path="res://assets/sounds/bus_chime.ogg" id="5_chime"]
 [ext_resource type="AudioStream" path="res://assets/sounds/bus_engine.ogg" id="6_engine"]
@@ -84,6 +83,13 @@ cast_shadow = 0
 mesh = SubResource("QuadMesh_sign")
 script = ExtResource("11_sign")
 
+[node name="InsideSign" type="MeshInstance3D" parent="Look"]
+editor_description = "A placa de dentro, em cima do para-brisa: a próxima parada, no lugar do aviso na tela (H52-A)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, -4.3)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sign")
+script = ExtResource("11_sign")
+
 [node name="FrontLight" type="SpotLight3D" parent="Look"]
 transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.4, -5.05)
 light_color = Color(1, 0.93, 0.75, 1)
@@ -142,17 +148,3 @@ layer = -1
 
 [node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
 visible = false
-
-[node name="Notice" type="Label" parent="Hud"]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -400.0
-offset_top = 72.0
-offset_right = 400.0
-offset_bottom = 112.0
-grow_horizontal = 2
-mouse_filter = 2
-theme = ExtResource("3_theme")
-horizontal_alignment = 1

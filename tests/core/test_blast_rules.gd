@@ -40,7 +40,7 @@ func test_a_tenth_of_the_wave_bursts_from_wave_5_on() -> void:
 	assert_eq(ZombieKinds.bloated_count(4, 100), 0)
 	assert_eq(ZombieKinds.bloated_count(5, 100), 10)
 	assert_eq(ZombieKinds.bloated_count(20, 100), 10)
-	assert_eq(ZombieKinds.bloated_count(5, WaveRules.total(5, 1)), 1)
+	assert_eq(ZombieKinds.bloated_count(5, WaveRules.total(5, 1)), 3)
 
 
 func test_only_the_bloated_one_bursts() -> void:
@@ -48,7 +48,6 @@ func test_only_the_bloated_one_bursts() -> void:
 		assert_eq(ZombieKinds.bursts(kind), kind == BLOATED, "kind %d" % kind)
 
 
-func test_it_is_twice_as_fast_and_as_tough_as_the_common_one() -> void:
-	assert_eq(ZombieKinds.speed(BLOATED), ZombieKinds.speed(COMMON) * 2.0)
+func test_it_is_slow_and_as_tough_as_the_common_one() -> void:
 	assert_lt(ZombieKinds.speed(BLOATED), Movement.CROUCH_SPEED)
 	assert_eq(ZombieKinds.health(BLOATED, 5), ZombieKinds.health(COMMON, 5))

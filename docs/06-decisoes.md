@@ -1609,4 +1609,30 @@ Pedidos do usuário na mesma resposta. Os detalhes ficam para a rodada 126:
 | W70-Ok | Mais ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra a partir de certo ponto e túnel |
 | W71-Ok | No meio do mapa há uma torre de energia, onde o chefe secreto é invocado |
 | X245-Ok | O ônibus buzina quando é ativado para partir. Ele já buzinava, mas com um som provisório, curto e fraco; agora é uma buzina gravada |
-| H45-Ok | A tela fica mais limpa, sem os avisos do que já dá para ver jogando |
+| H56-Ok | A tela fica mais limpa, sem os avisos do que já dá para ver jogando (saiu primeiro como H45-Ok, um código que já era de outra decisão) |
+
+## Rodada 126 · Classes, melhorias do jogador, 404, rota e tela limpa (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| X245 | A buzina é a opção 1 do teste (451697, CC0) |
+| N233-A | As 4 classes. **Suporte:** reanima 2 vezes mais rápido e devolve mais vida. **Infra:** prega tábuas 2 vezes mais rápido e começa com 150 de vida. **Dev:** recarrega 30% mais rápido e leva mais munição na reserva. **Comercial:** ganha 20% a mais de dinheiro e paga 10% a menos |
+| N234-B | Cada personagem tem a sua classe fixa. Falta decidir qual fica com qual |
+| N235-A | As classes entram no M6, depois do mapa |
+| N236-A | O jogador melhora vida, velocidade e recarga, com 3 níveis cada |
+| N237-A | Cada nível dá mais 50 de vida, 5% de velocidade ou 15% na recarga, e custa R$ 2.000, 4.000 e 8.000 |
+| N238-A | As melhorias são compradas numa máquina de café, uma por parada |
+| N239-A | Quem é eliminado perde um nível de cada melhoria |
+| N240-A | O 404 tira 40 de vida, corre a 10 m/s e aparece um a cada 6 s, até 3 por jogador (revê a N220-A e a N221-A) |
+| W72-A | A rota do ônibus é um laço irregular, de curvas abertas, com 150 a 300 m entre as paradas |
+| W73-A | Estrada de terra do data center ao shopping, e um túnel na volta ao escritório |
+| W74-A | À torre se chega a pé, por uma trilha no milharal, com a névoa e o 404 |
+| W75-A | Por enquanto a torre só aparece: alta, com uma luz vermelha piscando, vista de longe. A invocação é do M8 |
+| H51-A | Sai a contagem "Próxima onda em 10": o suspense já avisa (revê a H8-A) |
+| H52-A | Saem os textos de próxima parada do ônibus, e entra uma placa dentro dele |
+| H53-A | "Ana pegou: PLR em Dobro!" vira um ícone com o tempo (revê a H22-A, a H23-Ok e a H46-A) |
+| H54-A | Os textos do botão da parada viram uma luz: verde para chamar, amarela com ele vindo, vermelha em viagem |
+| H55-A | O nome da arma some depois de 2 s, e a palavra "VIDA" sai (revê a H25-A) |
+| D49-A | Ordem: ritmo e tela limpa → mapa, torre e ambientação → névoa e 404 → chuva → melhorias → classes |
+
+As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H50, números que em parte já eram de outras decisões.

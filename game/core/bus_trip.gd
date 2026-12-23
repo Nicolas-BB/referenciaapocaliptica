@@ -5,10 +5,12 @@ extends RefCounted
 ## way (N206-A), and stands at the stop it got to. The place of the bus depends only on these
 ## three values, so every PC works it out by itself.
 
+## The light of the button of a stop (H54-A): dark with the bus right there, green to call it,
+## yellow while it comes, red while it goes somewhere else.
+enum Light { OFF, FREE, COMING, AWAY }
+
 const CLOCK_JUMP := 0.5  # s: a PC further than this from the clock of the server jumps to it
 const CLOCK_RATE := 2.0  # 1/s: closer than that, it gets near little by little
-const NOTICE_TIME := 6.0  # s the next stop shows after the departure (X232-A)
-const ARRIVAL_TIME := 5.0  # s before the end of the trip, when it shows again
 
 ## The stop it stands at, or the one it left from, from 0 to [constant BusRules.STOPS] - 1.
 var stop := 0
@@ -106,26 +108,19 @@ func panel_prompt(key: String, titles: PackedStringArray) -> PackedStringArray:
 	return [key, "Partir · %s" % titles[next_stop()]]
 
 
-## The line at the button of the stop [param at] (N206-A), like [method panel_prompt].
+## The line at the button of the stop [param at] (N206-A), like [method panel_prompt]: only when it
+## can call the bus. The [method light] of the button tells the rest.
 func stop_prompt(key: String, at: int) -> PackedStringArray:
-	if legs == 0:
-		return [key, "Chamar o ônibus"] if at != stop else []
-	if next_stop() == at:
-		return ["", "O ônibus chega em %d s" % ceili(seconds_left())]
-	return [] if is_waiting() and at == stop else ["", "O ônibus está em viagem"]
+	return [key, "Chamar o ônibus"] if light(at) == Light.FREE else []
 
 
-## What the ones inside read, in the place of the voice of the GPS (X231-A, X232-A); empty when
-## there is nothing to say.
-func notice(titles: PackedStringArray) -> String:
+## The light of the button of the stop [param at] (H54-A).
+func light(at: int) -> Light:
+	if at == stop and not is_moving():
+		return Light.OFF
 	if legs == 0:
-		return ""
-	var title := titles[next_stop()]
-	if is_waiting():
-		return "Saindo em %d · próxima parada: %s" % [ceili(-clock), title]
-	if seconds_left() < ARRIVAL_TIME:
-		return "Chegando: %s" % title
-	return "Próxima parada: %s" % title if clock < NOTICE_TIME else ""
+		return Light.FREE
+	return Light.COMING if at == next_stop() else Light.AWAY
 
 
 ## True when this trip is about to end where [param other] already stands.

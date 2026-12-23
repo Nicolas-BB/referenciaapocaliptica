@@ -4,13 +4,15 @@ extends RefCounted
 ## X183-A), all with the same skeleton, and the shapes the shots hit. Only the file of the
 ## common one has all the clips, and the others borrow them, so every kind hits and falls the
 ## same way. The tank and the one that bursts walk with the clip of their own file (X192-A,
-## X197-A).
+## X197-A), and the common one borrows the walk of the one that bursts: its own drags the feet at
+## 0.4 m/s, too slow for N226-A.
 
 ## By kind: the file; the height of the zombie (X42-A, X186-A, X191-A) and of the model in the
 ## file; how high its hips are in the file compared with the common one: the clips move the
 ## hips by that much more, or longer legs would sink into the floor; and the capsule of the
 ## body (X56-A, N156-A) and the ball of the head (X52-A) that the shots hit; and its two eyes in
-## the file, a little in front of the face (see [ZombieEyes]). All in m.
+## the file, a little in front of the face (see [ZombieEyes]). All in m. "feet" is how fast the
+## feet of its walk go, in m/s.
 const MODELS := {
 	ZombieKinds.Kind.COMMON:
 	{
@@ -22,6 +24,8 @@ const MODELS := {
 		"body_radius": 0.35,
 		"body_height": 1.45,
 		"head_radius": 0.15,
+		"walk_of": ZombieKinds.Kind.BLOATED,
+		"feet": 1.35,
 	},
 	ZombieKinds.Kind.FAST:
 	{
@@ -33,6 +37,7 @@ const MODELS := {
 		"body_radius": 0.35,
 		"body_height": 1.45,
 		"head_radius": 0.15,
+		"feet": 0.4,
 	},
 	ZombieKinds.Kind.TANK:
 	{
@@ -46,7 +51,7 @@ const MODELS := {
 		"head_radius": 0.17,
 		"arm_area": 1.0,  # its arms are too far from the capsule (N157-A): how thick it is
 		"walk": "Mummy_Stagger_inplace",
-		"walk_speed": 1.13,  # its feet go at 0.44 m/s, and the tank at 0.5
+		"feet": 0.44,
 	},
 	ZombieKinds.Kind.BLOATED:
 	{
@@ -60,14 +65,15 @@ const MODELS := {
 		"body_height": 1.6,
 		"head_radius": 0.15,
 		"walk": "Walking",
-		"walk_speed": 0.593,  # its feet go at 1.35 m/s, and this one at 0.8
+		"feet": 1.35,
 		"stand": 0.77,  # s of its walk, with both feet on the floor
 		"arm_area": 0.55,  # thinner than on the tank, or it would cover the head
 	},
 }
 ## The bone at the top of the head: Meshy does not always give it the same name.
 const HEAD_TOPS: Array[String] = ["head_end", "HeadEnd"]
-const OWN_WALK := "own/walk"  # the walk of a kind that has its own
+const RUN_FEET := 4.0  # m/s of the feet in the run, the same clip for all
+const OWN_WALK := "own/walk"  # the walk of a kind that has its own, or borrows one
 ## A kind may also stand in one pose of its walk: the stand of the common one bends the back of
 ## the one that bursts until its head sinks into the chest.
 const OWN_STAND := "own/stand"
@@ -85,10 +91,10 @@ static func build(kind: ZombieKinds.Kind) -> Node3D:
 	model.scale = Vector3.ONE * data.height / data.file_height
 	model.rotation.y = PI  # the file faces +Z, and the front of a node is -Z
 	(model.get_node("Armature/Skeleton3D") as Skeleton3D).motion_scale = data.hips
+	var player := model.get_node("AnimationPlayer") as AnimationPlayer
+	if has_own_walk(kind):
+		player.add_animation_library(&"own", _own_walk(data.get("walk_of", kind)))
 	if kind != ZombieKinds.Kind.COMMON:
-		var player := model.get_node("AnimationPlayer") as AnimationPlayer
-		if has_own_walk(kind):
-			player.add_animation_library(&"own", _own_walk(kind, player))
 		player.remove_animation_library(&"")
 		player.add_animation_library(&"", _common_clips())
 	return model
@@ -115,7 +121,7 @@ static func has_arm_area(kind: ZombieKinds.Kind) -> bool:
 
 
 static func has_own_walk(kind: ZombieKinds.Kind) -> bool:
-	return MODELS[kind].has("walk")
+	return MODELS[kind].has("walk") or MODELS[kind].has("walk_of")
 
 
 static func has_own_stand(kind: ZombieKinds.Kind) -> bool:
@@ -141,10 +147,13 @@ static func _common_clips() -> AnimationLibrary:
 
 ## The walk of the file of [param kind], repeating. It was made for these legs, so its hips
 ## come down by what the skeleton will raise them (see "hips" in [constant MODELS]).
-static func _own_walk(kind: ZombieKinds.Kind, player: AnimationPlayer) -> AnimationLibrary:
+static func _own_walk(kind: ZombieKinds.Kind) -> AnimationLibrary:
 	if _own_walks.has(kind):
 		return _own_walks[kind]
+	var body := (MODELS[kind].scene as PackedScene).instantiate()
+	var player := body.get_node("AnimationPlayer") as AnimationPlayer
 	var walk := player.get_animation(MODELS[kind].walk).duplicate(true) as Animation
+	body.free()
 	walk.loop_mode = Animation.LOOP_LINEAR
 	var track := walk.find_track(HIPS_TRACK, Animation.TYPE_POSITION_3D)
 	for key in walk.track_get_key_count(track):

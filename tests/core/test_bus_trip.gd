@@ -85,19 +85,14 @@ func test_the_panel_leaves_or_gives_it_up() -> void:
 	assert_true(_trip(0, 1, 2.0).panel_prompt("E", TITLES).is_empty())
 
 
-func test_the_button_of_a_stop_calls_or_tells_when_it_comes() -> void:
+func test_the_button_of_a_stop_only_offers_to_call() -> void:
 	assert_true(_trip(1, 0, 9.0).stop_prompt("E", 1).is_empty(), "it is here")
 	assert_eq(_trip(1, 0, 9.0).stop_prompt("E", 3), PackedStringArray(["E", "Chamar o ônibus"]))
-	var coming := _trip(1, 2, -10.0)
-	var left := ceili(10.0 + BusRules.travel_time(2.0 * BusRules.LEG))
-	assert_eq(coming.stop_prompt("E", 3), PackedStringArray(["", "O ônibus chega em %d s" % left]))
-	assert_eq(coming.stop_prompt("E", 0), PackedStringArray(["", "O ônibus está em viagem"]))
+	assert_true(_trip(1, 2, -10.0).stop_prompt("E", 3).is_empty(), "the light tells the rest")
 
 
-func test_the_notice_tells_the_next_stop() -> void:
-	assert_eq(_trip(0, 0, 9.0).notice(TITLES), "")
-	assert_eq(_trip(0, 1, -4.2).notice(TITLES), "Saindo em 5 · próxima parada: posto")
-	assert_eq(_trip(0, 1, 2.0).notice(TITLES), "Próxima parada: posto")
-	assert_eq(_trip(0, 1, 15.0).notice(TITLES), "")
-	var end := BusRules.travel_time(BusRules.LEG)
-	assert_eq(_trip(0, 1, end - 2.0).notice(TITLES), "Chegando: posto")
+func test_the_light_of_a_stop_tells_where_the_bus_is() -> void:
+	assert_eq(_trip(1, 0, 9.0).light(1), BusTrip.Light.OFF, "it is here")
+	assert_eq(_trip(1, 0, 9.0).light(3), BusTrip.Light.FREE)
+	assert_eq(_trip(1, 2, -10.0).light(3), BusTrip.Light.COMING)
+	assert_eq(_trip(1, 2, -10.0).light(0), BusTrip.Light.AWAY)

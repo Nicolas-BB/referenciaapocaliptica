@@ -7,9 +7,11 @@ extends RefCounted
 ## "Estufado", who bursts (E18, X190-A).
 enum Kind { COMMON, FAST, TANK, BLOATED }
 
-## "speed" is in m/s; "health" is times the health of the common one in the same wave (N139-A);
-## "damage" is per hit; "tear" is the s to tear off a board (N146-A); "flinch" is times the
-## swing of a hit on the common one (N155-A); "pitch" is how high its voice is (X188-A).
+## "speed" is in m/s, and the one of the common grows with the waves (see [method speed]); over
+## "run_from" m/s, it runs instead of walking; "health" is times the health of the common one in
+## the same wave (N139-A); "damage" is per hit; "tear" is the s to tear off a board (N146-A);
+## "flinch" is times the swing of a hit on the common one (N155-A); "pitch" is how high its voice
+## is (X188-A).
 const STATS := {
 	Kind.COMMON:
 	{
@@ -18,7 +20,7 @@ const STATS := {
 		"damage": HealthRules.ZOMBIE_DAMAGE,
 		"tear": BarricadeRules.TEAR_TIME,
 		"flinch": 1.0,
-		"runs": false,
+		"run_from": 2.4,  # it walks in waves 1 and 2, and runs from the third on
 		"pitch": 1.0,
 	},
 	Kind.FAST:
@@ -28,7 +30,7 @@ const STATS := {
 		"damage": 15,  # N140-A
 		"tear": BarricadeRules.TEAR_TIME,
 		"flinch": 1.0,
-		"runs": true,
+		"run_from": 1.0,
 		"pitch": 1.25,
 	},
 	Kind.TANK:
@@ -38,7 +40,7 @@ const STATS := {
 		"damage": 50,  # N144-A
 		"tear": 0.75,
 		"flinch": 1.0 / 3.0,
-		"runs": false,
+		"run_from": INF,
 		"pitch": 0.75,  # X193-A
 	},
 	Kind.BLOATED:
@@ -48,7 +50,7 @@ const STATS := {
 		"damage": 0,  # it never hits: it bursts, see BlastRules
 		"tear": BarricadeRules.TEAR_TIME,  # N154-A
 		"flinch": 1.0,
-		"runs": false,
+		"run_from": INF,
 		"pitch": 0.9,  # X198-A
 	},
 }
@@ -66,8 +68,9 @@ const BLOATED_FIRST_WAVE := 5
 const BLOATED_PERCENT := 10
 
 
-static func speed(kind: Kind) -> float:
-	return STATS[kind].speed
+## The m/s of [param kind] in [param wave]: only the common one gets faster (N226-A).
+static func speed(kind: Kind, wave := 1) -> float:
+	return ZombieRules.common_speed(wave) if kind == Kind.COMMON else STATS[kind].speed
 
 
 static func damage(kind: Kind) -> int:
@@ -82,8 +85,8 @@ static func flinch(kind: Kind) -> float:
 	return STATS[kind].flinch
 
 
-static func runs(kind: Kind) -> bool:
-	return STATS[kind].runs
+static func run_from(kind: Kind) -> float:
+	return STATS[kind].run_from
 
 
 static func pitch(kind: Kind) -> float:

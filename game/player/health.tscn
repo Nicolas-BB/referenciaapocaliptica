@@ -74,12 +74,6 @@ size_flags_vertical = 8
 theme_type_variation = &"HudNumber"
 text = "100"
 
-[node name="Caption" type="Label" parent="Hud/Life"]
-layout_mode = 2
-size_flags_vertical = 8
-theme_type_variation = &"HudCaption"
-text = "VIDA"
-
 [node name="ReviveBar" type="ProgressBar" parent="Hud"]
 visible = false
 anchors_preset = 7

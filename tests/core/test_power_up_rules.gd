@@ -119,8 +119,3 @@ func test_the_overclock_kills_with_any_hit() -> void:
 func test_the_format_and_the_hotfix_pay_each_player() -> void:
 	assert_eq(PowerUpRules.FORMAT_PAY, 400)
 	assert_eq(PowerUpRules.HOTFIX_PAY, 200)
-
-
-func test_the_texts() -> void:
-	assert_eq(PowerUpRules.announce_text("Ana", KIND.DOUBLE_MONEY), "Ana pegou: PLR em Dobro!")
-	assert_eq(PowerUpRules.counter_text(KIND.OVERCLOCK, 23), "Overclock · 23 s")
