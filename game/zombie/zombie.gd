@@ -21,7 +21,7 @@ extends CharacterBody3D
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
 ## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
-## instead of hitting: see [Burster].
+## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker].
 ## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 ## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
@@ -126,6 +126,7 @@ var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
 var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
 var _burster: Burster = null  # only for the kind that bursts (N148-A)
+var _stalker: Stalker = null  # server only: of the kind of the fog (N220-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -168,6 +169,8 @@ func _ready() -> void:
 		_burster.name = "Burster"  # the same on every PC, for its messages
 		add_child(_burster)
 		_burster.build(self, _skeleton)
+	if ZombieKinds.is_extra(kind) and multiplayer.is_server():
+		_stalker = Stalker.new(self, get_tree().get_first_node_in_group(Fog.GROUP) as Fog)
 	_eyes.build(kind, _skeleton)  # after the belly, which paints the whole body
 	overload.name = "Overload"  # the same on every PC, for its message
 	overload.build(self, _head)
@@ -214,7 +217,7 @@ func _process(delta: float) -> void:
 	if clip != _shown:
 		_play(clip)
 	_clips.speed_scale = _leg_speed(clip)
-	if not dead:
+	if not dead and not ZombieKinds.is_extra(kind):  # the 404 comes with no sound (N220-A)
 		_moan_now_and_then(delta)
 
 
@@ -358,6 +361,8 @@ func _physics_process(delta: float) -> void:
 			take_damage(health)  # nobody earns for it
 	elif entry != null:
 		walk = _come_in(delta)
+	elif _stalker != null:
+		walk = _walk_towards(_stalker.goal(delta))
 	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
 	velocity.x = walk.x
@@ -423,7 +428,7 @@ func _attack(delta: float) -> void:
 		and target_health.is_standing()
 		and HealthRules.can_reach(global_position, target.global_position)
 	)
-	if not in_reach:
+	if not in_reach or (_stalker != null and not _stalker.is_charging()):
 		_was_in_reach = false
 		return
 	if _burster != null:
@@ -438,6 +443,8 @@ func _attack(delta: float) -> void:
 	_attack_wait += HealthRules.ATTACK_INTERVAL
 	target_health.take_damage(ZombieKinds.damage(kind))
 	attacks += 1
+	if _stalker != null:
+		_stalker.withdraw()
 
 
 ## The first sync of a new zombie may send the same value: that is not a hit.

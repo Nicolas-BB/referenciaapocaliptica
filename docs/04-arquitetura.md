@@ -83,6 +83,11 @@ game/core/road_rules.gd     onde a estrada é de terra, onde fica o túnel e qua
 game/world/lamp_failure.gd  a lâmpada que falha ou está apagada, nos postes e no túnel
 game/world/tunnel.tscn      o túnel: as paredes, o morro, as luzes e os carros abandonados
 game/world/litter.gd        a sujeira da estrada e das paradas, com as latas (can.tscn) que rolam
+game/world/fog.gd           a névoa na tela deste PC, conforme o lugar da câmera
+game/core/fog_rules.gd      quanto se enxerga em cada ponto da cidade e onde o 404 caça
+game/zombie/fog_pack.gd     só no servidor: manda os 404 atrás de quem está a pé na névoa
+game/zombie/stalker.gd      só no servidor: o vaivém de cada 404
+game/core/stalker_rules.gd  os números do vaivém do 404
 game/world/bus_look.gd      a carroceria do ônibus, montada por código; a pintura fica em bus_paint.gdshader
 game/world/bus_sign.gd      a placa do ônibus com o destino correndo; o desenho fica em bus_sign.gdshader
 game/zombie/zombie_body.gd  o corpo de cada tipo de zumbi: o modelo, as animações e as formas que levam tiro
@@ -516,6 +521,10 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Os zumbis não nascem sob um teto** (N250-A): a `OpenArea` olha de baixo para cima e de cima para baixo. Só de baixo não basta, porque de dentro de um bloco maciço, como o morro do túnel, o raio não enxerga a face de fora.
 - **A sujeira** (W83-A) cai nos mesmos lugares em todos os PCs, porque o sorteio usa sempre a mesma semente. O que é só visual vira uma malha por trecho de 30 m, desenhada de uma vez. As 24 latas são `Prop`, como as cadeiras: só o servidor as move, e os outros PCs recebem o lugar.
 - **As lâmpadas que falham não passam pela rede** (W84-A): cada PC sorteia as suas. Elas seguem o mesmo limite de segurança da lâmpada do salão, ficam a mais de 60 m umas das outras e, com "Luz piscando" desligada nas opções, ficam acesas direto.
+- **A névoa** (W66-A) é a peça `Fog`, achada pelo grupo; um mapa sem ela não tem névoa nem 404. A `FogRules` diz quantos metros se enxerga em cada ponto. Cada PC mostra a sua, pelo lugar da câmera, sem usar a rede. O servidor faz a mesma conta para saber onde o 404 pode caçar.
+- **A névoa deixa o jogo mais leve na estrada:** o que ela cobre não é desenhado, porque a câmera passa a enxergar só até ali. Ela fica ligada o tempo todo, mesmo no salão, onde não aparece. Ligá-la no meio da partida travaria o jogo por um instante, enquanto a placa de vídeo prepara tudo de novo.
+- **O 404** é um zumbi como os outros, na mesma lista e com a mesma sincronização, mas é "extra" (`ZombieKinds.is_extra`): a `Horde` não o conta na onda nem lhe dá alvo. Quem o cria é a `FogPack`, e quem diz aonde ele vai é a `Stalker`.
+- **O que só soma luz não usa a névoa do Godot,** que pintaria o quadrado inteiro. Os olhos dos zumbis se apagam sozinhos com a distância (parâmetro global `fog_depth`), e o borrão da torre a ignora.
 - **A posição depende só da viagem.** A `BusTrip` (`game/core/bus_trip.gd`) guarda três valores: a parada de onde saiu, quantos trechos vai andar e o relógio, negativo enquanto espera para partir. Com eles, a `BusRules` (`game/core/bus_rules.gd`) diz quanto ele já andou, e a `BusRoute`, onde isso fica. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda os três valores juntos, 4 vezes por segundo (`server_trip`). Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa. As três têm testes.
 - **Partir e chamar:** o toque no E vira um pedido ao servidor, que confere se a pessoa está em pé e perto do painel (`Bus`) ou do botão da parada (`BusStop`). O pedido do painel diz o que a pessoa quer (partir ou cancelar), então dois toques juntos não se desfazem.
 - **O mapa de caminhos em pedaços:** a peça `WalkMap` (`game/world/walk_map.gd`) monta o caminho dos zumbis só no seu retângulo, e o Godot liga os pedaços vizinhos pelas bordas. São um do escritório com a rua e uns 50, de até 56 × 56 m, do descampado. Ao abrir a partida, só o do escritório é montado na hora; os outros ficam prontos em segundo plano (`in_background`), antes de alguém chegar lá. Quando uma porta abre, ou o ônibus para ou sai, só os pedaços que ela toca são refeitos, em segundo plano. Com o ônibus parado, o caminho passa por dentro dele.

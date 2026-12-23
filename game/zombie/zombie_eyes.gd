@@ -9,7 +9,6 @@ const SIZE := 0.09  # m: how wide the halo of each eye is, in the file of the mo
 const FACE := {"Head": 1.0}  # the bones that move the face, unless the kind says others
 
 static var _meshes := {}  # kind -> the mesh with its two eyes
-static var _material: ShaderMaterial = null
 
 var _skeleton: Skeleton3D
 var _shares := {}  # bone -> how much of the face it moves
@@ -47,14 +46,17 @@ func follow() -> void:
 static func _mesh(kind: ZombieKinds.Kind, unit: float) -> ArrayMesh:
 	if _meshes.has(kind):
 		return _meshes[kind]
-	if _material == null:
-		_material = ShaderMaterial.new()
-		_material.shader = SHADER
+	var data: Dictionary = ZombieBody.MODELS[kind]
+	var material := ShaderMaterial.new()
+	material.shader = SHADER
+	if data.has("eye_color"):
+		material.set_shader_parameter(&"color", data.eye_color)
+		material.set_shader_parameter(&"reach", data.eye_reach)
 	var tool := SurfaceTool.new()
 	var quad := QuadMesh.new()  # it faces +Z, like the file
 	quad.size = Vector2.ONE * SIZE / unit
-	for eye: Vector3 in ZombieBody.MODELS[kind].eyes:
+	for eye: Vector3 in data.eyes:
 		tool.append_from(quad, 0, Transform3D(Basis(), eye / unit))
-	tool.set_material(_material)
+	tool.set_material(material)
 	_meshes[kind] = tool.commit()
 	return _meshes[kind]

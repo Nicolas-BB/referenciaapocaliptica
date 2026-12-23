@@ -515,17 +515,18 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 ## Server only: [param zombie] takes [param amount], or dies with the one-shot kills (G32-Ok),
 ## and she earns the hit or the kill, doubled while the double money lasts (G10-A, G31-A). A
 ## kill may leave a power-up (N52-A), and plays the stamp on her PC (X161-A). When
-## [param only_kill], a hit that does not kill pays nothing (G40-A).
+## [param only_kill], a hit that does not kill pays nothing (G40-A). The 404 gives nothing (N221-A).
 func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> void:
 	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
 	var overclock := power_ups != null and power_ups.overclock()
 	var doubled := power_ups != null and power_ups.doubled()
 	var killed := zombie.take_damage(PowerUpRules.damage(amount, zombie.health, overclock))
-	if killed or not only_kill:
+	var extra := ZombieKinds.is_extra(zombie.kind)
+	if (killed or not only_kill) and not extra:
 		_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
 	if not killed:
 		return
-	if power_ups != null:
+	if power_ups != null and not extra:
 		power_ups.on_kill(zombie)
 	if is_multiplayer_authority():
 		_show_kill()

@@ -1692,3 +1692,13 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 |---|---|
 | W85-Ok | Pedido do usuário: efeitos atmosféricos e uma skybox, com a imagem do céu gerada por ele. Quais efeitos, falta decidir |
 | X249-Ok | Pedido do usuário: texturas em tudo, mas não para agora |
+
+## Rodada 133 · Névoa, 404 e efeitos atmosféricos (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W86-A | Os efeitos atmosféricos são três, todos leves: névoa rasteira nas paradas, folhas e poeira levadas pelo vento e um halo em volta dos postes (completa a W85-Ok) |
+| W87-A | Na névoa, a luz da torre aparece fraca, como um borrão vermelho piscando |
+| W88-A | A clareira da torre não tem névoa, como as paradas, e o 404 desiste ali |
+| W89-A | No túnel, a névoa é mais fina, com uns 20 m de visão, e o 404 não entra. Os zumbis comuns entram |
+| D52-A | Primeiro a névoa com o 404 (v0.5.12), depois o céu e os efeitos (v0.5.13), para a imagem do céu não atrasar nada |

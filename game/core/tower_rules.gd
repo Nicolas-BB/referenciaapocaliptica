@@ -23,6 +23,12 @@ const FADE := 0.2  # s to light up, and to go out
 
 ## m from the camera: a tower further than this is drawn here, and smaller (see [method nearer]).
 const DRAWN_AT := 130.0
+const FAR := 150.0  # m the camera sees; in the fog it sees less, and the tower comes closer
+
+## In the fog only the light shows, as a weak and wide stain (W87-A): times its size, and how
+## strong it still is.
+const FOG_SIZE := 3.0
+const FOG_LIGHT := 0.35
 
 
 ## The points in the middle of the trail from the stop [param stop] to the clearing.
@@ -48,7 +54,7 @@ static func light(seconds: float) -> float:
 	return smoothstep(0.0, FADE, time) * (1.0 - smoothstep(LIT - FADE, LIT, time))
 
 
-## The camera only sees up to 150 m, and the tower must be seen from the whole map. From afar, its
-## picture is brought closer and shrunk by this much: on the screen, it is the same.
-static func nearer(distance: float) -> float:
-	return minf(1.0, DRAWN_AT / maxf(distance, 0.001))
+## The camera only sees up to [param far] m, and the tower must be seen from the whole map. From
+## afar, its picture is brought closer and shrunk by this much: on the screen, it is the same.
+static func nearer(distance: float, far := FAR) -> float:
+	return minf(1.0, DRAWN_AT * far / FAR / maxf(distance, 0.001))

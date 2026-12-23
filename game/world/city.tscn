@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="1_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://game/world/trails.gd" id="9_trails"]
 [ext_resource type="PackedScene" path="res://game/world/tunnel.tscn" id="10_tunnel"]
 [ext_resource type="Script" path="res://game/world/litter.gd" id="11_litter"]
+[ext_resource type="Script" path="res://game/world/fog.gd" id="12_fog"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
@@ -32,6 +33,9 @@ albedo_color = Color(0.25, 0.2, 0.15, 1)
 
 [node name="City" type="Node3D"]
 editor_description = "A volta do ônibus (PES-48): o descampado (W63-A) com o milharal e a cerca (W64-A, W65-A), a estrada em laço irregular (W72-A), as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui. O lugar e o giro de cada região vêm da BusRoute (game/core/bus_route.gd), e um teste confere."
+
+[node name="Fog" type="Node3D" parent="."]
+script = ExtResource("12_fog")
 
 [node name="Land" type="Node3D" parent="."]
 script = ExtResource("1_floor_view")

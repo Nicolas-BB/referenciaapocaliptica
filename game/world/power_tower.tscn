@@ -41,6 +41,7 @@ fill_to = Vector2(1, 0.5)
 transparency = 1
 blend_mode = 1
 shading_mode = 0
+disable_fog = true
 albedo_texture = SubResource("GradientTexture2D_glow")
 billboard_mode = 1
 billboard_keep_scale = true
