@@ -1719,3 +1719,4 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | W93-A | A primeira onda nunca tem chuva: os 30% da W67-A valem da onda 2 em diante |
 | X250-A | O som da chuva vem de toda a volta na rua, da varanda no escritório e abafado, como num telhado, nos outros lugares cobertos |
 | X251-A | No menu principal, chove sempre |
+| X252 · 1 | A chuva na rua é a 860133 do Freesound, chuva forte ao ar livre, escolhida entre três no teste |
