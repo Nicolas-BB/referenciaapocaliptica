@@ -1549,3 +1549,4 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N218-A | Os zumbis que já estão dentro quando o ônibus parte viajam junto e continuam atacando, sejam de que tipo forem |
 | N219-A | As armas soltas no chão do ônibus viajam junto, e dá para pegá-las no caminho |
 | X233-A | Uma batida na lataria, vinda do lado certo, e um rosnado avisam que um está subindo |
+| X234 | A batida é a "metal bang.mp3" (414848, Link-Boy, CC0), escolhida no teste entre 4 |
