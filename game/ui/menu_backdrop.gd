@@ -98,15 +98,20 @@ func show_character(character: int) -> void:
 	clips.play(idle_name)
 
 
-## The first time a PC draws the [Corn], a [BurstCloud], or the bar of an [Overload], the game
-## stops for a moment while the video card gets ready for it. Draws tiny ones here, with the
-## screen still dark, so that it does not happen in the first blast of a match.
+## The first time a PC draws the [Corn], a [WireFence], a [BurstCloud], or the bar of an
+## [Overload], the game stops for a moment while the video card gets ready for it. Draws tiny ones
+## here, with the screen still dark, so that it does not happen in the first blast of a match.
 func _prepare_effects() -> void:
 	var glow := MeshInstance3D.new()  # the shine of an upgraded gun
 	glow.mesh = BoxMesh.new()
 	glow.material_overlay = UpgradeGlow.material()
 	var effects: Array[Node3D] = [
-		BurstCloud.new(), PaperBlast.new(), Overload.make_bar(), glow, Corn.sample()
+		BurstCloud.new(),
+		PaperBlast.new(),
+		Overload.make_bar(),
+		glow,
+		Corn.sample(),
+		WireFence.sample(),
 	]
 	for effect in effects:
 		effect.position = Vector3.FORWARD * EFFECT_DISTANCE

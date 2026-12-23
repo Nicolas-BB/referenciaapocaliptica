@@ -37,6 +37,13 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 		_clear(cells, bounds, place, Rect2(-Road.LANE - half, 0.0, 2.0 * half, 0.0))
 	for stop in BusRoute.STOPS.size():
 		_clear(cells, bounds, BusRoute.stop_pose(stop), CLEARING)
+	for stop in TowerRules.TRAIL_STOPS:
+		var points := TowerRules.trail(stop)
+		for index in points.size() - 1:
+			for part: float in [0.0, 1.0 / 3.0, 2.0 / 3.0]:
+				var point := points[index].lerp(points[index + 1], part)
+				_clear_circle(cells, bounds, point, TowerRules.TRAIL_WIDTH / 2.0)
+	_clear_circle(cells, bounds, TowerRules.PLACE, TowerRules.CLEARING)
 	return cells
 
 
@@ -78,6 +85,21 @@ static func _clear(cells: PackedByteArray, bounds: Rect2, place: Transform3D, pa
 			var point := place * Vector3(local.x, 0.0, local.y)
 			var index := _index(bounds, Vector2(point.x, point.z))
 			if index != -1:
+				cells[index] = CLEAR
+
+
+## No corn in the cells with the middle within [param reach] m of [param point].
+static func _clear_circle(
+	cells: PackedByteArray, bounds: Rect2, point: Vector2, reach: float
+) -> void:
+	var count := ceili(reach / CELL)
+	var middle := bounds.position + ((point - bounds.position) / CELL).floor() * CELL
+	middle += Vector2.ONE * CELL / 2.0
+	for row in range(-count, count + 1):
+		for column in range(-count, count + 1):
+			var cell := middle + Vector2(column, row) * CELL
+			var index := _index(bounds, cell)
+			if index != -1 and cell.distance_to(point) <= reach:
 				cells[index] = CLEAR
 
 
