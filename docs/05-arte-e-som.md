@@ -102,6 +102,14 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Segurança** (PES-41, X185-A, X192-A): o tanque, também da Meshy, em `assets/zombie/guard.glb`: 3 mil triângulos, textura de 1024 px, 1,1 MB. O andar cambaleante é do arquivo dele; as outras animações são as do zumbi comum.
 - **Estufado** (PES-41, X189-A, X197-A): o zumbi que explode, também da Meshy, em `assets/zombie/bloated.glb`: 3 mil triângulos, textura de 1024 px, 0,9 MB. O andar é do arquivo dele; bater e cair são do zumbi comum. O brilho sai só da parte verde da textura.
 
+- **Olhos** (X240-Ok): um brilho amarelo pequeno em cada olho, em todos os tipos, desenhado por código.
+
+## Ônibus (X241-Ok)
+
+- **Um ônibus velho**, amarelo desbotado e com ferrugem, a partir de uma foto de referência do usuário, que fica fora do repositório. É montado por código (`game/world/bus_look.gd`), sem modelo da Meshy: cerca de 4,4 mil triângulos e um material só. A ferrugem é calculada por um shader, sem arquivo de textura.
+- **A metralhadora do teto** é só enfeite, por enquanto.
+- **A placa do destino** fica na frente, acima do vidro, com letras de LED.
+
 ## Personagens (X19-B, X22-A, X23-B, X24)
 
 - **4 personagens diferentes:** a Bia e mais 3 colegas do time, que concordaram em aparecer. ~~Os 3 colegas e a descrição de cada um entram na PES-35.~~ (decidido na PES-35) **Bia, Jobis, João e Coronel** (U9-A).
@@ -211,7 +219,7 @@ O repositório é público, então:
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
 | Coração | `heartbeat.ogg` | [506909 · Heartbeat loop](https://freesound.org/s/506909/) | StarNinjas37 | CC0 |
 | Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
-| Horda | `horde.ogg` | [764032 · Crowd Of Zombies Groaning](https://freesound.org/s/764032/) (o trecho de 9 a 17 s, que já sobe de volume, com 3 s de descida no fim, N116-A) | ShangusBurger | CC0 |
+| Suspense antes da onda | `wave_suspense.ogg` | [506843 · Creepy Tension Rise Build Up 1](https://freesound.org/s/506843/) (cortado para o ápice cair nos 8 s, X242-Ok, X243) | miksmusic | CC BY-NC 3.0 |
 | Fim da onda | `assets/music/wave_end.ogg` | [638397 · Horror Stinger 14_Cruel Fate.wav](https://freesound.org/s/638397/) | Ulrich_Wehner | CC BY 4.0 |
 | Abate | `kill.ogg` | [822568 · User Interface Elegant Wooden Confirmation Sound](https://freesound.org/s/822568/) (no lugar do carimbo, X171) | qubodup | CC0 |
 | Compra | `purchase.ogg` | [184438 · Cash Register Fake.wav](https://freesound.org/s/184438/) | CapsLok | CC0 |
@@ -226,6 +234,7 @@ O repositório é público, então:
 | Tábua arrancada 2 | `board_tear_2.ogg` | [501302 · Cracking wood](https://freesound.org/s/501302/) | JappeHallunken | CC0 |
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
+| Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |
 | Chuva | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
@@ -233,4 +242,4 @@ O repositório é público, então:
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |
 
-Três sons do ônibus são **provisórios** e não vêm do Freesound: a buzina (`bus_horn.ogg`), o sinal dos avisos (`bus_chime.ogg`) e o motor (`bus_engine.ogg`). São tons puros, feitos por conta com o ffmpeg, sem autor nem licença de terceiros. Os definitivos entram com a arte do ônibus.
+Dois sons do ônibus são **provisórios** e não vêm do Freesound: o sinal dos avisos (`bus_chime.ogg`) e o motor (`bus_engine.ogg`). São tons puros, feitos por conta com o ffmpeg, sem autor nem licença de terceiros. Os definitivos entram com a arte do ônibus.

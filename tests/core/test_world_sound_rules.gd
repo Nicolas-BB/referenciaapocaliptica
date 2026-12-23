@@ -4,11 +4,19 @@ extends GutTest
 const BOARD := WorldSoundRules.Board
 
 
-func test_the_horde_starts_with_5_s_of_pause_to_go() -> void:
-	assert_true(WorldSoundRules.horde_starts(6, 5))
-	assert_false(WorldSoundRules.horde_starts(7, 6))
-	assert_false(WorldSoundRules.horde_starts(5, 4))
-	assert_false(WorldSoundRules.horde_starts(0, 5), "joining in the middle of the pause")
+func test_the_suspense_starts_with_8_s_of_pause_to_go() -> void:
+	assert_true(WorldSoundRules.suspense_starts(9, 8))
+	assert_false(WorldSoundRules.suspense_starts(10, 9))
+	assert_false(WorldSoundRules.suspense_starts(8, 7))
+	assert_false(WorldSoundRules.suspense_starts(0, 8), "joining in the middle of the pause")
+	assert_lt(float(WorldSoundRules.SUSPENSE_LEAD), WaveRules.PAUSE_TIME)
+
+
+func test_the_wave_starts_when_the_pause_ends() -> void:
+	assert_true(WorldSoundRules.wave_starts(1, 0, 3))
+	assert_false(WorldSoundRules.wave_starts(2, 1, 3))
+	assert_false(WorldSoundRules.wave_starts(0, 0, 3), "in the middle of the wave")
+	assert_false(WorldSoundRules.wave_starts(4, 0, 0), "the match is over")
 
 
 func test_only_the_next_wave_is_the_end_of_one() -> void:

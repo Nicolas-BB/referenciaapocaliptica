@@ -49,15 +49,34 @@ func test_it_starts_outside_and_ends_inside() -> void:
 		assert_true(BusRules.is_inside(BoardingRules.place(door, 0.0)))
 
 
-func test_it_goes_up_before_it_steps_in() -> void:
-	var left := BoardingRules.TIME
-	while left > 0.0:
-		var at := BoardingRules.place(0, left)
-		if not BoardingRules.is_up(left):
-			assert_almost_eq(at.x, BoardingRules.OUTSIDE, 0.001)
-		else:
-			assert_almost_eq(at.y, BoardingRules.FLOOR, 0.01)
-		left -= 0.05
+func test_it_hangs_from_the_window_for_3_s_then_goes_to_the_door() -> void:
+	for door in BoardingRules.DOORS.size():
+		var hanging := 0.0
+		var left := BoardingRules.TIME
+		while left > 0.0:
+			var at := BoardingRules.place(door, left)
+			if not BoardingRules.is_at_door(left):
+				assert_almost_eq(at.x, BoardingRules.OUTSIDE, 0.001)
+				assert_eq(BoardingRules.hold(at), 1.0)
+			else:
+				assert_almost_eq(at.z, BoardingRules.DOORS[door], 0.001)
+			var up := absf(at.y - BoardingRules.HANG_HEIGHT) < 0.001
+			if up and absf(at.z - BoardingRules.WINDOWS[door]) < 0.001:
+				hanging += 0.05
+			left -= 0.05
+		assert_almost_eq(hanging, BoardingRules.HANG_TIME, 0.2)
+		assert_eq(BoardingRules.hold(BoardingRules.place(door, 0.0)), 0.0)
+
+
+func test_two_of_them_never_hang_from_the_same_window() -> void:
+	var nobody: Array[Vector3] = []
+	assert_eq(BoardingRules.open_doors(nobody, [0]), [1] as Array[int])
+	assert_eq(BoardingRules.open_doors(nobody, [0, 1]), [] as Array[int])
+
+
+func test_all_of_them_fit_in_the_trip() -> void:
+	var for_each := (TRIP - BoardingRules.FIRST_AT) * BoardingRules.DOORS.size()
+	assert_gt(for_each, BoardingRules.total(4) * BoardingRules.TIME)
 
 
 func test_it_comes_by_the_door_with_nobody_in_the_way() -> void:

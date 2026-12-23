@@ -38,7 +38,7 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 
 Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Aperte **E** no botão da placa da parada para chamá-lo, ou vá a pé pela estrada.
 
-Durante a viagem, alguns zumbis se agarram nas portas e entram. Ouviu uma batida na lataria? Atire antes que eles subam.
+Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. Ouviu uma batida na lataria? Atire antes que eles entrem.
 
 ### Caixa e power-ups
 

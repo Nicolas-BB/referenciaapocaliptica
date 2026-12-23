@@ -1550,3 +1550,63 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N219-A | As armas soltas no chão do ônibus viajam junto, e dá para pegá-las no caminho |
 | X233-A | Uma batida na lataria, vinda do lado certo, e um rosnado avisam que um está subindo |
 | X234 | A batida é a "metal bang.mp3" (414848, Link-Boy, CC0), escolhida no teste entre 4 |
+
+## Rodada 124 · A névoa, PES-68 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W60-A | A névoa fica só na estrada, entre as paradas. A rua do escritório e as regiões ficam limpas, e ela fecha aos poucos na saída |
+| X235-A | A pé, na névoa, dá para ver a cerca de 8 m |
+| X236-A | Do ônibus, vê-se a mesma névoa do lado de fora, e o corredor fica limpo |
+| N220-A | A névoa tem um zumbi próprio, que ataca e some: quase sem som, dá um golpe, recua e volta por outro lado. Tem metade da vida do comum, tira 20 e corre a 6 m/s |
+| N221-A | Um a cada 10 s por jogador a pé na névoa, até 2 por jogador. São extras: não contam na onda, não dão dinheiro e aparecem até na pausa |
+| N222-A | Ele desiste e some quando o jogador sai da névoa |
+| N223-A | Os zumbis comuns continuam saindo do chão na estrada |
+| X237-A | Ele usa o corpo do zumbi comum, como uma sombra escura de olhos acesos |
+| X238-A | O nome dele é 404 |
+
+## Pedidos do usuário depois da v0.5.3 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| D46-Ok | As issues e os afazeres saem do Linear e ficam no [07-afazeres.md](07-afazeres.md), para ganhar tempo. Os títulos dos PRs deixam de levar o ID |
+| D47-Ok | Só os poucos modelos que ficarem ruins de outro jeito são feitos na Meshy; os outros vêm de código ou de referências da internet |
+| X239-Ok | O zumbi que morre fica mole no chão por um momento (*ragdoll*), no lugar da animação pronta (revê a X51-A) |
+| X240-Ok | Pequenos brilhos amarelos nos olhos dos zumbis |
+| X241-Ok | O ônibus fica parecido com o da foto de referência: velho, amarelo e enferrujado. O destino corre da direita para a esquerda numa placa na frente, acima do vidro |
+| X242-Ok | O som antes da onda é de suspense, com o ápice quando ela começa e o texto da onda aparece na tela (revê a N99-A e a N116-A) |
+| N224-Ok | Os zumbis se penduram na janela do ônibus antes de entrar, com a animação feita por código (revê os 2 s da N214-A) |
+| N225-Ok | O jogo fica mais parecido com um FPS frenético. Os valores ficam para a rodada 125 |
+| W61-Ok | O mapa fica mais livre: um descampado, sem paredes, com algo que atrapalhe a visão, como uma plantação. Os detalhes ficam para a rodada 125 |
+| W62-Ok | A chuva vira um evento aleatório, que vale na cidade e no escritório. Os detalhes ficam para a rodada 125 |
+
+## Rodada 125 · Ritmo, mapa livre e chuva (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| N226-A | O zumbi comum anda a 1,5 m/s na onda 1 e acelera até 4,5 m/s na onda 6 (era 0,4 em todas; revê a X49) |
+| N227-A | Com 1 jogador: 10 zumbis na onda 1, mais 5 por onda, até 14 vivos, 2 por segundo (eram 6, mais 3, até 6, 1 por segundo; revê a Z22-A, a Z24-A e a Z25-A). O FPS é medido antes, e o limite de vivos baixa se pesar |
+| N228-A | Vida do zumbi: 70 na onda 1, mais 10 por onda (era 100, mais 20; revê a Z15-A e a Z26-A) |
+| N229-A | O jogador anda a 6 e corre a 9 m/s (eram 5 e 8) |
+| W63-A | Tudo fora do escritório fica aberto: a estrada cruza o descampado, e cada parada tem só o seu prédio |
+| W64-A | A plantação é um milharal seco, mais alto que o jogador: lá dentro, vê-se uns 3 m |
+| W65-A | O mapa acaba numa cerca com barranco, atrás do milharal |
+| W66-A | A névoa cobre a estrada e o milharal, com o 404; as paradas ficam limpas (amplia a W60-A) |
+| W67-A | A cada onda, 30% de chance de chover, durante a onda inteira |
+| W68-A | A chuva traz gotas, som e relâmpagos, dentro e fora do escritório; na rua, enxerga-se menos |
+| X243 | O suspense é o "Creepy Tension Rise Build Up 1" (506843, miksmusic, CC BY-NC 3.0), escolhido no teste entre 4 |
+| X244-B | A metralhadora do teto do ônibus vai funcionar, numa tarefa futura |
+| D48-A | Os docs deixam de ser copiados para o Linear e ficam só no repositório |
+
+Pedidos do usuário na mesma resposta. Os detalhes ficam para a rodada 126:
+
+| Código | Decisão |
+|---|---|
+| N230-Ok | Os jogadores terão classes, à escolha entre 4 |
+| N231-Ok | O 404 fica mais perigoso, para que andar na névoa seja a última opção (revê os números da N220-A) |
+| N232-Ok | O jogador também pode melhorar a si próprio, como a vida |
+| W69-Ok | A posição das paradas fica mais orgânica, sem uma rota quadrada |
+| W70-Ok | Mais ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra a partir de certo ponto e túnel |
+| W71-Ok | No meio do mapa há uma torre de energia, onde o chefe secreto é invocado |
+| X245-Ok | O ônibus buzina quando é ativado para partir. Ele já buzinava, mas com um som provisório, curto e fraco; agora é uma buzina gravada |
+| H45-Ok | A tela fica mais limpa, sem os avisos do que já dá para ver jogando |

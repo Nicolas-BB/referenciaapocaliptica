@@ -9,15 +9,23 @@ enum Board { NONE, TEAR, BREAK, NAIL }
 
 const RANGE := 25.0  # m: how far a door, the box and a barricade are heard (N117-A)
 const UNIT_SIZE := 5.0  # m: full volume up to here, then softer up to RANGE
-const HORDE_LEAD := 5  # s of the pause still to go when the horde starts (N116-A)
+## s of the pause still to go when the suspense starts: its peak comes 8 s into the file, with the
+## start of the wave.
+const SUSPENSE_LEAD := 8
 const ROLL_SLOW_TIME := 1.0  # s at the end of the draw while the roulette slows down (N119-A)
 const ROLL_END_PITCH := 0.7  # the speed of the roulette when the draw ends (N119-A)
 
 
 ## True when the seconds of the pause going from [param before] to [param after] start the
-## horde (N116-A). Joining in the middle of a pause, the count comes from 0, and it does not.
-static func horde_starts(before: int, after: int) -> bool:
-	return after == HORDE_LEAD and before > after
+## suspense. Joining in the middle of a pause, the count comes from 0, and it does not.
+static func suspense_starts(before: int, after: int) -> bool:
+	return after == SUSPENSE_LEAD and before > after
+
+
+## True when the seconds of the pause going from [param before] to [param after] start
+## [param wave]. At the end of a match there is no wave.
+static func wave_starts(before: int, after: int, wave: int) -> bool:
+	return wave > 0 and before > 0 and after == 0
 
 
 ## True when the wave going from [param before] to [param after] is the end of a wave (X139-A).

@@ -12,9 +12,9 @@ extends CharacterBody3D
 ## pace (Z30-A, Z31-A); it never hits from outside. Under the open sky it comes out of the ground
 ## instead, and neither walks nor hits until it is out (N208-A).
 ## [ZombieBody] builds how it looks. Every PC picks the clip from what reaches it (L21-Ok): the
-## walk or the stand by the speed it sees, the attack when [member attacks] changes, and the
-## fall when [member dead] turns true. A shot sees the body up to the neck (X56-A) and, apart,
-## a ball on the head that follows the animation (X52-A, X53-A).
+## walk or the stand by the speed it sees, and the attack when [member attacks] changes. When
+## [member dead] turns true, it goes limp and falls: see [Ragdoll]. A shot sees the body up to
+## the neck (X56-A) and, apart, a ball on the head that follows the animation (X52-A, X53-A).
 ## Every PC plays its sounds, in 3D (X140-A, L25-A): a moan now and then while alive, at most
 ## [constant SoundRules.MAX_MOANS] at once on the PC (N102-A, N103-A); a growl when
 ## [member attacks] changes (X152-A); and a last moan when [member dead] turns true (X153-A).
@@ -26,7 +26,7 @@ extends CharacterBody3D
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 ## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
 ## and with the bus moving, where there is no navigation map, it goes straight to its target. Some
-## climb in on the way, by one of the doors (N214-A): see [BoardingRules].
+## climb in on the way, hanging from a window first (N214-A): see [BoardingRules] and [ClimbPose].
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -46,12 +46,13 @@ const CLIP_NAMES := {
 	ZombieRules.Clip.IDLE: "Zombie_idle",
 	ZombieRules.Clip.WALK: "Zombie_walking",
 	ZombieRules.Clip.ATTACK: "Zombie_attack",
-	ZombieRules.Clip.DEATH: "Zombie_death",
 	ZombieRules.Clip.RUN: "Running",  # its feet go at 4 m/s, the speed of the fast one (N138-A)
 }
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
 const BLEND := 0.25  # s of the mix from one clip into the next (X50-A, N109-A)
+const SHOVE_TIME := 0.3  # s: the last shot shoves the limp body, even arriving before the death
+const FALL_SPEED := 1.5  # m/s away from the bus, killed while hanging from it
 
 ## Which zombie it is, on every PC: it comes in the package that creates it, and never changes.
 var kind := ZombieKinds.Kind.COMMON
@@ -113,6 +114,12 @@ var _head_bone := -1
 var _head_top_bone := -1
 var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
+var _ragdoll := Ragdoll.new()
+var _limp_on_board := false  # dead inside the bus, which takes the body along
+var _eyes := ZombieEyes.new()
+var _last_parts := []  # the last shot it got: the parts, the way it was going and when, in ms
+var _last_direction := Vector3.ZERO
+var _last_shot := -INF
 var _clips: AnimationPlayer
 var _skeleton: Skeleton3D
 var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
@@ -159,6 +166,7 @@ func _ready() -> void:
 		_burster.name = "Burster"  # the same on every PC, for its messages
 		add_child(_burster)
 		_burster.build(self, _skeleton)
+	_eyes.build(kind, _skeleton)  # after the belly, which paints the whole body
 	overload.name = "Overload"  # the same on every PC, for its message
 	overload.build(self, _head)
 	add_child(overload)
@@ -168,7 +176,11 @@ func _ready() -> void:
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
 	if board_door >= 0 and _bus != null:
+		var pose := ClimbPose.new()
+		pose.build(self, _bus)
+		_skeleton.add_child(pose)
 		_hold_on()
+	_skeleton.add_child(_ragdoll)  # the last one: over the clip and the other poses
 	_last_place = place
 	_was_riding = riding
 	if rise_left > 0.0:
@@ -226,7 +238,12 @@ func take_damage(amount: int, bursts := true) -> bool:
 ## Server only: true while nobody walks to where it is, or where it died: in the yard of its entry,
 ## or hanging on to the bus. A power-up left there would be lost (W17-A).
 func is_outside() -> bool:
-	return entry != null or _board_left > 0.0 or _fell_off
+	return entry != null or is_climbing() or _fell_off
+
+
+## Server only: true from the moment it grabs the bus until it stands inside.
+func is_climbing() -> bool:
+	return _board_left > 0.0
 
 
 ## What it stands on: the bus while it rides it, or the map, which never moves.
@@ -239,6 +256,12 @@ func ground() -> Transform3D:
 func ride_along(step: Transform3D) -> void:
 	if not riding:
 		return
+	if _limp_on_board:
+		_limp_on_board = BusRules.is_inside(_bus.to_local(_ragdoll.middle()))
+		if _limp_on_board:
+			_ragdoll.carry(step)
+		else:  # it fell out by a door, and stays on the road
+			_ragdoll.fling(_bus.velocity_at(_ragdoll.middle()))
 	if not multiplayer.is_server():
 		_show_place()
 		return
@@ -268,6 +291,12 @@ func part_hit(collider: Object, from: Vector3, to: Vector3) -> int:
 ## it too (L26-A).
 @rpc("authority", "call_local", "reliable")
 func flinch(parts: Array, direction: Vector3) -> void:
+	if _ragdoll.is_limp():
+		_shove(parts, direction)
+		return
+	_last_parts = parts
+	_last_direction = direction
+	_last_shot = Time.get_ticks_msec()
 	for part: int in parts:
 		_flinch.hit(part, direction)
 
@@ -345,8 +374,8 @@ func _show_place() -> void:
 	rotation.y = under.basis.get_euler().y + _shown_turn
 
 
-## On every PC, when it appears: under a door of the bus, facing in, with a bang on the side and a
-## growl (N214-A, X233-A).
+## On every PC, when it appears: under a window of the bus, facing in, with a bang on the side and
+## a growl (N214-A, X233-A).
 func _hold_on() -> void:
 	riding = true
 	_board_left = BoardingRules.TIME
@@ -357,11 +386,11 @@ func _hold_on() -> void:
 	growl()
 
 
-## Server only: up by the side of the bus, then in through the door. With somebody in the way, it
-## waits at the door, and hits from there.
+## Server only: up to the window, a while hanging from it, then in through the door. With somebody
+## in the way, it waits at the door, and hits from there.
 func _climb_in(delta: float) -> void:
 	var left := maxf(0.0, _board_left - delta)
-	if BoardingRules.is_up(left):
+	if BoardingRules.is_at_door(left):
 		if BoardingRules.is_taken(board_door, _bus.bodies_inside(self)):
 			left = _board_left
 		_attack(delta)
@@ -453,12 +482,36 @@ func _say(stream: AudioStream, volume_db := 0.0) -> void:
 	_voice.play()
 
 
-## Dead: nothing collides with it and no shot sees it, on every PC (N57-B).
+## Dead: nothing collides with it and no shot sees it, on every PC (N57-B). Its eyes go out and the
+## body goes limp, with its own speed and the shove of the last shot.
 func _lie_down() -> void:
+	_eyes.hide()
+	_go_limp()
 	$Shape.set_deferred("disabled", true)
 	$Head/Shape.set_deferred("disabled", true)
 	if _arms != null:
 		_arms.turn_off()
+
+
+## On every PC. The one that was still hanging from the bus falls on the road, with its speed; the
+## one inside falls on the floor of the bus, which takes it along.
+func _go_limp() -> void:
+	if Network.dedicated or not is_inside_tree():
+		return
+	var velocity_now := -global_basis.z * _speed
+	_limp_on_board = riding and _bus != null
+	if _limp_on_board and BoardingRules.hold(place) > 0.5:
+		_limp_on_board = false
+		velocity_now = _bus.velocity_at(global_position) + _bus.global_basis.x * FALL_SPEED
+	var ground_height := global_position.y if rise_left > 0.0 else -INF
+	_ragdoll.start(_head_top_bone, velocity_now, ground_height)
+	if Time.get_ticks_msec() - _last_shot < SHOVE_TIME * 1000.0:
+		_shove(_last_parts, _last_direction)
+
+
+func _shove(parts: Array, direction: Vector3) -> void:
+	for part: FlinchRules.Part in parts:
+		_ragdoll.push(part, direction, ZombieKinds.flinch(kind))
 
 
 ## Coming out of the ground: the body, for the eyes and for the shots, is still partly under it.
@@ -470,6 +523,10 @@ func _sink() -> void:
 
 
 func _play(clip: ZombieRules.Clip) -> void:
+	if clip == ZombieRules.Clip.DEATH:
+		_clips.pause()  # limp from the pose it had
+		_shown = clip
+		return
 	var clip_name: String = CLIP_NAMES[clip]
 	match clip:
 		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
@@ -517,6 +574,7 @@ func _follow_bones() -> void:
 	var bottom := _skeleton.get_bone_global_pose(_head_bone).origin
 	var top := _skeleton.get_bone_global_pose(_head_top_bone).origin
 	_head.global_position = _skeleton.global_transform * ((bottom + top) / 2.0)
+	_eyes.follow()
 	if _arms != null:
 		_arms.follow()
 

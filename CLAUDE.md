@@ -1,15 +1,15 @@
 # Referência Apocalíptica — instruções para agentes
 
 FPS cooperativo de sobrevivência por ondas, em 3D com modelos leves (X9-A), para o desafio interno da equipe da Referência Digital. Godot 4.8, GDScript, renderizador Compatibility, só Windows, até 4 jogadores na rede local.
-Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nicolas-BB/referenciaapocaliptica.git`) · Linear: time "Pessoal" (chave `PES`), projeto "Referência Apocalíptica".
+Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nicolas-BB/referenciaapocaliptica.git`) · Os códigos `PES-xx` são das issues antigas do Linear, que não é mais usado.
 
 ## Fontes da verdade
 - **Conteúdo:** `docs/`. Leia `docs/README.md` primeiro. Escopo em `docs/02-escopo.md`: **nada fora dele é implementado**.
-- **Planejamento:** Linear, time "Pessoal", projeto "Referência Apocalíptica". Toda tarefa de código tem issue; branches e commits citam o ID.
-- Mudou `docs/`? Atualize o Linear Doc correspondente na mesma tarefa.
+- **Planejamento:** `docs/07-afazeres.md` (D46-Ok, 2026-12-23). Não criar nem atualizar issues no Linear: a lista muda no mesmo PR do código. É uma exceção à regra global do Linear e vale só aqui.
+- Os Linear Docs não são mais espelhos: `docs/` fica só no repositório (D48-A, 2026-12-23). Também é uma exceção à regra global e vale só aqui.
 
 ## Fase atual
-**M6 · Ônibus** (v0.6.0), nas rodadas 119 a 123: o ônibus liga a rua do escritório ao posto de gasolina, ao data center e ao shopping, na mesma partida (E19-A, W53-Ok). Tudo nasce em blocos cinza, nesta ordem (D45-A): andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região. As versões pequenas são v0.5.1, v0.5.2...
+**M6 · Ônibus** (v0.6.0), nas rodadas 119 a 124: o ônibus liga a rua do escritório ao posto de gasolina, ao data center e ao shopping, na mesma partida (E19-A, W53-Ok). Tudo nasce em blocos cinza, nesta ordem (D45-A): andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa (PES-68) → arte de cada região. Em 2026-12-23, o usuário pediu também um mapa mais livre, ritmo de FPS frenético, chuva aleatória (rodada 125), classes e melhoria do próprio jogador; o andamento fica em `docs/07-afazeres.md`. As versões pequenas são v0.5.1, v0.5.2...
 
 **M5 · Variedade** (v0.5.0, publicada em 2026-12-22; faltam o teste em grupo, o modelo da impressora e a voz do Deploy): direção artística, lanterna, mais inimigos e armas, máquina de melhorar a arma, HUD final e sons. A primeira parte já saiu (D20-A): docs → lanterna → noite → tempestade → texturas → menus com a tela de opções → HUD (até a v0.4.11). O resto foi planejado na rodada 87 (D25-A) e na 95 (D30-A): sons e música (PES-60) → zumbi mais vivo (PES-65) → balanço da câmera (PES-66) → tipos de zumbi, rápido, tanque e explosivo (PES-41, E18) → as armas Deadline e Deploy (PES-30; o Deploy fica fora da caixa até a equipe gravar a voz, D42-A) → power-ups Fotografia e Café (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63). O M5 fecha sem esperar o modelo 3D da impressora (PES-62) nem a voz do Deploy (PES-30), que entram depois em versões pequenas, e as perguntas do M6 já começam (D44-A). Cada PR que muda o jogo ganha uma release pequena, para o usuário testar nos PCs fracos (R10-Ok). Depois do M5 vêm o M6 · Ônibus, com as regiões da cidade e a névoa (v0.6.0), o M7 · Puzzles e internet, com o gato guia (v0.7.0, E17-B) e o M8 · Fabiano e fuga (v1.0.0), as partes principais do jogo, que devem ser as mais polidas (E9-A, E12-A). O M4 · Referência Digital foi concluído em 2026-12-16 (release v0.4.0, testada em grupo), o M3 · Ondas e dinheiro em 2026-12-12 (release v0.3.0, testada em grupo), o M2 · Combate em 2026-12-11 (release v0.2.0, testada em grupo), o M1 · Movimento e rede também (release v0.1.0, testada na rede do escritório), e o M0 · Base também em 2026-12-11.
 
@@ -24,6 +24,6 @@ Ferramentas: Godot 4.8 (o executável `_console.exe` roda testes e importação 
 - **Nada centralizado no escritório** (W50-Ok): haverá outros mapas e o ônibus. Toda mecânica nova é uma cena independente, achada pelo grupo, que qualquer mapa pode receber; só o lugar dela fica no arquivo do mapa.
 - **PCs fracos:** nada que exija placa de vídeo dedicada (renderizador Compatibility).
 - **Nada do Call of Duty:** mecânicas do gênero, sim; nomes, arte, músicas e sons, não.
-- Commits e **títulos de PR** em Conventional Commits, pt-BR, com o ID do Linear.
+- Commits e **títulos de PR** em Conventional Commits, pt-BR, sem ID do Linear (D46-Ok).
 - Versões só saem de **releases**. Neste projeto, o agente cria a release (e a tag), sempre **depois do OK do usuário** (R5-Ok, 2026-12-11). É uma exceção à regra global "releases só pelo usuário" e vale só aqui. Nas releases pequenas (v0.4.1, v0.4.2...), uma por PR que muda o jogo, o OK no PR já vale para a release; a de fim de fase (v0.5.0) precisa de um OK separado (R11-A, R12-A).
 - Requisitos (RF, RNF) e códigos de decisão nunca são renumerados.

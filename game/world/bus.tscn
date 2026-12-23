@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/world/bus.gd" id="1_bus"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="8_rain_sound"]
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="9_floor_view"]
 [ext_resource type="AudioStream" path="res://assets/sounds/bus_bang.ogg" id="10_bang"]
+[ext_resource type="Script" path="res://game/world/bus_sign.gd" id="11_sign"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bus"]
 properties/0/path = NodePath(".:server_trip")
@@ -39,9 +40,8 @@ size = Vector3(0.9, 0.35, 0.3)
 material = SubResource("StandardMaterial3D_button")
 size = Vector3(0.16, 0.06, 0.16)
 
-[sub_resource type="BoxMesh" id="BoxMesh_headlight"]
-material = SubResource("StandardMaterial3D_headlight")
-size = Vector3(0.4, 0.22, 0.04)
+[sub_resource type="QuadMesh" id="QuadMesh_sign"]
+size = Vector2(1.86, 0.26)
 
 [node name="Bus" type="StaticBody3D"]
 process_physics_priority = -1
@@ -53,7 +53,7 @@ replication_interval = 0.25
 replication_config = SubResource("SceneReplicationConfig_bus")
 
 [node name="Look" type="Node3D" parent="."]
-editor_description = "Tudo o que se vê do ônibus. As caixas entram aqui quando o jogo abre; de cima, no escritório, nada disto é desenhado."
+editor_description = "Tudo o que se vê do ônibus. A carroceria e as rodas são montadas por código (bus_look.gd) quando o jogo abre; de cima, no escritório, nada disto é desenhado."
 script = ExtResource("9_floor_view")
 
 [node name="Panel" type="MeshInstance3D" parent="Look"]
@@ -64,18 +64,28 @@ mesh = SubResource("BoxMesh_panel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -4.22)
 mesh = SubResource("BoxMesh_button")
 
-[node name="HeadlightLeft" type="MeshInstance3D" parent="Look"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.65, -4.51)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_headlight")
+[node name="Body" type="MeshInstance3D" parent="Look"]
 
-[node name="HeadlightRight" type="MeshInstance3D" parent="Look"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.65, -4.51)
+[node name="FrontAxle" type="MeshInstance3D" parent="Look"]
 cast_shadow = 0
-mesh = SubResource("BoxMesh_headlight")
+
+[node name="BackAxle" type="MeshInstance3D" parent="Look"]
+cast_shadow = 0
+
+[node name="Lamps" type="MeshInstance3D" parent="Look"]
+editor_description = "Os faróis e os faroletes do bagageiro."
+material_override = SubResource("StandardMaterial3D_headlight")
+cast_shadow = 0
+
+[node name="Sign" type="MeshInstance3D" parent="Look"]
+editor_description = "A plaquinha com o destino, em cima do para-brisa. O texto corre da direita para a esquerda."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.27, -4.925)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sign")
+script = ExtResource("11_sign")
 
 [node name="FrontLight" type="SpotLight3D" parent="Look"]
-transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.4, -4.6)
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.4, -5.05)
 light_color = Color(1, 0.93, 0.75, 1)
 light_energy = 8.0
 spot_range = 28.0
@@ -110,7 +120,7 @@ autoplay = true
 bus = &"Effects"
 
 [node name="Bang" type="AudioStreamPlayer3D" parent="."]
-editor_description = "A batida de um zumbi na lataria. Vai para o lado da porta por onde ele sobe."
+editor_description = "A batida de um zumbi na lataria. Vai para a janela em que ele se pendura."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 0)
 stream = ExtResource("10_bang")
 unit_size = 6.0

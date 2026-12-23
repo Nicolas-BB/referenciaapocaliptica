@@ -96,7 +96,7 @@ static func turned(current: float, goal: float, delta: float) -> float:
 	return rotate_toward(current, goal, TURN_SPEED * delta)
 
 
-## The clip a zombie shows (N57-B, L21-Ok): dead, it falls and lies; then a hit or a board
+## The clip a zombie shows (N57-B, L21-Ok): dead, none, it goes limp; then a hit or a board
 ## plays the attack to its end ([param attack_left] s still to go); else it walks while the
 ## speed seen by this PC is over [constant MOVING_SPEED], and stands below it. One that
 ## [param runs] shows the run over [constant RUNNING_SPEED], even with an attack still to end:

@@ -1,9 +1,9 @@
 class_name Bus
 extends StaticBody3D
-## The bus that goes round the city (PES-48), for now made of boxes (D45-A). Its place depends
-## only on its [BusTrip]: every PC moves its own bus, and the Synchronizer node sends the trip of
-## the server four times a second, so all of them show it in the same place. The parent of the
-## node is in the middle of the lap, on the ground.
+## The bus that goes round the city (PES-48), old and rusty (see [BusLook]), with a sign at the
+## front that says where it goes. Its place depends only on its [BusTrip]: every PC moves its own
+## bus, and the Synchronizer node sends the trip of the server four times a second, so all of them
+## show it in the same place. The parent of the node is in the middle of the lap, on the ground.
 ##
 ## Nobody drives it (X231-A). It leaves when a player inside taps E at the panel at the front
 ## (N205-A), or when somebody calls it from a [BusStop] (N206-A); the server decides.
@@ -22,38 +22,38 @@ const ENGINE_IDLE_DB := -10.0
 const ENGINE_FULL_DB := 0.0
 const ENGINE_FULL_PITCH := 1.6  # standing, it is 1
 
-const BODY_COLOR := Color(0.95, 0.7, 0.1)
-const ROOF_COLOR := Color(0.9, 0.9, 0.88)
-const FLOOR_COLOR := Color(0.2, 0.2, 0.22)
-## The boxes of the bus: the middle, the size and the color. The windows have no glass, and the
-## right side has two openings of 1.6 m with no door, one at the front and one at the back
-## (W44-A). The floor is low enough to walk in.
-const PARTS := [
-	[Vector3(0, 0.04, 0), Vector3(3, 0.08, 9), FLOOR_COLOR],
-	[Vector3(0, 2.65, 0), Vector3(3, 0.1, 9), ROOF_COLOR],
+## The boxes the players, the zombies and the shots hit: the middle and the size. How it looks is in
+## [BusLook], with the same openings. The windows have bars and no glass, and the shots go through
+## them; the right side has two openings of 1.6 m with no door, one at the front and one at the
+## back (W44-A). The floor is low enough to walk in.
+const BOXES := [
+	[Vector3(0, 0.04, 0), Vector3(3, 0.08, 9)],
+	[Vector3(0, 2.65, 0), Vector3(3, 0.1, 9)],
 	# Over the windows and the doors.
-	[Vector3(-1.45, 2.35, 0), Vector3(0.1, 0.5, 9), BODY_COLOR],
-	[Vector3(1.45, 2.35, 0), Vector3(0.1, 0.5, 9), BODY_COLOR],
-	[Vector3(0, 2.35, -4.45), Vector3(2.8, 0.5, 0.1), BODY_COLOR],
-	[Vector3(0, 2.35, 4.45), Vector3(2.8, 0.5, 0.1), BODY_COLOR],
+	[Vector3(-1.45, 2.35, 0), Vector3(0.1, 0.5, 9)],
+	[Vector3(1.45, 2.35, 0), Vector3(0.1, 0.5, 9)],
+	[Vector3(0, 2.35, -4.45), Vector3(2.8, 0.5, 0.1)],
+	[Vector3(0, 2.35, 4.45), Vector3(2.8, 0.5, 0.1)],
 	# Under the windows.
-	[Vector3(-1.45, 0.475, 0), Vector3(0.1, 0.95, 9), BODY_COLOR],
-	[Vector3(0, 0.475, -4.45), Vector3(2.8, 0.95, 0.1), BODY_COLOR],
-	[Vector3(0, 0.475, 4.45), Vector3(2.8, 0.95, 0.1), BODY_COLOR],
-	[Vector3(1.45, 0.475, -4.25), Vector3(0.1, 0.95, 0.5), BODY_COLOR],
-	[Vector3(1.45, 0.475, -0.4), Vector3(0.1, 0.95, 4), BODY_COLOR],
-	[Vector3(1.45, 0.475, 3.85), Vector3(0.1, 0.95, 1.3), BODY_COLOR],
+	[Vector3(-1.45, 0.475, 0), Vector3(0.1, 0.95, 9)],
+	[Vector3(0, 0.575, -4.45), Vector3(2.8, 1.15, 0.1)],
+	[Vector3(0, 0.575, 4.45), Vector3(2.8, 1.15, 0.1)],
+	[Vector3(1.45, 0.475, -3.75), Vector3(0.1, 0.95, 1.5)],
+	[Vector3(1.45, 0.475, 0.65), Vector3(0.1, 0.95, 4.1)],
+	[Vector3(1.45, 0.475, 4.4), Vector3(0.1, 0.95, 0.2)],
 	# Between the windows: the corners, the left side and the sides of the doors.
-	[Vector3(-1.45, 1.525, -4.45), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(-1.45, 1.525, -1.5), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(-1.45, 1.525, 1.5), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(-1.45, 1.525, 4.45), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, -4.45), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, -4.05), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, -2.35), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, 1.55), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, 3.25), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
-	[Vector3(1.45, 1.525, 4.45), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
+	[Vector3(-1.45, 1.525, -4.45), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(-1.45, 1.525, -2.65), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(-1.45, 1.525, -0.95), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(-1.45, 1.525, 0.75), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(-1.45, 1.525, 2.45), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(-1.45, 1.525, 4.3), Vector3(0.1, 1.15, 0.4)],
+	[Vector3(1.45, 1.525, -4.45), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(1.45, 1.525, -3.05), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(1.45, 1.525, -1.35), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(1.45, 1.525, 0.65), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(1.45, 1.525, 2.65), Vector3(0.1, 1.15, 0.1)],
+	[Vector3(1.45, 1.525, 4.4), Vector3(0.1, 1.15, 0.2)],
 ]
 
 ## The trip this PC moves its bus by. On the server it is the real one; on the others, always near
@@ -73,6 +73,8 @@ var _step_time := 1.0  # s that frame took
 var _solid := false  # true while it stands and is part of the navigation map
 var _was_waiting := false
 var _was_moving := false
+var _sign_stop := -1  # the stop on the sign
+var _rolled := 0.0  # m along the lap, at the last turn of the wheels
 var _request_wait := 0.0
 
 @onready var _prompt: KeyPrompt = $Hud/Prompt
@@ -81,6 +83,8 @@ var _request_wait := 0.0
 @onready var _chime: AudioStreamPlayer3D = $Chime
 @onready var _engine: AudioStreamPlayer3D = $Engine
 @onready var _bang: AudioStreamPlayer3D = $Bang
+@onready var _sign: BusSign = $Look/Sign
+@onready var _axles: Array[MeshInstance3D] = [$Look/FrontAxle, $Look/BackAxle]
 
 
 func _enter_tree() -> void:
@@ -111,6 +115,8 @@ func _physics_process(delta: float) -> void:
 	if multiplayer.is_server():
 		_run_over()
 	_follow_changes()
+	_roll_wheels()
+	_write_sign()
 	_show_texts(delta)
 
 
@@ -133,9 +139,9 @@ func reset() -> void:
 	trip.stand(0)
 
 
-## On every PC: a zombie got hold of the door [param door] (X233-A).
+## On every PC: a zombie got hold of the window by the door [param door] (X233-A).
 func bang(door: int) -> void:
-	_bang.position.z = BoardingRules.DOORS[door]
+	_bang.position.z = BoardingRules.WINDOWS[door]
 	_bang.play()
 
 
@@ -199,6 +205,24 @@ func _follow_changes() -> void:
 	var pace := clampf(velocity_at(global_position).length() / BusRules.SPEED, 0.0, 1.0)
 	_engine.volume_db = lerpf(ENGINE_IDLE_DB, ENGINE_FULL_DB, pace)
 	_engine.pitch_scale = lerpf(1.0, ENGINE_FULL_PITCH, pace)
+
+
+func _roll_wheels() -> void:
+	var way := trip.distance() - _rolled
+	_rolled = trip.distance()
+	for axle in _axles:
+		axle.rotate_x(-way / BusLook.WHEEL_RADIUS)
+
+
+## The sign says where it goes; standing, where it would go next.
+func _write_sign() -> void:
+	if trip.next_stop() == _sign_stop:
+		return
+	var title := BusStop.titles(get_tree())[trip.next_stop()]
+	if title.is_empty():
+		return  # the stop is not in the tree yet
+	_sign_stop = trip.next_stop()
+	_sign.write("DESTINO: %s" % title.to_upper())
 
 
 func _set_solid(value: bool) -> void:
@@ -277,26 +301,20 @@ func _can_use_panel(player: Player, slack := 0.0) -> bool:
 	)
 
 
-## One collision for each box, and one mesh for all the boxes of a color, to spare the weak PCs.
+## The collisions, and the meshes of how it looks.
 func _build() -> void:
-	var meshes := {}  # color -> SurfaceTool
-	for part: Array in PARTS:
-		var place := Transform3D(Basis(), part[0])
+	for part: Array in BOXES:
 		var box := BoxShape3D.new()
 		box.size = part[1]
 		var shape := CollisionShape3D.new()
 		shape.shape = box
-		shape.transform = place
+		shape.position = part[0]
 		add_child(shape)
-		var mesh := BoxMesh.new()
-		mesh.size = part[1]
-		if not meshes.has(part[2]):
-			meshes[part[2]] = SurfaceTool.new()
-		(meshes[part[2]] as SurfaceTool).append_from(mesh, 0, place)
-	for color: Color in meshes:
-		var material := StandardMaterial3D.new()
-		material.albedo_color = color
-		var visual := MeshInstance3D.new()
-		visual.mesh = (meshes[color] as SurfaceTool).commit()
-		visual.material_override = material
-		$Look.add_child(visual)
+	$Look/Body.mesh = BusLook.body()
+	$Look/Body.material_override = BusLook.paint()
+	$Look/Lamps.mesh = BusLook.lamps()
+	var axle := BusLook.axle()
+	for index in _axles.size():
+		_axles[index].mesh = axle
+		_axles[index].material_override = BusLook.paint()
+		_axles[index].position = Vector3(0, BusLook.WHEEL_RADIUS, BusLook.AXLES[index])

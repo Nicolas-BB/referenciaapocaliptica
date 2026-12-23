@@ -159,10 +159,11 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 - **Quatro animações** (N57-B): andar, parado, golpear e morrer. Cada PC escolhe a dele a partir do que já chega pela rede (L21-Ok):
   - **andar ou parado:** pela velocidade que o PC vê, numa média de cerca de 0,2 s; acima de 0,1 m/s, anda;
   - **golpear:** quando o número de golpes muda; o golpe mostra só o primeiro 1 s do clipe, em que os braços descem (X45-B);
-  - **morrer:** quando o servidor avisa que o zumbi morreu.
+  - ~~**morrer:** quando o servidor avisa que o zumbi morreu~~ (revisto em 2026-12-23: o corpo cai mole, X239-Ok).
+- **Olhos** (X240-Ok): dois brilhos amarelos pequenos, em todos os tipos, que ajudam a vê-los no escuro. Apagam quando o zumbi morre.
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
 - **Velocidade** (X49): o zumbi anda a 0,4 m/s, o passo do próprio clipe, sem o pé escorregar. O mapa real é mais apertado; os zumbis rápidos são de outro tipo (veja "Tipos de zumbi").
-- **Morte** (N57-B, X46-B, X51-A): cai em cerca de 0,5 s e fica no chão até completar 3 s; depois, some.
+- **Morte** (N57-B, X46-B, X51-A; revisto em 2026-12-23, X239-Ok): em vez de uma animação pronta, o corpo fica mole e cai de um jeito diferente a cada vez, empurrado pelo tiro que o matou. Fica no chão até completar 3 s; depois, some. É só visual, e cada PC calcula a sua queda.
 - **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
   - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
   - **Num tiro com várias bolinhas**, cada parte atingida balança uma vez (N130-A). A régua balança o tronco (N131-A).
@@ -642,7 +643,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 
 - **Onde se ouve** (X140-A): os sons do mundo são 3D, saindo de um ponto do mapa: mais altos perto e do lado certo do fone. São os zumbis, os tiros dos colegas, as portas, a caixa, as tábuas, a lanterna dos colegas, a chuva e o trovão. A própria arma, a interface e a música tocam sem posição, e também a horda, a compra, o abate e o power-up pegado (X164-A, X165-A).
 - **Pela rede** (L25-A): cada PC toca os sons a partir do que já chega (o tiro, o golpe, a morte, a porta). Nada novo passa pela rede por causa do som, com três exceções: a voz do Deploy, num recado quando a carga ou o grito começa ou é interrompido (L27-A); o abate, que só o servidor sabe de quem foi, chega num recado pequeno para quem matou (X161-A); e o aviso do relâmpago leva também quanto falta para o trovão e qual dos três toca, para todos ouvirem o mesmo (N122-A).
-- **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. No começo da onda, em vez de música, toca uma horda de zumbis gemendo cada vez mais alto, sem posição. Durante a partida, só a chuva e o trovão.
+- **Música** (X139-A, N99-A): no menu, e um trecho curto no fim da onda. Antes da onda, toca um som de suspense que chega ao ápice quando ela começa, sem posição (X242-Ok). Durante a partida, só a chuva e o trovão.
 - **Volume:** dois controles nas opções, "Efeitos" e "Música" (F29-B, F30-A; veja "Tela de opções").
 - **Saem em 4 partes** (D27-A), cada uma com a sua release: as armas; os zumbis e o jogador; o mundo e a música da onda; o clima, a lanterna, os menus e a música do menu.
 
@@ -660,7 +661,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Cair e reanimado | Quando o jogador cai e quando é reanimado (X155-A) | PES-60, parte 2 |
 | Coração | Em loop, só para você, com a vida abaixo de 30, em pé ou caída; para com 30 ou mais ou como espectadora (X156-A, X159-A) | PES-60, parte 2 |
 | Passos | Um a cada 2 m andados no chão: 2,5 por segundo andando, 4 correndo, 1,3 agachado (N105-A). Agachado, 8 dB mais baixo (N106-A). Tênis em piso duro (X158-A). Sem passos no ar, deslizando ou caída; os zumbis não têm passos (X157-A) | PES-60, parte 2 |
-| Horda | Nos últimos 5 s da pausa, uma horda gemendo cada vez mais alto, que chega ao máximo quando a onda começa e some em 3 s; para todos, sem posição (N99-A, N116-A) | PES-60, parte 3 |
+| Suspense | ~~Uma horda gemendo, nos últimos 5 s da pausa~~ (revisto em 2026-12-23) Nos últimos 8 s da pausa, um som de suspense que cresce até o ápice, no instante em que a onda começa e o texto "ONDA N" aparece grande no meio da tela, por 3 s; para todos, sem posição (X242-Ok) | v0.5.4 |
 | Fim da onda | Uma música curta quando morre o último zumbi da onda, no volume "Música" (X139-A, N118-A) | PES-60, parte 3 |
 | Abate | ~~Um carimbo batendo no papel~~ (revisto em 2026-12-22) Uma confirmação curta em madeira, de jogo, no lugar do carimbo (X170-A, X171), só para quem matou, sem posição, junto com o gemido final do zumbi e a caveira na mira; o mesmo em todo abate (X161-A, X162-A). O Formatar não toca | PES-60, parte 3 |
 | Compra | Uma caixa registradora, só para quem compra (arma, munição, porta ou sorteio da caixa), na hora do E, se o dinheiro dá (X164-A, N120-A) | PES-60, parte 3 |
@@ -860,19 +861,19 @@ As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com 
 
 ## Ônibus e cidade (M6, PES-48 e PES-67)
 
-O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A), por enquanto em blocos cinza (D45-A). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
+O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A). A cidade ainda está em blocos cinza (D45-A); o ônibus já é um modelo antigo, amarelo e enferrujado (X241-Ok). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
 
 - **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório. De uma à outra são uns 220 m, ou cerca de 30 s de ônibus (W55-A).
 - **Partir** (N199-C, N200-A, N205-A, N207-A): ele fica parado até alguém mandar, e é de graça. No painel da frente, um toque no **E** faz o ônibus buzinar e sair 5 s depois, para a próxima parada. Outro toque no E, antes de sair, cancela.
 - **Chamar** (N206-A): cada parada tem uma placa com um botão. Com o ônibus parado em outra, o **E** o chama: ele buzina, espera 10 s e vem direto, sem parar no caminho, com quem estiver dentro. Perto do botão, o texto mostra em quantos segundos ele chega. Com o ônibus em viagem para outro lugar, não dá para chamar.
-- **Avisos** (X231-A, X232-A): ninguém dirige. Quem está dentro vê a próxima parada na tela, com um sinal sonoro na partida. A voz de GPS entra quando a equipe gravar.
+- **Avisos** (X231-A, X232-A): ninguém dirige. Quem está dentro vê a próxima parada na tela, com um sinal sonoro na partida. A voz de GPS entra quando a equipe gravar. Na frente, acima do vidro, uma placa luminosa mostra o destino, com o texto correndo da direita para a esquerda (X241-Ok).
 
 - **Entrar e sair** (K19-Ok, W44-A): é só andar, sem tecla. O ônibus tem duas aberturas sem porta, do lado direito, e dá para usá-las com ele andando.
 - **Lá dentro**, o jogador anda, corre, pula e atira como sempre, e o ônibus o leva junto. Nas curvas, a câmera vira com o ônibus. As janelas não têm vidro, então os tiros passam.
 - **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 8 m/s, a velocidade de quem corre. Quem ficou até uns 15 m para trás ainda alcança correndo.
 - **Pular para fora com ele andando:** o embalo continua por um instante, e o jogador para em seguida.
 - **Quem está na frente:** os jogadores são empurrados, sem dano (N90-A). Os zumbis morrem, e ninguém ganha dinheiro por eles (N212-A); o Estufado cai sem explodir.
-- **Zumbis que sobem na viagem** (N203-A, N214-A): com o ônibus andando, alguns se agarram do lado de fora de uma abertura, sobem e entram, em 2 s. Já dá para atirar neles antes. Uma batida na lataria, do lado certo, e um rosnado avisam (X233-A). Eles preferem a abertura sem ninguém na frente. Com alguém no caminho, o zumbi espera na porta e ataca dali. O que morre subindo cai na estrada.
+- **Zumbis que sobem na viagem** (N203-A, N214-A; revisto em 2026-12-23, N224-Ok): com o ônibus andando, alguns se agarram do lado de fora, ficam **pendurados numa janela**, vão até a porta ao lado e entram, em 5,7 s (eram 2 s). Dá para atirar neles o tempo todo. Uma batida na lataria, do lado certo, e um rosnado avisam (X233-A). Eles preferem a porta sem ninguém na frente, e até dois sobem ao mesmo tempo, um por janela. Com alguém no caminho, o zumbi espera na porta e ataca dali. O que morre subindo cai na estrada.
 - **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
 - **Zumbis que já estavam dentro** (N218-A): os que estão no ônibus quando ele parte viajam junto e continuam atacando, de qualquer tipo. Com ele andando, só vão atrás de quem está a bordo.
 - **O que está no chão do ônibus** (N219-A): as armas soltas e os power-ups viajam junto, e dá para pegá-los no caminho.
@@ -899,7 +900,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Aberturas | 2, de 1,6 m | W44-A |
 | Zumbi deixado para trás | mais de 60 m de todos | N211-A |
 | Zumbis que sobem por viagem | 3, mais 1 por jogador extra a bordo | N215-A |
-| Tempo para subir | 2 s | N214-A |
+| Tempo para subir | ~~2 s~~ 5,7 s: 1 s para se agarrar, 3 s pendurado, 1 s até a porta e 0,7 s para entrar | N214-A, N224-Ok |
 
 As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem e os textos) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
 
