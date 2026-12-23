@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai).
+Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com).
 
 Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 

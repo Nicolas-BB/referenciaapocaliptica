@@ -7,6 +7,7 @@ extends Node3D
 
 const GROUP := &"fogs"
 const DEPTH_PARAMETER := &"fog_depth"  # for the shaders that add light, see eyes.gdshader
+const SKY_PARAMETER := &"sky_cover"  # for the sky, see night_sky.gdshader
 const SMOOTH := 4.0  # 1/s: how fast the fog on the screen follows the place
 const FAR := 150.0  # m the camera sees with no fog
 const FAR_SLACK := 2.0  # m the camera sees after the fog has covered everything
@@ -26,7 +27,6 @@ var _sight := FogRules.NO_FOG
 var _past_bus := 0.0  # from 0 to 1: how much the camera is in the bus
 var _in_tunnel := 0.0  # from 0 to 1
 var _environment: Environment
-var _sky_color: Color
 
 
 func _enter_tree() -> void:
@@ -38,7 +38,6 @@ func _ready() -> void:
 	if _environment == null:
 		set_process(false)
 		return
-	_sky_color = _environment.background_color
 	# Always on, even with nothing to show: turning it on in the middle of a match would stop the
 	# game for a moment, while the video card gets ready.
 	_environment.fog_enabled = true
@@ -52,7 +51,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	if _environment != null:
-		_environment.background_color = _sky_color
+		RenderingServer.global_shader_parameter_set(SKY_PARAMETER, Vector4.ZERO)
 
 
 ## True when [param point], on the map, is where the 404 hunts.
@@ -93,7 +92,8 @@ func _show() -> void:
 	_environment.fog_depth_end = reach.y
 	var close := far_color.lerp(color, shown).lerp(tunnel_color, _in_tunnel)
 	_environment.fog_light_color = close
-	_environment.background_color = _sky_color.lerp(close, shown)
+	var cover := Vector4(close.r, close.g, close.b, shown)
+	RenderingServer.global_shader_parameter_set(SKY_PARAMETER, cover)
 	RenderingServer.global_shader_parameter_set(DEPTH_PARAMETER, reach)
 
 

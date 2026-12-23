@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="1_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" path="res://game/world/tunnel.tscn" id="10_tunnel"]
 [ext_resource type="Script" path="res://game/world/litter.gd" id="11_litter"]
 [ext_resource type="Script" path="res://game/world/fog.gd" id="12_fog"]
+[ext_resource type="Script" path="res://game/world/mist.gd" id="13_mist"]
+[ext_resource type="Script" path="res://game/world/breeze.gd" id="14_breeze"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
@@ -65,7 +67,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 72)
 [node name="Litter" type="Node3D" parent="Land"]
 script = ExtResource("11_litter")
 
-[node name="GasStation" parent="." instance=ExtResource("2_gas_station")]
+[node name="Mist" type="Node3D" parent="Land"]
+script = ExtResource("13_mist")
+
+[node name="Breeze" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("14_breeze")
+
+[node name="GasStation"parent="." instance=ExtResource("2_gas_station")]
 transform = Transform3D(0.220261, 0, 0.975441, 0, 1, 0, -0.975441, 0, 0.220261, 4.883911, 0, -150.827393)
 
 [node name="DataCenter" parent="." instance=ExtResource("3_data_center")]
