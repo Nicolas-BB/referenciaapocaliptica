@@ -689,8 +689,8 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Power-up | Um toque curto quando alguém pega um power-up; para todos, sem posição (X165-A) | PES-60, parte 3 |
 | Fotografia e Café | No lugar do toque do power-up: um clique de câmera com flash e um gole de café (X226-A) | PES-61 |
 | Tábuas | Um estalo a cada tábua arrancada, sorteado entre dois; a madeira quebrando na última; um martelo a cada tábua pregada (X169-Ok) | PES-60, parte 3 |
-| Chuva | Sempre, em loop, vinda da varanda: mais alta perto dela (N121-A). Também no menu principal (X176-A) | PES-60, parte 4 |
-| Trovão | De 1 a 3 s depois de cada relâmpago, sorteado entre três, igual para todos (X174-A, N122-A). Toca também com "Luz piscando" desligada (N123-A) e no menu principal (X176-A) | PES-60, parte 4 |
+| Chuva | Nas ondas com chuva, em loop (W67-A). No escritório, vem da varanda: mais alta perto dela (N121-A). Na rua, de toda a volta; nos outros lugares cobertos, abafada (X250-A). No menu principal, sempre (X176-A, X251-A) | PES-60, parte 4; v0.5.14 |
+| Trovão | De 1 a 3 s depois de cada relâmpago, sorteado entre três, igual para todos (X174-A, N122-A). Sem chuva, só um bem longe, a cada 45 a 90 s (W92-A). Toca também com "Luz piscando" desligada (N123-A) e no menu principal (X176-A) | PES-60, parte 4 |
 | Lanterna | Um clique ao ligar e ao desligar (N124-A) | PES-60, parte 4 |
 | Menus | Um clique em cada botão e chave das telas; passar o mouse não faz som (X175-A) | PES-60, parte 4 |
 | Música do menu | Em loop no menu principal, no volume "Música"; some em 1 s quando a partida começa e volta quando o jogador volta ao menu (N125-A) | PES-60, parte 4 |
@@ -897,6 +897,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 - **A sujeira** (W83-A): papéis, pneus, sacos de lixo, caixas, cones e placas tortas na beira da estrada e nas paradas, que não atrapalham ninguém. As latas rolam quando alguém as chuta.
 - **Os postes** (W84-A): cerca de 1 em cada 5 falha de vez em quando, e alguns já estão apagados. Os acesos têm um halo em volta (W86-A). Na névoa, ele se vê de mais longe que o poste, a até uns 15 a 20 m, e ajuda a seguir a estrada.
 - **O céu** (RF-72): noite de nuvens pesadas, com a lua cheia do lado de onde vem a luz dela. Ele clareia junto com os relâmpagos. Dentro da névoa, não aparece.
+- **A chuva** (RF-62, W67-A): da onda 2 em diante, cada onda tem 30% de chance de chover, igual para todos (W93-A). Ela começa aos poucos com a onda e para quando a onda acaba; a pausa é sempre seca (W91-A). Traz gotas, som e relâmpagos, dentro e fora do escritório (W68-A), e não cai embaixo de teto nem dentro do ônibus. Das paradas, enxerga-se de 30 a 40 m, em vez de 60 a 80; na névoa e no túnel, nada muda (W90-A). Os zumbis não ficam diferentes.
 - **O vento** (W86-A) leva folhas secas e poeira em volta do jogador, só a céu aberto: não há nenhuma nos prédios, no túnel nem no ônibus. É só visual.
 - **A névoa rasteira** (W86-A) fica no chão das paradas, fora dos prédios e do caminho do ônibus. É só visual: não esconde ninguém nem chama o 404.
 - **Partir** (N199-C, N200-A, N205-A, N207-A): ele fica parado até alguém mandar, e é de graça. No painel da frente, um toque no **E** faz o ônibus buzinar e sair 5 s depois, para a próxima parada. Outro toque no E, antes de sair, cancela.

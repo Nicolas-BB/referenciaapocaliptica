@@ -1708,3 +1708,15 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | Código | Decisão |
 |---|---|
 | D53-A | Os efeitos começam sem esperar a imagem do céu. Se ela chegar antes de eles ficarem prontos, entra na mesma versão, o que aconteceu (v0.5.13) |
+
+## Rodada 135 · Chuva (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W90-A | Na chuva, das paradas se enxerga de 30 a 40 m, em vez de 60 a 80. Na névoa, continuam os 8 m |
+| W91-A | A chuva começa aos poucos, em uns 5 s, junto com a onda, e para aos poucos quando a onda acaba. A pausa é sempre seca |
+| W92-A | Os relâmpagos só vêm com a chuva, a cada 20 a 45 s. Sem ela, só um trovão bem longe de vez em quando (muda a X121-A) |
+| W93-A | A primeira onda nunca tem chuva: os 30% da W67-A valem da onda 2 em diante |
+| X250-A | O som da chuva vem de toda a volta na rua, da varanda no escritório e abafado, como num telhado, nos outros lugares cobertos |
+| X251-A | No menu principal, chove sempre |
+| X252 · 1 | A chuva na rua é a 860133 do Freesound, chuva forte ao ar livre, escolhida entre três no teste |

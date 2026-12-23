@@ -7,6 +7,7 @@ extends RefCounted
 const SIGHT := 8.0  # m seen in the fog (X235-A)
 const TUNNEL_SIGHT := 20.0  # m (W89-A)
 const CLEAR_SIGHT := 60.0  # m seen from a place with no fog: farther, there is fog again
+const RAIN_SIGHT := 28.0  # m seen from there in the rain (W90-A)
 const NO_FOG := 1000.0  # m: up in the office, the fog of the street does not show
 const EDGE := 16.0  # m for the fog to close, out of a clear place (W60-A)
 const TUNNEL_EDGE := 8.0  # m for it to thin out, from the mouth of the tunnel in
@@ -36,9 +37,11 @@ static func in_tunnel(point: Vector2) -> float:
 	return clampf((RoadRules.TUNNEL_LENGTH / 2.0 - absf(local.z)) / TUNNEL_EDGE, 0.0, 1.0)
 
 
-## m seen from [param point].
-static func sight(point: Vector2) -> float:
-	var outside := CLEAR_SIGHT * pow(SIGHT / CLEAR_SIGHT, thickness(point))
+## m seen from [param point], with this much [param rain], from 0 to 1. In the thick of the fog and
+## in the tunnel, the rain changes nothing (W90-A).
+static func sight(point: Vector2, rain := 0.0) -> float:
+	var clear := lerpf(CLEAR_SIGHT, RAIN_SIGHT, rain)
+	var outside := clear * pow(SIGHT / clear, thickness(point))
 	return lerpf(outside, maxf(outside, TUNNEL_SIGHT), in_tunnel(point))
 
 
