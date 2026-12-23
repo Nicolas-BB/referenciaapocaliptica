@@ -39,8 +39,14 @@ func rise_point(player: Vector3, players: Array[Vector3], zombies: Array[Vector3
 	return points[picked] if picked != -1 else Vector3.INF
 
 
+## Looks both ways: from below, a ray does not see the outside of what is solid, such as the earth
+## over the tunnel.
 func _is_covered(point: Vector3) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(
-		point + Vector3.UP * 0.1, point + Vector3.UP * ROOF_HEIGHT, 1
-	)
+	var low := point + Vector3.UP * 0.1
+	var high := point + Vector3.UP * ROOF_HEIGHT
+	return _is_blocked(low, high) or _is_blocked(high, low)
+
+
+func _is_blocked(from: Vector3, to: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(from, to, 1)
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()

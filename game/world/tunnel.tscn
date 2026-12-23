@@ -1,0 +1,100 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="1_car"]
+[ext_resource type="Script" path="res://game/world/lamp_failure.gd" id="2_failure"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
+albedo_color = Color(0.34, 0.33, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_earth"]
+albedo_color = Color(0.27, 0.25, 0.21, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamp"]
+albedo_color = Color(1, 0.6, 0.25, 1)
+emission_enabled = true
+emission = Color(1, 0.5, 0.15, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+material = SubResource("StandardMaterial3D_lamp")
+size = Vector3(0.12, 0.18, 1.2)
+
+[node name="Tunnel" type="Node3D"]
+editor_description = "O túnel da volta ao escritório (W73-A, W81-A, W82-A): 40 m, com um morro de terra em cima. A origem fica no chão, no meio da estrada; o ônibus passa pelo lado +X, para -Z. O lugar vem da RoadRules, e um teste confere. Os zumbis não nascem lá dentro (N250-A), porque a OpenArea não aceita lugar com teto."
+
+[node name="Walls" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group", "wall_covers"]]
+use_collision = true
+
+[node name="Shell" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+polygon = PackedVector2Array(9, -0.5, 9, 6.4, -9, 6.4, -9, -0.5, -8, -0.5, -8, 3.4, -6.6, 4.7, -4, 5.5, 4, 5.5, 6.6, 4.7, 8, 3.4, 8, -0.5)
+depth = 40.0
+material = SubResource("StandardMaterial3D_concrete")
+
+[node name="Hill" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.5)
+polygon = PackedVector2Array(15, -0.5, 12.2, 3.6, 8.6, 6.6, 3, 7.6, -3, 7.6, -8.6, 6.6, -12.2, 3.6, -15, -0.5, -8.5, -0.5, -8.5, 6, 8.5, 6, 8.5, -0.5)
+depth = 39.0
+material = SubResource("StandardMaterial3D_earth")
+
+[node name="MouthSouth" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.3)
+polygon = PackedVector2Array(15.5, -0.5, 12.6, 3.9, 8.9, 7, 3, 8, -3, 8, -8.9, 7, -12.6, 3.9, -15.5, -0.5, -8, -0.5, -8, 3.4, -6.6, 4.7, -4, 5.5, 4, 5.5, 6.6, 4.7, 8, 3.4, 8, -0.5)
+depth = 0.9
+material = SubResource("StandardMaterial3D_concrete")
+
+[node name="MouthNorth" type="CSGPolygon3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.4)
+polygon = PackedVector2Array(15.5, -0.5, 12.6, 3.9, 8.9, 7, 3, 8, -3, 8, -8.9, 7, -12.6, 3.9, -15.5, -0.5, -8, -0.5, -8, 3.4, -6.6, 4.7, -4, 5.5, 4, 5.5, 6.6, 4.7, 8, 3.4, 8, -0.5)
+depth = 0.9
+material = SubResource("StandardMaterial3D_concrete")
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="LampSouth" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 3.1, 14)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Lamps/LampSouth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="LampMiddle" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 3.1, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Lamps/LampMiddle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 0)
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Failure" type="Node" parent="Lamps/LampMiddle" node_paths=PackedStringArray("light", "panel")]
+script = ExtResource("2_failure")
+state = 1
+light = NodePath("../Light")
+panel = NodePath("..")
+
+[node name="LampNorth" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 3.1, -14)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Light" type="OmniLight3D" parent="Lamps/LampNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Cars" type="Node3D" parent="."]
+editor_description = "Todos do lado -X: o outro é do ônibus."
+
+[node name="Car1" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-0.94, 0, 0.342, 0, 1, 0, -0.342, 0, -0.94, -4.6, 0, 7)
+
+[node name="Car2" parent="Cars" instance=ExtResource("1_car")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.6, 0, -5)

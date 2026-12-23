@@ -16,12 +16,25 @@ const LINE_HEIGHT := 0.01  # m
 const LAMP_SPACE := 34.0  # m between two lamps, more or less
 const LAMP_SIDE := 6.1  # m from the middle of the road, on the left of the bus
 const LAMP := preload("res://game/world/street_lamp.tscn")
+## m: the pieces of broken asphalt, along the road and across it.
+const TILE := Vector2(0.75, 0.75)
+const TILE_HEIGHT := 0.02  # m
+const TILE_ROUGH := 0.35  # m their corners move
+const PATCH := 4.0  # m: about the size of the holes in the asphalt
+const RUTS: Array[float] = [-4.4, -1.4, 1.4, 4.4]  # m from the middle: where the wheels go
+const RUT_WIDTH := 0.5  # m
 
 @export var asphalt: Material
 @export var paint: Material
+@export var earth: Material
+@export var rut: Material
+
+var _lamps := 0
+var _patches := FastNoiseLite.new()
 
 
 func _ready() -> void:
+	_patches.frequency = 1.0 / PATCH
 	for stop in BusRoute.STOPS.size():
 		var start := BusRoute.stop_way(stop) + STOP_HALF
 		var length := BusRoute.between(stop, 1) - 2.0 * STOP_HALF
@@ -41,18 +54,78 @@ func _build_leg(start: float, length: float) -> void:
 	for index in count:
 		var from := start + index * size
 		var mesh := ArrayMesh.new()
-		_add_strip(mesh, from, size, WIDTH, 0.0, asphalt)
+		if RoadRules.asphalt(from) >= 1.0 and RoadRules.asphalt(from + size) >= 1.0:
+			_add_strip(mesh, from, size, WIDTH, 0.0, asphalt)
+		else:
+			_add_dirt(mesh, from, size)
 		var dash := from + fposmod(start - from, 2.0 * DASH)
 		while dash < from + size:
-			_add_strip(mesh, dash, DASH, LINE_WIDTH, LINE_HEIGHT, paint)
+			if RoadRules.asphalt(dash) >= 1.0 and RoadRules.asphalt(dash + DASH) >= 1.0:
+				_add_strip(mesh, dash, DASH, LINE_WIDTH, LINE_HEIGHT, paint)
 			dash += 2.0 * DASH
 		var picture := MeshInstance3D.new()
 		picture.mesh = mesh
 		add_child(picture)
 
 
+## The dirt road (W80-A): earth with the marks of the wheels, under what is left of the asphalt.
+func _add_dirt(mesh: ArrayMesh, from: float, length: float) -> void:
+	_add_strip(mesh, from, length, WIDTH, 0.0, earth)
+	for side in RUTS:
+		_add_strip(mesh, from, length, RUT_WIDTH, LINE_HEIGHT, rut, side)
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_material(asphalt)
+	tool.set_normal(Vector3.UP)
+	var any := false
+	var across := roundi(WIDTH / TILE.y)
+	for row in range(floori(from / TILE.x), floori((from + length) / TILE.x)):
+		for column in across:
+			if _hole(row, column) < RoadRules.asphalt((row + 0.5) * TILE.x):
+				_add_tile(tool, row, column)
+				any = true
+	if any:
+		tool.commit(mesh)
+
+
+func _add_tile(tool: SurfaceTool, row: int, column: int) -> void:
+	for corner: Vector2i in [
+		Vector2i(0, 0),
+		Vector2i(1, 0),
+		Vector2i(0, 1),
+		Vector2i(0, 1),
+		Vector2i(1, 0),
+		Vector2i(1, 1)
+	]:
+		var at := Vector2i(row, column) + corner
+		# The corners are shared by the tiles around them: with all of them, there is no gap.
+		var along := at.x * TILE.x + (_roll(at.x, at.y + 50) - 0.5) * TILE_ROUGH
+		var side := at.y * TILE.y - WIDTH / 2.0 + (_roll(at.x, at.y + 90) - 0.5) * TILE_ROUGH
+		tool.set_uv(Vector2(side, along))
+		tool.add_vertex(point(along, side, TILE_HEIGHT))
+
+
+## How soon the asphalt breaks there, from 0 (the last one to break) to 1: close places break
+## together, so the holes are bigger than the tiles.
+func _hole(row: int, column: int) -> float:
+	var noise := _patches.get_noise_2d(row * TILE.x, column * TILE.y)
+	return clampf(0.5 + noise * 0.8 + (_roll(row, column) - 0.5) * 0.2, 0.01, 0.99)
+
+
+## A number from 0 to 1, always the same for each place.
+func _roll(row: int, column: int) -> float:
+	return fposmod(sin(row * 12.9898 + column * 78.233) * 43758.5453, 1.0)
+
+
+## A strip of the road, with its middle [param middle] m to the right of the middle of the road.
 func _add_strip(
-	mesh: ArrayMesh, from: float, length: float, width: float, height: float, material: Material
+	mesh: ArrayMesh,
+	from: float,
+	length: float,
+	width: float,
+	height: float,
+	material: Material,
+	middle := 0.0
 ) -> void:
 	var rows := ceili(length / STEP)
 	var tool := SurfaceTool.new()
@@ -63,7 +136,7 @@ func _add_strip(
 		var along := from + length * row / rows
 		for side: float in [-width / 2.0, width / 2.0]:
 			tool.set_uv(Vector2(side, along))
-			tool.add_vertex(point(along, side, height))
+			tool.add_vertex(point(along, middle + side, height))
 	for row in rows:
 		var first := row * 2
 		for corner: int in [0, 2, 1, 1, 2, 3]:
@@ -75,7 +148,11 @@ func _add_lamps(start: float, length: float) -> void:
 	var count := roundi(length / LAMP_SPACE)
 	for index in count:
 		var along := start + length * (index + 0.5) / count
+		if not RoadRules.has_lamp(along):
+			continue
 		var lamp := LAMP.instantiate() as Node3D
+		(lamp.get_node("Failure") as LampFailure).state = RoadRules.lamp_state(_lamps)
+		_lamps += 1
 		var turn := BusRoute.pose(along).basis
 		lamp.transform = Transform3D(turn, point(along, -LAMP_SIDE))
 		add_child(lamp)

@@ -1,7 +1,8 @@
 class_name Prop
 extends RigidBody3D
 ## An object that moves when somebody bumps into it or shoots it (PES-37, W29-A, N86-B):
-## a chair, the fern, the fire extinguisher. The origin of the node is on the floor.
+## a chair, the fern, the fire extinguisher, a can on the road. The origin of the node is on
+## the floor.
 ## It is on physics layer 6 (props), which no player, zombie or shot collides with, so it
 ## never blocks anybody. Only the server moves it (N85-B): the bodies that touch it push it
 ## away, and the Gun of each player pushes it on a shot. The Synchronizer node sends its place
@@ -75,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 		freeze = not decides  # the other PCs only show what the server sends
 	if not decides:
 		return
-	if global_position.y < PropRules.LOWEST:
+	if global_position.y < _home.origin.y + PropRules.LOWEST:
 		restore()
 		return
 	# Before the push: the velocity read here does not know the push of this step yet, so

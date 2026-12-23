@@ -37,6 +37,10 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 		_clear(cells, bounds, place, Rect2(-Road.LANE - half, 0.0, 2.0 * half, 0.0))
 	for stop in BusRoute.STOPS.size():
 		_clear(cells, bounds, BusRoute.stop_pose(stop), CLEARING)
+	var over := RoadRules.TUNNEL_SIDE
+	var length := RoadRules.TUNNEL_LENGTH + 2.0
+	var hill := Rect2(-Road.LANE - over, -length / 2.0, 2.0 * over, length)
+	_clear(cells, bounds, BusRoute.pose(RoadRules.tunnel_middle()), hill)
 	for stop in TowerRules.TRAIL_STOPS:
 		var points := TowerRules.trail(stop)
 		for index in points.size() - 1:

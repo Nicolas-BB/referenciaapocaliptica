@@ -1674,3 +1674,21 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | W79-A | Em volta da torre há uma clareira redonda de uns 30 m, com uma cerca de arame quebrada, que depois serve de arena para o chefe secreto |
 | X247-A | A torre faz um zumbido elétrico baixo, que só se ouve de perto |
 | X248 · 2 | O zumbido é o 649260 do Freesound, escolhido entre três no teste |
+
+## Rodada 131 · Estrada de terra, túnel e sujeira (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W80-A | Do data center ao shopping, o asfalto se quebra aos poucos, vira terra no meio do caminho e volta perto do shopping. Na terra não há postes: só a lanterna e os faróis do ônibus |
+| W81-A | O túnel tem uns 40 m (3 s de ônibus) e fica entre o shopping e o escritório |
+| W82-A | Dentro dele, poucas luzes alaranjadas, uma delas falhando, e dois carros abandonados de um lado, fora do caminho do ônibus |
+| N250-A | Os zumbis não nascem dentro do túnel: só entram pelas duas pontas |
+| W83-A | Latas, papéis, pneus, sacos de lixo, cones e placas tortas na estrada e nas paradas. As latas rolam quando alguém as chuta; o resto é só visual |
+| W84-A | Cerca de 1 em cada 5 postes falha de vez em quando, e alguns já estão apagados |
+
+## Rodada 132 · Céu e texturas (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W85-Ok | Pedido do usuário: efeitos atmosféricos e uma skybox, com a imagem do céu gerada por ele. Quais efeitos, falta decidir |
+| X249-Ok | Pedido do usuário: texturas em tudo, mas não para agora |
