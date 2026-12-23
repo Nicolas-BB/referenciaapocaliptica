@@ -1,4 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/world/lamp_failure.gd" id="1_failure"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
 albedo_color = Color(0.12, 0.12, 0.13, 1)
@@ -50,3 +52,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 4.6, 0)
 light_color = Color(1, 0.75, 0.4, 1)
 light_energy = 5.0
 omni_range = 14.0
+
+[node name="Failure" type="Node" parent="." node_paths=PackedStringArray("light", "panel")]
+script = ExtResource("1_failure")
+light = NodePath("../Light")
+panel = NodePath("../Lamp")

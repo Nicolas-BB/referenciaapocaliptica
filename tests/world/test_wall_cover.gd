@@ -9,7 +9,7 @@ func test_every_wall_of_the_map_gets_a_cover() -> void:
 	await wait_process_frames(3)
 	var walls := get_tree().get_nodes_in_group(WallCover.GROUP)
 	assert_eq(
-		walls.size(), 8, "the office, the balcony, the stairs, the reception, the street, 3 regions"
+		walls.size(), 9, "the office, balcony, stairs, reception, street, 3 regions and the tunnel"
 	)
 	for wall in walls:
 		assert_true(map.is_ancestor_of(wall))

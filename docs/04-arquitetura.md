@@ -78,7 +78,11 @@ game/world/power_tower.tscn a torre de energia (power_tower.gd): os ferros, a lu
 game/world/wire_fence.gd    a cerca de arame quebrada em volta da torre; o desenho do arame fica em wire.gdshader
 game/world/trails.gd        a terra batida das trilhas e da clareira da torre
 game/core/tower_rules.gd    onde ficam a torre, a clareira e as trilhas, e o ritmo da luz
-game/world/road.gd          a estrada entre as paradas, com os postes, desenhada ao longo da rota do ônibus
+game/world/road.gd          a estrada entre as paradas, de asfalto e de terra, com os postes, desenhada ao longo da rota do ônibus
+game/core/road_rules.gd     onde a estrada é de terra, onde fica o túnel e quais postes falham
+game/world/lamp_failure.gd  a lâmpada que falha ou está apagada, nos postes e no túnel
+game/world/tunnel.tscn      o túnel: as paredes, o morro, as luzes e os carros abandonados
+game/world/litter.gd        a sujeira da estrada e das paradas, com as latas (can.tscn) que rolam
 game/world/bus_look.gd      a carroceria do ônibus, montada por código; a pintura fica em bus_paint.gdshader
 game/world/bus_sign.gd      a placa do ônibus com o destino correndo; o desenho fica em bus_sign.gdshader
 game/zombie/zombie_body.gd  o corpo de cada tipo de zumbi: o modelo, as animações e as formas que levam tiro
@@ -508,6 +512,10 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **A torre aparece de todo o mapa,** embora a câmera só enxergue até 150 m. De longe, a imagem dela é trazida para 130 m do jogador e encolhida na mesma medida: na tela, o tamanho é o mesmo. As colisões e o som não saem do lugar.
 - **A cerca de arame** segura os jogadores, mas não os tiros (camada `player_blockers`), e os zumbis dão a volta por ela, porque ela entra no mapa de caminhos.
 - **A luz e o som da torre não passam pela rede.** A luz pisca uma vez a cada 2 s e, com "Luz piscando" desligada nas opções, fica acesa direto.
+- **A estrada de terra e o túnel** (W80-A, W81-A) têm o lugar na `RoadRules`, em metros ao longo da rota. A `Road` usa essas contas para trocar o asfalto por terra e pular os postes, e a `CornRules`, para não plantar milho no túnel. Um teste confere que o túnel da cidade está no lugar que a regra diz.
+- **Os zumbis não nascem sob um teto** (N250-A): a `OpenArea` olha de baixo para cima e de cima para baixo. Só de baixo não basta, porque de dentro de um bloco maciço, como o morro do túnel, o raio não enxerga a face de fora.
+- **A sujeira** (W83-A) cai nos mesmos lugares em todos os PCs, porque o sorteio usa sempre a mesma semente. O que é só visual vira uma malha por trecho de 30 m, desenhada de uma vez. As 24 latas são `Prop`, como as cadeiras: só o servidor as move, e os outros PCs recebem o lugar.
+- **As lâmpadas que falham não passam pela rede** (W84-A): cada PC sorteia as suas. Elas seguem o mesmo limite de segurança da lâmpada do salão, ficam a mais de 60 m umas das outras e, com "Luz piscando" desligada nas opções, ficam acesas direto.
 - **A posição depende só da viagem.** A `BusTrip` (`game/core/bus_trip.gd`) guarda três valores: a parada de onde saiu, quantos trechos vai andar e o relógio, negativo enquanto espera para partir. Com eles, a `BusRules` (`game/core/bus_rules.gd`) diz quanto ele já andou, e a `BusRoute`, onde isso fica. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda os três valores juntos, 4 vezes por segundo (`server_trip`). Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa. As três têm testes.
 - **Partir e chamar:** o toque no E vira um pedido ao servidor, que confere se a pessoa está em pé e perto do painel (`Bus`) ou do botão da parada (`BusStop`). O pedido do painel diz o que a pessoa quer (partir ou cancelar), então dois toques juntos não se desfazem.
 - **O mapa de caminhos em pedaços:** a peça `WalkMap` (`game/world/walk_map.gd`) monta o caminho dos zumbis só no seu retângulo, e o Godot liga os pedaços vizinhos pelas bordas. São um do escritório com a rua e uns 50, de até 56 × 56 m, do descampado. Ao abrir a partida, só o do escritório é montado na hora; os outros ficam prontos em segundo plano (`in_background`), antes de alguém chegar lá. Quando uma porta abre, ou o ônibus para ou sai, só os pedaços que ela toca são refeitos, em segundo plano. Com o ônibus parado, o caminho passa por dentro dele.
