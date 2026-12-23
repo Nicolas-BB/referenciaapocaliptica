@@ -48,6 +48,5 @@ func test_only_the_bloated_one_bursts() -> void:
 		assert_eq(ZombieKinds.bursts(kind), kind == BLOATED, "kind %d" % kind)
 
 
-func test_it_is_slow_and_as_tough_as_the_common_one() -> void:
-	assert_lt(ZombieKinds.speed(BLOATED), Movement.CROUCH_SPEED)
+func test_it_is_as_tough_as_the_common_one() -> void:
 	assert_eq(ZombieKinds.health(BLOATED, 5), ZombieKinds.health(COMMON, 5))

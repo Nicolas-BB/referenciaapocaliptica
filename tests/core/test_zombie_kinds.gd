@@ -15,9 +15,15 @@ func test_the_common_one_has_the_values_of_the_wave() -> void:
 	assert_eq(ZombieKinds.health(COMMON, 4), WaveRules.zombie_health(4))
 
 
-func test_the_fast_one_reaches_who_crouches_but_not_who_walks() -> void:
-	assert_gt(ZombieKinds.speed(FAST), Movement.CROUCH_SPEED)
-	assert_lt(ZombieKinds.speed(FAST), Movement.WALK_SPEED)
+func test_the_fast_one_reaches_who_walks_but_not_who_runs() -> void:
+	assert_gt(ZombieKinds.speed(FAST), Movement.WALK_SPEED)
+	assert_lt(ZombieKinds.speed(FAST), Movement.RUN_SPEED)
+
+
+func test_who_walks_gets_away_from_the_heavy_ones() -> void:
+	assert_eq(ZombieKinds.speed(TANK), 1.5)
+	assert_eq(ZombieKinds.speed(BLOATED), 2.5)
+	assert_lt(ZombieKinds.speed(BLOATED), Movement.WALK_SPEED)
 
 
 func test_the_fast_one_has_half_the_health_of_the_wave() -> void:

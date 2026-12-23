@@ -12,7 +12,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Ônibus antigo com a placa do destino, zumbis pendurados nas janelas, corpos moles, olhos amarelos e o suspense antes da onda (v0.5.4)
 - [x] Ritmo de FPS frenético (RF-61, N226-A a N229-A, v0.5.5). O FPS com 14 e 20 zumbis foi medido no PC de desenvolvimento; falta medir num PC fraco
 - [x] Tela mais limpa (RF-68, H51-A a H55-A, v0.5.5)
-- [ ] Velocidade dos zumbis especiais no ritmo novo (N241-A a N243-A)
+- [x] Velocidade dos zumbis especiais no ritmo novo (N241-A a N243-A, v0.5.6)
 - [ ] Mapa livre, com o milharal, a cerca e a rota orgânica (RF-60, W63-A a W66-A, W72-A)
 - [ ] Torre de energia no meio do mapa, ainda sem a invocação (RF-67, W74-A, W75-A)
 - [ ] Ambientação: sujeira, latas, poste piscando, estrada de terra e túnel (RF-66, W73-A)

@@ -24,7 +24,7 @@ O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chega
 
 | Zumbi | Chega na onda | Cuidado |
 |---|---|---|
-| Estagiário | 4 | Corre: não fique parado nem agachado |
+| Estagiário | 4 | Alcança quem anda: corra ou atire |
 | Estufado | 5 | A barriga verde explode quando ele chega perto ou morre. Mate de longe |
 | Segurança | 7 | Lento, mas muito resistente. Dois golpes dele derrubam você |
 

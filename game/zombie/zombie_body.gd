@@ -3,8 +3,8 @@ extends RefCounted
 ## Builds the 3D body of each kind of zombie (PES-41): the models made with Meshy (X16-Ok,
 ## X183-A), all with the same skeleton, and the shapes the shots hit. Only the file of the
 ## common one has all the clips, and the others borrow them, so every kind hits and falls the
-## same way. The tank and the one that bursts walk with the clip of their own file (X192-A,
-## X197-A), and the common one borrows the walk of the one that bursts: its own drags the feet at
+## same way. The tank and the one that bursts walk with the clip of their own file (X246, X197-A),
+## and the common one borrows the walk of the one that bursts: its own drags the feet at
 ## 0.4 m/s, too slow for N226-A.
 
 ## By kind: the file; the height of the zombie (X42-A, X186-A, X191-A) and of the model in the
@@ -50,8 +50,8 @@ const MODELS := {
 		"body_height": 1.7,
 		"head_radius": 0.17,
 		"arm_area": 1.0,  # its arms are too far from the capsule (N157-A): how thick it is
-		"walk": "Mummy_Stagger_inplace",
-		"feet": 0.44,
+		"walk": "Walking",  # its stagger only goes at 0.44 m/s, too slow for N242-A
+		"feet": 1.63,
 	},
 	ZombieKinds.Kind.BLOATED:
 	{
