@@ -133,6 +133,22 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## The player of this PC, or null: there is none in the menu nor on the dedicated server.
+static func mine(tree: SceneTree) -> Player:
+	for player: Player in tree.get_nodes_in_group(GROUP):
+		if player.is_multiplayer_authority():
+			return player
+	return null
+
+
+## The player of the PC [param peer_id], or null.
+static func of_peer(tree: SceneTree, peer_id: int) -> Player:
+	for player: Player in tree.get_nodes_in_group(GROUP):
+		if player.name.to_int() == peer_id:
+			return player
+	return null
+
+
 ## Server only: back to [param at], standing, with full ammo, at the start of a new match or
 ## back from spectator (N17-A, N22-A, N31-A). Each PC moves its own player (L1-A), so the
 ## server asks the owner.

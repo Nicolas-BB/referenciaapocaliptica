@@ -476,16 +476,18 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **A música do menu** toca no nó `MenuMusic` da `main.tscn`, no canal `Music`. Quando a partida começa, a `main.gd` baixa o volume até zero em 1 s e para a música (N125-A). Voltar ao menu recarrega a cena, e a música começa de novo.
 - **No servidor dedicado sem janela**, nada disso se ouve; no dedicado com janela, a música some do mesmo jeito.
 
-### Ônibus (teste, PES-49)
+### Ônibus e cidade (PES-48)
 
-Um teste para saber cedo se dá para andar dentro de algo que se move, em rede. O código é aproveitado no M6.
-
-- **O trajeto depende só de um relógio.** As contas de `game/core/bus_rules.gd` (`BusRules`, com testes) dizem onde o ônibus está em cada segundo da volta. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda a hora, 4 vezes por segundo. Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa.
+- **A cidade** é a cena `game/world/city.tscn`: as quatro esquinas (`road_corner.tscn`, uma só cena, girada), as três regiões (`gas_station.tscn`, `data_center.tscn` e `mall.tscn`, todas sobre o mesmo chão, `region_ground.tscn`) e o ônibus. A primeira parada é do mapa que recebe a cidade: hoje, a rua do escritório. Tudo se acha por grupo (W50-Ok).
+- **A posição depende só da viagem.** A `BusTrip` (`game/core/bus_trip.gd`) guarda três valores: a parada de onde saiu, quantos trechos vai andar e o relógio, negativo enquanto espera para partir. Com eles, a `BusRules` (`game/core/bus_rules.gd`) diz onde o ônibus está. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda os três valores juntos, 4 vezes por segundo (`server_trip`). Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa. As duas têm testes.
+- **Partir e chamar:** o toque no E vira um pedido ao servidor, que confere se a pessoa está em pé e perto do painel (`Bus`) ou do botão da parada (`BusStop`). O pedido do painel diz o que a pessoa quer (partir ou cancelar), então dois toques juntos não se desfazem.
+- **O mapa de caminhos em pedaços:** a peça `WalkMap` (`game/world/walk_map.gd`) monta o caminho dos zumbis só no seu retângulo, e o Godot liga os pedaços vizinhos pelas bordas. São 8: o escritório com a rua, as 4 esquinas e as 3 regiões. Quando uma porta abre, ou o ônibus para ou sai, só o pedaço dela é refeito, em segundo plano. Com o ônibus parado, o caminho passa por dentro dele.
+- **Só se desenha o que está perto:** a câmera do jogador enxerga até 150 m, e quem está no andar de cima do escritório não desenha nem a cidade nem o ônibus (`FloorView`).
 - **Quem está dentro é levado junto** (K19-Ok): o `Bus` (`game/world/bus.gd`) se move antes dos jogadores e aplica o mesmo passo, com o giro, em quem está com os pés dentro dele (`riding`). O resto do movimento não muda: a velocidade do jogador passa a ser medida em relação ao chão do ônibus.
 - **A posição na rede:** o dono manda três valores juntos, a cada quadro: se está no ônibus (`riding`), onde (`place`) e para onde olha (`turn`). Fora do ônibus, `place` é a posição no mapa, como antes. Dentro, é a posição **dentro do ônibus**, e cada PC põe o colega no seu próprio ônibus. Se fosse a do mapa, o atraso da rede, mesmo pequeno, faria o colega escorregar. As animações também usam o movimento em relação ao chão do ônibus; senão, o colega parado apareceria correndo.
 - **Empurrar** (N90-A): as paredes do ônibus são corpos comuns da camada 1, e a própria física tira da frente quem está no caminho. No teste, ninguém atravessou a parede.
-- **Como abre** (F26-A): com o comando `--onibus`, o `main.gd` troca o mapa por `game/world/bus_test_map.tscn` antes de a partida ficar pronta, e as ondas não começam. A versão do jogo ganha "versão de teste do ônibus", então um PC com o comando e outro sem ele não se conectam.
-- **Falta para o M6:** zumbis dentro do ônibus, armas soltas no chão dele (hoje ficariam paradas no mapa) e os objetos com física.
+- **O teste da PES-49** (o comando `--onibus` e o mapa dele, F26-A) saiu do projeto quando o ônibus entrou no jogo.
+- **Falta:** zumbis dentro do ônibus em movimento e armas soltas no chão dele, que hoje ficam na estrada.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 
@@ -536,8 +538,6 @@ A pasta `core/` é a separação que importa: as **regras puras** ficam fora das
 | Testes (sem abrir o editor) | `<Godot>_console.exe --headless --path . -s res://addons/gut/gut_cmdln.gd` |
 | Servidor dedicado sem janela, pelo código (B1-A) | `<Godot>_console.exe --headless --path .` |
 | Servidor dedicado sem janela, pelo `.exe` da release | `ReferenciaApocaliptica.exe --headless` |
-| Teste do ônibus, pelo código (F26-A) | `<Godot>.exe --path . -- --onibus` |
-| Teste do ônibus num PC sem o projeto | `<Godot>.exe --main-pack onibus.pck -- --onibus`, com o pacote feito por `<Godot>_console.exe --headless --path . --export-pack "Windows Desktop" onibus.pck` |
 
 - O `addons/` fica fora da formatação e do lint, porque o código é de terceiros.
 - Os testes também rodam pelo painel do GUT no editor. As pastas e o prefixo dos testes estão no `.gutconfig.json`.

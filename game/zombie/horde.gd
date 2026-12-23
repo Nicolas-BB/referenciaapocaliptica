@@ -23,7 +23,6 @@ const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
 @export var zombies: Node3D
 @export var spawner: MultiplayerSpawner
 @export var player_spawn_points: Node3D
-@export var navigation: NavigationRegion3D
 
 ## The wave being fought, or the next one during the pause; 0 out of a match. Sent by the
 ## server to every PC when it changes.
@@ -47,14 +46,17 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
-## Server only, when the match opens: builds the navigation map from the map (Z4-A), and
-## builds it again whenever a door opens or closes (F15-A). It also listens to the boards
-## put back, to pay them (G18-A). The waves start with the first player.
+## Server only, when the match opens: builds the navigation map from the map (Z4-A), piece by
+## piece (see [WalkMap]), and builds the piece of a door again whenever it opens or closes
+## (F15-A). It also listens to the boards put back, to pay them (G18-A). The waves start with the
+## first player.
 func open() -> void:
-	navigation.bake_navigation_mesh(false)
+	for piece: WalkMap in get_tree().get_nodes_in_group(WalkMap.GROUP):
+		piece.bake_navigation_mesh(false)
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
-		if not door.opened_changed.is_connected(_on_door_changed):
-			door.opened_changed.connect(_on_door_changed)
+		var rebuild := WalkMap.rebuild_at.bind(get_tree(), door.global_position)
+		if not door.opened_changed.is_connected(rebuild):
+			door.opened_changed.connect(rebuild)
 	for barricade: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
 		if not barricade.rebuilt.is_connected(_on_board_rebuilt):
 			barricade.rebuilt.connect(_on_board_rebuilt)
@@ -95,13 +97,14 @@ func _physics_process(delta: float) -> void:
 	_time_to_retarget -= delta
 	if _time_to_retarget <= 0.0:
 		_time_to_retarget = ZombieRules.TARGET_INTERVAL
+		_bring_back_far_ones()
 		_retarget()
 
 
 ## A new match: the first player came in, or the end screen is over. Every door starts
 ## closed (N32-A), every barricade whole (N34-A), the mystery box and the upgrade machine free,
 ## no gun on the floor (N42-A) and no power-up, on the floor or still lasting (N56-Ok). The
-## chairs and the other objects go back to their places (N87-A).
+## chairs and the other objects go back to their places (N87-A), and the bus to its first stop.
 func _start() -> void:
 	_active = true
 	_time_to_retarget = 0.0
@@ -121,6 +124,8 @@ func _start() -> void:
 		power_ups.clear()
 	for prop: Prop in get_tree().get_nodes_in_group(Prop.GROUP):
 		prop.restore()
+	for bus: Bus in get_tree().get_nodes_in_group(Bus.GROUP):
+		bus.reset()
 
 
 ## The last player left, or everybody is down: all the zombies go away, and the next match
@@ -173,10 +178,40 @@ func _fight(delta: float) -> void:
 func _end_wave() -> void:
 	wave += 1
 	_begin_pause()
+	var colleague := _first_standing()
 	for player: Player in players.get_children():
 		if player.health.state == DownRules.State.SPECTATOR:
 			player.health.reset()
-			player.respawn((player_spawn_points.get_child(player.slot) as Node3D).global_transform)
+			player.respawn(_comeback_place(player, colleague))
+
+
+func _first_standing() -> Player:
+	for player: Player in players.get_children():
+		if player.health.is_standing():
+			return player
+	return null
+
+
+## Where a spectator comes back (N213-A): at the start of the map or at a [BusStop], whichever is
+## closest to [param colleague], who is standing. With the colleague in the bus on its way, at the
+## stop it goes to.
+func _comeback_place(player: Player, colleague: Player) -> Transform3D:
+	var places: Array[Transform3D] = [
+		(player_spawn_points.get_child(player.slot) as Node3D).global_transform
+	]
+	if colleague == null:
+		return places[0]
+	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
+	var on_the_way := bus != null and bus.trip.legs > 0 and colleague.riding
+	for stop: BusStop in get_tree().get_nodes_in_group(BusStop.GROUP):
+		var at := stop.spawn_point(player.slot)
+		if on_the_way and stop.number == bus.trip.next_stop():
+			return at
+		places.append(at)
+	var origins: Array[Vector3] = []
+	for place in places:
+		origins.append(place.origin)
+	return places[ZombieRules.nearest_target(colleague.global_position, origins)]
 
 
 ## The zombies still alive: a dead one lies on the floor for a while, and does not count
@@ -191,12 +226,15 @@ func _alive_zombies() -> Array[Node3D]:
 
 ## Spawns a zombie of [param kind] for one of the players, drawn (N204-A): out of the ground near
 ## her, under the open sky (N208-A), or else through an entry near her. False when there is no
-## free place: the horde tries again in the next frame.
+## free place, or everybody is in the bus on its way: the horde tries again in the next frame.
 func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	var zombie_positions: Array[Vector3] = []
 	for zombie in alive:
 		zombie_positions.append(zombie.global_position)
-	var player := _drawn_player()
+	var drawn := _drawn_player()
+	if drawn == null:
+		return false
+	var player := drawn.global_position
 	var data := {"kind": kind, "health": ZombieKinds.health(kind, wave)}
 	for area: OpenArea in get_tree().get_nodes_in_group(OpenArea.GROUP):
 		if area.has(player):
@@ -214,13 +252,17 @@ func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	return true
 
 
-## The position of the player the next zombie comes for: any one standing.
-func _drawn_player() -> Vector3:
-	var standing := players.get_children().filter(
-		func(player: Player) -> bool: return player.health.is_standing()
+## The player the next zombie comes for: any one standing, but not in the bus on its way, which
+## would leave the zombie behind at once. Null when there is none.
+func _drawn_player() -> Player:
+	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
+	var leaving := bus != null and bus.trip.is_moving()
+	var on_foot := players.get_children().filter(
+		func(player: Player) -> bool: return not (leaving and player.riding)
 	)
-	var drawn: Array[Node] = players.get_children() if standing.is_empty() else standing
-	return (drawn.pick_random() as Node3D).global_position
+	var standing := on_foot.filter(func(player: Player) -> bool: return player.health.is_standing())
+	var drawn: Array[Node] = on_foot if standing.is_empty() else standing
+	return null if drawn.is_empty() else drawn.pick_random() as Player
 
 
 ## An entry near [param player] with its yard free (Z28-A), away from the players (Z7-A), or
@@ -264,6 +306,19 @@ func _create_zombie(data: Dictionary) -> Node:
 	return zombie
 
 
+## The zombies left far behind, mostly by the bus, go away and wait their turn to appear again near
+## somebody (N211-A). They do not count as dead, and nobody earns for them.
+func _bring_back_far_ones() -> void:
+	var positions: Array[Vector3] = []
+	for player: Player in players.get_children():
+		if player.health.state != DownRules.State.SPECTATOR:
+			positions.append(player.global_position)
+	for zombie: Zombie in _alive_zombies():
+		if ZombieRules.is_left_behind(zombie.global_position, positions):
+			_to_spawn.push_front(zombie.kind)
+			zombie.queue_free()
+
+
 ## Only the players standing are targets: the ones down are left alone (Z18-A). A zombie still
 ## outside has none: it is coming in through its entry (Z30-A).
 func _retarget() -> void:
@@ -283,11 +338,6 @@ func _player_positions() -> Array[Vector3]:
 	for player: Node3D in players.get_children():
 		positions.append(player.global_position)
 	return positions
-
-
-## A door opened or closed: the zombies may now walk through it, or no longer (F15-A).
-func _on_door_changed() -> void:
-	navigation.bake_navigation_mesh(false)
 
 
 ## Server only: [param player] put a board back; she earns for it, up to the limit of the wave

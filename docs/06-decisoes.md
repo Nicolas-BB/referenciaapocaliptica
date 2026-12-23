@@ -1526,3 +1526,14 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | W58-A | A rua é curta, de 15 × 40 m, com carros parados |
 | N209-A | Uma arma na parede da recepção; o resto fica nas regiões |
 | N210-A | Depois do teste: na rua, os zumbis saem do chão a 10 a 15 m do jogador (eram 5 a 8 m, muito perto) |
+
+## Rodada 122 · O ônibus e as 4 paradas, PES-48 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| N211-A | O zumbi a mais de 60 m de todos os jogadores some e volta perto de alguém. Não conta como morto nem dá dinheiro |
+| N212-A | O ônibus atropela e mata os zumbis, mas ninguém ganha dinheiro |
+| N213-A | Quem foi eliminado volta na parada mais perto de um colega vivo; se ele estiver no escritório, volta no salão |
+| W59-A | Cada região é uma área aberta de 40 × 40 m, com um prédio simples em que dá para entrar. Os zumbis saem do chão lá fora |
+| G44-A | Daily no posto, Sprint no data center e as duas no shopping. As novidades de cada região vêm com a arte |
+| X232-A | Por enquanto, um aviso na tela e um sinal sonoro; depois, alguém da equipe grava a voz do GPS |

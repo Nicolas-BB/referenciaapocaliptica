@@ -1,10 +1,11 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://game/world/open_area.gd" id="1_open_area"]
 [ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="2_car"]
 [ext_resource type="Script" path="res://game/world/rain.gd" id="3_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="4_rain_sound"]
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="5_floor_view"]
+[ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="6_stop"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
 albedo_color = Color(0.22, 0.22, 0.24, 1)
@@ -73,16 +74,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 0)
 size = Vector3(1, 12, 42)
 material = SubResource("StandardMaterial3D_building")
 
-[node name="EndNorth" type="CSGBox3D" parent="Buildings"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -20.5)
-size = Vector3(15, 12, 1)
-material = SubResource("StandardMaterial3D_building")
-
-[node name="EndSouth" type="CSGBox3D" parent="Buildings"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 20.5)
-size = Vector3(15, 12, 1)
-material = SubResource("StandardMaterial3D_building")
-
 [node name="GroundNorth" type="CSGBox3D" parent="Buildings"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.475, -16.75)
 size = Vector3(1, 2.95, 8.5)
@@ -108,13 +99,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 10.6, 0)
 size = Vector3(9.2, 3.6, 42)
 material = SubResource("StandardMaterial3D_building")
 
+[node name="Stop" parent="." instance=ExtResource("6_stop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6)
+title = "escritório"
+
 [node name="Cars" type="Node3D" parent="."]
+editor_description = "Todos do lado -X: a faixa ao lado da calçada do escritório é do ônibus."
 
 [node name="Car1" parent="Cars" instance=ExtResource("2_car")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, 3.5)
 
 [node name="Car2" parent="Cars" instance=ExtResource("2_car")]
-transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 3, 0, 12)
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -2.6, 0, 14)
 
 [node name="Car3" parent="Cars" instance=ExtResource("2_car")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.3, 0, -4)

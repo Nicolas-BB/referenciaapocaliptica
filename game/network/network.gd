@@ -36,8 +36,6 @@ var _leaving := false
 
 
 func _ready() -> void:
-	if BusRules.test_requested(OS.get_cmdline_user_args()):
-		_version = BusRules.test_version(_version)  # another map: never with the normal game
 	var scene_multiplayer := multiplayer as SceneMultiplayer
 	scene_multiplayer.auth_callback = _on_auth_message
 	scene_multiplayer.peer_authenticating.connect(_on_peer_authenticating)

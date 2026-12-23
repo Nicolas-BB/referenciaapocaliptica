@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3]
+[gd_scene load_steps=52 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
 [ext_resource type="PackedScene" path="res://game/world/reception.tscn" id="16_reception"]
 [ext_resource type="PackedScene" path="res://game/world/office_street.tscn" id="17_street"]
+[ext_resource type="Script" path="res://game/world/walk_map.gd" id="18_walk_map"]
+[ext_resource type="PackedScene" path="res://game/world/city.tscn" id="19_city"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
@@ -175,13 +177,6 @@ size = Vector3(2, 3, 0.3)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ramp"]
 points = PackedVector3Array(0, 0, 0, 1.5, 0, 0, 0, 0.54, 0, 0, 0, -2, 1.5, 0, -2, 0, 0.54, -2)
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_zombies"]
-geometry_source_geometry_mode = 1
-cell_height = 0.05
-agent_height = 1.8
-agent_radius = 0.5
-agent_max_climb = 0.2
 
 [node name="OfficeMap" type="Node3D"]
 
@@ -810,7 +805,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1.5, 12)
 mesh = SubResource("BoxMesh_balcony_post")
 
 [node name="Navigation" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("NavigationMesh_zombies")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -4.49, 0)
+script = ExtResource("18_walk_map")
+size = Vector2(38, 40)
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 
@@ -905,6 +902,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.49, 0)
 
 [node name="Street" parent="." instance=ExtResource("17_street")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -4.49, 0)
+
+[node name="City" parent="." instance=ExtResource("19_city")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.6, -4.49, 0)
 
 [editable path="Doors/Passage"]
 [editable path="Doors/Kitchen"]

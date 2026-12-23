@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/road_corner.tscn" id="1_corner"]
+[ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
+[ext_resource type="PackedScene" path="res://game/world/data_center.tscn" id="3_data_center"]
+[ext_resource type="PackedScene" path="res://game/world/mall.tscn" id="4_mall"]
+[ext_resource type="PackedScene" path="res://game/world/bus.tscn" id="5_bus"]
+
+[node name="City" type="Node3D"]
+editor_description = "A volta do ônibus (PES-48): as esquinas, as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui."
+
+[node name="CornerNorthEast" parent="." instance=ExtResource("1_corner")]
+
+[node name="CornerNorthWest" parent="." instance=ExtResource("1_corner")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="CornerSouthWest" parent="." instance=ExtResource("1_corner")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CornerSouthEast" parent="." instance=ExtResource("1_corner")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+
+[node name="GasStation" parent="." instance=ExtResource("2_gas_station")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -110.1)
+
+[node name="DataCenter" parent="." instance=ExtResource("3_data_center")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -110.1, 0, 0)
+
+[node name="Mall" parent="." instance=ExtResource("4_mall")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 110.1)
+
+[node name="Bus" parent="." instance=ExtResource("5_bus")]

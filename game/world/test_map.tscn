@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://game/world/barricade.tscn" id="3_barricade"]
 [ext_resource type="PackedScene" path="res://game/world/mystery_box.tscn" id="4_mystery_box"]
 [ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="5_upgrade_machine"]
+[ext_resource type="Script" path="res://game/world/walk_map.gd" id="6_walk_map"]
 
 [sub_resource type="Environment" id="Environment_grey"]
 background_mode = 1
@@ -21,13 +22,6 @@ albedo_color = Color(0.7, 0.7, 0.7, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obstacle"]
 albedo_color = Color(0.35, 0.35, 0.35, 1)
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_zombies"]
-geometry_source_geometry_mode = 1
-cell_height = 0.05
-agent_height = 1.8
-agent_radius = 0.5
-agent_max_climb = 0.1
 
 [node name="TestMap" type="Node3D"]
 
@@ -173,7 +167,9 @@ operation = 2
 size = Vector3(1.2, 2.2, 1.4)
 
 [node name="Navigation" type="NavigationRegion3D" parent="."]
-navigation_mesh = SubResource("NavigationMesh_zombies")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+script = ExtResource("6_walk_map")
+size = Vector2(70, 60)
 
 [node name="SpawnPoints" type="Node3D" parent="."]
 

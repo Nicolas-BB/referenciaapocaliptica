@@ -111,13 +111,12 @@ power_ups = NodePath("../PowerUps")
 [node name="PowerUpSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../PowerUps")
 
-[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points", "navigation")]
+[node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points")]
 script = ExtResource("6_horde")
 players = NodePath("../Players")
 zombies = NodePath("../Zombies")
 spawner = NodePath("../ZombieSpawner")
 player_spawn_points = NodePath("../World/SpawnPoints")
-navigation = NodePath("../World/Navigation")
 
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="Horde"]
 root_path = NodePath("..")

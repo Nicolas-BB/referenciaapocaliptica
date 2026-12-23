@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/region_ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="2_stop"]
+[ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="3_wall_weapon"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.5, 0.55, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rack"]
+albedo_color = Color(0.1, 0.11, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_machine"]
+albedo_color = Color(0.6, 0.62, 0.64, 1)
+
+[node name="DataCenter" type="Node3D"]
+script = ExtResource("4_floor_view")
+editor_description = "O data center (W53-Ok), em blocos cinza (D45-A): um prédio fechado, com corredores entre os servidores (W59-A). A origem fica no chão, no meio da rua, e o prédio é o lado +X."
+
+[node name="Ground" parent="." instance=ExtResource("1_ground")]
+
+[node name="Stop" parent="." instance=ExtResource("2_stop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6)
+number = 2
+title = "data center"
+
+[node name="Building" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2, 0)
+size = Vector3(20, 4, 16)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Inside" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.75, 0)
+operation = 2
+size = Vector3(19.4, 3.7, 15.4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Door" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.2, 0)
+operation = 2
+size = Vector3(1, 2.8, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SideDoor" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42, 1.2, 8)
+operation = 2
+size = Vector3(2, 2.8, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="RackNorth" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.1, -4.4)
+size = Vector3(10, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack")
+
+[node name="RackMiddleNorth" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.1, -1.6)
+size = Vector3(10, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack")
+
+[node name="RackMiddleSouth" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.1, 1.6)
+size = Vector3(10, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack")
+
+[node name="RackSouth" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.1, 4.4)
+size = Vector3(10, 2.2, 0.9)
+material = SubResource("StandardMaterial3D_rack")
+
+[node name="Machines" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Cooler" type="CSGBox3D" parent="Machines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, -9)
+size = Vector3(3, 2.4, 2)
+material = SubResource("StandardMaterial3D_machine")
+
+[node name="Generator" type="CSGBox3D" parent="Machines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, 11)
+size = Vector3(3, 2.4, 2)
+material = SubResource("StandardMaterial3D_machine")
+
+[node name="LightFront" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3.2, 0)
+light_color = Color(0.6, 0.8, 1, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="LightBack" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 3.2, 0)
+light_color = Color(0.6, 0.8, 1, 1)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="Sprint" parent="." instance=ExtResource("3_wall_weapon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 43.7, 0, -1.5)
+weapon = 2

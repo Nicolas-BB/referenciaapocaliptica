@@ -1,0 +1,97 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/region_ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="2_stop"]
+[ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="3_wall_weapon"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.68, 0.6, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
+albedo_color = Color(0.8, 0.78, 0.74, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kiosk"]
+albedo_color = Color(0.3, 0.45, 0.42, 1)
+
+[node name="Mall" type="Node3D"]
+script = ExtResource("4_floor_view")
+editor_description = "O shopping (W53-Ok), em blocos cinza (D45-A): um salão grande, com duas entradas (W59-A). A origem fica no chão, no meio da rua, e o shopping é o lado +X."
+
+[node name="Ground" parent="." instance=ExtResource("1_ground")]
+
+[node name="Stop" parent="." instance=ExtResource("2_stop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6)
+number = 3
+title = "shopping"
+
+[node name="Building" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.75, 0)
+size = Vector3(22, 5.5, 26)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Inside" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.5, 0)
+operation = 2
+size = Vector3(21.4, 5.2, 25.4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="FrontDoor" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.4, 0)
+operation = 2
+size = Vector3(1, 3.2, 5)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="SideDoor" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.2, 13)
+operation = 2
+size = Vector3(3, 2.8, 1)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="PillarNorthWest" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.6, -6)
+size = Vector3(0.8, 5.2, 0.8)
+material = SubResource("StandardMaterial3D_pillar")
+
+[node name="PillarNorthEast" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2.6, -6)
+size = Vector3(0.8, 5.2, 0.8)
+material = SubResource("StandardMaterial3D_pillar")
+
+[node name="PillarSouthWest" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.6, 6)
+size = Vector3(0.8, 5.2, 0.8)
+material = SubResource("StandardMaterial3D_pillar")
+
+[node name="PillarSouthEast" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2.6, 6)
+size = Vector3(0.8, 5.2, 0.8)
+material = SubResource("StandardMaterial3D_pillar")
+
+[node name="Kiosk" type="CSGBox3D" parent="Building"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 1.2, 0)
+size = Vector3(4, 2.4, 3)
+material = SubResource("StandardMaterial3D_kiosk")
+
+[node name="LightNorth" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 4.4, -6)
+light_color = Color(1, 0.9, 0.95, 1)
+light_energy = 3.0
+omni_range = 14.0
+
+[node name="LightSouth" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 4.4, 6)
+light_color = Color(1, 0.9, 0.95, 1)
+light_energy = 3.0
+omni_range = 14.0
+
+[node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, -6)
+weapon = 1
+
+[node name="Sprint" parent="." instance=ExtResource("3_wall_weapon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, 6)
+weapon = 2
