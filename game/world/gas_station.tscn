@@ -1,0 +1,112 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/region_ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="2_stop"]
+[ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="3_wall_weapon"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.65, 0.62, 0.58, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_canopy"]
+albedo_color = Color(0.7, 0.2, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+
+[node name="GasStation" type="Node3D"]
+script = ExtResource("4_floor_view")
+editor_description = "O posto de gasolina (W53-Ok), em blocos cinza (D45-A): a cobertura com as bombas e a loja, em que dá para entrar (W59-A). A origem fica no chão, no meio da rua, e o posto é o lado +X."
+
+[node name="Ground" parent="." instance=ExtResource("1_ground")]
+
+[node name="Stop" parent="." instance=ExtResource("2_stop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6)
+number = 1
+title = "posto de gasolina"
+
+[node name="Shop" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.75, 0)
+size = Vector3(12, 3.5, 10)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Inside" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.5, 0)
+operation = 2
+size = Vector3(11.4, 3.2, 9.4)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Door" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.2, 0)
+operation = 2
+size = Vector3(1, 2.8, 3)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WindowNorth" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.8, -3.2)
+operation = 2
+size = Vector3(1, 1.4, 2)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="WindowSouth" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 1.8, 3.2)
+operation = 2
+size = Vector3(1, 1.4, 2)
+material = SubResource("StandardMaterial3D_wall")
+
+[node name="Counter" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0.55, 2.9)
+size = Vector3(4, 1.1, 0.8)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Shelf" type="CSGBox3D" parent="Shop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0.8, -2.2)
+size = Vector3(4, 1.6, 0.7)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="Canopy" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Roof" type="CSGBox3D" parent="Canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.7, 0)
+size = Vector3(9, 0.5, 14)
+material = SubResource("StandardMaterial3D_canopy")
+
+[node name="PostNorth" type="CSGBox3D" parent="Canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.25, -5.5)
+size = Vector3(0.4, 4.5, 0.4)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="PostSouth" type="CSGBox3D" parent="Canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 2.25, 5.5)
+size = Vector3(0.4, 4.5, 0.4)
+material = SubResource("StandardMaterial3D_dark")
+
+[node name="PumpNorth" type="CSGBox3D" parent="Canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.2, -2.5)
+size = Vector3(0.7, 2.4, 1.2)
+material = SubResource("StandardMaterial3D_canopy")
+
+[node name="PumpSouth" type="CSGBox3D" parent="Canopy"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.2, 2.5)
+size = Vector3(0.7, 2.4, 1.2)
+material = SubResource("StandardMaterial3D_canopy")
+
+[node name="ShopLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 2.6, 0)
+light_color = Color(0.85, 1, 0.95, 1)
+light_energy = 2.0
+omni_range = 9.0
+
+[node name="CanopyLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4, 0)
+light_color = Color(0.9, 0.97, 1, 1)
+light_energy = 3.0
+omni_range = 11.0
+
+[node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, -1.5)
+weapon = 1

@@ -34,6 +34,10 @@ Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda c
 
 A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não há tábuas: os zumbis saem do chão perto de você.
 
+### Ônibus
+
+Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Aperte **E** no botão da placa da parada para chamá-lo, ou vá a pé pela estrada.
+
 ### Caixa e power-ups
 
 Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai a **Deadline**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
@@ -66,7 +70,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Recarregar | R |
 | Golpe de régua | V |
 | Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
-| Comprar arma, munição ou porta; usar a caixa e a impressora; pegar arma do chão | E (um toque) |
+| Comprar arma, munição ou porta; usar a caixa e a impressora; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Ligar ou desligar a lanterna | F |

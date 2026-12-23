@@ -142,9 +142,10 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok, E12-A |
 | RF-57 | A tempestade continua ao ar livre: chuva e relâmpago na rua e no caminho do ônibus | W48-Ok |
 
-Decisões das rodadas 119 a 121 (2026-12-22):
+Decisões das rodadas 119 a 122 (2026-12-22 e 23):
 
 - as regiões (RF-50) ficam na mesma partida, ligadas por um ônibus de 4 paradas: a rua do escritório, o posto de gasolina, o data center e o shopping (E19-A, W51-B, W53-Ok);
+- em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte;
 - tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte.
 
 ## M7 · Puzzles e internet (v0.7.0)

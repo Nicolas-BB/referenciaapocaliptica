@@ -1,11 +1,46 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://game/world/bus.gd" id="1_bus"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="3_theme"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bus_horn.ogg" id="4_horn"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bus_chime.ogg" id="5_chime"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bus_engine.ogg" id="6_engine"]
+[ext_resource type="Script" path="res://game/world/rain.gd" id="7_rain"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="8_rain_sound"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="9_floor_view"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bus"]
-properties/0/path = NodePath(".:server_clock")
+properties/0/path = NodePath(".:server_trip")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_panel"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_button"]
+albedo_color = Color(0.2, 1, 0.45, 1)
+emission_enabled = true
+emission = Color(0.2, 1, 0.45, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_headlight"]
+albedo_color = Color(1, 0.95, 0.8, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.7, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+material = SubResource("StandardMaterial3D_panel")
+size = Vector3(0.9, 0.35, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_button"]
+material = SubResource("StandardMaterial3D_button")
+size = Vector3(0.16, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_headlight"]
+material = SubResource("StandardMaterial3D_headlight")
+size = Vector3(0.4, 0.22, 0.04)
 
 [node name="Bus" type="StaticBody3D"]
 process_physics_priority = -1
@@ -15,3 +50,89 @@ script = ExtResource("1_bus")
 [node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_interval = 0.25
 replication_config = SubResource("SceneReplicationConfig_bus")
+
+[node name="Look" type="Node3D" parent="."]
+editor_description = "Tudo o que se vê do ônibus. As caixas entram aqui quando o jogo abre; de cima, no escritório, nada disto é desenhado."
+script = ExtResource("9_floor_view")
+
+[node name="Panel" type="MeshInstance3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -4.25)
+mesh = SubResource("BoxMesh_panel")
+
+[node name="Button" type="MeshInstance3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -4.22)
+mesh = SubResource("BoxMesh_button")
+
+[node name="HeadlightLeft" type="MeshInstance3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.65, -4.51)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_headlight")
+
+[node name="HeadlightRight" type="MeshInstance3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.65, -4.51)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_headlight")
+
+[node name="FrontLight" type="SpotLight3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.4, -4.6)
+light_color = Color(1, 0.93, 0.75, 1)
+light_energy = 8.0
+spot_range = 28.0
+spot_angle = 38.0
+
+[node name="InsideLight" type="OmniLight3D" parent="Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+light_color = Color(0.95, 1, 0.92, 1)
+light_energy = 1.6
+omni_range = 7.0
+
+[node name="Horn" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -4.6)
+stream = ExtResource("4_horn")
+unit_size = 15.0
+max_distance = 120.0
+bus = &"Effects"
+
+[node name="Chime" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+stream = ExtResource("5_chime")
+unit_size = 5.0
+max_distance = 15.0
+bus = &"Effects"
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -3)
+stream = ExtResource("6_engine")
+unit_size = 5.0
+max_distance = 45.0
+autoplay = true
+bus = &"Effects"
+
+[node name="Rain" type="Node3D" parent="."]
+editor_description = "A chuva no teto: na estrada, longe das paradas, é a única que se ouve."
+script = ExtResource("7_rain")
+
+[node name="Roof" type="AudioStreamPlayer3D" parent="Rain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+stream = ExtResource("8_rain_sound")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+visible = false
+
+[node name="Notice" type="Label" parent="Hud"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 112.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+horizontal_alignment = 1

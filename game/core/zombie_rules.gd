@@ -21,6 +21,7 @@ const SPEED_WINDOW := 0.2  # s: each PC averages the speed it sees over about th
 const FLOOR_HEIGHT := 2.6  # m: a bigger difference of height is another floor (PES-47)
 const STAIRS_DISTANCE := 30.0  # m added to a target on another floor, for the way by the stairs
 const ENTRY_RANGE := 30.0  # m: the entries farther than this from the player do not count (N204-A)
+const LEFT_BEHIND := 60.0  # m from every player: farther, it comes back near somebody (N211-A)
 
 
 ## True when two heights are on different floors of a building.
@@ -42,6 +43,12 @@ static func nearest_target(from: Vector3, targets: Array[Vector3]) -> int:
 			nearest = index
 			nearest_distance = distance
 	return nearest
+
+
+## True when a zombie at [param from] is too far from every one of the [param players] (N211-A).
+## With no players, nobody left it.
+static func is_left_behind(from: Vector3, players: Array[Vector3]) -> bool:
+	return not players.is_empty() and _distance_to_nearest(from, players) > LEFT_BEHIND
 
 
 ## The indexes of the entries near [param player] (N204-A): on the same floor, up to

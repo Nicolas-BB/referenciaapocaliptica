@@ -1,13 +1,23 @@
 class_name Bus
 extends StaticBody3D
-## The bus that goes round the map (PES-49), for now made of boxes. Its place depends only on
-## the clock (see [BusRules]): every PC moves its own bus, and the Synchronizer node sends the
-## clock of the server four times a second, so all of them show it in the same place.
+## The bus that goes round the city (PES-48), for now made of boxes (D45-A). Its place depends
+## only on its [BusTrip]: every PC moves its own bus, and the Synchronizer node sends the trip of
+## the server four times a second, so all of them show it in the same place. The parent of the
+## node is in the middle of the lap, on the ground.
+##
+## Nobody drives it (X231-A). It leaves when a player inside taps E at the panel at the front
+## (N205-A), or when somebody calls it from a [BusStop] (N206-A); the server decides.
 ##
 ## It moves before the players (see process_physics_priority) and takes along the ones inside
-## (K19-Ok). The others on its way are pushed by its walls, with no damage (N90-A).
+## (K19-Ok). The others on its way are pushed by its walls, with no damage (N90-A); the zombies die,
+## and nobody earns for it (N212-A). Standing, it is part of the navigation map.
 
 const GROUP := &"buses"
+const REQUEST_WAIT := 0.5  # s between two requests, while the answer of the server comes
+const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
+const ENGINE_IDLE_DB := -10.0
+const ENGINE_FULL_DB := 0.0
+const ENGINE_FULL_PITCH := 1.6  # standing, it is 1
 
 const BODY_COLOR := Color(0.95, 0.7, 0.1)
 const ROOF_COLOR := Color(0.9, 0.9, 0.88)
@@ -43,13 +53,30 @@ const PARTS := [
 	[Vector3(1.45, 1.525, 4.45), Vector3(0.1, 1.15, 0.1), BODY_COLOR],
 ]
 
-## The clock of the server, in s. The server sends it; between two messages it goes on here.
-var server_clock := 0.0
-## The clock this PC moves its bus by, always near the one of the server.
-var clock := 0.0
+## The trip this PC moves its bus by. On the server it is the real one; on the others, always near
+## the one of the server.
+var trip := BusTrip.new()
+## The trip of the server, sent as one value (see [method BusTrip.pack]). Between two messages it
+## goes on here.
+var server_trip: Vector3:
+	get:
+		return trip.pack() if multiplayer.is_server() else _server_trip.pack()
+	set(value):
+		_server_trip.unpack(value)
 
+var _server_trip := BusTrip.new()
 var _step := Transform3D.IDENTITY  # how it moved in the last physics frame
 var _step_time := 1.0  # s that frame took
+var _solid := false  # true while it stands and is part of the navigation map
+var _was_waiting := false
+var _was_moving := false
+var _request_wait := 0.0
+
+@onready var _prompt: KeyPrompt = $Hud/Prompt
+@onready var _notice: Label = $Hud/Notice
+@onready var _horn: AudioStreamPlayer3D = $Horn
+@onready var _chime: AudioStreamPlayer3D = $Chime
+@onready var _engine: AudioStreamPlayer3D = $Engine
 
 
 func _enter_tree() -> void:
@@ -57,19 +84,26 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	for part: Array in PARTS:
-		_add_box(part[0], part[1], part[2])
-	global_transform = BusRules.pose(BusRules.distance(clock))
+	_build()
+	transform = BusRules.pose(trip.distance())
+	_prompt.hide()
+	_notice.hide()
+	(_engine.stream as AudioStreamOggVorbis).loop = true
+	_set_solid(true)
 
 
 func _physics_process(delta: float) -> void:
 	_advance(delta)
 	var before := global_transform
-	global_transform = BusRules.pose(BusRules.distance(clock))
+	transform = BusRules.pose(trip.distance())
 	_step = global_transform * before.affine_inverse()
 	_step_time = delta
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
 		player.ride_along(_step)
+	if multiplayer.is_server():
+		_run_over()
+	_follow_changes()
+	_show_texts(delta)
 
 
 ## m/s of the bus at [param point], which is moving with it: in the corners, the back and the
@@ -78,28 +112,135 @@ func velocity_at(point: Vector3) -> Vector3:
 	return (point - _step.affine_inverse() * point) / _step_time
 
 
+## Server only: somebody called it from the stop [param number]. It goes there straight, taking
+## whoever is inside (N206-A). It answers only when it stands with nothing to do.
+func call_to(number: int) -> void:
+	var legs := trip.legs_to(number)
+	if trip.legs == 0 and legs > 0:
+		trip.start(legs, BusRules.CALL_WAIT)
+
+
+## Server only: back to the first stop, at a new match.
+func reset() -> void:
+	trip.stand(0)
+
+
 func _advance(delta: float) -> void:
-	clock = fposmod(clock + delta, BusRules.LAP_TIME)
-	if multiplayer.is_server():
-		server_clock = clock
+	trip.advance(delta)
+	if not multiplayer.is_server():
+		_server_trip.advance(delta)
+		trip.follow(_server_trip, delta)
+
+
+## On every PC: the horn when it is told to leave, the chime at the departure, the engine by the
+## speed, and the navigation map when it stops and when it leaves.
+func _follow_changes() -> void:
+	if trip.is_waiting() and not _was_waiting:
+		_horn.play()
+	if trip.is_moving() and not _was_moving:
+		_chime.play()
+	_was_waiting = trip.is_waiting()
+	_was_moving = trip.is_moving()
+	_set_solid(not _was_moving)
+	var pace := clampf(velocity_at(global_position).length() / BusRules.SPEED, 0.0, 1.0)
+	_engine.volume_db = lerpf(ENGINE_IDLE_DB, ENGINE_FULL_DB, pace)
+	_engine.pitch_scale = lerpf(1.0, ENGINE_FULL_PITCH, pace)
+
+
+func _set_solid(value: bool) -> void:
+	if value == _solid:
 		return
-	server_clock = fposmod(server_clock + delta, BusRules.LAP_TIME)
-	clock = BusRules.follow_clock(clock, server_clock, delta)
+	_solid = value
+	if _solid:
+		add_to_group(WalkMap.SOURCE_GROUP)
+	else:
+		remove_from_group(WalkMap.SOURCE_GROUP)
+	WalkMap.rebuild_at(get_tree(), global_position)
 
 
-func _add_box(middle: Vector3, size: Vector3, color: Color) -> void:
-	var box := BoxShape3D.new()
-	box.size = size
-	var shape := CollisionShape3D.new()
-	shape.shape = box
-	shape.position = middle
-	add_child(shape)
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	mesh.material = material
-	var visual := MeshInstance3D.new()
-	visual.mesh = mesh
-	visual.position = middle
-	add_child(visual)
+## Server only: the zombies it gets die, the ones inside too, until they can ride it. Nobody earns
+## for it (N212-A), and the Estufado falls without bursting.
+func _run_over() -> void:
+	var speed := velocity_at(global_position).length()
+	if speed < BusRules.RUN_OVER_SPEED:
+		return
+	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
+		if zombie.is_alive() and BusRules.runs_over(to_local(zombie.global_position), speed):
+			zombie.take_damage(zombie.health, false)
+
+
+## The line at the panel and the notice, for the player of this PC, when she is inside.
+func _show_texts(delta: float) -> void:
+	_request_wait -= delta
+	var player := Player.mine(get_tree())
+	var inside := player != null and player.riding
+	var notice := trip.notice(BusStop.titles(get_tree())) if inside else ""
+	_notice.visible = not notice.is_empty()
+	_notice.text = notice
+	var line := PackedStringArray()
+	if inside and Player.controls_enabled and _can_use_panel(player):
+		line = trip.panel_prompt(Options.key_name("interact"), BusStop.titles(get_tree()))
+	_prompt.visible = not line.is_empty()
+	if line.is_empty():
+		return
+	_prompt.show_prompt(line)
+	if _request_wait > 0.0 or not Input.is_action_just_pressed("interact"):
+		return
+	_request_wait = REQUEST_WAIT
+	if multiplayer.is_server():
+		_use_panel(trip.is_waiting())
+	else:
+		_request_panel.rpc_id(1, trip.is_waiting())
+
+
+## Sent by the PC of a player to the server: "leave" or, with [param give_up], "do not leave".
+@rpc("any_peer", "call_remote", "reliable")
+func _request_panel(give_up: bool) -> void:
+	if not multiplayer.is_server():
+		return
+	var player := Player.of_peer(get_tree(), multiplayer.get_remote_sender_id())
+	if player != null and player.riding and _can_use_panel(player, REQUEST_SLACK):
+		_use_panel(give_up)
+
+
+## Server only: leaves to the next stop (N205-A), or gives it up before the departure (N207-A).
+## Two players tapping together do not undo each other: each one says what she wants.
+func _use_panel(give_up: bool) -> void:
+	if give_up and trip.is_waiting():
+		trip.stand(trip.stop)
+	elif not give_up and trip.legs == 0:
+		trip.start(1, BusRules.DEPART_WAIT)
+
+
+## Standing at the panel, with no colleague down within reach: she comes first (K7-A).
+func _can_use_panel(player: Player, slack := 0.0) -> bool:
+	return (
+		player.health.is_standing()
+		and player.revive_target == null
+		and BusRules.can_use_panel(player.place, slack)
+	)
+
+
+## One collision for each box, and one mesh for all the boxes of a color, to spare the weak PCs.
+func _build() -> void:
+	var meshes := {}  # color -> SurfaceTool
+	for part: Array in PARTS:
+		var place := Transform3D(Basis(), part[0])
+		var box := BoxShape3D.new()
+		box.size = part[1]
+		var shape := CollisionShape3D.new()
+		shape.shape = box
+		shape.transform = place
+		add_child(shape)
+		var mesh := BoxMesh.new()
+		mesh.size = part[1]
+		if not meshes.has(part[2]):
+			meshes[part[2]] = SurfaceTool.new()
+		(meshes[part[2]] as SurfaceTool).append_from(mesh, 0, place)
+	for color: Color in meshes:
+		var material := StandardMaterial3D.new()
+		material.albedo_color = color
+		var visual := MeshInstance3D.new()
+		visual.mesh = (meshes[color] as SurfaceTool).commit()
+		visual.material_override = material
+		$Look.add_child(visual)

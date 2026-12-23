@@ -231,3 +231,5 @@ O repositório é público, então:
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |
+
+Três sons do ônibus são **provisórios** e não vêm do Freesound: a buzina (`bus_horn.ogg`), o sinal dos avisos (`bus_chime.ogg`) e o motor (`bus_engine.ogg`). São tons puros, feitos por conta com o ffmpeg, sem autor nem licença de terceiros. Os definitivos entram com a arte do ônibus.

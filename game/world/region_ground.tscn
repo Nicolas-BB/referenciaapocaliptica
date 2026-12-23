@@ -1,0 +1,121 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/world/open_area.gd" id="1_open_area"]
+[ext_resource type="Script" path="res://game/world/walk_map.gd" id="2_walk_map"]
+[ext_resource type="PackedScene" path="res://game/world/street_lamp.tscn" id="3_lamp"]
+[ext_resource type="Script" path="res://game/world/rain.gd" id="4_rain"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="5_rain_sound"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plaza"]
+albedo_color = Color(0.32, 0.32, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
+albedo_color = Color(0.45, 0.45, 0.46, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
+albedo_color = Color(0.4, 0.4, 0.43, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sidewalk"]
+material = SubResource("StandardMaterial3D_sidewalk")
+size = Vector2(3, 40)
+
+[node name="RegionGround" type="Node3D"]
+editor_description = "O que toda região da cidade tem (W59-A): a rua da parada, uma área aberta de 40 × 40 m e os prédios que a fecham, em blocos cinza (D45-A). A origem fica no chão, no meio da rua, e a área é o lado +X."
+
+[node name="Ground" type="Node3D" parent="." groups=["navigation_mesh_source_group"]]
+
+[node name="Road" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(15, 1, 40)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="Plaza1" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.5, 0)
+use_collision = true
+size = Vector3(20, 1, 40)
+material = SubResource("StandardMaterial3D_plaza")
+
+[node name="Plaza2" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.5, 0)
+use_collision = true
+size = Vector3(20, 1, 40)
+material = SubResource("StandardMaterial3D_plaza")
+
+[node name="SidewalkStop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="SidewalkAcross" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.01, 0)
+mesh = SubResource("PlaneMesh_sidewalk")
+
+[node name="Buildings" type="Node3D" parent="." groups=["navigation_mesh_source_group"]]
+
+[node name="Across" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 0)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 12, 42)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="Back" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 6, 0)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 12, 42)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="North" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 6, -20.5)
+cast_shadow = 0
+use_collision = true
+size = Vector3(40, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="South" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 6, 20.5)
+cast_shadow = 0
+use_collision = true
+size = Vector3(40, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="StreetNorth" parent="Lamps" instance=ExtResource("3_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -10)
+
+[node name="StreetSouth" parent="Lamps" instance=ExtResource("3_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 10)
+
+[node name="PlazaNorth" parent="Lamps" instance=ExtResource("3_lamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18, 0, -18)
+
+[node name="PlazaSouth" parent="Lamps" instance=ExtResource("3_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18, 0, 18)
+
+[node name="OpenArea" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("1_open_area")
+size = Vector2(55, 40)
+
+[node name="WalkMap" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("2_walk_map")
+size = Vector2(58, 40)
+
+[node name="Rain" type="Node3D" parent="."]
+script = ExtResource("4_rain")
+
+[node name="Street" type="AudioStreamPlayer3D" parent="Rain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 0)
+stream = ExtResource("5_rain_sound")
+bus = &"Effects"
+
+[node name="Plaza" type="AudioStreamPlayer3D" parent="Rain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 3, 0)
+stream = ExtResource("5_rain_sound")
+bus = &"Effects"

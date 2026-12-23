@@ -1,0 +1,129 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/world/open_area.gd" id="1_open_area"]
+[ext_resource type="Script" path="res://game/world/walk_map.gd" id="2_walk_map"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="3_floor_view"]
+[ext_resource type="PackedScene" path="res://game/world/street_lamp.tscn" id="4_lamp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
+albedo_color = Color(0.4, 0.4, 0.43, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+albedo_color = Color(0.75, 0.65, 0.2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_line_first"]
+material = SubResource("StandardMaterial3D_line")
+size = Vector2(0.15, 82)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_line_second"]
+material = SubResource("StandardMaterial3D_line")
+size = Vector2(82, 0.15)
+
+[node name="RoadCorner" type="Node3D"]
+script = ExtResource("3_floor_view")
+editor_description = "O caminho entre a parada do lado leste e a do lado norte, com a curva, em blocos cinza (D45-A). A origem fica no chão, no meio da cidade; os outros três são este, girado. O chão é dividido em pedaços, porque cada um só recebe a luz de 8 lâmpadas."
+
+[node name="Ground" type="Node3D" parent="." groups=["navigation_mesh_source_group"]]
+
+[node name="First1" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, -0.5, -40)
+use_collision = true
+size = Vector3(15, 1, 40)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="First2" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, -0.5, -81.3)
+use_collision = true
+size = Vector3(15, 1, 42.6)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="Corner" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, -0.5, -110.1)
+use_collision = true
+size = Vector3(15, 1, 15)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="Second1" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.3, -0.5, -110.1)
+use_collision = true
+size = Vector3(42.6, 1, 15)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="Second2" type="CSGBox3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -0.5, -110.1)
+use_collision = true
+size = Vector3(40, 1, 15)
+material = SubResource("StandardMaterial3D_road")
+
+[node name="LineFirst" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0.01, -61)
+mesh = SubResource("PlaneMesh_line_first")
+
+[node name="LineSecond" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0.01, -110.1)
+mesh = SubResource("PlaneMesh_line_second")
+
+[node name="Buildings" type="Node3D" parent="." groups=["navigation_mesh_source_group"]]
+
+[node name="InnerFirst" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.1, 6, -61.8)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 12, 81.6)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="InnerSecond" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.3, 6, -102.1)
+cast_shadow = 0
+use_collision = true
+size = Vector3(80.6, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="OuterFirst" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118.1, 6, -69.8)
+cast_shadow = 0
+use_collision = true
+size = Vector3(1, 12, 97.6)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="OuterSecond" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.3, 6, -118.1)
+cast_shadow = 0
+use_collision = true
+size = Vector3(96.6, 12, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="First1" parent="Lamps" instance=ExtResource("4_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -36)
+
+[node name="First2" parent="Lamps" instance=ExtResource("4_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -70)
+
+[node name="Corner" parent="Lamps" instance=ExtResource("4_lamp")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 103.8, 0, -103.8)
+
+[node name="Second1" parent="Lamps" instance=ExtResource("4_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 70, 0, -104)
+
+[node name="Second2" parent="Lamps" instance=ExtResource("4_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36, 0, -104)
+
+[node name="OpenAreaFirst" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, -68.8)
+script = ExtResource("1_open_area")
+size = Vector2(15, 97.6)
+
+[node name="OpenAreaSecond" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.3, 0, -110.1)
+script = ExtResource("1_open_area")
+size = Vector2(82.6, 15)
+
+[node name="WalkMap" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.5, 0, -69.5)
+script = ExtResource("2_walk_map")
+size = Vector2(99, 99)

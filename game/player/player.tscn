@@ -74,6 +74,7 @@ script = ExtResource("5_character")
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 fov = 75.0
+far = 150.0
 
 [node name="Gun" parent="Camera3D" instance=ExtResource("2_gun")]
 
