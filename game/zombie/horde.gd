@@ -41,6 +41,7 @@ var _spawn_wait := 0.0  # s until the next zombie may appear
 var _boarded := 0  # how many climbed into the bus in this trip, or lost their turn (N215-A)
 var _board_wait := 0.0  # s until the next one may climb in
 var _time_to_retarget := 0.0
+var _fog_pack := FogPack.new()
 var _rebuild_earned := {}  # peer id -> money earned rebuilding in this wave (G18-A)
 
 
@@ -98,6 +99,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_count_pause(delta)
 	_send_aboard(delta)
+	_fog_pack.work(delta, players.get_children(), zombies.get_children(), _spawn_in_fog)
 	_time_to_retarget -= delta
 	if _time_to_retarget <= 0.0:
 		_time_to_retarget = ZombieRules.TARGET_INTERVAL
@@ -138,6 +140,7 @@ func _clear() -> void:
 	_active = false
 	_fighting = false
 	_to_spawn.clear()
+	_fog_pack.clear()
 	wave = 0
 	pause_seconds = 0
 	for zombie in zombies.get_children():
@@ -268,13 +271,22 @@ func _comeback_place(player: Player, colleague: Player) -> Transform3D:
 
 
 ## The zombies still alive: a dead one lies on the floor for a while, and does not count
-## (N57-B).
+## (N57-B). The extra ones do not count either (N221-A).
 func _alive_zombies() -> Array[Node3D]:
 	var alive: Array[Node3D] = []
 	for zombie: Zombie in zombies.get_children():
+		if ZombieKinds.is_extra(zombie.kind):
+			continue
 		if zombie.is_alive() and not zombie.is_queued_for_deletion():
 			alive.append(zombie)
 	return alive
+
+
+## A 404 at [param place], for the [FogPack].
+func _spawn_in_fog(place: Vector3) -> Zombie:
+	var data := _package(ZombieKinds.Kind.NOT_FOUND)
+	data.position = place
+	return spawner.spawn(data) as Zombie
 
 
 ## Spawns a zombie of [param kind] for one of the players, drawn (N204-A): out of the ground near
@@ -365,6 +377,8 @@ func _create_zombie(data: Dictionary) -> Node:
 		zombie.board_door = data.door
 		return zombie
 	zombie.position = data.position
+	if ZombieKinds.is_extra(zombie.kind):
+		return zombie  # it is just there, out of sight in the fog
 	if not data.has("entry"):
 		zombie.rise_left = RiseRules.TIME
 	elif multiplayer.is_server():
@@ -397,6 +411,8 @@ func _retarget() -> void:
 			standing.append(player)
 	var riders := _riders()
 	for zombie: Zombie in zombies.get_children():
+		if ZombieKinds.is_extra(zombie.kind):
+			continue  # it keeps the player it came for
 		var closed_in := on_the_way and zombie.riding
 		zombie.target = _nearest(zombie, riders if closed_in else standing)
 

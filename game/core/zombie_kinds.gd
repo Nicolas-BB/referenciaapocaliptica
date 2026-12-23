@@ -3,9 +3,9 @@ extends RefCounted
 ## Pure rules for the kinds of zombie (RF-28, PES-41): the values of each one, and which ones
 ## come in each wave. The values are proposed, to be tuned by playing.
 
-## The common one, the "Estagiário", who runs, the "Segurança", the tank (X187-A), and the
-## "Estufado", who bursts (E18, X190-A).
-enum Kind { COMMON, FAST, TANK, BLOATED }
+## The common one, the "Estagiário", who runs, the "Segurança", the tank (X187-A), the
+## "Estufado", who bursts (E18, X190-A), and the "404", who only exists in the fog (X238-A).
+enum Kind { COMMON, FAST, TANK, BLOATED, NOT_FOUND }
 
 ## "speed" is in m/s, and the one of the common grows with the waves (see [method speed]); over
 ## "run_from" m/s, it runs instead of walking; "health" is times the health of the common one in
@@ -53,6 +53,16 @@ const STATS := {
 		"run_from": INF,
 		"pitch": 0.9,  # X198-A
 	},
+	Kind.NOT_FOUND:
+	{
+		"speed": 10.0,  # N240-A
+		"health": 0.5,  # N220-A
+		"damage": 40,  # N240-A
+		"tear": BarricadeRules.TEAR_TIME,  # it never gets to one
+		"flinch": 1.0,
+		"run_from": 1.0,
+		"pitch": 0.6,
+	},
 }
 
 ## The fast ones take the place of common ones from this wave on (N141-A).
@@ -96,6 +106,12 @@ static func pitch(kind: Kind) -> float:
 ## True when [param kind] bursts instead of hitting (N148-A).
 static func bursts(kind: Kind) -> bool:
 	return kind == Kind.BLOATED
+
+
+## True when [param kind] is extra: it does not count for the wave, pays nothing and leaves no
+## power-up (N221-A).
+static func is_extra(kind: Kind) -> bool:
+	return kind == Kind.NOT_FOUND
 
 
 ## The health of a zombie of [param kind] in [param wave]: it grows with the common one.

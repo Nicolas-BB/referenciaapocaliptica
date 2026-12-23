@@ -226,6 +226,24 @@ Ele não golpeia: quando alcança o alvo, para, rosna e incha por 1 s, e então 
 
 Matar um Estufado com um tiro ou com a faca paga como qualquer abate (G36-A).
 
+#### 404, o zumbi da névoa (M6, PES-68, X238-A)
+
+Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé seja a última opção (N231-Ok). Vem correndo, dá um golpe, recua até sumir, dá a volta por fora da vista e ataca por outro lado.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | O do zumbi comum, como uma sombra escura, de olhos brancos acesos | X237-A |
+| Velocidade | 10 m/s: alcança quem corre | N240-A |
+| Vida | Metade da vida do comum da mesma onda | N220-A |
+| Golpe | 40: três derrubam | N240-A |
+| Quando vem | Um a cada 6 s para cada jogador a pé na névoa, até 3 por jogador, também na pausa entre as ondas | N221-A, N240-A |
+| Onde aparece | De 13 a 17 m do jogador, fora da vista, sem sair do chão | N220-A |
+| O recuo | Até 12 m; depois, de um quarto a quase meia volta em torno do jogador, a 14 m | N220-A |
+| Som | Não geme: só rosna ao golpear | N220-A |
+| Quando desiste | Quando o jogador sai da névoa, entra no túnel, sobe no ônibus ou cai | N222-A, W88-A, W89-A |
+| O que rende | Nada: não conta na onda, não dá dinheiro e não deixa power-up | N221-A |
+| Deadline | Enche a barra em 0,75 s, como no Estagiário | — |
+
 ## Vida da Bia (M2)
 
 - **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100.
@@ -891,7 +909,9 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 - **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Nas viagens mais curtas, com 3 ou 4 jogadores a bordo, os últimos ainda estão pendurados quando o ônibus chega. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
 - **Zumbis que já estavam dentro** (N218-A): os que estão no ônibus quando ele parte viajam junto e continuam atacando, de qualquer tipo. Com ele andando, só vão atrás de quem está a bordo.
 - **O que está no chão do ônibus** (N219-A): as armas soltas e os power-ups viajam junto, e dá para pegá-los no caminho.
-- **A pé** (N201-A): dá para ir de uma parada à outra pela estrada ou pelo descampado, onde os zumbis também saem do chão. A névoa vem depois (RF-52).
+- **A pé** (N201-A): dá para ir de uma parada à outra pela estrada ou pelo descampado, onde os zumbis também saem do chão. O caminho tem névoa, e nela vive o 404.
+- **A névoa** (RF-52, W66-A) cobre a estrada e o milharal: a pé, vê-se a uns 8 m (X235-A). As paradas e a clareira da torre ficam limpas (W88-A), e ela fecha aos poucos nos primeiros 16 m depois delas. De um lugar limpo, vê-se até uns 60 a 80 m. No túnel, ela é mais fina, com uns 20 m de visão (W89-A). De dentro do ônibus, o corredor fica limpo e vê-se a mesma névoa do lado de fora (X236-A).
+- **Na névoa, a torre** aparece só como um borrão vermelho, fraco e piscando (W87-A).
 - **Zumbis deixados para trás** (N211-A): o zumbi a mais de 60 m de todos os jogadores some e volta para a fila da onda, para aparecer perto de alguém, com a vida cheia. Não conta como morto nem dá dinheiro. Para quem está no ônibus em movimento, os únicos zumbis novos são os que sobem nele.
 - **Quem volta do espectador** (N213-A) aparece na parada mais perto de um colega em pé, ou no salão, se for mais perto. Com esse colega no ônibus em viagem, aparece na parada para onde o ônibus vai.
 

@@ -7,16 +7,19 @@ extends RefCounted
 ## and the common one borrows the walk of the one that bursts: its own drags the feet at
 ## 0.4 m/s, too slow for N226-A.
 
+const COMMON_SCENE := preload("res://assets/zombie/zombie.glb")
+
 ## By kind: the file; the height of the zombie (X42-A, X186-A, X191-A) and of the model in the
 ## file; how high its hips are in the file compared with the common one: the clips move the
 ## hips by that much more, or longer legs would sink into the floor; and the capsule of the
 ## body (X56-A, N156-A) and the ball of the head (X52-A) that the shots hit; and its two eyes in
 ## the file, a little in front of the face (see [ZombieEyes]). All in m. "feet" is how fast the
-## feet of its walk go, in m/s.
+## feet of its walk go, in m/s. "shadow" paints the whole body with one color; "eye_color" and
+## "eye_reach" change the eyes: the second is how many times farther they show in the fog.
 const MODELS := {
 	ZombieKinds.Kind.COMMON:
 	{
-		"scene": preload("res://assets/zombie/zombie.glb"),
+		"scene": COMMON_SCENE,
 		"eyes": [Vector3(-0.029, 1.555, 0.098), Vector3(0.033, 1.555, 0.098)],
 		"height": 1.8,
 		"file_height": 1.7,
@@ -69,6 +72,22 @@ const MODELS := {
 		"stand": 0.77,  # s of its walk, with both feet on the floor
 		"arm_area": 0.55,  # thinner than on the tank, or it would cover the head
 	},
+	ZombieKinds.Kind.NOT_FOUND:  # the body of the common one, as a dark shadow (X237-A)
+	{
+		"scene": COMMON_SCENE,
+		"eyes": [Vector3(-0.029, 1.555, 0.098), Vector3(0.033, 1.555, 0.098)],
+		"eye_color": Color(0.75, 0.9, 1.0),
+		"eye_reach": 1.8,
+		"shadow": Color(0.012, 0.012, 0.016),
+		"height": 1.8,
+		"file_height": 1.7,
+		"hips": 1.0,
+		"body_radius": 0.35,
+		"body_height": 1.45,
+		"head_radius": 0.15,
+		"walk_of": ZombieKinds.Kind.BLOATED,
+		"feet": 1.35,
+	},
 }
 ## The bone at the top of the head: Meshy does not always give it the same name.
 const HEAD_TOPS: Array[String] = ["head_end", "HeadEnd"]
@@ -81,6 +100,7 @@ const HIPS_TRACK := ^"Armature/Skeleton3D:Hips"  # the hips in the clips, from t
 
 static var _clips: AnimationLibrary = null  # the clips of the common one, shared by all
 static var _own_walks := {}  # kind -> the library with its own walk, shared by that kind
+static var _shadow: StandardMaterial3D = null  # of the 404, shared by all of them
 
 
 ## The body of [param kind], ready to be added to a zombie.
@@ -97,6 +117,14 @@ static func build(kind: ZombieKinds.Kind) -> Node3D:
 	if kind != ZombieKinds.Kind.COMMON:
 		player.remove_animation_library(&"")
 		player.add_animation_library(&"", _common_clips())
+	if data.has("shadow"):
+		if _shadow == null:
+			_shadow = StandardMaterial3D.new()
+			_shadow.albedo_color = data.shadow
+			_shadow.roughness = 1.0
+			_shadow.metallic_specular = 0.0
+		for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			mesh.material_override = _shadow
 	return model
 
 

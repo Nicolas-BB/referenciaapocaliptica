@@ -27,6 +27,7 @@ O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chega
 | Estagiário | 4 | Alcança quem anda: corra ou atire |
 | Estufado | 5 | A barriga verde explode quando ele chega perto ou morre. Mate de longe |
 | Segurança | 7 | Lento, mas muito resistente. Dois golpes dele derrubam você |
+| 404 | Só na névoa | Uma sombra de olhos acesos, mais rápida que você. Ataca, some e volta por outro lado. Saia da névoa |
 
 ### Ondas e dinheiro
 
@@ -39,6 +40,8 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
 
 O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, do data center e do shopping sai uma trilha até ela.
+
+A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **404**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
 
 Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. Ouviu uma batida na lataria? Atire antes que eles entrem.
 

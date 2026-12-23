@@ -25,6 +25,7 @@ const FOOT := Vector3(0.7, 3.0, 0.7)  # m: what stops the players in each corner
 @export var iron: Material
 
 var _time := 0.0
+var _fogged := 0.0  # from 0 to 1: how thick the fog is on this screen
 
 @onready var _picture: Node3D = $Picture
 @onready var _light: OmniLight3D = $Picture/Light
@@ -45,13 +46,16 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	var fog := get_tree().get_first_node_in_group(Fog.GROUP) as Fog
+	_fogged = fog.shown if fog != null else 0.0
+	_glow.scale = Vector3.ONE * lerpf(1.0, TowerRules.FOG_SIZE, _fogged)
 	# With the flashing lights off in the options, it stays lit, like the lamps (X115-A).
 	_show(TowerRules.light(_time) if Options.flashing else 1.0)
 	var camera := get_viewport().get_camera_3d()
 	if camera == null:
 		return
 	var eye := camera.global_position
-	var size := TowerRules.nearer(eye.distance_to(global_position))
+	var size := TowerRules.nearer(eye.distance_to(global_position), camera.far)
 	_picture.global_position = eye + (global_position - eye) * size
 	_picture.scale = Vector3.ONE * size
 	_light.omni_range = _full_range * size
@@ -60,8 +64,8 @@ func _process(delta: float) -> void:
 func _show(light: float) -> void:
 	_light.light_energy = _full_light * light
 	_glow.visible = light > 0.0
-	_glow.transparency = 1.0 - light
-	_bulb.visible = light > 0.3
+	_glow.transparency = 1.0 - light * lerpf(1.0, TowerRules.FOG_LIGHT, _fogged)
+	_bulb.visible = light > 0.3 and _fogged < 0.5
 
 
 func _build_bars() -> ArrayMesh:
