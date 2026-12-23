@@ -1,31 +1,21 @@
 class_name BusRules
 extends RefCounted
-## Pure rules for the bus (PES-48): the lap, how it speeds up and stops, and what is inside it.
-## The lap is a square with round corners around the middle of the city, with a stop in the middle
-## of each side (W51-B), always the same way round (W52-A). Which trip it is making is in
-## [BusTrip].
+## Pure rules for the bus (PES-48): how it speeds up and stops, and what is inside it. The way it
+## goes is in [BusRoute], and which trip it is making is in [BusTrip].
 ##
 ## The space of the bus: the origin is on the ground, in the middle of it, the front is -Z and
-## the doors are on the right, +X. The space of the lap: the origin is on the ground, in the
-## middle of the city.
+## the doors are on the right, +X.
 
 const WIDTH := 3.0  # m (W46-Ok)
 const LENGTH := 9.0  # m (W46-Ok)
 const HEIGHT := 2.7  # m
 
-const SPEED := Movement.RUN_SPEED  # m/s, the speed of a running player (W43-B)
-const START_TIME := 5.0  # s to reach it: a runner left behind catches the bus (W43-B)
+const SPEED := 14.0  # m/s: much faster than a running player, so losing it hurts (N246-B)
+const START_TIME := 5.0  # s to reach it: a runner a little behind catches the bus (W43-B)
 const BRAKE_TIME := 2.5  # s to stop
 const DEPART_WAIT := 5.0  # s from the horn to the departure (N205-A)
 const CALL_WAIT := 10.0  # s from the horn to the departure, called from another stop (N206-A)
 const STOPS := 4  # W51-B
-
-const HALF_SIDE := 113.0  # m from the middle of the city to the sides of the lap (W55-A)
-const CORNER_RADIUS := 15.0  # m
-const CORNER := CORNER_RADIUS * PI / 2.0  # m along a corner
-const HALF_STRAIGHT := HALF_SIDE - CORNER_RADIUS
-const LEG := 2.0 * HALF_STRAIGHT + CORNER  # m from a stop to the next one
-const LAP := STOPS * LEG  # m
 
 const START_WAY := SPEED * START_TIME / 2.0  # m it takes to reach the full speed
 const BRAKE_WAY := SPEED * BRAKE_TIME / 2.0
@@ -53,28 +43,6 @@ static func way(time: float, length: float) -> float:
 	if left < BRAKE_TIME:
 		return length - BRAKE_WAY * pow(left / BRAKE_TIME, 2.0)
 	return START_WAY + SPEED * (time - START_TIME)
-
-
-## The place of the bus [param along] m along the lap. It starts in the middle of the east side
-## (+X), going north: seen from above, it goes round to the left, with the doors outwards.
-static func pose(along: float) -> Transform3D:
-	var on_lap := fposmod(along, LAP)
-	var side := floorf(on_lap / LEG)
-	var turn := Transform3D(Basis(Vector3.UP, side * PI / 2.0), Vector3.ZERO)
-	return turn * _side_pose(on_lap - side * LEG)
-
-
-static func _side_pose(along: float) -> Transform3D:
-	if along < HALF_STRAIGHT:
-		return Transform3D(Basis(), Vector3(HALF_SIDE, 0.0, -along))
-	var in_corner := along - HALF_STRAIGHT
-	if in_corner < CORNER:
-		var angle := in_corner / CORNER_RADIUS
-		var middle := Vector3(HALF_STRAIGHT, 0.0, -HALF_STRAIGHT)
-		var place := middle + Vector3(cos(angle), 0.0, -sin(angle)) * CORNER_RADIUS
-		return Transform3D(Basis(Vector3.UP, angle), place)
-	var after := HALF_STRAIGHT - (in_corner - CORNER)
-	return Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(after, 0.0, -HALF_SIDE))
 
 
 ## True when [param feet], in the space of the bus, are inside it: from there on, the player

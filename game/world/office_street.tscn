@@ -46,7 +46,7 @@ size = Vector3(0.14, 5, 0.14)
 
 [node name="OfficeStreet" type="Node3D"]
 script = ExtResource("5_floor_view")
-editor_description = "A rua do escritório, a primeira parada do ônibus (W51-B, W58-A), em blocos cinza (D45-A). A origem fica no chão, no meio da rua; o escritório é o lado +X."
+editor_description = "A rua do escritório, a primeira parada do ônibus (W51-B, W58-A), em blocos cinza (D45-A). A origem fica no chão, no meio da rua; o escritório é o lado +X, no limite do mapa, e o outro lado se abre para o descampado (W63-A)."
 
 [node name="Ground" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
@@ -69,9 +69,14 @@ editor_description = "Sem sombra: a lua vem do outro lado da rua e precisa chega
 cast_shadow = 0
 use_collision = true
 
-[node name="Across" type="CSGBox3D" parent="Buildings"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 0)
-size = Vector3(1, 12, 42)
+[node name="OutsideNorth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 6.2, -20.5)
+size = Vector3(21, 12.4, 1)
+material = SubResource("StandardMaterial3D_building")
+
+[node name="OutsideSouth" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 6.2, 20.5)
+size = Vector3(21, 12.4, 1)
 material = SubResource("StandardMaterial3D_building")
 
 [node name="GroundNorth" type="CSGBox3D" parent="Buildings"]
@@ -175,8 +180,9 @@ light_energy = 5.0
 omni_range = 14.0
 
 [node name="OpenArea" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
 script = ExtResource("1_open_area")
-size = Vector2(15, 40)
+size = Vector2(17, 40)
 
 [node name="Rain" type="Node3D" parent="."]
 script = ExtResource("3_rain")

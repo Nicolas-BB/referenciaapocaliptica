@@ -55,7 +55,7 @@ func _ready() -> void:
 ## first player.
 func open() -> void:
 	for piece: WalkMap in get_tree().get_nodes_in_group(WalkMap.GROUP):
-		piece.bake_navigation_mesh(false)
+		piece.build()
 	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
 		var rebuild := WalkMap.rebuild_at.bind(get_tree(), door.global_position)
 		if not door.opened_changed.is_connected(rebuild):

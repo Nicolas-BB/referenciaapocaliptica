@@ -27,15 +27,17 @@ func test_it_waits_for_the_horn_then_goes_to_the_next_stop() -> void:
 	trip.advance(1.0)
 	assert_true(trip.is_moving())
 	assert_gt(trip.distance(), 0.0)
-	trip.advance(BusRules.travel_time(BusRules.LEG))
+	trip.advance(BusRules.travel_time(BusRoute.between(0, 1)))
 	assert_eq(trip.stop, 1)
 	assert_eq(trip.legs, 0)
-	assert_almost_eq(trip.distance(), BusRules.LEG, 0.001)
+	assert_almost_eq(trip.distance(), BusRoute.stop_way(1), 0.001)
 
 
 func test_after_the_last_stop_comes_the_first() -> void:
 	var trip := _trip(3, 1, 0.0)
-	trip.advance(BusRules.travel_time(BusRules.LEG) + 0.1)
+	trip.advance(trip.duration() - 0.001)
+	assert_almost_eq(trip.distance(), BusRoute.length(), 0.01)
+	trip.advance(0.1)
 	assert_eq(trip.stop, 0)
 
 
@@ -44,9 +46,9 @@ func test_a_call_goes_round_with_no_stop_on_the_way() -> void:
 	assert_eq(trip.legs_to(0), 3)
 	assert_eq(trip.legs_to(1), 0)
 	trip.start(trip.legs_to(0), BusRules.CALL_WAIT)
-	trip.advance(BusRules.CALL_WAIT + BusRules.travel_time(BusRules.LEG))
+	trip.advance(BusRules.CALL_WAIT + BusRules.travel_time(BusRoute.between(1, 1)))
 	assert_true(trip.is_moving(), "it does not stop at the second one")
-	assert_almost_eq(trip.seconds_left(), 2.0 * BusRules.LEG / BusRules.SPEED, 0.01)
+	assert_almost_eq(trip.seconds_left(), BusRoute.between(2, 2) / BusRules.SPEED, 0.01)
 
 
 func test_a_pc_gets_near_the_server_little_by_little() -> void:
@@ -66,7 +68,7 @@ func test_a_pc_follows_the_server_to_another_trip_and_out_of_it() -> void:
 
 
 func test_getting_there_a_moment_before_or_after_is_the_same_trip() -> void:
-	var end := BusRules.travel_time(BusRules.LEG)
+	var end := BusRules.travel_time(BusRoute.between(0, 1))
 	var late := _trip(0, 1, end - 0.1)
 	late.follow(_trip(1, 0, 0.0), STEP)
 	assert_eq(late.legs, 1, "it finishes its way")

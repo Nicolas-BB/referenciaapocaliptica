@@ -53,7 +53,7 @@ func legs_to(other: int) -> int:
 
 ## s of the whole trip, from the departure on; 0 with none.
 func duration() -> float:
-	return BusRules.travel_time(legs * BusRules.LEG) if legs > 0 else 0.0
+	return BusRules.travel_time(BusRoute.between(stop, legs)) if legs > 0 else 0.0
 
 
 ## s to the end of the trip, the wait included.
@@ -63,8 +63,8 @@ func seconds_left() -> float:
 
 ## m along the lap.
 func distance() -> float:
-	var from := stop * BusRules.LEG
-	return from + BusRules.way(clock, legs * BusRules.LEG) if legs > 0 else from
+	var from := BusRoute.stop_way(stop)
+	return from + BusRules.way(clock, BusRoute.between(stop, legs)) if legs > 0 else from
 
 
 ## The time goes on by [param delta] s; at the end of the trip, the bus stands at the new stop.

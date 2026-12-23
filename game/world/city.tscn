@@ -1,32 +1,48 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=12 format=3]
 
-[ext_resource type="PackedScene" path="res://game/world/road_corner.tscn" id="1_corner"]
+[ext_resource type="Script" path="res://game/world/floor_view.gd" id="1_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
 [ext_resource type="PackedScene" path="res://game/world/data_center.tscn" id="3_data_center"]
 [ext_resource type="PackedScene" path="res://game/world/mall.tscn" id="4_mall"]
 [ext_resource type="PackedScene" path="res://game/world/bus.tscn" id="5_bus"]
+[ext_resource type="Script" path="res://game/world/field.gd" id="6_field"]
+[ext_resource type="Script" path="res://game/world/road.gd" id="7_road"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.27, 0.25, 0.21, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_limit"]
+albedo_color = Color(0.4, 0.4, 0.43, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asphalt"]
+albedo_color = Color(0.22, 0.22, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint"]
+albedo_color = Color(0.75, 0.65, 0.2, 1)
 
 [node name="City" type="Node3D"]
-editor_description = "A volta do ônibus (PES-48): as esquinas, as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui."
+editor_description = "A volta do ônibus (PES-48): o descampado (W63-A), a estrada em laço irregular (W72-A), as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui. O lugar e o giro de cada região vêm da BusRoute (game/core/bus_route.gd), e um teste confere."
 
-[node name="CornerNorthEast" parent="." instance=ExtResource("1_corner")]
+[node name="Land" type="Node3D" parent="."]
+script = ExtResource("1_floor_view")
 
-[node name="CornerNorthWest" parent="." instance=ExtResource("1_corner")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+[node name="Field" type="Node3D" parent="Land"]
+script = ExtResource("6_field")
+ground = SubResource("StandardMaterial3D_ground")
+limit = SubResource("StandardMaterial3D_limit")
 
-[node name="CornerSouthWest" parent="." instance=ExtResource("1_corner")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
-
-[node name="CornerSouthEast" parent="." instance=ExtResource("1_corner")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+[node name="Road" type="Node3D" parent="Land"]
+script = ExtResource("7_road")
+asphalt = SubResource("StandardMaterial3D_asphalt")
+paint = SubResource("StandardMaterial3D_paint")
 
 [node name="GasStation" parent="." instance=ExtResource("2_gas_station")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -110.1)
+transform = Transform3D(0.220261, 0, 0.975441, 0, 1, 0, -0.975441, 0, 0.220261, 4.883911, 0, -150.827393)
 
 [node name="DataCenter" parent="." instance=ExtResource("3_data_center")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -110.1, 0, 0)
+transform = Transform3D(-0.894427, 0, 0.447214, 0, 1, 0, -0.447214, 0, -0.894427, -136.66127, 0, 25.807129)
 
 [node name="Mall" parent="." instance=ExtResource("4_mall")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 110.1)
+transform = Transform3D(0.343193, 0, -0.939265, 0, 1, 0, 0.939265, 0, 0.343193, -35.33569, 0, 142.400528)
 
 [node name="Bus" parent="." instance=ExtResource("5_bus")]

@@ -14,6 +14,9 @@ const BORDER := 1.0
 
 ## The size of the piece, along X and Z.
 @export var size := Vector2(40, 40)
+## True for a piece far from where the match starts: it is built the first time without stopping
+## the game, and is ready before anybody gets there.
+@export var in_background := false
 
 var _again := false  # something changed while it was being built
 
@@ -40,17 +43,25 @@ func _ready() -> void:
 	bake_finished.connect(_on_bake_finished)
 
 
-## Builds the pieces around [param point] again, without stopping the game. Only the ones already
-## built once: the horde does it when the match opens, on the server, and nobody else needs them.
-static func rebuild_at(tree: SceneTree, point: Vector3) -> void:
+## Server only, when the match opens: builds it for the first time.
+func build() -> void:
+	if not is_baking():
+		bake_navigation_mesh(in_background)
+
+
+## Builds the pieces within [param reach] m of [param point] again, without stopping the game. Only
+## the ones already built once, or being built: the horde does it when the match opens, on the
+## server, and nobody else needs them.
+static func rebuild_at(tree: SceneTree, point: Vector3, reach := 0.0) -> void:
 	for piece: WalkMap in tree.get_nodes_in_group(GROUP):
-		if piece.covers(point) and piece.navigation_mesh.get_polygon_count() > 0:
+		var built := piece.is_baking() or piece.navigation_mesh.get_polygon_count() > 0
+		if built and piece.covers(point, reach):
 			piece.rebuild()
 
 
-func covers(point: Vector3) -> bool:
+func covers(point: Vector3, reach := 0.0) -> bool:
 	var local := to_local(point)
-	return absf(local.x) <= size.x / 2.0 and absf(local.z) <= size.y / 2.0
+	return absf(local.x) <= size.x / 2.0 + reach and absf(local.z) <= size.y / 2.0 + reach
 
 
 func rebuild() -> void:
