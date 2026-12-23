@@ -858,7 +858,7 @@ O caminho do escritório até o ônibus (RF-47), por enquanto em blocos cinza (D
 
 As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com testes no GUT.
 
-## Ônibus e cidade (M6, PES-48)
+## Ônibus e cidade (M6, PES-48 e PES-67)
 
 O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A), por enquanto em blocos cinza (D45-A). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
 
@@ -871,9 +871,13 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 - **Lá dentro**, o jogador anda, corre, pula e atira como sempre, e o ônibus o leva junto. Nas curvas, a câmera vira com o ônibus. As janelas não têm vidro, então os tiros passam.
 - **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 8 m/s, a velocidade de quem corre. Quem ficou até uns 15 m para trás ainda alcança correndo.
 - **Pular para fora com ele andando:** o embalo continua por um instante, e o jogador para em seguida.
-- **Quem está na frente:** os jogadores são empurrados, sem dano (N90-A). Os zumbis morrem, e ninguém ganha dinheiro por eles (N212-A); o Estufado cai sem explodir. Até os zumbis poderem viajar (N203-A, a próxima parte), os que estão dentro também morrem quando ele anda.
+- **Quem está na frente:** os jogadores são empurrados, sem dano (N90-A). Os zumbis morrem, e ninguém ganha dinheiro por eles (N212-A); o Estufado cai sem explodir.
+- **Zumbis que sobem na viagem** (N203-A, N214-A): com o ônibus andando, alguns se agarram do lado de fora de uma abertura, sobem e entram, em 2 s. Já dá para atirar neles antes. Uma batida na lataria, do lado certo, e um rosnado avisam (X233-A). Eles preferem a abertura sem ninguém na frente. Com alguém no caminho, o zumbi espera na porta e ataca dali. O que morre subindo cai na estrada.
+- **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
+- **Zumbis que já estavam dentro** (N218-A): os que estão no ônibus quando ele parte viajam junto e continuam atacando, de qualquer tipo. Com ele andando, só vão atrás de quem está a bordo.
+- **O que está no chão do ônibus** (N219-A): as armas soltas e os power-ups viajam junto, e dá para pegá-los no caminho.
 - **A pé** (N201-A): dá para ir de uma parada à outra pela estrada, onde os zumbis também saem do chão. A névoa vem depois (RF-52).
-- **Zumbis deixados para trás** (N211-A): o zumbi a mais de 60 m de todos os jogadores some e volta para a fila da onda, para aparecer perto de alguém, com a vida cheia. Não conta como morto nem dá dinheiro. Para quem está no ônibus em movimento, nenhum zumbi novo nasce.
+- **Zumbis deixados para trás** (N211-A): o zumbi a mais de 60 m de todos os jogadores some e volta para a fila da onda, para aparecer perto de alguém, com a vida cheia. Não conta como morto nem dá dinheiro. Para quem está no ônibus em movimento, os únicos zumbis novos são os que sobem nele.
 - **Quem volta do espectador** (N213-A) aparece na parada mais perto de um colega em pé, ou no salão, se for mais perto. Com esse colega no ônibus em viagem, aparece na parada para onde o ônibus vai.
 
 **As regiões** (W59-A): cada uma é uma área aberta de 40 × 40 m ao lado da rua da parada, fechada por prédios, com um prédio em que dá para entrar. Os zumbis saem do chão do lado de fora, nunca embaixo de um teto, e entram pelas portas.
@@ -894,8 +898,10 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Espera depois da buzina | 5 s pelo painel; 10 s pelo botão da parada | N205-A, N206-A |
 | Aberturas | 2, de 1,6 m | W44-A |
 | Zumbi deixado para trás | mais de 60 m de todos | N211-A |
+| Zumbis que sobem por viagem | 3, mais 1 por jogador extra a bordo | N215-A |
+| Tempo para subir | 2 s | N214-A |
 
-As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca) e `game/core/bus_trip.gd` (a viagem e os textos), com testes no GUT.
+As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem e os textos) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
 
 ## Mapa cinza (M1)
 

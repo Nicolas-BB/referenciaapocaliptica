@@ -8,11 +8,14 @@ extends StaticBody3D
 ## Nobody drives it (X231-A). It leaves when a player inside taps E at the panel at the front
 ## (N205-A), or when somebody calls it from a [BusStop] (N206-A); the server decides.
 ##
-## It moves before the players (see process_physics_priority) and takes along the ones inside
-## (K19-Ok). The others on its way are pushed by its walls, with no damage (N90-A); the zombies die,
-## and nobody earns for it (N212-A). Standing, it is part of the navigation map.
+## It moves before the players and the zombies (see process_physics_priority) and takes along the
+## ones inside (K19-Ok, N218-A), and also what lies on its floor: the guns (N219-A) and the
+## power-ups. The players on its way are pushed by its walls, with no damage (N90-A); the zombies
+## die, and nobody earns for it (N212-A). Standing, it is part of the navigation map.
 
 const GROUP := &"buses"
+const CARGO_GROUP := &"bus_cargo"  # what lies on its floor, on every PC
+const CARGO_PLACE := &"bus_place"  # where each one lies, inside the bus: a metadata of its node
 const REQUEST_WAIT := 0.5  # s between two requests, while the answer of the server comes
 const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
 const ENGINE_IDLE_DB := -10.0
@@ -77,6 +80,7 @@ var _request_wait := 0.0
 @onready var _horn: AudioStreamPlayer3D = $Horn
 @onready var _chime: AudioStreamPlayer3D = $Chime
 @onready var _engine: AudioStreamPlayer3D = $Engine
+@onready var _bang: AudioStreamPlayer3D = $Bang
 
 
 func _enter_tree() -> void:
@@ -100,6 +104,10 @@ func _physics_process(delta: float) -> void:
 	_step_time = delta
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
 		player.ride_along(_step)
+	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
+		zombie.ride_along(_step)
+	for item: Node3D in get_tree().get_nodes_in_group(CARGO_GROUP):
+		_take_along(item)
 	if multiplayer.is_server():
 		_run_over()
 	_follow_changes()
@@ -123,6 +131,52 @@ func call_to(number: int) -> void:
 ## Server only: back to the first stop, at a new match.
 func reset() -> void:
 	trip.stand(0)
+
+
+## On every PC: a zombie got hold of the door [param door] (X233-A).
+func bang(door: int) -> void:
+	_bang.position.z = BoardingRules.DOORS[door]
+	_bang.play()
+
+
+## Server only: the places, inside the bus, of whoever stands in it, but [param zombie].
+func bodies_inside(zombie: Zombie = null) -> Array[Vector3]:
+	var bodies: Array[Vector3] = []
+	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
+		if player.riding and player.health.is_standing():
+			bodies.append(player.place)
+	for other: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
+		if other != zombie and other.riding and other.is_alive():
+			bodies.append(other.place)
+	return bodies
+
+
+## Server only: the bus of [param tree] when [param point] of the map is inside it, or null.
+static func around(tree: SceneTree, point: Vector3) -> Bus:
+	var bus := tree.get_first_node_in_group(GROUP) as Bus
+	return bus if bus != null and BusRules.is_inside(bus.to_local(point)) else null
+
+
+## Server only: what every PC needs to know about something that falls at [param point] of the map,
+## for [method put_down]: if it is in the bus, and where, on the map or in the bus.
+static func landing(tree: SceneTree, point: Vector3) -> Dictionary:
+	var bus := around(tree, point)
+	return {"riding": bus != null, "place": bus.to_local(point) if bus else point}
+
+
+## On every PC: [param item], not in the tree yet, lies where [method landing] said. In the bus, it
+## goes along with it (N219-A).
+static func put_down(tree: SceneTree, item: Node3D, where: Dictionary) -> void:
+	item.position = where.place
+	var bus := tree.get_first_node_in_group(GROUP) as Bus
+	if where.riding and bus != null:
+		item.set_meta(CARGO_PLACE, where.place)
+		item.add_to_group(CARGO_GROUP)
+		bus._take_along(item)
+
+
+func _take_along(item: Node3D) -> void:
+	item.transform = global_transform.translated_local(item.get_meta(CARGO_PLACE))
 
 
 func _advance(delta: float) -> void:
@@ -158,14 +212,16 @@ func _set_solid(value: bool) -> void:
 	WalkMap.rebuild_at(get_tree(), global_position)
 
 
-## Server only: the zombies it gets die, the ones inside too, until they can ride it. Nobody earns
-## for it (N212-A), and the Estufado falls without bursting.
+## Server only: the zombies on its way die, but not the ones inside or climbing in (N218-A). Nobody
+## earns for it (N212-A), and the Estufado falls without bursting.
 func _run_over() -> void:
 	var speed := velocity_at(global_position).length()
 	if speed < BusRules.RUN_OVER_SPEED:
 		return
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
-		if zombie.is_alive() and BusRules.runs_over(to_local(zombie.global_position), speed):
+		if zombie.riding or not zombie.is_alive():
+			continue
+		if BusRules.runs_over(to_local(zombie.global_position), speed):
 			zombie.take_damage(zombie.health, false)
 
 

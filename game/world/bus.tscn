@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://game/world/bus.gd" id="1_bus"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://game/world/rain.gd" id="7_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="8_rain_sound"]
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="9_floor_view"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bus_bang.ogg" id="10_bang"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bus"]
 properties/0/path = NodePath(".:server_trip")
@@ -106,6 +107,15 @@ stream = ExtResource("6_engine")
 unit_size = 5.0
 max_distance = 45.0
 autoplay = true
+bus = &"Effects"
+
+[node name="Bang" type="AudioStreamPlayer3D" parent="."]
+editor_description = "A batida de um zumbi na lataria. Vai para o lado da porta por onde ele sobe."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 0)
+stream = ExtResource("10_bang")
+unit_size = 6.0
+max_distance = 40.0
+max_polyphony = 2
 bus = &"Effects"
 
 [node name="Rain" type="Node3D" parent="."]
