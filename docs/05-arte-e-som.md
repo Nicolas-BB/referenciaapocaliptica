@@ -238,6 +238,7 @@ O repositório é público, então:
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |
 | Farfalhar do milho | `corn_rustle.ogg` | [613567 · VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/) (um trecho de uns 10 s, em loop) | zazz.sound.design | CC0 |
+| Zumbido da torre | `tower_hum.ogg` | [677736 · Transformer buzz](https://freesound.org/s/677736/) (um trecho de 10 s, em loop) | logant547 | CC0 |
 | Chuva | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |

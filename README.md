@@ -46,6 +46,10 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada
 - [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua
 - [Hammer on Wood](https://freesound.org/s/707864/), de L.i.Z.e.L.l.E_+ (CC0): a tábua pregada
+- [school bus truck int horn honk.flac](https://freesound.org/s/451697/), de kyles (CC0): a buzina do ônibus
+- [metal bang.mp3](https://freesound.org/s/414848/), de Link-Boy (CC0): a batida na lataria do ônibus
+- [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/), de zazz.sound.design (CC0): o farfalhar do milho
+- [Transformer buzz](https://freesound.org/s/677736/), de logant547 (CC0): o zumbido da torre
 - [Gentle rain on metal roof](https://freesound.org/s/509113/), de wlabarron (CC0): a chuva
 - [Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/), de PNMCarrieRailfan ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): os trovões (três trechos)
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna

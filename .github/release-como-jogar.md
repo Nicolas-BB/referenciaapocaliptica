@@ -38,7 +38,7 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 
 Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
 
-O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali.
+O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, do data center e do shopping sai uma trilha até ela.
 
 Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. Ouviu uma batida na lataria? Atire antes que eles entrem.
 
@@ -90,4 +90,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia e themfish (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor e samplecat (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia e themfish (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design e logant547 (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

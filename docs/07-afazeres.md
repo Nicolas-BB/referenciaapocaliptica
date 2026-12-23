@@ -16,7 +16,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Mapa livre, parte 1: rota orgânica e descampado sem paredes (RF-60, W63-A, W72-A, v0.5.7)
 - [x] Mapa livre, parte 2: o milharal e a cerca com barranco (RF-60, W64-A, W65-A, W76-A, v0.5.8)
 - [x] Só desenhar o que se vê, para o jogo ficar mais leve (D50-Ok, v0.5.9)
-- [ ] Torre de energia no meio do mapa, ainda sem a invocação (RF-67, W74-A, W75-A)
+- [x] Torre de energia no meio do mapa, com as trilhas até ela, ainda sem a invocação (RF-67, W74-A, W75-A, W77-A a W79-A, v0.5.10)
 - [ ] Ambientação: sujeira, latas, poste piscando, estrada de terra e túnel (RF-66, W73-A)
 - [ ] Névoa na estrada e no milharal, com o zumbi 404 (PES-68, RF-52, N240-A)
 - [ ] Chuva como evento aleatório (RF-62, W67-A, W68-A)

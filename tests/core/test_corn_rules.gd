@@ -20,7 +20,7 @@ func _grows(point: Vector3) -> bool:
 func test_it_covers_most_of_the_field() -> void:
 	var share := _cells.count(CornRules.CORN) / float(_cells.size())
 	assert_between(share, 0.6, 0.9)
-	assert_true(_grows(Vector3.ZERO), "the middle of the map")
+	assert_true(_grows(Vector3(40, 0, 0)), "the middle of the field")
 
 
 func test_the_road_and_its_sides_are_clear() -> void:
@@ -43,6 +43,24 @@ func test_the_stops_are_clearings() -> void:
 	for stop in BusRules.STOPS:
 		for place: Vector3 in [Vector3(4, 0, 0), Vector3(20, 0, -20), Vector3(46, 0, 23)]:
 			assert_false(_grows(BusRoute.stop_pose(stop) * place), "stop %d" % stop)
+
+
+func test_the_trails_to_the_tower_are_open_and_narrow() -> void:
+	for stop in TowerRules.TRAIL_STOPS:
+		var points := TowerRules.trail(stop)
+		for index in range(8, points.size() - 8):
+			var side := (points[index + 1] - points[index]).normalized().orthogonal()
+			var point := points[index]
+			assert_false(CornRules.grows_at(_cells, _bounds, point), "stop %d" % stop)
+			for out: float in [-3.5, 3.5]:
+				assert_true(CornRules.grows_at(_cells, _bounds, point + side * out))
+
+
+func test_the_tower_has_a_clearing() -> void:
+	for turn in 12:
+		var way := Vector2.from_angle(turn * TAU / 12.0)
+		var inside := TowerRules.PLACE + way * (TowerRules.CLEARING - 1.0)
+		assert_false(CornRules.grows_at(_cells, _bounds, inside))
 
 
 func test_none_grows_by_the_fence_or_out_of_the_field() -> void:

@@ -1663,3 +1663,13 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | Código | Decisão |
 |---|---|
 | D50-Ok | Pedido do usuário no teste do milharal: o PC só desenha o que o jogador vê (*culling*), para o jogo ficar mais leve |
+
+## Rodada 130 · Torre e trilhas (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| D51-A | A parte 3 do mapa livre sai em dois PRs: primeiro a torre e as trilhas, depois a estrada de terra, o túnel e a sujeira |
+| W77-A | A torre tem 40 m de altura |
+| W78-B | Três trilhas levam à torre, uma de cada região da cidade |
+| W79-A | Em volta da torre há uma clareira redonda de uns 30 m, com uma cerca de arame quebrada, que depois serve de arena para o chefe secreto |
+| X247-A | A torre faz um zumbido elétrico baixo, que só se ouve de perto |
