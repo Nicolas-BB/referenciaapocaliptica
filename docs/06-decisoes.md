@@ -1673,3 +1673,4 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | W78-B | Três trilhas levam à torre, uma de cada região da cidade |
 | W79-A | Em volta da torre há uma clareira redonda de uns 30 m, com uma cerca de arame quebrada, que depois serve de arena para o chefe secreto |
 | X247-A | A torre faz um zumbido elétrico baixo, que só se ouve de perto |
+| X248 · 2 | O zumbido é o 649260 do Freesound, escolhido entre três no teste |
