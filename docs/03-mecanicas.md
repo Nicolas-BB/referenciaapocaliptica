@@ -866,7 +866,7 @@ As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com 
 O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A). A cidade ainda está em blocos cinza (D45-A); o ônibus já é um modelo antigo, amarelo e enferrujado (X241-Ok). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
 
 - **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório.
-- **A rota** (W72-A) é um laço irregular, de curvas abertas. As distâncias entre as paradas mudam: 214, 297, 217 e 286 m, ou de 27 a 37 s de ônibus (eram 220 m iguais, num quadrado, W55-A).
+- **A rota** (W72-A) é um laço irregular, de curvas abertas. As distâncias entre as paradas mudam: 214, 297, 217 e 286 m, ou de 19 a 25 s de ônibus (eram 220 m iguais, num quadrado, W55-A).
 - **O descampado** (W63-A): tudo fora do escritório é aberto, sem paredes, e dá para sair da estrada em qualquer ponto e cortar caminho. O terreno tem uns 340 × 416 m. Por enquanto ele acaba num muro cinza; o milharal e a cerca com barranco vêm depois (W64-A, W65-A).
 - **Partir** (N199-C, N200-A, N205-A, N207-A): ele fica parado até alguém mandar, e é de graça. No painel da frente, um toque no **E** faz o ônibus buzinar e sair 5 s depois, para a próxima parada. Outro toque no E, antes de sair, cancela.
 - **Chamar** (N206-A): cada parada tem uma placa com um botão. Com o ônibus parado em outra, o **E** o chama: ele buzina, espera 10 s e vem direto, sem parar no caminho, com quem estiver dentro. A **luz do botão** diz o resto (H54-A): verde, dá para chamar; amarela, ele está vindo para cá; vermelha, está em viagem para outro lugar; apagada, está parado aqui.
@@ -874,11 +874,11 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 
 - **Entrar e sair** (K19-Ok, W44-A): é só andar, sem tecla. O ônibus tem duas aberturas sem porta, do lado direito, e dá para usá-las com ele andando.
 - **Lá dentro**, o jogador anda, corre, pula e atira como sempre, e o ônibus o leva junto. Nas curvas, a câmera vira com o ônibus. As janelas não têm vidro, então os tiros passam.
-- **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 9 m/s, a velocidade de quem corre (eram 8, até a N229-A). Quem ficou até uns 15 m para trás ainda alcança correndo.
+- **A partida do ônibus** (W43-B): ele sai devagar e leva 5 s para chegar a 14 m/s (N246-B; eram 9, a velocidade de quem corre). Quem ficou até uns 14 m para trás ainda alcança correndo; depois disso, só chamando de volta ou indo a pé.
 - **Pular para fora com ele andando:** o embalo continua por um instante, e o jogador para em seguida.
 - **Quem está na frente:** os jogadores são empurrados, sem dano (N90-A). Os zumbis morrem, e ninguém ganha dinheiro por eles (N212-A); o Estufado cai sem explodir.
 - **Zumbis que sobem na viagem** (N203-A, N214-A; revisto em 2026-12-23, N224-Ok): com o ônibus andando, alguns se agarram do lado de fora, ficam **pendurados numa janela**, vão até a porta ao lado e entram, em 5,7 s (eram 2 s). Dá para atirar neles o tempo todo. Uma batida na lataria, do lado certo, e um rosnado avisam (X233-A). Eles preferem a porta sem ninguém na frente, e até dois sobem ao mesmo tempo, um por janela. Com alguém no caminho, o zumbi espera na porta e ataca dali. O que morre subindo cai na estrada.
-- **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
+- **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Nas viagens mais curtas, com 3 ou 4 jogadores a bordo, os últimos ainda estão pendurados quando o ônibus chega. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
 - **Zumbis que já estavam dentro** (N218-A): os que estão no ônibus quando ele parte viajam junto e continuam atacando, de qualquer tipo. Com ele andando, só vão atrás de quem está a bordo.
 - **O que está no chão do ônibus** (N219-A): as armas soltas e os power-ups viajam junto, e dá para pegá-los no caminho.
 - **A pé** (N201-A): dá para ir de uma parada à outra pela estrada ou pelo descampado, onde os zumbis também saem do chão. A névoa vem depois (RF-52).
@@ -897,9 +897,9 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | O quê | Valor | Decisão |
 |---|---|---|
 | Tamanho | 3 × 9 m, corredor livre, sem bancos | W46-Ok |
-| Velocidade | 9 m/s, a de quem corre | W43-B, N229-A |
+| Velocidade | ~~9 m/s, a de quem corre~~ 14 m/s | W43-B, N246-B |
 | Arrancada e freada | 5 s para chegar à velocidade; 2,5 s para parar | W43-B |
-| Entre as paradas | ~~220 m, cerca de 28 s~~ 214 a 297 m, de 27 a 37 s | W55-A, W72-A |
+| Entre as paradas | ~~220 m, cerca de 28 s~~ 214 a 297 m, de 19 a 25 s | W55-A, W72-A, N246-B |
 | Espera depois da buzina | 5 s pelo painel; 10 s pelo botão da parada | N205-A, N206-A |
 | Aberturas | 2, de 1,6 m | W44-A |
 | Zumbi deixado para trás | mais de 60 m de todos | N211-A |
