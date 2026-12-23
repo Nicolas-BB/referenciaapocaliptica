@@ -34,7 +34,12 @@ func drop(weapon: int, ammo: int, reserve: int, player: Node3D) -> void:
 	var over := ahead + Vector3.UP * DropRules.THROW_HEIGHT
 	var ground := _cast(over, ahead + Vector3.DOWN * FLOOR_DEPTH, FLOOR_MASK)
 	var landing: Vector3 = ahead if ground.is_empty() else ground.position
-	var data := {"weapon": weapon, "ammo": ammo, "reserve": reserve, "from": chest, "to": landing}
+	var to := Bus.landing(get_tree(), landing)
+	var from := chest - landing
+	var bus := Bus.around(get_tree(), landing)
+	if bus != null:
+		from = bus.global_basis.inverse() * from  # the gun lies turned as the bus is
+	var data := {"weapon": weapon, "ammo": ammo, "reserve": reserve, "from": from, "to": to}
 	spawner.spawn(data)
 
 
@@ -63,5 +68,5 @@ func _create(data: Dictionary) -> Node:
 	dropped.ammo = data.ammo
 	dropped.reserve = data.reserve
 	dropped.thrown_from = data.from
-	dropped.position = data.to
+	Bus.put_down(get_tree(), dropped, data.to)
 	return dropped

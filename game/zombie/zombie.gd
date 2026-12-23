@@ -24,6 +24,9 @@ extends CharacterBody3D
 ## instead of hitting: see [Burster].
 ## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
+## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
+## and with the bus moving, where there is no navigation map, it goes straight to its target. Some
+## climb in on the way, by one of the doors (N214-A): see [BoardingRules].
 
 ## Every zombie, on every PC: the moans count how many are moaning (N103-A).
 const GROUP := &"zombies"
@@ -72,14 +75,38 @@ var entry: Barricade = null
 ## s until it is out of the ground, on every PC; 0 for the ones that come in through an entry
 ## (N208-A). Set by the horde before it appears.
 var rise_left := 0.0
+## The door of the bus it climbs in by, as an index of [constant BoardingRules.DOORS], or -1. Set
+## by the horde before it appears.
+var board_door := -1
+## True while it is in the bus, or climbing into it. The server decides it.
+var riding := false
+## Where it is: on the map or, riding, inside the bus. The server sends it; the others show it.
+var place: Vector3:
+	get:
+		return ground().affine_inverse() * global_position
+	set(value):
+		_shown_place = value
+## Where it looks, in radians, measured like [member place]. The last of the three to arrive.
+var turn: float:
+	get:
+		return rotation.y - ground().basis.get_euler().y
+	set(value):
+		_shown_turn = value
+		_show_place()
 
+var _bus: Bus = null  # the one of the map, or null
+var _shown_place := Vector3.ZERO  # the others: the last place and turn that arrived
+var _shown_turn := 0.0
+var _board_left := 0.0  # server only: s until it is inside the bus
+var _fell_off := false  # server only: it died still climbing in
 var _at_opening := false  # server only: reached the front of its entry, outside
 var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off the next board
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
 var _dead_left := 0.0  # server only: s until a dead zombie is removed
 var _attack_left := 0.0  # s of the attack still to show
-var _last_position := Vector3.ZERO
+var _last_place := Vector3.ZERO  # on the map or, riding, inside the bus
+var _was_riding := false
 var _speed := 0.0  # m/s seen by this PC, averaged (L21-Ok)
 var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one from its start
 var _head_bone := -1
@@ -137,9 +164,13 @@ func _ready() -> void:
 	add_child(overload)
 	# The bones only have the swing of a hit during this signal, after the clip and the swing.
 	_skeleton.skeleton_updated.connect(_follow_bones)
-	_last_position = global_position
+	_bus = get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
+	if board_door >= 0 and _bus != null:
+		_hold_on()
+	_last_place = place
+	_was_riding = riding
 	if rise_left > 0.0:
 		_sink()
 		growl()
@@ -148,9 +179,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var moved := global_position - _last_position
+	# Inside the bus, what counts is how it moves over its floor.
+	var now := place
+	if riding != _was_riding:
+		_was_riding = riding
+		_last_place = now  # measured from somewhere else: not a real move
+	var moved := now - _last_place
 	moved.y = 0.0
-	_last_position = global_position
+	_last_place = now
 	var still := is_still()
 	_clips.speed_scale = 0.0 if still else 1.0
 	if still:
@@ -181,8 +217,33 @@ func take_damage(amount: int, bursts := true) -> bool:
 			_burster.defuse()
 		dead = true
 		_dead_left = ZombieRules.DEATH_TIME
+		if _board_left > 0.0:
+			_fall_off()
 		return true
 	return false
+
+
+## Server only: true while nobody walks to where it is, or where it died: in the yard of its entry,
+## or hanging on to the bus. A power-up left there would be lost (W17-A).
+func is_outside() -> bool:
+	return entry != null or _board_left > 0.0 or _fell_off
+
+
+## What it stands on: the bus while it rides it, or the map, which never moves.
+func ground() -> Transform3D:
+	return _bus.global_transform if riding and _bus else Transform3D.IDENTITY
+
+
+## Called on every PC by the bus, after it moved by [param step]. The server takes it along,
+## turning with it; the others keep it in the place inside the bus that arrived last.
+func ride_along(step: Transform3D) -> void:
+	if not riding:
+		return
+	if not multiplayer.is_server():
+		_show_place()
+		return
+	global_position = step * global_position
+	rotation.y = wrapf(rotation.y + step.basis.get_euler().y, -PI, PI)
 
 
 ## Server only: false once its health is over, while it lies on the floor. A dead zombie
@@ -256,6 +317,9 @@ func _physics_process(delta: float) -> void:
 		return
 	if is_still() or rise_left > 0.0:
 		return
+	if _board_left > 0.0:
+		_climb_in(delta)
+		return
 	var walk := Vector3.ZERO
 	if _burster != null and _burster.is_lit():
 		if _burster.burn(delta):
@@ -271,7 +335,46 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
+	riding = _bus != null and BusRules.is_inside(_bus.to_local(global_position))
 	_attack(delta)
+
+
+func _show_place() -> void:
+	var under := ground()
+	global_position = under * _shown_place
+	rotation.y = under.basis.get_euler().y + _shown_turn
+
+
+## On every PC, when it appears: under a door of the bus, facing in, with a bang on the side and a
+## growl (N214-A, X233-A).
+func _hold_on() -> void:
+	riding = true
+	_board_left = BoardingRules.TIME
+	_shown_place = BoardingRules.place(board_door, _board_left)
+	_shown_turn = ZombieRules.facing(Vector3.LEFT)  # the doors are on the right of the bus
+	_show_place()
+	_bus.bang(board_door)
+	growl()
+
+
+## Server only: up by the side of the bus, then in through the door. With somebody in the way, it
+## waits at the door, and hits from there.
+func _climb_in(delta: float) -> void:
+	var left := maxf(0.0, _board_left - delta)
+	if BoardingRules.is_up(left):
+		if BoardingRules.is_taken(board_door, _bus.bodies_inside(self)):
+			left = _board_left
+		_attack(delta)
+	_board_left = left
+	global_position = _bus.to_global(BoardingRules.place(board_door, left))
+
+
+## Server only: it died still outside, and stays on the road.
+func _fall_off() -> void:
+	_board_left = 0.0
+	_fell_off = true
+	riding = false
+	global_position.y = _bus.global_position.y
 
 
 ## Server only. Hits only its target: the first hit comes
@@ -427,6 +530,8 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if to_goal.length() <= ZombieRules.STOP_DISTANCE:
 		_face(to_goal)
 		return Vector3.ZERO
+	if riding and _bus.trip.is_moving():
+		return _walk_straight(goal)
 	_agent.target_position = goal
 	var to_corner := _agent.get_next_path_position() - global_position
 	to_corner.y = 0.0

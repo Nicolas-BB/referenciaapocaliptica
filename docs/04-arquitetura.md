@@ -476,7 +476,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **A música do menu** toca no nó `MenuMusic` da `main.tscn`, no canal `Music`. Quando a partida começa, a `main.gd` baixa o volume até zero em 1 s e para a música (N125-A). Voltar ao menu recarrega a cena, e a música começa de novo.
 - **No servidor dedicado sem janela**, nada disso se ouve; no dedicado com janela, a música some do mesmo jeito.
 
-### Ônibus e cidade (PES-48)
+### Ônibus e cidade (PES-48, PES-67)
 
 - **A cidade** é a cena `game/world/city.tscn`: as quatro esquinas (`road_corner.tscn`, uma só cena, girada), as três regiões (`gas_station.tscn`, `data_center.tscn` e `mall.tscn`, todas sobre o mesmo chão, `region_ground.tscn`) e o ônibus. A primeira parada é do mapa que recebe a cidade: hoje, a rua do escritório. Tudo se acha por grupo (W50-Ok).
 - **A posição depende só da viagem.** A `BusTrip` (`game/core/bus_trip.gd`) guarda três valores: a parada de onde saiu, quantos trechos vai andar e o relógio, negativo enquanto espera para partir. Com eles, a `BusRules` (`game/core/bus_rules.gd`) diz onde o ônibus está. Assim, cada PC move o seu ônibus sozinho, sem engasgos, e o servidor só manda os três valores juntos, 4 vezes por segundo (`server_trip`). Se o relógio de um PC se afasta, ele se acerta aos poucos; se passa de 0,5 s, pula para a hora certa. As duas têm testes.
@@ -487,7 +487,9 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **A posição na rede:** o dono manda três valores juntos, a cada quadro: se está no ônibus (`riding`), onde (`place`) e para onde olha (`turn`). Fora do ônibus, `place` é a posição no mapa, como antes. Dentro, é a posição **dentro do ônibus**, e cada PC põe o colega no seu próprio ônibus. Se fosse a do mapa, o atraso da rede, mesmo pequeno, faria o colega escorregar. As animações também usam o movimento em relação ao chão do ônibus; senão, o colega parado apareceria correndo.
 - **Empurrar** (N90-A): as paredes do ônibus são corpos comuns da camada 1, e a própria física tira da frente quem está no caminho. No teste, ninguém atravessou a parede.
 - **O teste da PES-49** (o comando `--onibus` e o mapa dele, F26-A) saiu do projeto quando o ônibus entrou no jogo.
-- **Falta:** zumbis dentro do ônibus em movimento e armas soltas no chão dele, que hoje ficam na estrada.
+- **Zumbis a bordo** (N218-A): o zumbi manda os mesmos três valores do jogador (`riding`, `place` e `turn`), mas quem decide é o servidor. Com o ônibus andando não há mapa de caminhos dentro dele, então o zumbi vai em linha reta até o alvo, que é sempre alguém a bordo.
+- **Zumbis que sobem** (N214-A a N217-A): a `BoardingRules` (`game/core/boarding_rules.gd`, com testes) diz quantos já deviam ter subido em cada segundo da viagem, por onde e o caminho até dentro. O `Horde` tira o zumbi da fila da onda e o cria com o número da abertura. Até entrar, o servidor o move por esse caminho, sem a física. Cada PC toca a batida sozinho, quando o zumbi aparece.
+- **O que está no chão do ônibus** (N219-A): quando uma arma ou um power-up cai dentro dele, o servidor manda o lugar **no ônibus**, e o nó entra no grupo `bus_cargo`. O `Bus` de cada PC põe esses nós no lugar depois de se mover, sem mandar nada a mais pela rede.
 
 ### Ordem de entrada (F3-Ok, F5-Ok, F6-A, L6-A)
 

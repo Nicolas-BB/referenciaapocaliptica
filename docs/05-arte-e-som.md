@@ -226,6 +226,7 @@ O repositório é público, então:
 | Tábua arrancada 2 | `board_tear_2.ogg` | [501302 · Cracking wood](https://freesound.org/s/501302/) | JappeHallunken | CC0 |
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
+| Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |
 | Chuva | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |

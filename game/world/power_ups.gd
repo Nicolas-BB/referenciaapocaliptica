@@ -85,13 +85,14 @@ func overclock() -> bool:
 
 
 ## Server only: a shot or the knife killed [param zombie]; it may leave a power-up where it
-## fell, unless it was still in the yard (N52-A, W17-A, N54-Ok).
+## fell, unless it was still in the yard or climbing into the bus (N52-A, W17-A, N54-Ok). In the
+## bus, the power-up goes along with it.
 func on_kill(zombie: Zombie) -> void:
-	if not PowerUpRules.drops(_rng.randf(), _dropped, zombie.entry == null):
+	if not PowerUpRules.drops(_rng.randf(), _dropped, not zombie.is_outside()):
 		return
 	_dropped += 1
-	var data := {"kind": PowerUpRules.pick(_rng.randf()), "position": zombie.global_position}
-	spawner.spawn(data)
+	var where := Bus.landing(get_tree(), zombie.global_position)
+	spawner.spawn({"kind": PowerUpRules.pick(_rng.randf()), "where": where})
 
 
 ## Server only, at a new match: no power-up on the floor and no effect left (N56-Ok).
@@ -199,5 +200,5 @@ func _on_wave_changed(_wave: int) -> void:
 func _create(data: Dictionary) -> Node:
 	var power_up := POWER_UP_SCENE.instantiate() as PowerUp
 	power_up.kind = data.kind
-	power_up.position = data.position
+	Bus.put_down(get_tree(), power_up, data.where)
 	return power_up

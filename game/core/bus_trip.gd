@@ -49,9 +49,14 @@ func legs_to(other: int) -> int:
 	return posmod(other - stop, BusRules.STOPS)
 
 
+## s of the whole trip, from the departure on; 0 with none.
+func duration() -> float:
+	return BusRules.travel_time(legs * BusRules.LEG) if legs > 0 else 0.0
+
+
 ## s to the end of the trip, the wait included.
 func seconds_left() -> float:
-	return BusRules.travel_time(legs * BusRules.LEG) - clock if legs > 0 else 0.0
+	return duration() - clock if legs > 0 else 0.0
 
 
 ## m along the lap.

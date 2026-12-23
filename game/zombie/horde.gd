@@ -9,7 +9,8 @@ extends Node
 ## builds the navigation map again when one opens or closes, and spawns zombies only in the
 ## rooms that are open (Z29-A). Since the entries (F16-A), each zombie appears outside one of
 ## them and walks in with no target; it gets one once inside (Z30-A). Each zombie comes near one
-## of the players (N204-A), and out of the ground in an [OpenArea] (N208-A). It pays the boards put
+## of the players (N204-A), and out of the ground in an [OpenArea] (N208-A). Some climb into the bus
+## on its way (N203-A), taken from the same wave (N216-A). It pays the boards put
 ## back, up to a limit in each wave (G18-A), and makes every barricade whole again at a new
 ## match (N34-A). The spawner creates each
 ## zombie on every PC, the ones that join later included, and the Synchronizer node sends the
@@ -37,6 +38,8 @@ var _fighting := false  # true during a wave, false during the pause
 var _pause_left := 0.0
 var _to_spawn: Array[ZombieKinds.Kind] = []  # the zombies of the wave still to appear
 var _spawn_wait := 0.0  # s until the next zombie may appear
+var _boarded := 0  # how many climbed into the bus in this trip, or lost their turn (N215-A)
+var _board_wait := 0.0  # s until the next one may climb in
 var _time_to_retarget := 0.0
 var _rebuild_earned := {}  # peer id -> money earned rebuilding in this wave (G18-A)
 
@@ -94,6 +97,7 @@ func _physics_process(delta: float) -> void:
 		_fight(delta)
 	else:
 		_count_pause(delta)
+	_send_aboard(delta)
 	_time_to_retarget -= delta
 	if _time_to_retarget <= 0.0:
 		_time_to_retarget = ZombieRules.TARGET_INTERVAL
@@ -171,6 +175,43 @@ func _fight(delta: float) -> void:
 	if _spawn_zombie(_to_spawn[0], alive):
 		_to_spawn.pop_front()
 		_spawn_wait = WaveRules.SPAWN_INTERVAL
+
+
+## With the bus on its way, some zombies of the wave climb into it (N203-A, N215-A). In the pause,
+## or with no player in the bus, the ones whose turn comes are not made up for later: the trip is
+## calm (N216-A).
+func _send_aboard(delta: float) -> void:
+	_board_wait -= delta
+	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
+	if bus == null or not bus.trip.is_moving():
+		_boarded = 0
+		return
+	var riders := _riders().size()
+	var due := BoardingRules.due(bus.trip.clock, bus.trip.duration(), riders)
+	if not _fighting or riders == 0:
+		_boarded = maxi(_boarded, due)
+		return
+	if _boarded >= due or _board_wait > 0.0 or PowerUps.photo_on(get_tree()):
+		return
+	if _alive_zombies().size() >= WaveRules.alive_limit(players.get_child_count()):
+		return
+	var next := _to_spawn.find_custom(BoardingRules.can_board)
+	if next == -1:
+		return
+	var kind: ZombieKinds.Kind = _to_spawn.pop_at(next)
+	var door: int = BoardingRules.open_doors(bus.bodies_inside()).pick_random()
+	spawner.spawn({"kind": kind, "health": ZombieKinds.health(kind, wave), "door": door})
+	_boarded += 1
+	_board_wait = BoardingRules.TIME
+
+
+## The players standing in the bus.
+func _riders() -> Array[Player]:
+	var riders: Array[Player] = []
+	for player: Player in players.get_children():
+		if player.riding and player.health.is_standing():
+			riders.append(player)
+	return riders
 
 
 ## The last zombie of the wave died: the spectators come back, and the pause of the next
@@ -293,12 +334,15 @@ func _pick_entry(player: Vector3, zombie_positions: Array[Vector3]) -> Barricade
 
 
 ## Runs on every PC: builds a zombie from the package the server sent. One with no entry comes
-## out of the ground (N208-A).
+## out of the ground (N208-A), or by a door of the bus on its way (N214-A).
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
-	zombie.position = data.position
 	zombie.kind = data.kind
 	zombie.health = data.health  # only the server uses it (Z26-A)
+	if data.has("door"):
+		zombie.board_door = data.door
+		return zombie
+	zombie.position = data.position
 	if not data.has("entry"):
 		zombie.rise_left = RiseRules.TIME
 	elif multiplayer.is_server():
@@ -320,17 +364,27 @@ func _bring_back_far_ones() -> void:
 
 
 ## Only the players standing are targets: the ones down are left alone (Z18-A). A zombie still
-## outside has none: it is coming in through its entry (Z30-A).
+## outside has none: it is coming in through its entry (Z30-A). One in the bus on its way only
+## goes after the ones in there with it (N218-A).
 func _retarget() -> void:
+	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
+	var on_the_way := bus != null and bus.trip.is_moving()
 	var standing: Array[Player] = []
-	var positions: Array[Vector3] = []
 	for player: Player in players.get_children():
 		if player.health.is_standing():
 			standing.append(player)
-			positions.append(player.global_position)
+	var riders := _riders()
 	for zombie: Zombie in zombies.get_children():
-		var index := ZombieRules.nearest_target(zombie.global_position, positions)
-		zombie.target = standing[index] if index != -1 and zombie.entry == null else null
+		var closed_in := on_the_way and zombie.riding
+		zombie.target = _nearest(zombie, riders if closed_in else standing)
+
+
+func _nearest(zombie: Zombie, targets: Array[Player]) -> Player:
+	var positions: Array[Vector3] = []
+	for player in targets:
+		positions.append(player.global_position)
+	var index := ZombieRules.nearest_target(zombie.global_position, positions)
+	return targets[index] if index != -1 and zombie.entry == null else null
 
 
 func _player_positions() -> Array[Vector3]:

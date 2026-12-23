@@ -1537,3 +1537,16 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | W59-A | Cada região é uma área aberta de 40 × 40 m, com um prédio simples em que dá para entrar. Os zumbis saem do chão lá fora |
 | G44-A | Daily no posto, Sprint no data center e as duas no shopping. As novidades de cada região vêm com a arte |
 | X232-A | Por enquanto, um aviso na tela e um sinal sonoro; depois, alguém da equipe grava a voz do GPS |
+
+## Rodada 123 · Os zumbis no ônibus, PES-67 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| N214-A | O zumbi aparece agarrado do lado de fora de uma abertura e leva 2 s para entrar. Dá para atirar nele antes |
+| N215-A | 3 por viagem com 1 jogador a bordo, mais 1 por jogador extra (6 com 4), espalhados pela viagem |
+| N216-A | Eles contam na onda e dão dinheiro normal. Na pausa entre as ondas, a viagem é tranquila |
+| N217-A | Só sobem o zumbi comum e o Estagiário |
+| N218-A | Os zumbis que já estão dentro quando o ônibus parte viajam junto e continuam atacando, sejam de que tipo forem |
+| N219-A | As armas soltas no chão do ônibus viajam junto, e dá para pegá-las no caminho |
+| X233-A | Uma batida na lataria, vinda do lado certo, e um rosnado avisam que um está subindo |
+| X234 | A batida é a "metal bang.mp3" (414848, Link-Boy, CC0), escolhida no teste entre 4 |

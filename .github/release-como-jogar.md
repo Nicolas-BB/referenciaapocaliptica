@@ -38,6 +38,8 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 
 Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Aperte **E** no botão da placa da parada para chamá-lo, ou vá a pé pela estrada.
 
+Durante a viagem, alguns zumbis se agarram nas portas e entram. Ouviu uma batida na lataria? Atire antes que eles subam.
+
 ### Caixa e power-ups
 
 Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai a **Deadline**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
