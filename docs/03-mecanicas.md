@@ -126,7 +126,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 - ~~Até as ondas do M3, o servidor mantém um **número fixo de zumbis vivos**. Quando um morre, outro surge depois de alguns segundos, num ponto de surgimento perto das paredes do mapa (W2-A).~~ (substituído no M3 pelas ondas, ver "Ondas") Os zumbis chegam em ondas, ~~num ponto de surgimento perto das paredes do mapa~~ (revisto na rodada 26, W9-A) do lado de fora, e entram pelas janelas e buracos das paredes (veja "Entradas e barricadas").
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
-- **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s. Enquanto ainda está lá fora, entrando, não persegue ninguém (Z30-A).
+- **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s. Enquanto ainda está lá fora, entrando, não persegue ninguém (Z30-A). Desde a PES-47, quem está em outro andar conta como 30 m mais longe.
 - **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele. Ele vira aos poucos, até 360° por segundo: meia volta leva 0,5 s (N110-A). Enquanto o corpo vira, os pés já vão na direção nova, e o ataque não espera (N127-A).
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
@@ -143,7 +143,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 | Zumbis vivos ao mesmo tempo | ~~6~~ (revisto na rodada 22, ver "Ondas") | ~~Z5-B~~ Z24-A |
 | Velocidade | ~~4 m/s em todas as ondas~~ (revisto na rodada 37) 0,4 m/s em todas as ondas, o passo da animação de andar (a Bia anda a 5 m/s) | ~~Z9-B, Z27-A~~ X49 |
 | Pontos de surgimento | ~~4, um no meio de cada parede, a 2 m dela: (0, −18), (0, 18), (−18, 8) e (18, −8). Desde a PES-27, mais 1 em cada sala nova, que só vale com a sala aberta~~ (substituído na rodada 26) Os pátios das 6 entradas, do lado de fora; os das salas só valem com a sala aberta (veja "Entradas e barricadas") | ~~Z6-A~~, Z29-A, W9-A |
-| Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe. Desde a PES-28, vale o mesmo para os pátios | Z7-A, Z28-A |
+| Qual ponto é usado | Só os livres, sem um zumbi a menos de 1 m (Z28-A). Entre eles, sorteado entre os que estão a mais de 10 m de todos os jogadores; se nenhum estiver, o mais longe. Desde a PES-28, vale o mesmo para os pátios. Desde a PES-47, só contam as entradas perto do jogador sorteado (N204-A) | Z7-A, Z28-A, N204-A |
 | Ritmo de surgimento | ~~No começo, um por segundo até completar; depois que um morre, outro em 3 s~~ (revisto na rodada 22, ver "Ondas") | ~~Z8-B~~ Z25-A |
 | Distância em que para | ~1 m do alvo | Z12-A |
 | Dano do golpe | 25 (4 golpes zeram a vida da Bia) | Z16-A |
@@ -792,7 +792,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 ```
  ┌─────┬────────────────────┐
  │     │                    ├─────────┐
- │  V  ▮ caixa    COPA      E  escada │  nicho verde
+ │  V  ▮ caixa    COPA      P3 escada │  nicho verde
  │  A  │         6 × 4,5 m  ├─────────┘
  │  R  ├───────────┬─▯ P2 ──┤
  │  A  E ESCRIT. 2 ▯        │
@@ -806,7 +806,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
  │     │      │      │6 × 12├─────────┐
  │     E      │      │      E banheiro│
  └─────┴──────┴──────┴──────┴─────────┘  parede verde
- E = entrada de zumbis    P1, P2 = portas pagas    ▯ = passagem
+ E = entrada de zumbis    P1, P2, P3 = portas pagas    ▯ = passagem
 ```
 
 - **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), entre a parede preta e a mesa, de frente para o salão.
@@ -814,11 +814,11 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 - **Os dois escritórios** (W37-A) são caixas de vidro com molduras pretas, como no escritório de verdade. Elas têm 3,1 m de altura e são abertas em cima (W40-A): um tiro por cima do vidro passa, mas ninguém consegue pular para o outro lado. Entre eles há uma divisória de vidro inteira, sem passagem. Cada um tem uma saída só, para a passagem, então dá para ficar encurralado lá dentro. No escritório 2, os zumbis também entram pela varanda, por um vidro quebrado (W41-A). ~~Uma janela de vidro acima do balcão dele dá para a copa, e deixa ver a caixa misteriosa antes de pagar a P2.~~ (revisto na PES-46) Entre ele e a copa, a divisória é igual à dos escritórios: de vidro, baixa e aberta em cima (W42-A). Ela deixa ver a copa antes de pagar a P2.
 - **A P2** (W42-A) fica no fim da passagem, numa moldura preta da altura dos vidros. Acima dela não há parede, então a porta abre descendo pelo chão.
 - **A parede da varanda, no salão** (W47-A, X107-A), é quase toda de vidro, como no escritório de verdade: 3 portas de correr de 3,4 m de altura, com molduras pretas finas, puxador e pilares cinza-claros entre elas. Cada porta tem uma folha quebrada, por onde os zumbis entram, e uma folha inteira, mais estreita. O vidro fica do lado de fora da parede, e os jogadores param na linha dos pilares. No alto de cada porta há uma persiana preta enrolada, só visual.
-- **Entradas dos zumbis:** 6, como no mapa cinza. São as 3 portas de vidro da varanda e o banheiro, no salão; o vidro quebrado do escritório 2, pela varanda, só depois da P1; e a escada, na copa, só depois da P2.
-- **Só os zumbis** usam a varanda, o banheiro e a escada (W20-A). Dá para vê-los chegando pelo vidro da varanda.
+- **Entradas dos zumbis:** ~~6, como no mapa cinza~~ 5 no andar de cima (revisto na PES-47). São as 3 portas de vidro da varanda e o banheiro, no salão; e o vidro quebrado do escritório 2, pela varanda, só depois da P1. ~~A escada, na copa, só depois da P2.~~ A escada virou a P3 (G43-A).
+- **Só os zumbis** usam a varanda e o banheiro ~~e a escada~~ (W20-A, G43-A). Dá para vê-los chegando pelo vidro da varanda.
 - **Vidro** (G35-A): o vidro fixo é uma parede transparente. Ele segura os tiros, os jogadores e os zumbis, e os post-its grudam nele. Só se acerta um zumbi lá fora pela abertura das entradas. A parede preta do salão tem um vidro grande para o escritório 1, com o letreiro "REFERÊNCIA DIGITAL" na faixa preta acima dele (W25-Ok, X102-A).
 - **Segundo andar** (W27-Ok): o escritório fica no segundo andar. A varanda é fechada do chão ao teto por uma chapa preta furada, e pelos furos dá para ver o céu, as copas das árvores e a rua lá embaixo.
-- **A escada** (W26-Ok) desce para a rua. Por enquanto é só visual: os zumbis sobem por ela. No M6, é por ela que os jogadores vão descer para o andar de baixo, rumo à rua e ao ônibus (RF-47, E9-A).
+- **A escada** (W26-Ok) desce para a recepção e a rua, depois da P3 (veja "Andar de baixo e rua").
 - **Degraus** (W22-A): do salão para a passagem descem 3 degraus pretos, 54 cm ao todo, com uma rampa invisível por baixo. Os jogadores e os zumbis sobem e descem sem pular.
 - **Teto** (W23-A): branco, a 4 m do chão do salão; verde na varanda.
 - **A mesa** do salão (W31-Ok) tem 2 × 10 m, o mesmo tamanho da grade de luz do teto, e encosta na parede verde. O salão vira um "U": não dá para dar a volta pelo fundo, e sobram 2 m de cada lado. Dá para pular para cima da mesa, e os zumbis contornam pela frente, mas alcançam quem está em qualquer ponto dela.
@@ -835,6 +835,28 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 | Portas pagas | 2 × 3 m (no mapa cinza, 3 × 3 m) | PES-37 |
 
 **Por que o tamanho original** (W24-B): o mapa foi montado primeiro com cerca do dobro do tamanho (W18-A) e testado nos dois. Esta é a parte inicial do jogo, com zumbis lentos, e o espaço menor funcionou melhor. Uma parte maior do mapa, com o grupo circulando de ônibus, chega no M6 (E9-A).
+
+### Andar de baixo e rua (M6, PES-47)
+
+O caminho do escritório até o ônibus (RF-47), por enquanto em blocos cinza (D45-A).
+
+- **A P3** (G43-A) fica na copa, onde era a entrada de zumbis da escada, e custa R$ 1.500. Como a P2, ela abre descendo pelo chão. Até ela abrir, nenhum zumbi vem dali; depois, eles sobem e descem a escada livremente, atrás dos jogadores (W56-A).
+- **A escada** tem dois lances, com um patamar no meio, onde ela dobra. Quem anda sobe e desce sem pular.
+- **A recepção** (W54-Ok) tem 6 × 8,5 m e fica embaixo da copa e dos escritórios. Tem 2 janelas com tábuas, a norte e a sul (W57-A), que só valem depois da P3, um balcão, a **Daily** na parede (N209-A) e portas de vidro sempre abertas para a rua.
+- **A rua** (W58-A) tem 15 × 40 m, com 4 carros parados e 2 postes de luz. Os carros seguram jogadores, zumbis e tiros, e ninguém consegue subir neles. A rua é fechada nas duas pontas até o ônibus chegar (PES-48).
+- **Zumbis que saem do chão** (N208-A): na rua não há entradas nem tábuas. O zumbi sai do chão em 1,5 s, a 10 a 15 m do jogador (N210-A), longe também dos outros jogadores e nunca dentro de um carro. Com o grupo espalhado pela rua, pode não haver um lugar a 10 m de todos: aí vale o mais longe possível, como nas entradas (Z7-A), nunca a menos de 5 m de alguém. Enquanto sai, não anda nem ataca, mas já leva tiro na parte que aparece.
+- **Perto de cada jogador** (N204-A): para cada zumbi novo, o jogo sorteia um jogador em pé. Se ele está na rua, o zumbi sai do chão perto dele; senão, vem por uma entrada do mesmo andar, a até 30 m. Do meio da escada, valem os dois andares. Com o grupo dividido, os zumbis se dividem também.
+- **Quem o zumbi persegue** continua sendo o jogador mais perto, mas quem está em outro andar conta como 30 m mais longe. Assim ele não troca alguém do mesmo andar por alguém logo embaixo dos pés dele.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Preço da P3 | R$ 1.500 | G43-A |
+| Rua | 15 × 40 m | W58-A |
+| Altura entre os andares | 4 m | — |
+| Subida do chão | 1,5 s | proposto |
+| Distância do jogador ao sair do chão | 10 a 15 m | N210-A |
+
+As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com testes no GUT.
 
 ## Ônibus (teste, PES-49)
 

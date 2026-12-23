@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.35, 0.36, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_windows"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(1.8, 6, 4.2)
+
+[node name="ParkedCar" type="Node3D"]
+editor_description = "Um carro parado, em blocos cinza (W58-A). A origem fica no chão, no meio do carro, e a frente é -Z."
+
+[node name="Body" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+use_collision = true
+
+[node name="Base" type="CSGBox3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+size = Vector3(1.8, 0.9, 4.2)
+material = SubResource("StandardMaterial3D_body")
+
+[node name="Cabin" type="CSGBox3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.3)
+size = Vector3(1.6, 0.5, 2.2)
+material = SubResource("StandardMaterial3D_windows")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Ninguém sobe no carro, onde os zumbis não alcançam. Só os jogadores batem nele; os tiros passam."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+shape = SubResource("BoxShape3D_blocker")

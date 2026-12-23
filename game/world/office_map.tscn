@@ -15,6 +15,8 @@
 [ext_resource type="Script" path="res://game/world/rain.gd" id="13_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="14_rain_sound"]
 [ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
+[ext_resource type="PackedScene" path="res://game/world/reception.tscn" id="16_reception"]
+[ext_resource type="PackedScene" path="res://game/world/office_street.tscn" id="17_street"]
 
 [sub_resource type="Environment" id="Environment_office"]
 background_mode = 1
@@ -179,7 +181,7 @@ geometry_source_geometry_mode = 1
 cell_height = 0.05
 agent_height = 1.8
 agent_radius = 0.5
-agent_max_climb = 0.1
+agent_max_climb = 0.2
 
 [node name="OfficeMap" type="Node3D"]
 
@@ -319,7 +321,7 @@ material = SubResource("StandardMaterial3D_green")
 [node name="Entry" type="CSGBox3D" parent="Geometry/WallEastKitchenNiche"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 operation = 2
-size = Vector3(1.2, 2.3, 1.4)
+size = Vector3(1.2, 2.3, 2)
 material = SubResource("StandardMaterial3D_green")
 
 [node name="WallEastKitchenNicheTop" type="CSGBox3D" parent="Geometry"]
@@ -741,69 +743,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 3.1, 10)
 size = Vector3(4.2, 0.2, 4.4)
 material = SubResource("StandardMaterial3D_dark")
 
-[node name="StairwellFloor" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -1.03, -9.25)
-size = Vector3(4, 1, 4)
-material = SubResource("ShaderMaterial_cement")
-
-[node name="StairwellNorth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.73, -11.35)
-size = Vector3(4.2, 4.54, 0.2)
-material = SubResource("StandardMaterial3D_green")
-
-[node name="StairwellSouth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 1.73, -7.15)
-size = Vector3(4.2, 4.54, 0.2)
-material = SubResource("StandardMaterial3D_green")
-
-[node name="StairwellEastNorth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.73, -10.775)
-size = Vector3(0.2, 4.54, 0.95)
-material = SubResource("StandardMaterial3D_green")
-
-[node name="StairwellEastSouth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.73, -7.725)
-size = Vector3(0.2, 4.54, 0.95)
-material = SubResource("StandardMaterial3D_green")
-
-[node name="StairwellCeiling" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 4.1, -9.25)
-size = Vector3(8.4, 0.2, 4.4)
-material = SubResource("StandardMaterial3D_white")
-
-[node name="Stairs" type="CSGPolygon3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.53, -8.2)
-polygon = PackedVector2Array(0, -2.3, 4.3, -2.3, 4.3, -1.98, 3, -1.98, 3, -1.8, 2.7, -1.8, 2.7, -1.62, 2.4, -1.62, 2.4, -1.44, 2.1, -1.44, 2.1, -1.26, 1.8, -1.26, 1.8, -1.08, 1.5, -1.08, 1.5, -0.9, 1.2, -0.9, 1.2, -0.72, 0.9, -0.72, 0.9, -0.54, 0.6, -0.54, 0.6, -0.36, 0.3, -0.36, 0.3, -0.18, 0, -0.18)
-depth = 2.1
-material = SubResource("StandardMaterial3D_black")
-
-[node name="StairsNorth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0.585, -10.4)
-size = Vector3(4.2, 6.83, 0.2)
-material = SubResource("StandardMaterial3D_white")
-
-[node name="StairsSouth" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.3, 0.585, -8.1)
-size = Vector3(4.2, 6.83, 0.2)
-material = SubResource("StandardMaterial3D_white")
-
-[node name="StairsEast" type="CSGBox3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0.585, -9.25)
-size = Vector3(0.2, 6.83, 2.1)
-material = SubResource("StandardMaterial3D_white")
-
-[node name="StairsRailSouth" type="CSGPolygon3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.53, -8.3)
-polygon = PackedVector2Array(0, 1, 3, -0.8, 3, -1.8, 2.96, -1.8, 2.96, -0.846, 2.54, -0.594, 2.54, -1.62, 2.5, -1.62, 2.5, -0.57, 2.04, -0.294, 2.04, -1.26, 2, -1.26, 2, -0.27, 1.54, 0.006, 1.54, -1.08, 1.5, -1.08, 1.5, 0.03, 1.04, 0.306, 1.04, -0.72, 1, -0.72, 1, 0.33, 0.54, 0.606, 0.54, -0.36, 0.5, -0.36, 0.5, 0.63, 0.04, 0.906, 0.04, -0.18, 0, -0.18)
-depth = 0.04
-material = SubResource("StandardMaterial3D_black")
-
-[node name="StairsRailNorth" type="CSGPolygon3D" parent="Outside"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.53, -10.16)
-polygon = PackedVector2Array(0, 1, 3, -0.8, 3, -1.8, 2.96, -1.8, 2.96, -0.846, 2.54, -0.594, 2.54, -1.62, 2.5, -1.62, 2.5, -0.57, 2.04, -0.294, 2.04, -1.26, 2, -1.26, 2, -0.27, 1.54, 0.006, 1.54, -1.08, 1.5, -1.08, 1.5, 0.03, 1.04, 0.306, 1.04, -0.72, 1, -0.72, 1, 0.33, 0.54, 0.606, 0.54, -0.36, 0.5, -0.36, 0.5, 0.63, 0.04, 0.906, 0.04, -0.18, 0, -0.18)
-depth = 0.04
-material = SubResource("StandardMaterial3D_black")
-
 [node name="Rain" type="Node3D" parent="."]
 editor_description = "O som da chuva, em três pontos ao longo da varanda (N121-A)."
 script = ExtResource("13_rain")
@@ -909,10 +848,6 @@ kind = 1
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -5.05)
 kind = 2
 
-[node name="Stairwell" parent="Barricades" instance=ExtResource("3_barricade")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, -0.54, -9.25)
-kind = 1
-
 [node name="WallWeapons" type="Node3D" parent="."]
 
 [node name="Daily" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
@@ -931,10 +866,10 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.05, -0.54, -1.95)
 
 [node name="Doors" type="Node3D" parent="."]
 
-[node name="Passage" parent="Doors" node_paths=PackedStringArray("entry") instance=ExtResource("2_door")]
+[node name="Passage" parent="Doors" node_paths=PackedStringArray("entries") instance=ExtResource("2_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 0, -0.25)
 price = 750
-entry = NodePath("../../Barricades/Office2")
+entries = [NodePath("../../Barricades/Office2")]
 
 [node name="Mesh" parent="Doors/Passage/Body" index="0"]
 mesh = SubResource("BoxMesh_door")
@@ -942,10 +877,9 @@ mesh = SubResource("BoxMesh_door")
 [node name="Shape" parent="Doors/Passage/Body" index="1"]
 shape = SubResource("BoxShape3D_door")
 
-[node name="Kitchen" parent="Doors" node_paths=PackedStringArray("entry") instance=ExtResource("2_door")]
+[node name="Kitchen" parent="Doors" instance=ExtResource("2_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, -0.54, -6.7)
 price = 1000
-entry = NodePath("../../Barricades/Stairwell")
 open_height = -1.7
 
 [node name="Mesh" parent="Doors/Kitchen/Body" index="0"]
@@ -954,5 +888,24 @@ mesh = SubResource("BoxMesh_door")
 [node name="Shape" parent="Doors/Kitchen/Body" index="1"]
 shape = SubResource("BoxShape3D_door")
 
+[node name="Stairwell" parent="Doors" node_paths=PackedStringArray("entries") instance=ExtResource("2_door")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.5, -0.54, -9.25)
+price = 1500
+entries = [NodePath("../../Reception/Barricades/North"), NodePath("../../Reception/Barricades/South")]
+open_height = -1.7
+
+[node name="Mesh" parent="Doors/Stairwell/Body" index="0"]
+mesh = SubResource("BoxMesh_door")
+
+[node name="Shape" parent="Doors/Stairwell/Body" index="1"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="Reception" parent="." instance=ExtResource("16_reception")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.49, 0)
+
+[node name="Street" parent="." instance=ExtResource("17_street")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -4.49, 0)
+
 [editable path="Doors/Passage"]
 [editable path="Doors/Kitchen"]
+[editable path="Doors/Stairwell"]

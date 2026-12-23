@@ -22,8 +22,8 @@ const JOIN_TIME := 1000  # ms after joining: a door already open shows open, wit
 
 ## The price to open it (G16-A).
 @export var price := 750
-## The entry of the room behind it, where zombies come in only once it is open (Z29-A, W9-A).
-@export var entry: Barricade
+## The entries of the room behind it, where zombies come in only once it is open (Z29-A, W9-A).
+@export var entries: Array[Barricade] = []
 ## m: the middle of the door, open. 4.5 is up inside the wall, over the doorway.
 @export var open_height := 4.5
 
@@ -126,7 +126,8 @@ func _set_opened(value: bool) -> void:
 
 ## Open: no collision at once, out of the navigation map, and the board goes to
 ## [member open_height] in [constant DoorRules.OPEN_TIME] (X14-B), with the sound of the wood
-## sliding, in 3D (X163-A, N117-A). Closed: back at once, in silence.
+## sliding, in 3D (X163-A, N117-A). There it goes away, not to hang from the ceiling of the floor
+## below, nor over the roof. Closed: back at once, in silence.
 func _apply(animate: bool) -> void:
 	_shape.set_deferred("disabled", opened)
 	if opened:
@@ -135,12 +136,15 @@ func _apply(animate: bool) -> void:
 		add_to_group(NAVIGATION_GROUP)
 	if _tween:
 		_tween.kill()
+	_body.show()
 	if opened and animate:
 		_tween = create_tween()
 		_tween.tween_property(_body, "position:y", open_height, DoorRules.OPEN_TIME)
+		_tween.tween_callback(_body.hide)
 		_sound.play()
 	else:
 		_body.position.y = open_height if opened else CLOSED_HEIGHT
+		_body.visible = not opened
 
 
 func _on_joined() -> void:

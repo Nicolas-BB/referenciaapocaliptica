@@ -814,10 +814,8 @@ func _drops() -> Drops:
 
 
 func _wall_of(weapon: int) -> WallWeapon:
-	for wall: WallWeapon in get_tree().get_nodes_in_group(WallWeapon.GROUP):
-		if wall.weapon == weapon:
-			return wall
-	return null
+	var walls := get_tree().get_nodes_in_group(WallWeapon.GROUP)
+	return _nearest(walls.filter(func(wall: WallWeapon) -> bool: return wall.weapon == weapon))
 
 
 @rpc("any_peer", "call_remote", "reliable")

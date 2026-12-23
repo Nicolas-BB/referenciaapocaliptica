@@ -9,7 +9,8 @@ extends CharacterBody3D
 ## It appears outside, in the yard of an entry, and first walks in through it in a straight
 ## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
 ## the entry has boards, it stops in front of it and tears them off, one at a time, at its own
-## pace (Z30-A, Z31-A); it never hits from outside.
+## pace (Z30-A, Z31-A); it never hits from outside. Under the open sky it comes out of the ground
+## instead, and neither walks nor hits until it is out (N208-A).
 ## [ZombieBody] builds how it looks. Every PC picks the clip from what reaches it (L21-Ok): the
 ## walk or the stand by the speed it sees, the attack when [member attacks] changes, and the
 ## fall when [member dead] turns true. A shot sees the body up to the neck (X56-A) and, apart,
@@ -68,6 +69,9 @@ var overload := Overload.new()
 ## Server only: the entry it comes in through, while it is still outside (Z30-A); null once
 ## inside. Set by the horde.
 var entry: Barricade = null
+## s until it is out of the ground, on every PC; 0 for the ones that come in through an entry
+## (N208-A). Set by the horde before it appears.
+var rise_left := 0.0
 
 var _at_opening := false  # server only: reached the front of its entry, outside
 var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off the next board
@@ -136,6 +140,9 @@ func _ready() -> void:
 	_last_position = global_position
 	if entry != null:  # server only: it appears already facing its way in
 		rotation.y = ZombieRules.facing(entry.inside_position() - global_position)
+	if rise_left > 0.0:
+		_sink()
+		growl()
 	if dead:
 		_lie_down()
 
@@ -148,6 +155,9 @@ func _process(delta: float) -> void:
 	_clips.speed_scale = 0.0 if still else 1.0
 	if still:
 		return
+	if rise_left > 0.0:
+		rise_left -= delta  # a dead one too, to fall on the ground
+		_sink()
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
 	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.runs(kind))
@@ -244,7 +254,7 @@ func _physics_process(delta: float) -> void:
 		if _dead_left <= 0.0:
 			queue_free()
 		return
-	if is_still():
+	if is_still() or rise_left > 0.0:
 		return
 	var walk := Vector3.ZERO
 	if _burster != null and _burster.is_lit():
@@ -346,6 +356,14 @@ func _lie_down() -> void:
 	$Head/Shape.set_deferred("disabled", true)
 	if _arms != null:
 		_arms.turn_off()
+
+
+## Coming out of the ground: the body, for the eyes and for the shots, is still partly under it.
+## The balls and areas that follow the bones go along.
+func _sink() -> void:
+	var depth := RiseRules.depth(rise_left)
+	$Model.position.y = -depth
+	$Shape.position.y = ($Shape.shape as CapsuleShape3D).height / 2.0 - depth
 
 
 func _play(clip: ZombieRules.Clip) -> void:

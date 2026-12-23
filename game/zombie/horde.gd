@@ -8,7 +8,8 @@ extends Node
 ## each zombie (Z10-A). Since the doors (F15-A), it closes them at a new match (N32-A),
 ## builds the navigation map again when one opens or closes, and spawns zombies only in the
 ## rooms that are open (Z29-A). Since the entries (F16-A), each zombie appears outside one of
-## them and walks in with no target; it gets one once inside (Z30-A). It pays the boards put
+## them and walks in with no target; it gets one once inside (Z30-A). Each zombie comes near one
+## of the players (N204-A), and out of the ground in an [OpenArea] (N208-A). It pays the boards put
 ## back, up to a limit in each wave (G18-A), and makes every barricade whole again at a new
 ## match (N34-A). The spawner creates each
 ## zombie on every PC, the ones that join later included, and the Synchronizer node sends the
@@ -188,50 +189,77 @@ func _alive_zombies() -> Array[Node3D]:
 	return alive
 
 
-## Picks an entry with its yard free (Z28-A), away from the players (Z7-A), and spawns a zombie
-## of [param kind] in the yard, to come in through it (Z30-A). The entry of a room behind a
-## closed door does not count (Z29-A). False when every yard is taken: the horde tries again in
-## the next frame.
+## Spawns a zombie of [param kind] for one of the players, drawn (N204-A): out of the ground near
+## her, under the open sky (N208-A), or else through an entry near her. False when there is no
+## free place: the horde tries again in the next frame.
 func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
-	var locked: Array[Barricade] = []
-	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
-		if not door.opened and door.entry != null:
-			locked.append(door.entry)
-	var entries: Array[Barricade] = []
-	var points: Array[Vector3] = []
-	for entry: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
-		if not (entry in locked):
-			entries.append(entry)
-			points.append(entry.spawn_position())
 	var zombie_positions: Array[Vector3] = []
 	for zombie in alive:
 		zombie_positions.append(zombie.global_position)
-	var free_entries: Array[Barricade] = []
-	var free_points: Array[Vector3] = []
-	for index in WaveRules.free_points(points, zombie_positions):
-		free_entries.append(entries[index])
-		free_points.append(points[index])
-	var choices := ZombieRules.spawn_choices(free_points, _player_positions())
-	if choices.is_empty():
+	var player := _drawn_player()
+	var data := {"kind": kind, "health": ZombieKinds.health(kind, wave)}
+	for area: OpenArea in get_tree().get_nodes_in_group(OpenArea.GROUP):
+		if area.has(player):
+			data.position = area.rise_point(player, _player_positions(), zombie_positions)
+			if data.position == Vector3.INF:
+				return false
+			spawner.spawn(data)
+			return true
+	var entry := _pick_entry(player, zombie_positions)
+	if entry == null:
 		return false
-	var choice: int = choices.pick_random()
-	var data := {
-		"position": free_points[choice],
-		"kind": kind,
-		"health": ZombieKinds.health(kind, wave),
-		"entry": free_entries[choice].get_path(),
-	}
+	data.position = entry.spawn_position()
+	data.entry = entry.get_path()
 	spawner.spawn(data)
 	return true
 
 
-## Runs on every PC: builds a zombie from the package the server sent.
+## The position of the player the next zombie comes for: any one standing.
+func _drawn_player() -> Vector3:
+	var standing := players.get_children().filter(
+		func(player: Player) -> bool: return player.health.is_standing()
+	)
+	var drawn: Array[Node] = players.get_children() if standing.is_empty() else standing
+	return (drawn.pick_random() as Node3D).global_position
+
+
+## An entry near [param player] with its yard free (Z28-A), away from the players (Z7-A), or
+## null. The entries of a room behind a closed door do not count (Z29-A).
+func _pick_entry(player: Vector3, zombie_positions: Array[Vector3]) -> Barricade:
+	var locked: Array[Barricade] = []
+	for door: Door in get_tree().get_nodes_in_group(Door.GROUP):
+		if not door.opened:
+			locked.append_array(door.entries)
+	var open: Array[Barricade] = []
+	var open_points: Array[Vector3] = []
+	for entry: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
+		if not (entry in locked):
+			open.append(entry)
+			open_points.append(entry.spawn_position())
+	var near: Array[Barricade] = []
+	var near_points: Array[Vector3] = []
+	for index in ZombieRules.near_entries(open_points, player):
+		near.append(open[index])
+		near_points.append(open_points[index])
+	var free: Array[Barricade] = []
+	var free_points: Array[Vector3] = []
+	for index in WaveRules.free_points(near_points, zombie_positions):
+		free.append(near[index])
+		free_points.append(near_points[index])
+	var choices := ZombieRules.spawn_choices(free_points, _player_positions())
+	return null if choices.is_empty() else free[choices.pick_random()]
+
+
+## Runs on every PC: builds a zombie from the package the server sent. One with no entry comes
+## out of the ground (N208-A).
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.position = data.position
 	zombie.kind = data.kind
 	zombie.health = data.health  # only the server uses it (Z26-A)
-	if multiplayer.is_server():
+	if not data.has("entry"):
+		zombie.rise_left = RiseRules.TIME
+	elif multiplayer.is_server():
 		zombie.entry = get_node(data.entry) as Barricade  # it walks in first (Z30-A)
 	return zombie
 
