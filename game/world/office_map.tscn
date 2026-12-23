@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3]
+[gd_scene load_steps=58 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://game/world/wall_cover.gd" id="20_wall_cover"]
 [ext_resource type="Shader" path="res://game/world/night_sky.gdshader" id="21_night_sky"]
 [ext_resource type="Texture2D" path="res://assets/sky/night.png" id="22_night"]
+[ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="23_coffee_machine"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
 shader = ExtResource("21_night_sky")
@@ -873,6 +874,9 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)
 
 [node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.05, -0.54, -1.95)
+
+[node name="CoffeeMachine" parent="." instance=ExtResource("23_coffee_machine")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.4, -0.54, -6.72)
 
 [node name="Doors" type="Node3D" parent="."]
 

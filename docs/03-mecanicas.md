@@ -246,7 +246,7 @@ Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé sej
 
 ## Vida da Bia (M2)
 
-- **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100.
+- **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100. O Café com Leite aumenta esse máximo (veja a máquina de café).
 - **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
 - **Na tela, só para o dono** (H4-A): ~~uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro~~ (desde a PES-57, H25-A, H27-B) no canto inferior esquerdo, o número grande (sem a palavra "VIDA" ao lado desde a H55-A) e, embaixo, uma barra fina branca, que fica vermelha (sem piscar) quando a vida baixa de 30. A munição fica no canto inferior direito (veja a pistola).
 - **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
@@ -558,6 +558,29 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 
 As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, com testes no GUT.
 
+### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
+
+Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peça solta: qualquer mapa pode ter uma ou mais (W50-Ok). Não confundir com o power-up Café, que acelera as armas do grupo por 30 s.
+
+| Botão (X253-A) | Melhora | Cada nível | No nível 3 |
+|---|---|---|---|
+| Café com Leite | Vida | +50 | 250 de vida |
+| Expresso | Velocidade | +5% andando, correndo e agachado | 6,9 m/s andando e 10,35 m/s correndo |
+| Cappuccino | Recarga | 15% mais rápida | 45% mais rápida (a do grampeador cai de 1,5 s para 1,03 s) |
+
+- **Preço** (N237-A): R$ 2.000, R$ 4.000 e R$ 8.000, para os níveis 1, 2 e 3 de cada bebida.
+- **Como funciona** (N251-A): a até 1,5 m, em pé, o jogador olha para um dos três botões, que acende, e um toque no E paga e serve. Vale o botão mais perto do meio da tela, até 35° dele.
+- **Beber leva 2 s** (N252-A): dá para andar, mas não para correr, atirar, mirar, recarregar nem dar golpe de régua. Uma recarga que já tinha começado continua. O nível vale desde o pagamento, então cair no meio do gole não perde nada.
+- **Várias pessoas** usam a mesma máquina ao mesmo tempo: ela nunca fica ocupada.
+- **Vida:** a barra tem sempre o mesmo tamanho, e o número mostra a vida de verdade. O nível novo não cura na hora: a vida sobe sozinha até o novo máximo, 25 por segundo.
+- **O slide não muda.** Com o power-up Café, os efeitos na recarga se multiplicam.
+- **Perder** (N239-A): quem é eliminado (vira espectador) perde um nível de cada. Quem cai e é reanimado não perde nada. Numa partida nova, todos começam do zero.
+- **Na tela** (H57-A): uma xícara pequena para cada bebida comprada, à direita do número da vida, com 1 a 3 pontinhos. Coração, raio e seta em volta são a vida, a velocidade e a recarga, com as mesmas cores dos botões.
+- **Textos:** **[E]** "Expresso nível 1 · +5% de velocidade · R$ 2.000" (vermelho sem dinheiro) e "Expresso já está no nível 3", sem tecla.
+- **No mapa** (W94-A): na copa do escritório, no andar de cima, encostada no vidro; e dentro da loja do posto, do data center e do shopping, na parede à esquerda de quem entra pela porta da frente.
+
+As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
+
 ### Power-ups (PES-33, PES-61)
 
 | Nome (X26-A, X224-A) | Cor (X27-Ok, X225-A) | O que faz |
@@ -698,6 +721,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Bipe da Deadline | Enquanto o laser está grudado, cada vez mais rápido (X218-A, X222) | PES-30 |
 | Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
 | Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
+| Máquina de café | O som da compra e o mesmo gole do power-up Café; os colegas ouvem o gole até 15 m, como os passos | RF-70 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
