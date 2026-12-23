@@ -189,9 +189,9 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 | | Comum | Estagiário (rápido) | Segurança (tanque) | Decisão |
 |---|---|---|---|---|
 | Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá | Enorme e largo, de uniforme escuro rasgado e colete | X183-A, X184-A, X185-A |
-| Animações | As dele, com o andar do Estufado | As do comum | O andar cambaleante é próprio; o resto é do comum | X192-A |
+| Animações | As dele, com o andar do Estufado | As do comum | O andar é o do próprio arquivo; o resto é do comum | ~~X192-A~~ X246 |
 | Altura | 1,8 m | 1,76 m | 2,10 m | X186-A, X191-A |
-| Velocidade | 1 a 4,5 m/s, conforme a onda | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N226-A, N138-A, N142-A |
+| Velocidade | 1 a 4,5 m/s, conforme a onda | 6,5 m/s: alcança quem anda, mas não quem corre (era 4) | 1,5 m/s (era 0,5) | N226-A, N241-A, N242-A |
 | Vida | A da onda | Metade | 4 vezes | N139-A, N143-A |
 | Golpe | 25 | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N140-A, N144-A |
 | Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | Da onda 7 em diante: 1, e mais 1 a cada 3 ondas, só na segunda metade da onda. Em grupo, aumenta como o total (Z23-A), arredondado para baixo | N141-A, N145-A, N147-A |
@@ -210,7 +210,7 @@ Ele não golpeia: quando alcança o alvo, para, rosna e incha por 1 s, e então 
 | Item | Valor | Decisão |
 |---|---|---|
 | Corpo | Funcionário da copa, muito gordo, de barriga verde que brilha no escuro, sem sangue; 1,80 m | X189-A, X196-A |
-| Velocidade | 0,8 m/s, com o andar do próprio arquivo | N151-A, X197-A |
+| Velocidade | 2,5 m/s, com o andar do próprio arquivo (era 0,8) | N243-A, X197-A |
 | Vida | A do comum da mesma onda | N152-A |
 | Quando vem | Da onda 5 em diante: 10% da onda, arredondado para baixo e sorteado no meio dos comuns | N153-A |
 | Tábuas e reação ao tiro | Iguais às do comum | N154-A |

@@ -25,7 +25,7 @@ const STATS := {
 	},
 	Kind.FAST:
 	{
-		"speed": 4.0,  # N138-A
+		"speed": 6.5,  # N241-A
 		"health": 0.5,  # N139-A
 		"damage": 15,  # N140-A
 		"tear": BarricadeRules.TEAR_TIME,
@@ -35,7 +35,7 @@ const STATS := {
 	},
 	Kind.TANK:
 	{
-		"speed": 0.5,  # N142-A
+		"speed": 1.5,  # N242-A
 		"health": 4.0,  # N143-A
 		"damage": 50,  # N144-A
 		"tear": 0.75,
@@ -45,7 +45,7 @@ const STATS := {
 	},
 	Kind.BLOATED:
 	{
-		"speed": 0.8,  # N151-A
+		"speed": 2.5,  # N243-A
 		"health": 1.0,  # N152-A
 		"damage": 0,  # it never hits: it bursts, see BlastRules
 		"tear": BarricadeRules.TEAR_TIME,  # N154-A
