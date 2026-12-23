@@ -18,7 +18,7 @@ const PHOTO_COLOR_TIME := 4.0  # s, the last ones of the photo: the color comes 
 const COFFEE_PACE := 2.0  # times faster: the shots, the reloads and the two lasers (N189-A)
 const FORMAT_PAY := 400  # to each player, never doubled (G27-A, G34-A)
 const HOTFIX_PAY := 200  # to each player, never doubled (G28-B, G34-A)
-const ANNOUNCE_TIME := 2.0  # s the big text stays on the screen (H22-A)
+const ICON_TIME := 2.0  # s the icon shows at least, for the ones that do not last (H53-A)
 const FLASH_TIME := 0.3  # s of the white flash of the format (X27-Ok) and of the photo
 
 ## The names (X26-A, X224-A) and the colors of the cubes (X27-Ok, X225-A), in the order of
@@ -97,13 +97,3 @@ static func money(amount: int, doubled: bool) -> int:
 ## one-shot kills last, any hit kills (G32-Ok).
 static func damage(amount: int, health: int, overclock: bool) -> int:
 	return maxi(amount, health) if overclock else amount
-
-
-## The big text when somebody picks one up, e.g. "Ana pegou: PLR em Dobro!" (H22-A, H23-Ok).
-static func announce_text(player_name: String, kind: int) -> String:
-	return "%s pegou: %s!" % [player_name, kind_name(kind)]
-
-
-## The counter while one lasts, e.g. "PLR em Dobro · 23 s" (H22-A).
-static func counter_text(kind: int, seconds: int) -> String:
-	return "%s · %d s" % [kind_name(kind), seconds]

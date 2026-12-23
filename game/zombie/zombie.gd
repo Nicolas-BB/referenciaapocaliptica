@@ -46,7 +46,7 @@ const CLIP_NAMES := {
 	ZombieRules.Clip.IDLE: "Zombie_idle",
 	ZombieRules.Clip.WALK: "Zombie_walking",
 	ZombieRules.Clip.ATTACK: "Zombie_attack",
-	ZombieRules.Clip.RUN: "Running",  # its feet go at 4 m/s, the speed of the fast one (N138-A)
+	ZombieRules.Clip.RUN: "Running",
 }
 const WALK_START := 0.23  # s: the walk repeats only this slice, whose end matches its start (X49)
 const WALK_END := 1.80
@@ -60,6 +60,8 @@ var kind := ZombieKinds.Kind.COMMON
 var target: Node3D = null
 ## Server only (G3-B). The horde sets it by the wave (Z26-A); the others never need it.
 var health := WeaponRules.ZOMBIE_HEALTH
+## Server only: how fast it goes, in m/s. The horde sets it by the wave (N226-A).
+var speed := ZombieRules.SPEED
 ## How many hits it gave and boards it tore off (N58-A). The server counts them, the
 ## Synchronizer node sends each change, and every PC plays the attack when it changes.
 var attacks := 0:
@@ -200,17 +202,18 @@ func _process(delta: float) -> void:
 	moved.y = 0.0
 	_last_place = now
 	var still := is_still()
-	_clips.speed_scale = 0.0 if still else 1.0
 	if still:
+		_clips.speed_scale = 0.0
 		return
 	if rise_left > 0.0:
 		rise_left -= delta  # a dead one too, to fall on the ground
 		_sink()
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
-	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.runs(kind))
+	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.run_from(kind))
 	if clip != _shown:
 		_play(clip)
+	_clips.speed_scale = _leg_speed(clip)
 	if not dead:
 		_moan_now_and_then(delta)
 
@@ -530,7 +533,7 @@ func _play(clip: ZombieRules.Clip) -> void:
 	var clip_name: String = CLIP_NAMES[clip]
 	match clip:
 		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
-			_clips.play(ZombieBody.OWN_WALK, BLEND, ZombieBody.MODELS[kind].walk_speed)
+			_clips.play(ZombieBody.OWN_WALK, BLEND)
 		ZombieRules.Clip.IDLE when ZombieBody.has_own_stand(kind):
 			_clips.play(ZombieBody.OWN_STAND, BLEND)
 		ZombieRules.Clip.WALK:
@@ -542,6 +545,16 @@ func _play(clip: ZombieRules.Clip) -> void:
 		_:
 			_clips.play(clip_name, BLEND)
 	_shown = clip
+
+
+## How fast [param clip] plays: the walk and the run follow the speed on the floor.
+func _leg_speed(clip: ZombieRules.Clip) -> float:
+	match clip:
+		ZombieRules.Clip.WALK:
+			return ZombieRules.play_speed(_speed, ZombieBody.MODELS[kind].feet)
+		ZombieRules.Clip.RUN:
+			return ZombieRules.play_speed(_speed, ZombieBody.RUN_FEET)
+	return 1.0
 
 
 ## The walk clip carries the whole body forward (19 cm in its slice), so each repeat jumped
@@ -596,7 +609,7 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	_face(to_corner)
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
-	return to_corner.normalized() * ZombieKinds.speed(kind)
+	return to_corner.normalized() * speed
 
 
 ## Server only, outside: straight to the front of the entry, then through the opening to the
@@ -640,7 +653,7 @@ func _walk_straight(point: Vector3) -> Vector3:
 	var to_point := point - global_position
 	to_point.y = 0.0
 	_face(to_point)
-	return to_point.normalized() * ZombieKinds.speed(kind)
+	return to_point.normalized() * speed
 
 
 ## Server only, once per physics frame: turns the body little by little (N110-A). The feet

@@ -8,8 +8,8 @@ extends RefCounted
 
 enum Weapon { PISTOL, DAILY, SPRINT, DEPLOY, DEADLINE }
 
-const ZOMBIE_HEALTH := 100  # G3-B
-const DAMAGE := 25  # the pistol, per shot: 4 to the body, 2 to the head (G3-B)
+const ZOMBIE_HEALTH := 70  # in wave 1 (N228-A; was 100, G3-B)
+const DAMAGE := 25  # the pistol, per shot: 3 to the body, 2 to the head (G3-B, N228-A)
 const HEADSHOT_MULTIPLIER := 2  # G4-A; the head is a ball that follows the animation (X52-A)
 const SHOT_INTERVAL := 0.15  # s, the pistol: the shortest time between two shots (G5-A)
 const MAGAZINE := 12  # shots of the pistol (G6-A)

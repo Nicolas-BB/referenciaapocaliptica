@@ -8,7 +8,9 @@ extends RefCounted
 ## What a zombie shows on each PC (N57-B, L21-Ok).
 enum Clip { IDLE, WALK, ATTACK, DEATH, RUN }
 
-const SPEED := 0.4  # m/s in every wave: the pace of the walk clip (X49; was 4, Z9-B, Z27-A)
+const SPEED := 1.0  # m/s of the common one in wave 1 (N245; was 0.4 in every wave, X49)
+const TOP_SPEED := 4.5  # m/s from TOP_SPEED_WAVE on (N226-A)
+const TOP_SPEED_WAVE := 11  # up to it, each wave is a little faster (N245)
 const TURN_SPEED := TAU  # rad/s: a full turn in 1 s, half a turn in 0.5 s (N110-A)
 const STOP_DISTANCE := 1.0  # m: stops this close to the target, facing it (Z12-A)
 const TARGET_INTERVAL := 0.5  # s between two choices of the nearest player (Z10-A)
@@ -16,7 +18,8 @@ const SAFE_SPAWN_DISTANCE := 10.0  # m: spawn points closer to a player are avoi
 const DEATH_TIME := 3.0  # s the dead zombie stays: it falls, lies, then goes (N57-B, X46-B, X51-A)
 const ATTACK_TIME := 1.0  # s of the attack shown at each hit and each board torn (X45-B, N58-A)
 const MOVING_SPEED := 0.1  # m/s: above it, the zombie shows the walk; below, it stands (L21-Ok)
-const RUNNING_SPEED := 1.0  # m/s: above it, a zombie that runs shows the run (PES-41)
+const MIN_PLAY_SPEED := 0.5  # the clips of the legs follow the speed, from half their pace
+const MAX_PLAY_SPEED := 2.5  # up to this many times it, as the ones of the players (N63-C)
 const SPEED_WINDOW := 0.2  # s: each PC averages the speed it sees over about this (L21-Ok)
 const FLOOR_HEIGHT := 2.6  # m: a bigger difference of height is another floor (PES-47)
 const STAIRS_DISTANCE := 30.0  # m added to a target on another floor, for the way by the stairs
@@ -96,19 +99,31 @@ static func turned(current: float, goal: float, delta: float) -> float:
 	return rotate_toward(current, goal, TURN_SPEED * delta)
 
 
+## The speed of the common one in [param wave], in m/s: a little more in each wave, up to
+## [constant TOP_SPEED] in [constant TOP_SPEED_WAVE] (N226-A, N245).
+static func common_speed(wave: int) -> float:
+	return lerpf(SPEED, TOP_SPEED, clampf((wave - 1.0) / (TOP_SPEED_WAVE - 1), 0.0, 1.0))
+
+
 ## The clip a zombie shows (N57-B, L21-Ok): dead, none, it goes limp; then a hit or a board
 ## plays the attack to its end ([param attack_left] s still to go); else it walks while the
-## speed seen by this PC is over [constant MOVING_SPEED], and stands below it. One that
-## [param runs] shows the run over [constant RUNNING_SPEED], even with an attack still to end:
-## else it would slide along the floor, hitting nobody.
-static func clip(dead: bool, attack_left: float, speed: float, runs := false) -> Clip:
+## speed seen by this PC is over [constant MOVING_SPEED], and stands below it. Over
+## [param run_from] m/s it shows the run, even with an attack still to end: else it would slide
+## along the floor, hitting nobody.
+static func clip(dead: bool, attack_left: float, speed: float, run_from := INF) -> Clip:
 	if dead:
 		return Clip.DEATH
-	if runs and speed > RUNNING_SPEED:
+	if speed > run_from:
 		return Clip.RUN
 	if attack_left > 0.0:
 		return Clip.ATTACK
 	return Clip.WALK if speed > MOVING_SPEED else Clip.IDLE
+
+
+## How fast a clip of the legs plays, for the feet, which go at [param feet] m/s in the file, to
+## follow the [param speed] of the zombie and not slide along the floor.
+static func play_speed(speed: float, feet: float) -> float:
+	return clampf(speed / feet, MIN_PLAY_SPEED, MAX_PLAY_SPEED)
 
 
 ## The speed seen by this PC, averaged over about [constant SPEED_WINDOW] (L21-Ok): each

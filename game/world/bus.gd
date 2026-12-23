@@ -78,12 +78,12 @@ var _rolled := 0.0  # m along the lap, at the last turn of the wheels
 var _request_wait := 0.0
 
 @onready var _prompt: KeyPrompt = $Hud/Prompt
-@onready var _notice: Label = $Hud/Notice
 @onready var _horn: AudioStreamPlayer3D = $Horn
 @onready var _chime: AudioStreamPlayer3D = $Chime
 @onready var _engine: AudioStreamPlayer3D = $Engine
 @onready var _bang: AudioStreamPlayer3D = $Bang
 @onready var _sign: BusSign = $Look/Sign
+@onready var _inside_sign: BusSign = $Look/InsideSign
 @onready var _axles: Array[MeshInstance3D] = [$Look/FrontAxle, $Look/BackAxle]
 
 
@@ -95,7 +95,6 @@ func _ready() -> void:
 	_build()
 	transform = BusRules.pose(trip.distance())
 	_prompt.hide()
-	_notice.hide()
 	(_engine.stream as AudioStreamOggVorbis).loop = true
 	_set_solid(true)
 
@@ -117,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	_follow_changes()
 	_roll_wheels()
 	_write_sign()
-	_show_texts(delta)
+	_show_prompt(delta)
 
 
 ## m/s of the bus at [param point], which is moving with it: in the corners, the back and the
@@ -214,7 +213,8 @@ func _roll_wheels() -> void:
 		axle.rotate_x(-way / BusLook.WHEEL_RADIUS)
 
 
-## The sign says where it goes; standing, where it would go next.
+## The signs say where it goes; standing, where it would go next. The one inside is what tells the
+## next stop to the ones in the bus (H52-A), in the place of the voice of the GPS (X232-A).
 func _write_sign() -> void:
 	if trip.next_stop() == _sign_stop:
 		return
@@ -223,6 +223,7 @@ func _write_sign() -> void:
 		return  # the stop is not in the tree yet
 	_sign_stop = trip.next_stop()
 	_sign.write("DESTINO: %s" % title.to_upper())
+	_inside_sign.write("PRÓXIMA PARADA: %s" % title.to_upper())
 
 
 func _set_solid(value: bool) -> void:
@@ -249,14 +250,11 @@ func _run_over() -> void:
 			zombie.take_damage(zombie.health, false)
 
 
-## The line at the panel and the notice, for the player of this PC, when she is inside.
-func _show_texts(delta: float) -> void:
+## The line at the panel, for the player of this PC, when she is inside.
+func _show_prompt(delta: float) -> void:
 	_request_wait -= delta
 	var player := Player.mine(get_tree())
 	var inside := player != null and player.riding
-	var notice := trip.notice(BusStop.titles(get_tree())) if inside else ""
-	_notice.visible = not notice.is_empty()
-	_notice.text = notice
 	var line := PackedStringArray()
 	if inside and Player.controls_enabled and _can_use_panel(player):
 		line = trip.panel_prompt(Options.key_name("interact"), BusStop.titles(get_tree()))

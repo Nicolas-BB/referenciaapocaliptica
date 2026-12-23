@@ -4,13 +4,20 @@ extends Node3D
 ## places where the spectators come back near the group (N213-A). Any map with a [Bus] may have
 ## them; both find each other by their groups. The origin of the node is on the floor, under the
 ## button.
-## On the PC of each player: the text by the button and a tap on E. On the server: it checks the
-## player and tells the bus.
+## On the PC of each player: the light of the button (H54-A), the text by it and a tap on E. On the
+## server: it checks the player and tells the bus.
 
 const GROUP := &"bus_stops"
 const DISTANCE := 2.0  # m from the button to use it
 const REQUEST_WAIT := 0.5  # s between two requests, while the answer of the server comes
 const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
+## The colors of the button, in the order of [enum BusTrip.Light].
+const LIGHTS: Array[Color] = [
+	Color(0.05, 0.06, 0.06),
+	Color(0.2, 1.0, 0.45),
+	Color(1.0, 0.75, 0.1),
+	Color(1.0, 0.12, 0.1),
+]
 
 ## Its place in the lap, from 0 to [constant BusRules.STOPS] - 1 (W51-B).
 @export var number := 0
@@ -18,6 +25,8 @@ const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the ow
 @export var title := ""
 
 var _request_wait := 0.0
+var _shown_light := -1
+var _light := StandardMaterial3D.new()
 
 @onready var _prompt: KeyPrompt = $Hud/Prompt
 @onready var _spawns: Node3D = $Spawns
@@ -30,6 +39,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_prompt.visible = false
 	($Sign as Label3D).text = title.to_upper()
+	_light.emission_enabled = true
+	_light.emission_energy_multiplier = 1.2
+	($Button as MeshInstance3D).material_override = _light
 
 
 ## The names of the stops of the map of [param tree], in the order of the lap.
@@ -49,6 +61,8 @@ func spawn_point(slot: int) -> Transform3D:
 func _physics_process(delta: float) -> void:
 	_request_wait -= delta
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
+	if bus != null:
+		_show_light(bus.trip.light(number))
 	var player := Player.mine(get_tree())
 	if bus == null or player == null or not Player.controls_enabled or not _can_use(player):
 		_prompt.visible = false
@@ -58,13 +72,21 @@ func _physics_process(delta: float) -> void:
 	if line.is_empty():
 		return
 	_prompt.show_prompt(line)
-	if line[0].is_empty() or _request_wait > 0.0 or not Input.is_action_just_pressed("interact"):
+	if _request_wait > 0.0 or not Input.is_action_just_pressed("interact"):
 		return
 	_request_wait = REQUEST_WAIT
 	if multiplayer.is_server():
 		bus.call_to(number)
 	else:
 		_request_call.rpc_id(1)
+
+
+func _show_light(light: BusTrip.Light) -> void:
+	if light == _shown_light:
+		return
+	_shown_light = light
+	_light.albedo_color = LIGHTS[light]
+	_light.emission = LIGHTS[light]
 
 
 ## Sent by the PC of a player to the server: "bring the bus here" (N206-A).

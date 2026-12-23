@@ -147,19 +147,20 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-63 | Ônibus antigo, com a placa do destino, e zumbis pendurados nas janelas | X241-Ok, N224-Ok |
 | RF-64 | O zumbi que morre cai mole, sem animação pronta, e os vivos têm olhos amarelos | X239-Ok, X240-Ok |
 | RF-65 | Som de suspense com o ápice no começo da onda, junto com o texto da onda na tela | X242-Ok |
-| RF-66 | Ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra e túnel | W70-Ok |
-| RF-67 | Torre de energia no meio do mapa, onde o chefe secreto é invocado (a invocação em si é do M8, RF-34) | W71-Ok |
-| RF-68 | Tela mais limpa, sem avisos do que já dá para ver jogando | H45-Ok |
-| RF-69 | Classes de jogador, à escolha entre 4 (fase e detalhes na rodada 126) | N230-Ok |
-| RF-70 | Melhorar o próprio jogador, como a vida (fase e detalhes na rodada 126) | N232-Ok |
+| RF-66 | Ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra e túnel | W70-Ok, W73-A |
+| RF-67 | Torre de energia no meio do mapa, onde o chefe secreto é invocado (a invocação em si é do M8, RF-34) | W71-Ok, W74-A, W75-A |
+| RF-68 | Tela mais limpa, sem avisos do que já dá para ver jogando | H56-Ok, H51-A a H55-A |
+| RF-69 | 4 classes de jogador (Suporte, Infra, Dev e Comercial), uma fixa para cada personagem | N230-Ok, N233-A a N235-A |
+| RF-70 | Melhorar o próprio jogador (vida, velocidade e recarga) numa máquina de café | N232-Ok, N236-A a N239-A |
 | RF-71 | Metralhadora do teto do ônibus que funciona (tarefa futura, sem data) | X244-B |
 
-Decisões das rodadas 119 a 125 (2026-12-22 e 23):
+Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 
 - a névoa (RF-52) cobre a estrada e o milharal, com cerca de 8 m de visão a pé na estrada e um zumbi próprio, o 404, perigoso o bastante para que andar nela seja a última opção (rodada 124, W66-A, N231-Ok);
 - as regiões (RF-50) ficam na mesma partida, ligadas por um ônibus de 4 paradas: a rua do escritório, o posto de gasolina, o data center e o shopping (E19-A, W51-B, W53-Ok);
 - em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte;
-- tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte.
+- tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte;
+- a partir da v0.5.5, a ordem é: ritmo e tela limpa → mapa, torre e ambientação → névoa e 404 → chuva → melhorias do jogador → classes (D49-A), e a arte de cada região vem depois.
 
 ## M7 · Puzzles e internet (v0.7.0)
 

@@ -1,8 +1,8 @@
 extends CanvasLayer
 ## The wave on the screen (H8-A): "ONDA" and the number, big and red (H25-A), in the top right
-## corner during the whole match and, during the pause, "Próxima onda em 10" in the top center.
-## When the wave starts, "ONDA 5" drops in the middle of the screen for a moment, at the peak of the
-## suspense (see [WaveSounds]). It reads what the server sent to the horde. Below the menus, like
+## corner during the whole match. When the wave starts, "ONDA 5" drops in the middle of the screen
+## for a moment, at the peak of the suspense, which is what warns that it comes (H51-A, see
+## [WaveSounds]). It reads what the server sent to the horde. Below the menus, like
 ## the crosshair; not on the dedicated server, which shows the wave on its panel.
 
 const TITLE_TIME := 3.0  # s the big text stays
@@ -17,23 +17,19 @@ var _title_left := 0.0
 
 @onready var _wave: Control = $Wave
 @onready var _number: Label = $Wave/Number
-@onready var _pause: Label = $Pause
 @onready var _title: Label = $Title
 
 
 func _ready() -> void:
 	_wave.hide()
-	_pause.hide()
 	_title.hide()
 
 
 func _process(delta: float) -> void:
 	var in_match := horde.wave > 0 and not Network.dedicated
 	_wave.visible = in_match
-	_pause.visible = in_match and horde.pause_seconds > 0
 	if in_match:
 		_number.text = str(horde.wave)
-		_pause.text = "Próxima onda em %d" % horde.pause_seconds
 	if WorldSoundRules.wave_starts(_pause_seconds, horde.pause_seconds, horde.wave):
 		_title.text = "ONDA %d" % horde.wave
 		_title_left = TITLE_TIME

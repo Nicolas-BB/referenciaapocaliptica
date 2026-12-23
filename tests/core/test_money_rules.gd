@@ -22,23 +22,24 @@ func test_a_kill_with_a_headshot_pays_80() -> void:
 	assert_eq(MoneyRules.reward(true, true), 80)
 
 
-func test_a_zombie_of_wave_1_killed_on_the_body_pays_80() -> void:
-	# 100 of health and 25 of damage: 3 hits, then the kill.
+func test_a_zombie_of_wave_1_killed_on_the_body_pays_70() -> void:
+	# 70 of health (N228-A) and 25 of damage: 2 hits, then the kill.
 	var total := 0
-	for shot in 3:
+	for shot in 2:
 		total += MoneyRules.reward(false, false)
 	total += MoneyRules.reward(true, false)
-	assert_eq(total, 80)
+	assert_eq(ceili(WaveRules.zombie_health(1) / float(WeaponRules.DAMAGE)), 3)
+	assert_eq(total, 70)
 
 
-func test_a_zombie_of_wave_10_killed_on_the_body_pays_160() -> void:
-	# 280 of health (Z26-A) and 25 of damage: 11 hits, then the kill.
+func test_a_zombie_of_wave_10_killed_on_the_body_pays_110() -> void:
+	# 160 of health (N228-A) and 25 of damage: 6 hits, then the kill.
 	var total := 0
-	for shot in 11:
+	for shot in 6:
 		total += MoneyRules.reward(false, false)
 	total += MoneyRules.reward(true, false)
-	assert_eq(ceili(WaveRules.zombie_health(10) / float(WeaponRules.DAMAGE)), 12)
-	assert_eq(total, 160)
+	assert_eq(ceili(WaveRules.zombie_health(10) / float(WeaponRules.DAMAGE)), 7)
+	assert_eq(total, 110)
 
 
 func test_small_amounts_have_no_dot() -> void:

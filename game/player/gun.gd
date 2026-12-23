@@ -97,7 +97,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var _hud: CanvasLayer = $Hud
 @onready var _hit_mark: Control = $Hud/HitMark
 @onready var _kill_mark: TextureRect = $Hud/KillMark
-@onready var _weapon_label: Label = $Hud/Ammo/Name
+@onready var _weapon_label: WeaponName = $Hud/Ammo/Name
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
 @onready var _prompt: KeyPrompt = $Hud/Prompt
@@ -930,17 +930,13 @@ func _size_mark(side: float) -> void:
 
 ## Bottom right (H25-A): the name of the gun on top, and below it the magazine, big, and the
 ## reserve, in red at 0; "Grampeador", "12 / ∞" (H14-A, H24-A) for the pistol; only "Régua"
-## (X25-Ok, H24-A) for the knife. While reloading, the name says so.
+## (X25-Ok, H24-A) for the knife. The name goes away after a moment: see [WeaponName].
 func _show_ammo() -> void:
 	var knife := hand == KnifeRules.HAND
 	_magazine_label.get_parent().visible = not knife
+	_weapon_label.write(KnifeRules.NAME if knife else WeaponRules.weapon_name(slots[hand]))
 	if knife:
-		_weapon_label.text = KnifeRules.NAME.to_upper()
 		return
-	var weapon_name := WeaponRules.weapon_name(slots[hand]).to_upper()
-	if _reload_left > 0.0:
-		weapon_name += " · RECARREGANDO"
-	_weapon_label.text = weapon_name
 	_magazine_label.text = str(_ammo[hand])
 	_reserve_label.text = "/ %s" % WeaponRules.reserve_text(_reserve[hand])
 	var empty := _reserve[hand] == 0

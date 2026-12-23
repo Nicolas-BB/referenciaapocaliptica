@@ -3,13 +3,13 @@ extends RefCounted
 ## Pure rules for the waves of M3 (N19-A, F11-A). Only the server applies them (L15-A).
 ## The values are proposed, to be tuned by playing.
 
-const FIRST_TOTAL := 6  # zombies in wave 1 with one player (Z22-A)
-const TOTAL_STEP := 3  # more zombies in each wave (Z22-A)
+const FIRST_TOTAL := 10  # zombies in wave 1 with one player (N227-A)
+const TOTAL_STEP := 5  # more zombies in each wave (N227-A)
 const EXTRA_PLAYER_FACTOR := 0.5  # the total grows by half of it for each extra player (Z23-A)
-const FIRST_ALIVE_LIMIT := 6  # zombies alive at the same time with one player (Z24-A)
+const FIRST_ALIVE_LIMIT := 14  # zombies alive at the same time with one player (N227-A)
 const ALIVE_PER_EXTRA_PLAYER := 2  # (Z24-A)
-const SPAWN_INTERVAL := 1.0  # s between two zombies (Z25-A)
-const HEALTH_STEP := 20  # more zombie health in each wave (Z26-A)
+const SPAWN_INTERVAL := 0.5  # s between two zombies (N227-A)
+const HEALTH_STEP := 10  # more zombie health in each wave (N228-A)
 const PAUSE_TIME := 10.0  # s between two waves, and before wave 1 (N20-A)
 const OCCUPIED_DISTANCE := 1.0  # m: a spawn point with a zombie closer than this is taken (Z28-A)
 
@@ -30,8 +30,8 @@ static func alive_limit(players: int) -> int:
 	return FIRST_ALIVE_LIMIT + ALIVE_PER_EXTRA_PLAYER * (maxi(players, 1) - 1)
 
 
-## The health of each zombie of [param wave]: the one of M2 in wave 1 (G3-B), then
-## [constant HEALTH_STEP] more in each wave (Z26-A).
+## The health of each zombie of [param wave]: [constant WeaponRules.ZOMBIE_HEALTH] in wave 1, then
+## [constant HEALTH_STEP] more in each wave (N228-A).
 static func zombie_health(wave: int) -> int:
 	return WeaponRules.ZOMBIE_HEALTH + HEALTH_STEP * (wave - 1)
 

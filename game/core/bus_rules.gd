@@ -13,7 +13,7 @@ const WIDTH := 3.0  # m (W46-Ok)
 const LENGTH := 9.0  # m (W46-Ok)
 const HEIGHT := 2.7  # m
 
-const SPEED := 8.0  # m/s, the speed of a running player (W43-B)
+const SPEED := Movement.RUN_SPEED  # m/s, the speed of a running player (W43-B)
 const START_TIME := 5.0  # s to reach it: a runner left behind catches the bus (W43-B)
 const BRAKE_TIME := 2.5  # s to stop
 const DEPART_WAIT := 5.0  # s from the horn to the departure (N205-A)

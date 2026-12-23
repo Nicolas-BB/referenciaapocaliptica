@@ -38,8 +38,8 @@ func test_does_not_run_sideways_or_backwards() -> void:
 
 
 func test_top_speeds() -> void:
-	assert_eq(Movement.top_speed(false, false), 5.0, "walking")
-	assert_eq(Movement.top_speed(true, false), 8.0, "running")
+	assert_eq(Movement.top_speed(false, false), 6.0, "walking")
+	assert_eq(Movement.top_speed(true, false), 9.0, "running")
 	assert_eq(Movement.top_speed(false, true), 2.5, "crouched")
 	assert_eq(Movement.top_speed(true, true), 2.5, "crouched wins over running")
 

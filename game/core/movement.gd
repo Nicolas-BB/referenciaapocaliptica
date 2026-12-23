@@ -3,8 +3,8 @@ extends RefCounted
 ## Pure movement rules for the player, with no scene or engine state, so GUT can test them.
 ## Values from the M1 rounds (M1-Ok, P1-Ok, Q-codes): "proposto", tuned by playing.
 
-const WALK_SPEED := 5.0  # m/s
-const RUN_SPEED := 8.0  # m/s, only forward (Q1-B)
+const WALK_SPEED := 6.0  # m/s (N229-A)
+const RUN_SPEED := 9.0  # m/s, only forward (Q1-B, N229-A)
 const CROUCH_SPEED := 2.5  # m/s
 const GRAVITY := 20.0  # m/s², twice the real one for a snappier jump
 const JUMP_HEIGHT := 1.1  # m

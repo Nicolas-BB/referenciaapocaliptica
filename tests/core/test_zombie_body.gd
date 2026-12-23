@@ -15,11 +15,11 @@ func test_every_body_has_every_clip() -> void:
 			assert_true(player.has_animation(clip_name), "kind %d, %s" % [kind, clip_name])
 
 
-func test_the_tank_and_the_bloated_one_walk_their_own_way() -> void:
+func test_all_but_the_fast_one_walk_with_another_clip() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
 		var model: Node3D = autofree(ZombieBody.build(kind))
 		var player := model.get_node("AnimationPlayer") as AnimationPlayer
-		var own := kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED]
+		var own := kind != ZombieKinds.Kind.FAST  # it only runs
 		assert_eq(ZombieBody.has_own_walk(kind), own, "kind %d" % kind)
 		assert_eq(player.has_animation(ZombieBody.OWN_WALK), own, "kind %d" % kind)
 
@@ -67,10 +67,11 @@ func test_only_the_wide_ones_need_the_area_of_the_arms() -> void:
 
 func test_the_bloated_one_stands_in_a_pose_of_its_walk() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
-		var model: Node3D = autofree(ZombieBody.build(kind))
-		var player := model.get_node("AnimationPlayer") as AnimationPlayer
 		var own := kind == ZombieKinds.Kind.BLOATED
-		assert_eq(player.has_animation(ZombieBody.OWN_STAND), own, "kind %d" % kind)
+		assert_eq(ZombieBody.has_own_stand(kind), own, "kind %d" % kind)
+	var model: Node3D = autofree(ZombieBody.build(ZombieKinds.Kind.BLOATED))
+	var player := model.get_node("AnimationPlayer") as AnimationPlayer
+	assert_true(player.has_animation(ZombieBody.OWN_STAND))
 
 
 func test_the_shots_find_a_belly_90_cm_wide() -> void:
