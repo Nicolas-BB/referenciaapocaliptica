@@ -12,6 +12,7 @@ Porta de entrada da documentação. **A fonte da verdade é esta pasta:** os Lin
 | [04-arquitetura.md](04-arquitetura.md) | Godot, rede, servidor dedicado, testes, CI e releases |
 | [05-arte-e-som.md](05-arte-e-som.md) | Estilo 3D e como a arte e o som gerados por IA entram no jogo |
 | [06-decisoes.md](06-decisoes.md) | Todas as decisões, com os códigos das rodadas |
+| [07-afazeres.md](07-afazeres.md) | O que falta fazer, em ordem (no lugar das issues do Linear, D46-Ok) |
 
 ## Fases
 
@@ -31,6 +32,6 @@ O detalhe de cada fase está no [02-escopo.md](02-escopo.md).
 
 ## Regras desta documentação
 
-- **Escopo manda:** nada fora do `02-escopo.md` é implementado. Ideia nova vira issue no Backlog do Linear, sem marco, até ser promovida.
+- **Escopo manda:** nada fora do `02-escopo.md` é implementado. Ideia nova vai para "Ideias sem data", no [07-afazeres.md](07-afazeres.md), até ser promovida.
 - Requisitos (RF, RNF) e decisões **nunca são renumerados**. O que sai fica riscado (`~~texto~~`), com a data e o motivo.
 - Mudou um arquivo daqui? Atualize o Linear Doc espelho na mesma tarefa.

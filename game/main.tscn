@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" path="res://game/ui/menu_backdrop.tscn" id="13_backdrop"]
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="14_hud_theme"]
 [ext_resource type="Script" path="res://game/zombie/wave_sounds.gd" id="15_wave_sounds"]
-[ext_resource type="AudioStream" path="res://assets/sounds/horde.ogg" id="16_horde_sound"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wave_suspense.ogg" id="16_suspense"]
 [ext_resource type="AudioStream" path="res://assets/music/wave_end.ogg" id="17_wave_end"]
 [ext_resource type="AudioStream" path="res://assets/sounds/power_up.ogg" id="18_power_up_sound"]
 [ext_resource type="AudioStream" path="res://assets/music/menu.ogg" id="19_menu_music"]
@@ -126,8 +126,8 @@ replication_config = SubResource("SceneReplicationConfig_horde")
 script = ExtResource("15_wave_sounds")
 horde = NodePath("../Horde")
 
-[node name="Horde" type="AudioStreamPlayer" parent="WaveSounds"]
-stream = ExtResource("16_horde_sound")
+[node name="Suspense" type="AudioStreamPlayer" parent="WaveSounds"]
+stream = ExtResource("16_suspense")
 bus = &"Effects"
 
 [node name="WaveEnd" type="AudioStreamPlayer" parent="WaveSounds"]

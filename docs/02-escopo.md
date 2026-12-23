@@ -141,9 +141,16 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-50 | Regiões da cidade, cada uma com eventos únicos, nas paradas do ônibus | E11-Ok, E12-A |
 | RF-52 | Névoa no caminho do ônibus, limitando o mapa | E11-Ok, E12-A |
 | RF-57 | A tempestade continua ao ar livre: chuva e relâmpago na rua e no caminho do ônibus | W48-Ok |
+| RF-60 | Mapa mais livre: um descampado, sem paredes, com algo que atrapalhe a visão, como uma plantação (detalhes na rodada 125) | W61-Ok |
+| RF-61 | Ritmo de FPS frenético (valores na rodada 125) | N225-Ok |
+| RF-62 | Chuva como evento aleatório, igual na cidade e no escritório (detalhes na rodada 125) | W62-Ok |
+| RF-63 | Ônibus antigo, com a placa do destino, e zumbis pendurados nas janelas | X241-Ok, N224-Ok |
+| RF-64 | O zumbi que morre cai mole, sem animação pronta, e os vivos têm olhos amarelos | X239-Ok, X240-Ok |
+| RF-65 | Som de suspense com o ápice no começo da onda, junto com o texto da onda na tela | X242-Ok |
 
-Decisões das rodadas 119 a 123 (2026-12-22 e 23):
+Decisões das rodadas 119 a 124 (2026-12-22 e 23):
 
+- a névoa (RF-52) fica só na estrada, entre as paradas, com cerca de 8 m de visão a pé e um zumbi próprio, o 404 (rodada 124). Ela é combinada com o mapa livre (RF-60) quando ele for decidido;
 - as regiões (RF-50) ficam na mesma partida, ligadas por um ônibus de 4 paradas: a rua do escritório, o posto de gasolina, o data center e o shopping (E19-A, W51-B, W53-Ok);
 - em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte;
 - tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte.

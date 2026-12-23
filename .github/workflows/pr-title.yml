@@ -31,11 +31,3 @@ jobs:
             chore
             ci
           requireScope: false
-          # PRs de pessoas terminam com o ID do Linear, ex.: "feat(player): adiciona slide [PES-12]".
-          subjectPattern: ^.+ \[PES-\d+\]$
-          subjectPatternError: |
-            O título "{title}" precisa terminar com o ID da issue do Linear, ex.:
-            feat(player): adiciona slide [PES-12]
-          # PRs do Dependabot não têm issue no Linear.
-          ignoreLabels: |
-            dependencies

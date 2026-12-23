@@ -1550,3 +1550,32 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N219-A | As armas soltas no chão do ônibus viajam junto, e dá para pegá-las no caminho |
 | X233-A | Uma batida na lataria, vinda do lado certo, e um rosnado avisam que um está subindo |
 | X234 | A batida é a "metal bang.mp3" (414848, Link-Boy, CC0), escolhida no teste entre 4 |
+
+## Rodada 124 · A névoa, PES-68 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| W60-A | A névoa fica só na estrada, entre as paradas. A rua do escritório e as regiões ficam limpas, e ela fecha aos poucos na saída |
+| X235-A | A pé, na névoa, dá para ver a cerca de 8 m |
+| X236-A | Do ônibus, vê-se a mesma névoa do lado de fora, e o corredor fica limpo |
+| N220-A | A névoa tem um zumbi próprio, que ataca e some: quase sem som, dá um golpe, recua e volta por outro lado. Tem metade da vida do comum, tira 20 e corre a 6 m/s |
+| N221-A | Um a cada 10 s por jogador a pé na névoa, até 2 por jogador. São extras: não contam na onda, não dão dinheiro e aparecem até na pausa |
+| N222-A | Ele desiste e some quando o jogador sai da névoa |
+| N223-A | Os zumbis comuns continuam saindo do chão na estrada |
+| X237-A | Ele usa o corpo do zumbi comum, como uma sombra escura de olhos acesos |
+| X238-A | O nome dele é 404 |
+
+## Pedidos do usuário depois da v0.5.3 (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| D46-Ok | As issues e os afazeres saem do Linear e ficam no [07-afazeres.md](07-afazeres.md), para ganhar tempo. Os títulos dos PRs deixam de levar o ID |
+| D47-Ok | Só os poucos modelos que ficarem ruins de outro jeito são feitos na Meshy; os outros vêm de código ou de referências da internet |
+| X239-Ok | O zumbi que morre fica mole no chão por um momento (*ragdoll*), no lugar da animação pronta (revê a X51-A) |
+| X240-Ok | Pequenos brilhos amarelos nos olhos dos zumbis |
+| X241-Ok | O ônibus fica parecido com o da foto de referência: velho, amarelo e enferrujado. O destino corre da direita para a esquerda numa placa na frente, acima do vidro |
+| X242-Ok | O som antes da onda é de suspense, com o ápice quando ela começa e o texto da onda aparece na tela (revê a N99-A e a N116-A) |
+| N224-Ok | Os zumbis se penduram na janela do ônibus antes de entrar, com a animação feita por código (revê os 2 s da N214-A) |
+| N225-Ok | O jogo fica mais parecido com um FPS frenético. Os valores ficam para a rodada 125 |
+| W61-Ok | O mapa fica mais livre: um descampado, sem paredes, com algo que atrapalhe a visão, como uma plantação. Os detalhes ficam para a rodada 125 |
+| W62-Ok | A chuva vira um evento aleatório, que vale na cidade e no escritório. Os detalhes ficam para a rodada 125 |

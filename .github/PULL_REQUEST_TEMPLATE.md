@@ -1,13 +1,13 @@
 <!--
 Título do PR = commit na main (squash) e linha das notas da release.
-Formato: tipo(escopo): descrição [PES-xx]
-Ex.: feat(player): adiciona slide [PES-12]
+Formato: tipo(escopo): descrição
+Ex.: feat(player): adiciona slide
 Tipos: feat, fix, perf, security, docs, refactor, test, chore, ci
 -->
 
-## Issue
+## Tarefa
 
-PES-xx: <o que a issue pede, em uma frase>. Decisões do usuário em AAAA-MM-DD: <códigos, ex.: N2-B>.
+<o que a tarefa do docs/07-afazeres.md pede, em uma frase>. Decisões do usuário em AAAA-MM-DD: <códigos, ex.: N2-B>.
 
 ## O que muda
 
@@ -42,7 +42,7 @@ correções fora do escopo. Depois do OK, troque o título para
 - [ ] A mecânica funciona pela rede: o servidor decide, e os clientes só enviam o que querem fazer (ou não se aplica)
 - [ ] Nada que exija placa de vídeo dedicada
 - [ ] Nenhum nome, arte, música ou som do Call of Duty
-- [ ] `docs/` atualizado (ou não se aplica)
+- [ ] `docs/` atualizado, com o `07-afazeres.md` (ou não se aplica)
 - [ ] Linear Docs sincronizados (ou não se aplica)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

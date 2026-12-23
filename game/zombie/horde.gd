@@ -196,13 +196,23 @@ func _send_aboard(delta: float) -> void:
 	if _alive_zombies().size() >= WaveRules.alive_limit(players.get_child_count()):
 		return
 	var next := _to_spawn.find_custom(BoardingRules.can_board)
-	if next == -1:
+	var doors := BoardingRules.open_doors(bus.bodies_inside(), _busy_doors())
+	if next == -1 or doors.is_empty():
 		return
 	var kind: ZombieKinds.Kind = _to_spawn.pop_at(next)
-	var door: int = BoardingRules.open_doors(bus.bodies_inside()).pick_random()
+	var door: int = doors.pick_random()
 	spawner.spawn({"kind": kind, "health": ZombieKinds.health(kind, wave), "door": door})
 	_boarded += 1
-	_board_wait = BoardingRules.TIME
+	_board_wait = BoardingRules.GAP
+
+
+## The doors of the bus with a zombie still climbing in: two of them never hang from one window.
+func _busy_doors() -> Array[int]:
+	var busy: Array[int] = []
+	for zombie: Zombie in _alive_zombies():
+		if zombie.is_climbing():
+			busy.append(zombie.board_door)
+	return busy
 
 
 ## The players standing in the bus.

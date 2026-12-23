@@ -9,11 +9,13 @@ extends RefCounted
 ## By kind: the file; the height of the zombie (X42-A, X186-A, X191-A) and of the model in the
 ## file; how high its hips are in the file compared with the common one: the clips move the
 ## hips by that much more, or longer legs would sink into the floor; and the capsule of the
-## body (X56-A, N156-A) and the ball of the head (X52-A) that the shots hit. All in m.
+## body (X56-A, N156-A) and the ball of the head (X52-A) that the shots hit; and its two eyes in
+## the file, a little in front of the face (see [ZombieEyes]). All in m.
 const MODELS := {
 	ZombieKinds.Kind.COMMON:
 	{
 		"scene": preload("res://assets/zombie/zombie.glb"),
+		"eyes": [Vector3(-0.029, 1.555, 0.098), Vector3(0.033, 1.555, 0.098)],
 		"height": 1.8,
 		"file_height": 1.7,
 		"hips": 1.0,
@@ -24,6 +26,7 @@ const MODELS := {
 	ZombieKinds.Kind.FAST:
 	{
 		"scene": preload("res://assets/zombie/intern.glb"),
+		"eyes": [Vector3(-0.028, 1.549, 0.05), Vector3(0.028, 1.549, 0.05)],
 		"height": 1.76,
 		"file_height": 1.66,
 		"hips": 1.053,
@@ -34,6 +37,7 @@ const MODELS := {
 	ZombieKinds.Kind.TANK:
 	{
 		"scene": preload("res://assets/zombie/guard.glb"),
+		"eyes": [Vector3(-0.027, 1.544, 0.108), Vector3(0.025, 1.544, 0.108)],
 		"height": 2.1,
 		"file_height": 1.64,
 		"hips": 1.04,
@@ -47,6 +51,8 @@ const MODELS := {
 	ZombieKinds.Kind.BLOATED:
 	{
 		"scene": preload("res://assets/zombie/bloated.glb"),
+		"eyes": [Vector3(-0.059, 1.563, 0.025), Vector3(0.017, 1.563, 0.025)],
+		"face": {"UpperChest": 0.4, "RightShoulder": 0.4, "Neck": 0.2},  # not on the head
 		"height": 1.8,  # X196-A
 		"file_height": 1.73,
 		"hips": 0.806,
