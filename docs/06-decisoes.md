@@ -1579,3 +1579,34 @@ As perguntas X205 e X206 (os sons da carga e do disparo) perderam o sentido com 
 | N225-Ok | O jogo fica mais parecido com um FPS frenético. Os valores ficam para a rodada 125 |
 | W61-Ok | O mapa fica mais livre: um descampado, sem paredes, com algo que atrapalhe a visão, como uma plantação. Os detalhes ficam para a rodada 125 |
 | W62-Ok | A chuva vira um evento aleatório, que vale na cidade e no escritório. Os detalhes ficam para a rodada 125 |
+
+## Rodada 125 · Ritmo, mapa livre e chuva (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| N226-A | O zumbi comum anda a 1,5 m/s na onda 1 e acelera até 4,5 m/s na onda 6 (era 0,4 em todas; revê a X49) |
+| N227-A | Com 1 jogador: 10 zumbis na onda 1, mais 5 por onda, até 14 vivos, 2 por segundo (eram 6, mais 3, até 6, 1 por segundo; revê a Z22-A, a Z24-A e a Z25-A). O FPS é medido antes, e o limite de vivos baixa se pesar |
+| N228-A | Vida do zumbi: 70 na onda 1, mais 10 por onda (era 100, mais 20; revê a Z15-A e a Z26-A) |
+| N229-A | O jogador anda a 6 e corre a 9 m/s (eram 5 e 8) |
+| W63-A | Tudo fora do escritório fica aberto: a estrada cruza o descampado, e cada parada tem só o seu prédio |
+| W64-A | A plantação é um milharal seco, mais alto que o jogador: lá dentro, vê-se uns 3 m |
+| W65-A | O mapa acaba numa cerca com barranco, atrás do milharal |
+| W66-A | A névoa cobre a estrada e o milharal, com o 404; as paradas ficam limpas (amplia a W60-A) |
+| W67-A | A cada onda, 30% de chance de chover, durante a onda inteira |
+| W68-A | A chuva traz gotas, som e relâmpagos, dentro e fora do escritório; na rua, enxerga-se menos |
+| X243 | O suspense é o "Creepy Tension Rise Build Up 1" (506843, miksmusic, CC BY-NC 3.0), escolhido no teste entre 4 |
+| X244-B | A metralhadora do teto do ônibus vai funcionar, numa tarefa futura |
+| D48-A | Os docs deixam de ser copiados para o Linear e ficam só no repositório |
+
+Pedidos do usuário na mesma resposta. Os detalhes ficam para a rodada 126:
+
+| Código | Decisão |
+|---|---|
+| N230-Ok | Os jogadores terão classes, à escolha entre 4 |
+| N231-Ok | O 404 fica mais perigoso, para que andar na névoa seja a última opção (revê os números da N220-A) |
+| N232-Ok | O jogador também pode melhorar a si próprio, como a vida |
+| W69-Ok | A posição das paradas fica mais orgânica, sem uma rota quadrada |
+| W70-Ok | Mais ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra a partir de certo ponto e túnel |
+| W71-Ok | No meio do mapa há uma torre de energia, onde o chefe secreto é invocado |
+| X245-Ok | O ônibus buzina quando é ativado para partir. Ele já buzinava, mas com um som provisório, curto e fraco; agora é uma buzina gravada |
+| H45-Ok | A tela fica mais limpa, sem os avisos do que já dá para ver jogando |

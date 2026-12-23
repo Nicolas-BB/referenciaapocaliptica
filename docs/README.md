@@ -1,6 +1,6 @@
 # Documentação — Referência Apocalíptica
 
-Porta de entrada da documentação. **A fonte da verdade é esta pasta:** os Linear Docs do projeto "Referência Apocalíptica" são espelhos dela.
+Porta de entrada da documentação. **A fonte da verdade é esta pasta.** Os Linear Docs do projeto eram espelhos dela até 2026-12-23 e não são mais atualizados (D48-A).
 
 ## Arquivos
 
@@ -34,4 +34,3 @@ O detalhe de cada fase está no [02-escopo.md](02-escopo.md).
 
 - **Escopo manda:** nada fora do `02-escopo.md` é implementado. Ideia nova vai para "Ideias sem data", no [07-afazeres.md](07-afazeres.md), até ser promovida.
 - Requisitos (RF, RNF) e decisões **nunca são renumerados**. O que sai fica riscado (`~~texto~~`), com a data e o motivo.
-- Mudou um arquivo daqui? Atualize o Linear Doc espelho na mesma tarefa.

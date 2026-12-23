@@ -43,6 +43,5 @@ correções fora do escopo. Depois do OK, troque o título para
 - [ ] Nada que exija placa de vídeo dedicada
 - [ ] Nenhum nome, arte, música ou som do Call of Duty
 - [ ] `docs/` atualizado, com o `07-afazeres.md` (ou não se aplica)
-- [ ] Linear Docs sincronizados (ou não se aplica)
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

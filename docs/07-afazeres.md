@@ -10,12 +10,17 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Ônibus com 4 paradas (PES-48, v0.5.2)
 - [x] Zumbis no ônibus (PES-67, v0.5.3)
 - [x] Ônibus antigo com a placa do destino, zumbis pendurados nas janelas, corpos moles, olhos amarelos e o suspense antes da onda (v0.5.4)
-- [ ] Mapa mais livre: um descampado, sem paredes, com uma plantação que atrapalha a visão. **Falta decidir** os detalhes (rodada 125)
-- [ ] Ritmo de FPS frenético. **Falta decidir** velocidades, vida e quantidade de zumbis (rodada 125)
-- [ ] Chuva como evento aleatório, igual na cidade e no escritório. **Falta decidir** chance, duração e efeitos (rodada 125)
-- [ ] Névoa na estrada, com o zumbi 404 (PES-68, RF-52). Já decidida na rodada 124; combinar com o mapa livre
+- [ ] Ritmo de FPS frenético (RF-61, N226-A a N229-A). Medir o FPS com 14 zumbis vivos antes de fechar o número
+- [ ] Tela mais limpa (RF-68). **Falta decidir** quais avisos saem (rodada 126)
+- [ ] Mapa livre, com o milharal, a cerca e a rota orgânica (RF-60, W63-A a W66-A, W69-Ok)
+- [ ] Torre de energia no meio do mapa (RF-67). **Falta decidir** os detalhes (rodada 126)
+- [ ] Névoa na estrada e no milharal, com o zumbi 404 (PES-68, RF-52). **Falta decidir** os números novos do 404 (rodada 126)
+- [ ] Chuva como evento aleatório (RF-62, W67-A, W68-A)
+- [ ] Ambientação: sujeira, latas, poste piscando, estrada de terra e túnel (RF-66)
+- [ ] Classes de jogador (RF-69). **Falta decidir** quais são as 4 e em que fase entram (rodada 126)
+- [ ] Melhorar o próprio jogador (RF-70). **Falta decidir** como e por quanto (rodada 126)
 - [ ] Arte de cada região, com os eventos únicos (RF-50)
-- [ ] Sons definitivos do ônibus: motor, buzina e sinal dos avisos
+- [ ] Sons definitivos do motor do ônibus e do sinal dos avisos
 - [ ] Voz do GPS do ônibus: a equipe grava (X232-A)
 - [ ] Teste em grupo e release v0.6.0
 
@@ -29,6 +34,8 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 
 - [ ] M7 · Puzzles e internet (v0.7.0): puzzles em cada região, o gato guia (PES-64) e religar a internet
 - [ ] M8 · Fabiano e fuga (v1.0.0): puzzle secreto, Fabiano fantasma e chefe, final
+
+- [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
 
 ## Ideias sem data
 
