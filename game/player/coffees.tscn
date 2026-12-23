@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/player/coffees.gd" id="1_coffees"]
+[ext_resource type="Script" path="res://game/ui/coffee_cups.gd" id="2_cups"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_coffees"]
+properties/0/path = NodePath(".:levels")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="Coffees" type="Node"]
+script = ExtResource("1_coffees")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_coffees")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Cups" type="Control" parent="Hud"]
+editor_description = "As três xícaras, à direita do número da vida (H57-A)."
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 134.0
+offset_top = -98.0
+offset_right = 274.0
+offset_bottom = -50.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_cups")

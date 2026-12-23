@@ -94,6 +94,8 @@ var _sway := CameraSway.new()  # how the camera follows the body (RF-59)
 @onready var wallet: Wallet = $Wallet
 ## What she holds, as the others see it. Belongs to the server too (L24-B).
 @onready var hand: Hand = $Hand
+## What she drank at the coffee machines. Belongs to the server too (RF-70).
+@onready var coffees: Coffees = $Coffees
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
 ## Her flashlight, turned on and off with F (N92-A).
@@ -244,9 +246,11 @@ func _physics_process(delta: float) -> void:
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	# No running while aiming, with the voice of the Deploy or the laser on (G8-A, N170-A, N179-A).
+	# No running while aiming, with the voice of the Deploy or the laser on (G8-A, N170-A, N179-A),
+	# nor while drinking (N252-A).
 	var gun_busy := gun.aiming or gun.megaphone.is_on() or gun.scanner.on
-	var sprint_held := playing and Input.is_action_pressed("sprint") and not gun_busy
+	var walk_only := gun_busy or coffees.is_drinking()
+	var sprint_held := playing and Input.is_action_pressed("sprint") and not walk_only
 	var crouch_held := playing and Input.is_action_pressed("crouch")
 	var crouch_pressed := playing and Input.is_action_just_pressed("crouch")
 	var jump_pressed := playing and Input.is_action_just_pressed("jump")
@@ -328,7 +332,7 @@ func _walk(keys: Vector2, sprinting: bool, on_floor: bool, delta: float) -> void
 	var horizontal := Movement.horizontal_velocity(
 		Vector2(velocity.x, velocity.z),
 		Vector2(wish.x, wish.z),
-		Movement.top_speed(sprinting, crouched),
+		Movement.top_speed(sprinting, crouched) * CoffeeRules.speed(coffees.levels),
 		on_floor,
 		delta
 	)

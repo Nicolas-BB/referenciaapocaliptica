@@ -14,7 +14,7 @@ signal hurt
 
 const FLASH_TIME := 0.3  # s for the red flash to fade (H5-A)
 
-## Whole points, from 0 to [constant HealthRules.PLAYER_HEALTH]. Set by the server only.
+## Whole points, from 0 to [method full]. Set by the server only.
 var health := HealthRules.PLAYER_HEALTH:
 	set = _set_health
 ## A [enum DownRules.State]. Set by the server only.
@@ -35,6 +35,7 @@ var _bleed_left := 0.0  # server only
 var _flash_left := 0.0
 
 @onready var _player: Player = get_parent()
+@onready var _coffees: Coffees = $"../Coffees"
 @onready var _hud: CanvasLayer = $Hud
 @onready var _bar: ProgressBar = $Hud/Bar
 @onready var _life: Control = $Hud/Life  # the number, over the bar (H25-A, H55-A)
@@ -54,7 +55,7 @@ func _ready() -> void:
 	var is_mine := _player.get_multiplayer_authority() == multiplayer.get_unique_id()
 	_hud.visible = is_mine
 	_flash.visible = false
-	_bar.max_value = HealthRules.PLAYER_HEALTH
+	_coffees.changed.connect(_show_health)
 	_revive_bar.max_value = DownRules.REVIVE_TIME
 	set_physics_process(multiplayer.is_server())
 	set_process(is_mine)
@@ -63,6 +64,11 @@ func _ready() -> void:
 
 func is_standing() -> bool:
 	return state == DownRules.State.STANDING
+
+
+## The full health: it grows with the coffee (N237-A).
+func full() -> int:
+	return CoffeeRules.max_health(_coffees.levels)
 
 
 ## Server only: a zombie hit this player (Z16-A). With no health left, she goes down (N6-A).
@@ -79,7 +85,7 @@ func take_damage(amount: int) -> void:
 ## Server only: the start of a new match, standing with full health (N17-A).
 func reset() -> void:
 	frozen = false
-	_stand_up(HealthRules.PLAYER_HEALTH)
+	_stand_up(full())
 
 
 func _physics_process(delta: float) -> void:
@@ -87,7 +93,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if state == DownRules.State.STANDING:
 		_time_since_damage += delta
-		_exact = HealthRules.regenerated(_exact, _time_since_damage, delta)
+		_exact = HealthRules.regenerated(_exact, _time_since_damage, delta, full())
 		health = int(_exact)
 	elif state == DownRules.State.DOWN:
 		_update_down(delta)
@@ -113,6 +119,7 @@ func _update_down(delta: float) -> void:
 	elif _bleed_left <= 0.0:
 		reviver_id = 0
 		revive_progress = 0.0
+		_coffees.lose_one()  # N239-A
 		state = DownRules.State.SPECTATOR  # until the end of the wave (N22-A)
 
 
@@ -210,6 +217,7 @@ func _set_state(value: int) -> void:
 
 
 func _show_health() -> void:
+	_bar.max_value = full()
 	_bar.value = health
 	_bar.theme_type_variation = &"HealthBarLow" if HealthRules.is_low(health) else &""
 	_number.text = str(health)

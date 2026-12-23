@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_china"]
+albedo_color = Color(0.9, 0.88, 0.84, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stripe"]
+albedo_color = Color(0.7, 0.13, 0.12, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coffee"]
+albedo_color = Color(0.2, 0.1, 0.05, 1)
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cup"]
+material = SubResource("StandardMaterial3D_china")
+top_radius = 0.045
+bottom_radius = 0.036
+height = 0.1
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stripe"]
+material = SubResource("StandardMaterial3D_stripe")
+top_radius = 0.0435
+bottom_radius = 0.0415
+height = 0.025
+radial_segments = 16
+rings = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coffee"]
+material = SubResource("StandardMaterial3D_coffee")
+top_radius = 0.039
+bottom_radius = 0.039
+height = 0.002
+radial_segments = 16
+rings = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_handle"]
+material = SubResource("StandardMaterial3D_china")
+inner_radius = 0.018
+outer_radius = 0.03
+rings = 12
+ring_segments = 6
+
+[node name="CoffeeCup" type="Node3D"]
+editor_description = "A xícara, com a origem no fundo dela. Serve à máquina de café e a quem está bebendo."
+
+[node name="Cup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cup")
+
+[node name="Stripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_stripe")
+
+[node name="Coffee" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_coffee")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.055, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_handle")

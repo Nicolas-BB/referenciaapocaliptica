@@ -243,8 +243,9 @@ func _physics_process(delta: float) -> void:
 	_hud.visible = not watching
 	var playing := Player.controls_enabled and not watching
 	var knife := hand == KnifeRules.HAND
+	var free := playing and not _player.coffees.is_drinking()  # N252-A
 	# No aim with the knife, nor in a quick strike (G26-Ok).
-	aiming = playing and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
+	aiming = free and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
 	_time_since_shot += delta
 	_buy_wait -= delta
 	_switch_left = maxf(0.0, _switch_left - delta)
@@ -253,7 +254,7 @@ func _physics_process(delta: float) -> void:
 		_switch_to(_gun_hand)  # down, she only shoots: the last gun comes back (N48-A, N51-A)
 	_update_reload(delta)
 	# No shot, reload or strike while switching or striking (N30-A, G20-A, G25-A).
-	var can_act := playing and _switch_left <= 0.0 and _strike_left <= 0.0
+	var can_act := free and _switch_left <= 0.0 and _strike_left <= 0.0
 	if megaphone.is_on() and megaphone.advance(delta, Input.is_action_pressed("shoot"), can_act):
 		_spend_shot()
 	if scanner.advance(delta, can_act and not knife and _scans()):
@@ -322,7 +323,8 @@ func _trigger(weapon: int) -> bool:
 func _update_reload(delta: float) -> void:
 	if _reload_left <= 0.0:
 		return
-	_reload_left -= delta * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N189-A
+	var own := CoffeeRules.reload_pace(_player.coffees.levels)  # N237-A
+	_reload_left -= delta * own * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N189-A
 	if _reload_left <= 0.0:
 		var after := WeaponRules.after_reload(_ammo[hand], _reserve[hand], slots[hand])
 		_ammo[hand] = after.x
@@ -575,15 +577,17 @@ func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
 	return hit
 
 
-## Owner: the text by the closest wall gun, mystery box, upgrade machine or gun on the floor
+## Owner: the text by the closest wall gun, box, upgrade or coffee machine or gun on the floor
 ## within reach, and a tap on E (K6-A, K9-B, K13-Ok). Only standing; a colleague down within reach
 ## comes first, and E revives her.
 func _update_prompt(playing: bool) -> void:
 	var nearest: Node3D = null
 	if playing and _player.health.is_standing() and _player.revive_target == null:
 		var wall := closest(WallWeapon.GROUP, WeaponRules.can_buy)
-		nearest = _nearest([wall, _closest_box(), upgrader.closest(), _closest_drop()])
+		var coffee := _player.coffees.looked()
+		nearest = _nearest([wall, coffee, _closest_box(), upgrader.closest(), _closest_drop()])
 	_prompt.visible = nearest != null
+	_player.coffees.update(nearest as CoffeeMachine)
 	if nearest is WallWeapon:
 		_update_wall(nearest as WallWeapon)
 	elif nearest is MysteryBox:
@@ -973,6 +977,7 @@ func _update_view(delta: float) -> void:
 	elif _reload_left > 0.0:
 		var progress := 1.0 - _reload_left / WeaponRules.reload_time(slots[hand])
 		drop = RELOAD_DROP * sin(PI * progress)
+	drop = maxf(drop, RELOAD_DROP * _player.coffees.lift())  # the cup is in front of her
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(RECOIL_DEG) * _recoil
 	for weapon in _models.size():

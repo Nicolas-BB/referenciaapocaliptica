@@ -153,6 +153,7 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
 - **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
+- **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
 
 ## Fotos e pessoas reais (X20-A)
 

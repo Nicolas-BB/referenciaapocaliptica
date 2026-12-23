@@ -1,9 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/region_ground.tscn" id="1_ground"]
 [ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="2_stop"]
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="3_wall_weapon"]
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
+[ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="5_coffee_machine"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
 albedo_color = Color(0.65, 0.62, 0.58, 1)
@@ -110,3 +111,6 @@ omni_range = 11.0
 [node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, -1.5)
 weapon = 1
+
+[node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -4.7)

@@ -103,6 +103,10 @@ game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alterna
 game/world/upgrade_machine.tscn a impressora "Refatorar", para qualquer mapa: a arma dentro dela, as luzes, os sons e o envio do estado
 game/player/upgrader.gd     o que o jogador faz na impressora (nó Upgrader da gun.tscn): o texto, o pedido de pagar e o de pegar
 game/player/upgrade_glow.gd o brilho azul das armas melhoradas
+game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três botões e a luz
+game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor enviados quando mudam, a compra e a xícara na frente da câmera
+game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
+game/core/coffee_rules.gd   os números da máquina de café: preços, efeitos, qual botão se olha e os textos
 game/zombie/wave_sounds.gd  os sons das ondas (nó WaveSounds da main.tscn): o suspense no fim da pausa e a música do fim da onda
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
 game/world/office_lights.tscn as luzes da noite no escritório: a lua, as duas lâmpadas, o brilho dos monitores, a luz de emergência e o verde do mapa-múndi
@@ -420,6 +424,15 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Ninguém prende a máquina:** se quem pagou não volta em 30 s, ou saiu da partida, o servidor solta a arma na frente dela pelo `Drops`.
 - **O brilho** (`UpgradeGlow`) é uma camada desenhada por cima do material do modelo (`material_overlay`), sem luz de verdade, para não pesar nos PCs fracos. O menu a prepara junto com os outros efeitos, para o jogo não travar na primeira vez.
 - **Nova partida:** o diretor (`Horde`) libera as máquinas (`UpgradeMachine.clear`).
+
+#### Máquina de café (RF-70)
+
+- **Uma peça para qualquer mapa** (W50-Ok): `game/world/coffee_machine.tscn`, a classe `CoffeeMachine`, no grupo `coffee_machines`, com a origem no chão, encostada na parede, e a frente no +Z. Ela não guarda nada nem fala com a rede: só diz onde estão os botões e acende, neste PC, o que o jogador olha.
+- **Os níveis são do jogador** (nó `Coffees` da `player.tscn`): ele pertence ao servidor, como a carteira. Os três níveis vão juntos numa lista, que é sempre trocada inteira, porque o `Synchronizer` só percebe a mudança assim. Quem entra no meio da partida recebe a lista.
+- **Comprar** (L15-A): o PC do dono escolhe o botão pela direção da câmera e pede (`_request_buy`). O servidor confere quem pediu, se está em pé, a distância (com 0,5 m de folga), se já está bebendo, o nível e o dinheiro. Para onde a pessoa olha ele não confere, porque só muda qual bebida ela paga.
+- **O gole é um aviso à parte** (`_start_drink`), e não uma dedução de "o nível subiu": quem entra no meio recebe os níveis de uma vez, e pareceria que todos estão bebendo.
+- **Quem usa os níveis:** o servidor, na vida máxima (`Health.full`), e o PC do dono, na velocidade (`Player._walk`, L1-A) e na recarga (`Gun._update_reload`).
+- **Perder e recomeçar:** `Health` tira um nível de cada quando o jogador vira espectador, e `GameOver` zera tudo antes de encher a vida da partida nova.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 
