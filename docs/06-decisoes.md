@@ -1657,3 +1657,9 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | N247-A | O milho não atrasa ninguém |
 | N248-A | Os tiros atravessam o milho |
 | N249-A | As plantas balançam e farfalham por onde um zumbi passa |
+
+## Rodada 129 · Desempenho (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| D50-Ok | Pedido do usuário no teste do milharal: o PC só desenha o que o jogador vê (*culling*), para o jogo ficar mais leve |

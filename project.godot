@@ -149,3 +149,4 @@ toggle_fps={
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 lights_and_shadows/positional_shadow/atlas_size=2048
+occlusion_culling/use_occlusion_culling=true
