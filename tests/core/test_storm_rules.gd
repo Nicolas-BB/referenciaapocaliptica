@@ -20,8 +20,22 @@ func test_the_lightning_lasts_less_than_a_second() -> void:
 
 
 func test_the_wait_is_the_decided_one() -> void:
-	assert_eq(StormRules.MIN_WAIT, 20.0)
-	assert_eq(StormRules.MAX_WAIT, 45.0)
+	assert_eq(StormRules.wait(true, 0.0), 20.0)
+	assert_eq(StormRules.wait(true, 1.0), 45.0)
+
+
+func test_a_dry_night_has_fewer_thunders() -> void:
+	assert_gte(StormRules.wait(false, 0.0), StormRules.wait(true, 1.0))
+
+
+func test_the_first_wave_is_always_dry() -> void:
+	assert_false(StormRules.rains(1, 0.0))
+	assert_true(StormRules.rains(2, 0.0))
+
+
+func test_three_waves_in_ten_have_rain() -> void:
+	var rainy := range(100).filter(func(i: int) -> bool: return StormRules.rains(5, i / 100.0))
+	assert_eq(rainy.size(), 30)
 
 
 func test_the_thunder_comes_1_to_3_s_after_the_lightning() -> void:

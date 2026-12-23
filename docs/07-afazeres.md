@@ -21,7 +21,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Névoa na estrada e no milharal, com o zumbi 404 (PES-68, RF-52, N240-A, W87-A a W89-A, v0.5.12)
 - [x] Skybox: a imagem do céu, gerada pelo usuário, no lugar da cor lisa (RF-72, D53-A, v0.5.13)
 - [x] Efeitos atmosféricos: névoa rasteira nas paradas, folhas e poeira no vento e halo nos postes (RF-72, W86-A, v0.5.13)
-- [ ] Chuva como evento aleatório (RF-62, W67-A, W68-A)
+- [x] Chuva como evento aleatório (RF-62, RF-57, W67-A, W68-A, W90-A a W93-A, v0.5.14)
 - [ ] Melhorar o próprio jogador na máquina de café (RF-70, N236-A a N239-A)
 - [ ] Classes de jogador (RF-69, N233-A a N235-A, N244-A)
 - [ ] Arte de cada região, com os eventos únicos (RF-50)

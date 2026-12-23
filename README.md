@@ -50,7 +50,8 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [metal bang.mp3](https://freesound.org/s/414848/), de Link-Boy (CC0): a batida na lataria do ônibus
 - [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/), de zazz.sound.design (CC0): o farfalhar do milho
 - [electric transformer.wav](https://freesound.org/s/649260/), de Fedor_Ogon (CC0): o zumbido da torre
-- [Gentle rain on metal roof](https://freesound.org/s/509113/), de wlabarron (CC0): a chuva
+- [Gentle rain on metal roof](https://freesound.org/s/509113/), de wlabarron (CC0): a chuva na varanda e nos telhados
+- [RAIN_Heavy Rain Outdoor 01_KVV_FREE](https://freesound.org/s/860133/), de KVV_Audio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a chuva na rua
 - [Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/), de PNMCarrieRailfan ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): os trovões (três trechos)
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus

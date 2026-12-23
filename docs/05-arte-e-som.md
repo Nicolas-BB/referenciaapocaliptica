@@ -21,7 +21,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 - **Muito escuro, com lanterna** (X112-C): azul-escuro, o brilho dos monitores e uma luz vermelha de emergência. As regras da lanterna estão no [03-mecanicas.md](03-mecanicas.md), em "Lanterna".
 - **Lâmpadas do salão** (X116-A, X115-A): duas fracas acesas, e uma delas falha de vez em quando. As outras ficam apagadas.
 - **Sombras de verdade** (X111-A): só a lua, as duas lâmpadas e a própria lanterna fazem sombra. Dá para desligar no menu de opções (RF-44); desligadas, cada zumbi fica com uma mancha escura no chão.
-- **Tempestade lá fora** (X114-A): a cada 20 a 45 s (X121-A), um relâmpago clareia o salão pela varanda, com um clarão suave de menos de 1 s, no mesmo instante para todos (N98-A). A chuva aparece pelos furos da chapa da varanda (X122-A); na rua, no M6, ela cai em volta do jogador (W48-Ok, RF-57). O trovão vem de 1 a 3 s depois do relâmpago (N122-A), e a chuva se ouve perto da varanda (N121-A).
+- **Tempestade lá fora** (X114-A), só nas ondas com chuva e no menu (W67-A, W92-A): a cada 20 a 45 s (X121-A), um relâmpago clareia o salão pela varanda, com um clarão suave de menos de 1 s, no mesmo instante para todos (N98-A). A chuva aparece pelos furos da chapa da varanda (X122-A); na rua, ela cai em volta do jogador (W48-Ok, RF-57). O trovão vem de 1 a 3 s depois do relâmpago (N122-A), e a chuva se ouve perto da varanda (N121-A).
 - **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago e a lâmpada que falha (X114-A, X115-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
 
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
@@ -244,7 +244,8 @@ O repositório é público, então:
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |
 | Farfalhar do milho | `corn_rustle.ogg` | [613567 · VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/) (um trecho de uns 10 s, em loop) | zazz.sound.design | CC0 |
 | Zumbido da torre | `tower_hum.ogg` | [649260 · electric transformer.wav](https://freesound.org/s/649260/) (um trecho de 10 s, em loop, X248) | Fedor_Ogon | CC0 |
-| Chuva | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
+| Chuva na varanda e nos telhados | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
+| Chuva na rua | `rain_open.ogg` | [860133 · RAIN_Heavy Rain Outdoor 01_KVV_FREE](https://freesound.org/s/860133/) (um trecho de 20 s, em loop) | KVV_Audio | CC BY 4.0 |
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |

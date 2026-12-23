@@ -12,6 +12,7 @@ const SMOOTH := 4.0  # 1/s: how fast the fog on the screen follows the place
 const FAR := 150.0  # m the camera sees with no fog
 const FAR_SLACK := 2.0  # m the camera sees after the fog has covered everything
 const COVERED := 0.999  # as thick as this, the sky is the color of the fog
+const RAIN_COVER := 0.6  # how much of the sky the rain hides, from 0 to 1
 
 ## Lighter than the night, for the bodies to show against it.
 @export var color := Color(0.14, 0.165, 0.21)
@@ -26,6 +27,7 @@ var shown := 0.0
 var _sight := FogRules.NO_FOG
 var _past_bus := 0.0  # from 0 to 1: how much the camera is in the bus
 var _in_tunnel := 0.0  # from 0 to 1
+var _rain := 0.0  # from 0 to 1
 var _environment: Environment
 
 
@@ -65,7 +67,8 @@ func _process(delta: float) -> void:
 		return
 	var eye := camera.global_position
 	var upstairs := eye.y > global_position.y + height
-	var sight := FogRules.NO_FOG if upstairs else FogRules.sight(_flat(eye))
+	_rain = Storm.rain_in(get_tree())
+	var sight := FogRules.NO_FOG if upstairs else FogRules.sight(_flat(eye), _rain)
 	var thick := 0.0 if upstairs else FogRules.thickness(_flat(eye))
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	var aboard := bus != null and BusRules.is_inside(bus.to_local(eye) + Vector3.DOWN)
@@ -92,7 +95,8 @@ func _show() -> void:
 	_environment.fog_depth_end = reach.y
 	var close := far_color.lerp(color, shown).lerp(tunnel_color, _in_tunnel)
 	_environment.fog_light_color = close
-	var cover := Vector4(close.r, close.g, close.b, shown)
+	# In the rain, the clouds hide part of the moon.
+	var cover := Vector4(close.r, close.g, close.b, maxf(shown, RAIN_COVER * _rain))
 	RenderingServer.global_shader_parameter_set(SKY_PARAMETER, cover)
 	RenderingServer.global_shader_parameter_set(DEPTH_PARAMETER, reach)
 

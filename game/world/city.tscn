@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="1_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
@@ -14,6 +14,9 @@
 [ext_resource type="Script" path="res://game/world/fog.gd" id="12_fog"]
 [ext_resource type="Script" path="res://game/world/mist.gd" id="13_mist"]
 [ext_resource type="Script" path="res://game/world/breeze.gd" id="14_breeze"]
+[ext_resource type="Script" path="res://game/world/rainfall.gd" id="15_rainfall"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rain_open.ogg" id="16_rain_open"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="17_rain_roof"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
@@ -73,7 +76,22 @@ script = ExtResource("13_mist")
 [node name="Breeze" type="MultiMeshInstance3D" parent="."]
 script = ExtResource("14_breeze")
 
-[node name="GasStation"parent="." instance=ExtResource("2_gas_station")]
+[node name="Rainfall" type="MultiMeshInstance3D" parent="." node_paths=PackedStringArray("open_sound", "roof_sound")]
+script = ExtResource("15_rainfall")
+open_sound = NodePath("Open")
+roof_sound = NodePath("Roof")
+
+[node name="Open" type="AudioStreamPlayer" parent="Rainfall"]
+stream = ExtResource("16_rain_open")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Roof" type="AudioStreamPlayer" parent="Rainfall"]
+stream = ExtResource("17_rain_roof")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="GasStation" parent="." instance=ExtResource("2_gas_station")]
 transform = Transform3D(0.220261, 0, 0.975441, 0, 1, 0, -0.975441, 0, 0.220261, 4.883911, 0, -150.827393)
 
 [node name="DataCenter" parent="." instance=ExtResource("3_data_center")]

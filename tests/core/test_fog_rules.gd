@@ -50,6 +50,15 @@ func test_from_the_bus_the_corridor_is_clear() -> void:
 	assert_almost_eq(aboard.y - aboard.x, on_foot.y - on_foot.x, 0.001, "the same, only farther")
 
 
+func test_in_the_rain_the_stops_see_30_to_40_m_and_the_fog_the_same() -> void:
+	var stop := _flat(BusRoute.stop_pose(1))
+	assert_between(FogRules.reach(FogRules.sight(stop, 1.0), false).y, 30.0, 40.0)
+	var road := _flat(BusRoute.pose(BusRoute.stop_way(1) + 60.0))
+	assert_almost_eq(FogRules.sight(road, 1.0), FogRules.SIGHT, 0.01)
+	var tunnel := _flat(BusRoute.pose(RoadRules.tunnel_middle()))
+	assert_almost_eq(FogRules.sight(tunnel, 1.0), FogRules.TUNNEL_SIGHT, 0.01)
+
+
 func _flat(point: Variant) -> Vector2:
 	var place: Vector3 = point.origin if point is Transform3D else point
 	return Vector2(place.x, place.z)

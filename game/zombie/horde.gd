@@ -12,8 +12,8 @@ extends Node
 ## of the players (N204-A), and out of the ground in an [OpenArea] (N208-A). Some climb into the bus
 ## on its way (N203-A), taken from the same wave (N216-A). It pays the boards put
 ## back, up to a limit in each wave (G18-A), and makes every barricade whole again at a new
-## match (N34-A). The spawner creates each
-## zombie on every PC, the ones that join later included, and the Synchronizer node sends the
+## match (N34-A). It also draws the waves with rain, for the [Storm] (W67-A). The spawner creates
+## each zombie on every PC, the ones that join later included, and the Synchronizer node sends the
 ## wave and the pause to every PC when they change.
 
 signal wave_changed(wave: int)
@@ -143,14 +143,17 @@ func _clear() -> void:
 	_fog_pack.clear()
 	wave = 0
 	pause_seconds = 0
+	_set_raining(false)
 	for zombie in zombies.get_children():
 		zombie.queue_free()
 
 
+## The pause is always dry (W91-A).
 func _begin_pause() -> void:
 	_fighting = false
 	_pause_left = WaveRules.PAUSE_TIME
 	pause_seconds = ceili(_pause_left)
+	_set_raining(false)
 
 
 func _count_pause(delta: float) -> void:
@@ -162,6 +165,12 @@ func _count_pause(delta: float) -> void:
 	pause_seconds = 0
 	_to_spawn = ZombieKinds.lineup(wave, players.get_child_count())
 	_spawn_wait = 0.0
+	_set_raining(StormRules.rains(wave, randf()))
+
+
+func _set_raining(value: bool) -> void:
+	for storm: Storm in get_tree().get_nodes_in_group(Storm.GROUP):
+		storm.set_raining(value)
 
 
 func _fight(delta: float) -> void:
