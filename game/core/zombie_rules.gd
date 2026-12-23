@@ -8,9 +8,9 @@ extends RefCounted
 ## What a zombie shows on each PC (N57-B, L21-Ok).
 enum Clip { IDLE, WALK, ATTACK, DEATH, RUN }
 
-const SPEED := 1.5  # m/s of the common one in wave 1 (N226-A; was 0.4 in every wave, X49)
+const SPEED := 1.0  # m/s of the common one in wave 1 (N245; was 0.4 in every wave, X49)
 const TOP_SPEED := 4.5  # m/s from TOP_SPEED_WAVE on (N226-A)
-const TOP_SPEED_WAVE := 6  # up to it, each wave is a little faster
+const TOP_SPEED_WAVE := 11  # up to it, each wave is a little faster (N245)
 const TURN_SPEED := TAU  # rad/s: a full turn in 1 s, half a turn in 0.5 s (N110-A)
 const STOP_DISTANCE := 1.0  # m: stops this close to the target, facing it (Z12-A)
 const TARGET_INTERVAL := 0.5  # s between two choices of the nearest player (Z10-A)
@@ -100,7 +100,7 @@ static func turned(current: float, goal: float, delta: float) -> float:
 
 
 ## The speed of the common one in [param wave], in m/s: a little more in each wave, up to
-## [constant TOP_SPEED] in [constant TOP_SPEED_WAVE] (N226-A).
+## [constant TOP_SPEED] in [constant TOP_SPEED_WAVE] (N226-A, N245).
 static func common_speed(wave: int) -> float:
 	return lerpf(SPEED, TOP_SPEED, clampf((wave - 1.0) / (TOP_SPEED_WAVE - 1), 0.0, 1.0))
 

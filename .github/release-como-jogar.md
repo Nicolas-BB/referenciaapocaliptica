@@ -18,7 +18,7 @@ Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em
 
 ### Sobreviver
 
-Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Nas primeiras eles andam; da onda 3 em diante, correm, cada vez mais rápido até a 6. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
+Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Nas primeiras eles andam; da onda 6 em diante, correm, cada vez mais rápido até a 11. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
 
 O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chegam zumbis diferentes:
 

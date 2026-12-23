@@ -20,7 +20,7 @@ const STATS := {
 		"damage": HealthRules.ZOMBIE_DAMAGE,
 		"tear": BarricadeRules.TEAR_TIME,
 		"flinch": 1.0,
-		"run_from": 2.4,  # it walks in waves 1 and 2, and runs from the third on
+		"run_from": 2.5,  # it walks in waves 1 to 5, and runs from the sixth on (N245)
 		"pitch": 1.0,
 	},
 	Kind.FAST:

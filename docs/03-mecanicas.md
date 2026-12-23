@@ -162,7 +162,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - ~~**morrer:** quando o servidor avisa que o zumbi morreu~~ (revisto em 2026-12-23: o corpo cai mole, X239-Ok).
 - **Olhos** (X240-Ok): dois brilhos amarelos pequenos, em todos os tipos, que ajudam a vê-los no escuro. Apagam quando o zumbi morre.
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
-- **Velocidade** (N226-A; era 0,4 m/s, o passo do próprio clipe, X49): o comum começa a 1,5 m/s na onda 1 e acelera até 4,5 m/s na onda 6. Nas ondas 1 e 2 ele anda, com o andar do Estufado, porque o dele é lento demais; da 3 em diante, ele corre. As pernas aceleram junto com o corpo, para o pé não escorregar.
+- **Velocidade** (N226-A; era 0,4 m/s, o passo do próprio clipe, X49): o comum começa a 1 m/s na onda 1 e acelera aos poucos, até 4,5 m/s na onda 11 (N245, proposto). Nas ondas 1 a 5 ele anda, com o andar do Estufado, porque o dele é lento demais; da 6 em diante, ele corre. As pernas aceleram junto com o corpo, para o pé não escorregar.
 - **Morte** (N57-B, X46-B, X51-A; revisto em 2026-12-23, X239-Ok): em vez de uma animação pronta, o corpo fica mole e cai de um jeito diferente a cada vez, empurrado pelo tiro que o matou. Fica no chão até completar 3 s; depois, some. É só visual, e cada PC calcula a sua queda.
 - **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
   - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
@@ -173,7 +173,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 | O quê | Valor | Decisão |
 |---|---|---|
 | Altura | 1,8 m | X42-A |
-| Velocidade | 1,5 m/s na onda 1, mais 0,6 por onda, até 4,5 m/s na onda 6 | N226-A |
+| Velocidade | 1 m/s na onda 1, mais 0,35 por onda, até 4,5 m/s na onda 11 | N226-A, N245 |
 | Corpo que leva tiro | Do chão até 1,45 m | X56-A |
 | Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
 | Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
@@ -191,7 +191,7 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 | Corpo | Roupa rasgada | Jovem e magro, de camisa social, gravata frouxa e crachá | Enorme e largo, de uniforme escuro rasgado e colete | X183-A, X184-A, X185-A |
 | Animações | As dele, com o andar do Estufado | As do comum | O andar cambaleante é próprio; o resto é do comum | X192-A |
 | Altura | 1,8 m | 1,76 m | 2,10 m | X186-A, X191-A |
-| Velocidade | 1,5 a 4,5 m/s, conforme a onda | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N226-A, N138-A, N142-A |
+| Velocidade | 1 a 4,5 m/s, conforme a onda | 4 m/s: alcança quem está parado ou agachado, mas não quem anda | 0,5 m/s | N226-A, N138-A, N142-A |
 | Vida | A da onda | Metade | 4 vezes | N139-A, N143-A |
 | Golpe | 25 | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N140-A, N144-A |
 | Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | Da onda 7 em diante: 1, e mais 1 a cada 3 ondas, só na segunda metade da onda. Em grupo, aumenta como o total (Z23-A), arredondado para baixo | N141-A, N145-A, N147-A |
@@ -260,7 +260,7 @@ As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
 | Zumbis vivos ao mesmo tempo | 14 com 1 jogador, mais 2 por jogador a mais (20 com 4) | ~~Z24-A~~ N227-A |
 | Ritmo de surgimento | Dois por segundo | ~~Z25-A~~ N227-A |
 | Vida do zumbi | 70 na onda 1, mais 10 a cada onda (onda 10: 160) | ~~Z26-A~~ N228-A |
-| Velocidade do comum | 1,5 m/s na onda 1, mais 0,6 por onda, até 4,5 m/s na onda 6 | ~~Z27-A, X49~~ N226-A |
+| Velocidade do comum | 1 m/s na onda 1, mais 0,35 por onda, até 4,5 m/s na onda 11 | ~~Z27-A, X49~~ N226-A, N245 |
 | Pausa | 10 s entre as ondas e antes da onda 1 | N20-A |
 | Ponto ocupado | Um zumbi a menos de 1 m | Z28-A |
 
