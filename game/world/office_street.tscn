@@ -64,7 +64,7 @@ mesh = SubResource("PlaneMesh_sidewalk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.01, 0)
 mesh = SubResource("PlaneMesh_sidewalk")
 
-[node name="Buildings" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
+[node name="Buildings" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group", "wall_covers"]]
 editor_description = "Sem sombra: a lua vem do outro lado da rua e precisa chegar à varanda."
 cast_shadow = 0
 use_collision = true

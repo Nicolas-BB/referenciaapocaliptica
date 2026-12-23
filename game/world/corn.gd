@@ -110,7 +110,7 @@ func _plant() -> void:
 	var kinds: Array[MultiMesh] = []
 	for kind in plants.size():
 		plants[kind].surface_set_material(0, _close if kind == 0 else still)
-		kinds.append(_scatter(plants[kind], SPACES[kind]))
+		kinds.append(_scatter(plants[kind], SPACES[kind], PATCH / 2.0 if kind == 0 else PATCH))
 	var count := Vector2i((_bounds.size / PATCH).ceil())
 	for row in count.y:
 		for column in count.x:
@@ -119,11 +119,12 @@ func _plant() -> void:
 				_add_patch(part, kinds, (row * 7 + column * 3) % 4)
 
 
-## One patch of plants, [param space] m apart, more or less. Always the same ones, on every PC.
-func _scatter(plant: ArrayMesh, space: float) -> MultiMesh:
+## One patch of plants, with [param size] m on each side and [param space] m from one plant to the
+## next, more or less. Always the same ones, on every PC.
+func _scatter(plant: ArrayMesh, space: float, size: float) -> MultiMesh:
 	var random := RandomNumberGenerator.new()
 	random.seed = 404
-	var side := roundi(PATCH / space)
+	var side := roundi(size / space)
 	var patch := MultiMesh.new()
 	patch.transform_format = MultiMesh.TRANSFORM_3D
 	patch.mesh = plant
@@ -133,25 +134,40 @@ func _scatter(plant: ArrayMesh, space: float) -> MultiMesh:
 		var place := (cell + Vector2(random.randf(), random.randf())) / side - Vector2.ONE * 0.5
 		var turned := Basis(Vector3.UP, random.randf() * TAU)
 		var tall := Vector3(1.0, random.randf_range(0.86, 1.1), 1.0)
-		var at := Vector3(place.x, 0.0, place.y) * PATCH
+		var at := Vector3(place.x, 0.0, place.y) * size
 		patch.set_instance_transform(index, Transform3D(turned.scaled(tall), at))
 	return patch
 
 
+## The plants of one patch, of the three kinds. The whole ones are the heaviest, so they go in four
+## smaller pieces: the ones out of the screen are not drawn. They show up when the camera gets too
+## close for the simpler ones.
 func _add_patch(part: Rect2, kinds: Array[MultiMesh], quarter: int) -> void:
+	var clump := _picture(kinds[1], part, quarter)
+	clump.visibility_range_begin = ENDS[0]
+	clump.visibility_range_end = ENDS[1]
+	add_child(clump)  # never hidden: the whole plants below would show up from any distance
+	var hedge := _picture(kinds[2], part, quarter)
+	hedge.visibility_range_begin = ENDS[1]
+	hedge.visibility_range_end = ENDS[2]
+	_far.add_child(hedge)
+	for index in 4:
+		var corner := part.position + Vector2(index % 2, floori(index / 2.0)) * PATCH / 2.0
+		var piece := Rect2(corner, part.size / 2.0)
+		if CornRules.grows_in(_cells, _bounds, piece):
+			var whole := _picture(kinds[0], piece, quarter + index)
+			add_child(whole)
+			whole.visibility_parent = whole.get_path_to(clump)
+
+
+func _picture(plants: MultiMesh, part: Rect2, quarter: int) -> MultiMeshInstance3D:
 	var middle := part.get_center()
-	for kind in kinds.size():
-		var patch := MultiMeshInstance3D.new()
-		patch.multimesh = kinds[kind]
-		patch.position = Vector3(middle.x, 0.0, middle.y)
-		patch.rotation.y = quarter * PI / 2.0
-		patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		patch.visibility_range_begin = 0.0 if kind == 0 else ENDS[kind - 1]
-		patch.visibility_range_end = ENDS[kind]
-		if kind == kinds.size() - 1:
-			_far.add_child(patch)
-		else:
-			add_child(patch)
+	var patch := MultiMeshInstance3D.new()
+	patch.multimesh = plants
+	patch.position = Vector3(middle.x, 0.0, middle.y)
+	patch.rotation.y = quarter * PI / 2.0
+	patch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return patch
 
 
 ## The players and the zombies in the corn, near the camera, the nearest ones first.

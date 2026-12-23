@@ -15,6 +15,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Velocidade dos zumbis especiais no ritmo novo (N241-A a N243-A, v0.5.6)
 - [x] Mapa livre, parte 1: rota orgânica e descampado sem paredes (RF-60, W63-A, W72-A, v0.5.7)
 - [x] Mapa livre, parte 2: o milharal e a cerca com barranco (RF-60, W64-A, W65-A, W76-A, v0.5.8)
+- [x] Só desenhar o que se vê, para o jogo ficar mais leve (D50-Ok, v0.5.9)
 - [ ] Torre de energia no meio do mapa, ainda sem a invocação (RF-67, W74-A, W75-A)
 - [ ] Ambientação: sujeira, latas, poste piscando, estrada de terra e túnel (RF-66, W73-A)
 - [ ] Névoa na estrada e no milharal, com o zumbi 404 (PES-68, RF-52, N240-A)
