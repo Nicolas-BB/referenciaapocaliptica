@@ -1645,4 +1645,4 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | N242-A | O Segurança anda a 1,5 m/s (revê a N142-A) |
 | N243-A | O Estufado anda a 2,5 m/s (revê a N151-A e a X197-A) |
 | N244-A | As classes: Bia é Suporte, Jobis é Dev, João é Infra e Coronel é Comercial (completa a N234-B) |
-| N245 | **Proposto.** No teste, o usuário achou que o ritmo subia rápido demais: na onda 3 o zumbi já corria. O comum passa a começar a 1 m/s, ganhar 0,35 por onda e chegar a 4,5 m/s na onda 11; corre da onda 6 em diante (revê a N226-A) |
+| N245-A | No teste, o usuário achou que o ritmo subia rápido demais: na onda 3 o zumbi já corria. O comum passa a começar a 1 m/s, ganhar 0,35 por onda e chegar a 4,5 m/s na onda 11; corre da onda 6 em diante (revê a N226-A) |
