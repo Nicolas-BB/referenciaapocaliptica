@@ -157,3 +157,7 @@ fog_depth={
 "type": "vec2",
 "value": Vector2(1000, 2000)
 }
+sky_cover={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}

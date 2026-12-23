@@ -111,6 +111,11 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **A metralhadora do teto** é só enfeite, por enquanto.
 - **A placa do destino** fica na frente, acima do vidro, com letras de LED.
 
+## Céu (RF-72)
+
+- **A imagem** foi gerada pelo usuário com uma ferramenta de IA da OpenAI, a partir de um prompt escrito pelo Claude: noite, nuvens de tempestade e lua cheia, em volta inteira (360°). O arquivo original tem 1774 × 887 pontos.
+- **No jogo** fica só a parte acima do horizonte (`assets/sky/night.png`, 0,7 MB), com a emenda das pontas suavizada.
+
 ## Personagens (X19-B, X22-A, X23-B, X24)
 
 - **4 personagens diferentes:** a Bia e mais 3 colegas do time, que concordaram em aparecer. ~~Os 3 colegas e a descrição de cada um entram na PES-35.~~ (decidido na PES-35) **Bia, Jobis, João e Coronel** (U9-A).

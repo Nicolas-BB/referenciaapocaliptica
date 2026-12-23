@@ -1702,3 +1702,9 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | W88-A | A clareira da torre não tem névoa, como as paradas, e o 404 desiste ali |
 | W89-A | No túnel, a névoa é mais fina, com uns 20 m de visão, e o 404 não entra. Os zumbis comuns entram |
 | D52-A | Primeiro a névoa com o 404 (v0.5.12), depois o céu e os efeitos (v0.5.13), para a imagem do céu não atrasar nada |
+
+## Rodada 134 · Céu e efeitos (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| D53-A | Os efeitos começam sem esperar a imagem do céu. Se ela chegar antes de eles ficarem prontos, entra na mesma versão, o que aconteceu (v0.5.13) |
