@@ -846,7 +846,7 @@ O caminho do escritório até o ônibus (RF-47), por enquanto em blocos cinza (D
 - **A P3** (G43-A) fica na copa, onde era a entrada de zumbis da escada, e custa R$ 1.500. Como a P2, ela abre descendo pelo chão. Até ela abrir, nenhum zumbi vem dali; depois, eles sobem e descem a escada livremente, atrás dos jogadores (W56-A).
 - **A escada** tem dois lances, com um patamar no meio, onde ela dobra. Quem anda sobe e desce sem pular.
 - **A recepção** (W54-Ok) tem 6 × 8,5 m e fica embaixo da copa e dos escritórios. Tem 2 janelas com tábuas, a norte e a sul (W57-A), que só valem depois da P3, um balcão, a **Daily** na parede (N209-A) e portas de vidro sempre abertas para a rua.
-- **A rua** (W58-A) tem 15 × 40 m, com 4 carros parados e 2 postes de luz. Os carros seguram jogadores, zumbis e tiros, e ninguém consegue subir neles. As duas pontas dão no caminho do ônibus, e a faixa ao lado da calçada do escritório é dele.
+- **A rua** (W58-A) tem 15 × 40 m, com 4 carros parados e 2 postes de luz. Os carros seguram jogadores, zumbis e tiros, e ninguém consegue subir neles. As duas pontas dão na estrada do ônibus, e a faixa ao lado da calçada do escritório é dele. Em frente ao prédio, a rua se abre para o descampado (W63-A).
 - **Zumbis que saem do chão** (N208-A): na rua não há entradas nem tábuas. O zumbi sai do chão em 1,5 s, a 10 a 15 m do jogador (N210-A), longe também dos outros jogadores e nunca dentro de um carro. Com o grupo espalhado pela rua, pode não haver um lugar a 10 m de todos: aí vale o mais longe possível, como nas entradas (Z7-A), nunca a menos de 5 m de alguém. Enquanto sai, não anda nem ataca, mas já leva tiro na parte que aparece.
 - **Perto de cada jogador** (N204-A): para cada zumbi novo, o jogo sorteia um jogador em pé. Se ele está na rua, o zumbi sai do chão perto dele; senão, vem por uma entrada do mesmo andar, a até 30 m. Do meio da escada, valem os dois andares. Com o grupo dividido, os zumbis se dividem também.
 - **Quem o zumbi persegue** continua sendo o jogador mais perto, mas quem está em outro andar conta como 30 m mais longe. Assim ele não troca alguém do mesmo andar por alguém logo embaixo dos pés dele.
@@ -865,7 +865,9 @@ As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com 
 
 O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A). A cidade ainda está em blocos cinza (D45-A); o ônibus já é um modelo antigo, amarelo e enferrujado (X241-Ok). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
 
-- **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório. De uma à outra são uns 220 m, ou cerca de 30 s de ônibus (W55-A).
+- **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório.
+- **A rota** (W72-A) é um laço irregular, de curvas abertas. As distâncias entre as paradas mudam: 214, 297, 217 e 286 m, ou de 27 a 37 s de ônibus (eram 220 m iguais, num quadrado, W55-A).
+- **O descampado** (W63-A): tudo fora do escritório é aberto, sem paredes, e dá para sair da estrada em qualquer ponto e cortar caminho. O terreno tem uns 340 × 416 m. Por enquanto ele acaba num muro cinza; o milharal e a cerca com barranco vêm depois (W64-A, W65-A).
 - **Partir** (N199-C, N200-A, N205-A, N207-A): ele fica parado até alguém mandar, e é de graça. No painel da frente, um toque no **E** faz o ônibus buzinar e sair 5 s depois, para a próxima parada. Outro toque no E, antes de sair, cancela.
 - **Chamar** (N206-A): cada parada tem uma placa com um botão. Com o ônibus parado em outra, o **E** o chama: ele buzina, espera 10 s e vem direto, sem parar no caminho, com quem estiver dentro. A **luz do botão** diz o resto (H54-A): verde, dá para chamar; amarela, ele está vindo para cá; vermelha, está em viagem para outro lugar; apagada, está parado aqui.
 - **Avisos** (X231-A, X232-A, H52-A): ninguém dirige. Uma placa luminosa dentro do ônibus, acima do vidro da frente, mostra "PRÓXIMA PARADA" (antes, era um texto na tela), com um sinal sonoro na partida. A voz de GPS entra quando a equipe gravar. Na frente, acima do vidro, uma placa luminosa mostra o destino, com o texto correndo da direita para a esquerda (X241-Ok).
@@ -879,11 +881,11 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 - **Quantos sobem** (N215-A, N216-A, N217-A): 3 por viagem, mais 1 por jogador extra a bordo, espalhados pelo caminho. Eles saem do total da onda, respeitam o limite de vivos e dão dinheiro normal. Só sobem o comum e o Estagiário. Na pausa entre as ondas, ou sem ninguém em pé a bordo, nenhum sobe.
 - **Zumbis que já estavam dentro** (N218-A): os que estão no ônibus quando ele parte viajam junto e continuam atacando, de qualquer tipo. Com ele andando, só vão atrás de quem está a bordo.
 - **O que está no chão do ônibus** (N219-A): as armas soltas e os power-ups viajam junto, e dá para pegá-los no caminho.
-- **A pé** (N201-A): dá para ir de uma parada à outra pela estrada, onde os zumbis também saem do chão. A névoa vem depois (RF-52).
+- **A pé** (N201-A): dá para ir de uma parada à outra pela estrada ou pelo descampado, onde os zumbis também saem do chão. A névoa vem depois (RF-52).
 - **Zumbis deixados para trás** (N211-A): o zumbi a mais de 60 m de todos os jogadores some e volta para a fila da onda, para aparecer perto de alguém, com a vida cheia. Não conta como morto nem dá dinheiro. Para quem está no ônibus em movimento, os únicos zumbis novos são os que sobem nele.
 - **Quem volta do espectador** (N213-A) aparece na parada mais perto de um colega em pé, ou no salão, se for mais perto. Com esse colega no ônibus em viagem, aparece na parada para onde o ônibus vai.
 
-**As regiões** (W59-A): cada uma é uma área aberta de 40 × 40 m ao lado da rua da parada, fechada por prédios, com um prédio em que dá para entrar. Os zumbis saem do chão do lado de fora, nunca embaixo de um teto, e entram pelas portas.
+**As regiões** (W59-A): cada uma é uma área aberta de 40 × 40 m ao lado da rua da parada, com um prédio em que dá para entrar e o descampado em volta (W63-A). Os zumbis saem do chão do lado de fora, nunca embaixo de um teto, e entram pelas portas.
 
 | Parada | O prédio | Armas na parede (G44-A) |
 |---|---|---|
@@ -897,14 +899,14 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Tamanho | 3 × 9 m, corredor livre, sem bancos | W46-Ok |
 | Velocidade | 9 m/s, a de quem corre | W43-B, N229-A |
 | Arrancada e freada | 5 s para chegar à velocidade; 2,5 s para parar | W43-B |
-| Entre as paradas | 220 m, cerca de 28 s | W55-A |
+| Entre as paradas | ~~220 m, cerca de 28 s~~ 214 a 297 m, de 27 a 37 s | W55-A, W72-A |
 | Espera depois da buzina | 5 s pelo painel; 10 s pelo botão da parada | N205-A, N206-A |
 | Aberturas | 2, de 1,6 m | W44-A |
 | Zumbi deixado para trás | mais de 60 m de todos | N211-A |
 | Zumbis que sobem por viagem | 3, mais 1 por jogador extra a bordo | N215-A |
 | Tempo para subir | ~~2 s~~ 5,7 s: 1 s para se agarrar, 3 s pendurado, 1 s até a porta e 0,7 s para entrar | N214-A, N224-Ok |
 
-As contas ficam em `game/core/bus_rules.gd` (a volta e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem, os textos e a luz do botão) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
+As contas ficam em `game/core/bus_route.gd` (a rota e as paradas), `game/core/bus_rules.gd` (a velocidade e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem, os textos e a luz do botão) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
 
 ## Mapa cinza (M1)
 

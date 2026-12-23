@@ -93,7 +93,7 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	_build()
-	transform = BusRules.pose(trip.distance())
+	transform = BusRoute.pose(trip.distance())
 	_prompt.hide()
 	(_engine.stream as AudioStreamOggVorbis).loop = true
 	_set_solid(true)
@@ -102,7 +102,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_advance(delta)
 	var before := global_transform
-	transform = BusRules.pose(trip.distance())
+	transform = BusRoute.pose(trip.distance())
 	_step = global_transform * before.affine_inverse()
 	_step_time = delta
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
@@ -234,7 +234,7 @@ func _set_solid(value: bool) -> void:
 		add_to_group(WalkMap.SOURCE_GROUP)
 	else:
 		remove_from_group(WalkMap.SOURCE_GROUP)
-	WalkMap.rebuild_at(get_tree(), global_position)
+	WalkMap.rebuild_at(get_tree(), global_position, BusRules.LENGTH / 2.0 + 1.0)
 
 
 ## Server only: the zombies on its way die, but not the ones inside or climbing in (N218-A). Nobody

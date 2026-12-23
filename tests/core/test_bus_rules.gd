@@ -1,23 +1,24 @@
 extends GutTest
-## Tests for the lap of the bus in game/core/bus_rules.gd (PES-48, K19-Ok, W43-B, W46-Ok, W55-A).
+## Tests for the bus in game/core/bus_rules.gd (PES-48, K19-Ok, W43-B, W46-Ok). Its way round the
+## city is in test_bus_route.gd.
 
 const STEP := 1.0 / 60.0
+const LEG := 220.0  # m
 
 
 func _speed(time: float) -> float:
-	return (BusRules.way(time + STEP, BusRules.LEG) - BusRules.way(time, BusRules.LEG)) / STEP
+	return (BusRules.way(time + STEP, LEG) - BusRules.way(time, LEG)) / STEP
 
 
-func test_a_leg_takes_about_30_s_and_220_m() -> void:
-	assert_almost_eq(BusRules.LEG, 220.0, 2.0)
-	assert_almost_eq(BusRules.travel_time(BusRules.LEG), 30.0, 2.0)
+func test_220_m_take_about_30_s() -> void:
+	assert_almost_eq(BusRules.travel_time(LEG), 30.0, 2.0)
 
 
 func test_a_trip_starts_and_ends_standing() -> void:
-	var time := BusRules.travel_time(BusRules.LEG)
-	assert_eq(BusRules.way(-3.0, BusRules.LEG), 0.0)
-	assert_almost_eq(BusRules.way(time, BusRules.LEG), BusRules.LEG, 0.001)
-	assert_almost_eq(BusRules.way(time + 5.0, BusRules.LEG), BusRules.LEG, 0.001)
+	var time := BusRules.travel_time(LEG)
+	assert_eq(BusRules.way(-3.0, LEG), 0.0)
+	assert_almost_eq(BusRules.way(time, LEG), LEG, 0.001)
+	assert_almost_eq(BusRules.way(time + 5.0, LEG), LEG, 0.001)
 	assert_lt(_speed(time - 0.1), 0.5)
 
 
@@ -31,39 +32,8 @@ func test_a_runner_15_m_behind_catches_it() -> void:
 	for tick in 600:
 		var time := tick * STEP
 		var runner := -15.0 + Movement.RUN_SPEED * time
-		closest = minf(closest, BusRules.way(time, BusRules.LEG) - runner)
+		closest = minf(closest, BusRules.way(time, LEG) - runner)
 	assert_lt(closest, 0.0)
-
-
-func test_it_never_jumps_along_the_lap() -> void:
-	var step := BusRules.SPEED * STEP
-	var before := BusRules.pose(0.0)
-	var along := 0.0
-	while along < BusRules.LAP + 1.0:
-		along += step
-		var now := BusRules.pose(along)
-		var moved := before.origin.distance_to(now.origin)
-		var turned := before.basis.z.angle_to(now.basis.z)
-		if moved > step + 0.001 or turned > 0.02:
-			fail_test("at %.2f m: %.3f m, %.3f rad" % [along, moved, turned])
-			return
-		before = now
-	pass_test("a whole lap with no jump")
-
-
-func test_it_moves_to_where_its_front_points() -> void:
-	for along: float in [1.0, 97.0, 105.0, 120.0, 219.0, 330.0, 700.0, 870.0]:
-		var here := BusRules.pose(along)
-		var ahead := BusRules.pose(along + 0.01).origin - here.origin
-		assert_almost_eq(ahead.normalized().dot(-here.basis.z), 1.0, 0.001)
-
-
-func test_each_stop_is_in_the_middle_of_a_side_with_the_doors_outwards() -> void:
-	var sides: Array[Vector3] = [Vector3.RIGHT, Vector3.FORWARD, Vector3.LEFT, Vector3.BACK]
-	for stop in BusRules.STOPS:
-		var place := BusRules.pose(stop * BusRules.LEG)
-		assert_almost_eq(place.origin, sides[stop] * BusRules.HALF_SIDE, Vector3.ONE * 0.01)
-		assert_almost_eq(place.basis.x, sides[stop], Vector3.ONE * 0.001)
 
 
 func test_inside_and_outside() -> void:
