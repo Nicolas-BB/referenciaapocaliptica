@@ -1720,3 +1720,13 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | X250-A | O som da chuva vem de toda a volta na rua, da varanda no escritório e abafado, como num telhado, nos outros lugares cobertos |
 | X251-A | No menu principal, chove sempre |
 | X252 · 1 | A chuva na rua é a 860133 do Freesound, chuva forte ao ar livre, escolhida entre três no teste |
+
+## Rodada 136 · Máquina de café (2026-12-23)
+
+| Código | Decisão |
+|---|---|
+| N251-A | A máquina tem 3 botões, um por melhoria: o jogador olha para um, vê o nome, o nível e o preço, e aperta E |
+| W94-A | No escritório, a máquina fica na copa, no andar de cima; nas outras três paradas, dentro do prédio |
+| N252-A | Beber leva uns 2 s, andando, mas sem atirar |
+| X253-A | Os nomes são Café com Leite (vida), Expresso (velocidade) e Cappuccino (recarga) |
+| H57-A | Na tela, três xícaras pequenas perto da vida, com 1 a 3 pontinhos cada. Só aparece a que foi comprada |

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
@@ -14,6 +14,9 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/player_revive.ogg" id="12_revive"]
 [ext_resource type="AudioStream" path="res://assets/sounds/footstep.ogg" id="13_step"]
 [ext_resource type="AudioStream" path="res://assets/sounds/heartbeat.ogg" id="14_heart"]
+[ext_resource type="PackedScene" path="res://game/player/coffees.tscn" id="15_coffees"]
+[ext_resource type="PackedScene" path="res://game/player/models/coffee_cup.tscn" id="16_cup"]
+[ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="17_drink"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -78,6 +81,9 @@ far = 150.0
 
 [node name="Gun" parent="Camera3D" instance=ExtResource("2_gun")]
 
+[node name="Cup" parent="Camera3D" instance=ExtResource("16_cup")]
+visible = false
+
 [node name="Flashlight" parent="." instance=ExtResource("7_flashlight")]
 
 [node name="NameTag" type="Label3D" parent="."]
@@ -96,6 +102,8 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Wallet" parent="." instance=ExtResource("4_wallet")]
 
 [node name="Hand" parent="." instance=ExtResource("6_hand")]
+
+[node name="Coffees" parent="." instance=ExtResource("15_coffees")]
 
 [node name="Sounds" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -116,6 +124,11 @@ bus = &"Effects"
 [node name="Step" type="AudioStreamPlayer3D" parent="Sounds"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
 stream = ExtResource("13_step")
+bus = &"Effects"
+
+[node name="Drink" type="AudioStreamPlayer3D" parent="Sounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+stream = ExtResource("17_drink")
 bus = &"Effects"
 
 [node name="Heartbeat" type="AudioStreamPlayer" parent="Sounds"]

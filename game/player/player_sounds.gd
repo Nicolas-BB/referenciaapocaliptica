@@ -6,6 +6,7 @@ extends Node3D
 ## [constant SoundRules.STEP_RANGE], one every [constant SoundRules.STEP_DISTANCE] m walked on
 ## the floor and softer crouched (X157-A, N105-A, N106-A, N107-A); and, for the owner only, the
 ## heart while the health is low (X156-A, X159-A).
+## A drink of the coffee machine sounds up to the range of the steps (RF-70).
 ## The owner hears her own sounds with no side (X154-A): the same nodes, with no panning.
 ## The steps come from how far she moved, as the animations do (L16-Ok): inside the bus, what
 ## counts is how she moves over its floor (K19-Ok).
@@ -29,6 +30,7 @@ var _foot := 0  # 0 or 1: the foot of the last step
 @onready var _fall: AudioStreamPlayer3D = $Fall
 @onready var _revive: AudioStreamPlayer3D = $Revive
 @onready var _step: AudioStreamPlayer3D = $Step
+@onready var _drink: AudioStreamPlayer3D = $Drink
 @onready var _heart: AudioStreamPlayer = $Heartbeat
 
 
@@ -40,11 +42,13 @@ func _ready() -> void:
 	for sound: AudioStreamPlayer3D in [_hit, _fall, _revive]:
 		sound.max_distance = SoundRules.PLAYER_RANGE
 		sound.unit_size = UNIT_SIZE
-	_step.max_distance = SoundRules.STEP_RANGE
-	_step.unit_size = STEP_UNIT_SIZE
+	for sound: AudioStreamPlayer3D in [_step, _drink]:
+		sound.max_distance = SoundRules.STEP_RANGE
+		sound.unit_size = STEP_UNIT_SIZE
 	if _is_mine:
-		for sound: AudioStreamPlayer3D in [_hit, _fall, _revive, _step]:
+		for sound: AudioStreamPlayer3D in [_hit, _fall, _revive, _step, _drink]:
 			sound.panning_strength = 0.0
+	(_player.get_node("Coffees") as Coffees).drank.connect(_drink.play)
 	_health.hurt.connect(_hit.play)
 	_health.state_changed.connect(_on_state_changed)
 	_last_place = _player.place
