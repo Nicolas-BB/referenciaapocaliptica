@@ -61,6 +61,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [(Bossa Nova Loop) Thank You for Shopping!](https://freesound.org/s/464924/), de plasterbrain (CC0): a música do shopping
 - [Generator StartUp, Run, Shutdown.wav](https://freesound.org/s/169940/), de JeffWojo (CC0): o gerador do posto
 - [Pouring Water Into Metal Pot or Kettle](https://freesound.org/s/585516/), de ahriik (CC0): o combustível caindo no gerador
+- [vault](https://freesound.org/s/445100/), de lezaarth (CC0): o cofre do shopping abrindo
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu

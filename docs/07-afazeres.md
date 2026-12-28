@@ -45,7 +45,7 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 
 - [ ] Puzzle do posto: os galões e o gerador (RF-51, N277-A, N280-A, H59-A). Pronto numa branch, espera a v0.6.0
 - [ ] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A). Pronto numa branch, espera a v0.6.0
-- [ ] Puzzle do shopping: o cofre e a peça da antena (RF-51, N279-A)
+- [ ] Puzzle do shopping: o cofre e a peça da antena (RF-51, N279-A). Pronto numa branch, espera a v0.6.0
 - [ ] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A)
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)
 - [ ] Teste em grupo e release v0.7.0

@@ -1090,6 +1090,21 @@ Cada uma das 4 fileiras de armários tem uma cor e um símbolo: triângulo amare
 
 Cinco luzes no quadro em cima da mesa mostram quantas já foram certas. As contas ficam em `game/core/sequence_rules.gd`, com testes no GUT.
 
+### Shopping: o cofre e a peça da antena (N279-A)
+
+O cofre, no canto ao lado da saída lateral, guarda a peça da antena. A senha tem 3 números, cada um numa etiqueta na vitrine de uma loja diferente. Embaixo do número, 3 quadradinhos dizem a posição dele na senha: o vermelho é o lugar.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Senha | 3 números de 0 a 9, sorteados a cada partida; pode repetir número | N279-A; o resto é (proposto) |
+| Etiquetas | Em 3 das 6 lojas, cada uma num de 5 lugares da vitrine | N279-A; os lugares são (proposto) |
+| Digitar | E no cofre, a até 1,9 m, e depois as teclas de 0 a 9, da fileira de cima ou do teclado numérico. Enquanto digita, 1, 2 e 3 não trocam a arma. Andar para longe ou outro E sai | (proposto) |
+| Teclado do cofre | Um só para o grupo: todos veem os números digitados. 8 s sem ninguém digitar apagam tudo | (proposto) |
+| Errar | O visor fica vermelho e o teclado trava por 2 s | (proposto) |
+| Fim | A porta abre, e a peça é recolhida sozinha depois de 3 s | (proposto) |
+
+As contas ficam em `game/core/safe_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

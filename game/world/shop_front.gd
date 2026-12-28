@@ -14,6 +14,14 @@ const SKIN := Color(0.82, 0.79, 0.74)
 const CLOTHES: Array[Color] = [
 	Color(0.65, 0.15, 0.2), Color(0.15, 0.3, 0.5), Color(0.75, 0.6, 0.25), Color(0.25, 0.4, 0.3)
 ]
+## Where a [CodeTag] fits, behind the glass: on the floor of the window or hanging from the top.
+const TAG_PLACES: Array[Vector3] = [
+	Vector3(-2.35, 0.58, 0.78),
+	Vector3(0.0, 0.58, 0.78),
+	Vector3(2.35, 0.58, 0.78),
+	Vector3(-1.6, 2.3, 0.78),
+	Vector3(1.6, 2.3, 0.78),
+]
 
 @export var title := "MODA"
 @export var color := Color(0.5, 0.2, 0.35)

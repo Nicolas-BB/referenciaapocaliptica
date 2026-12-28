@@ -115,6 +115,8 @@ game/world/fuel_generator.tscn o puzzle do posto: o gerador e os galões (fuel_c
 game/core/fuel_rules.gd     os números do puzzle do posto: o sorteio dos lugares, as distâncias e o tempo de despejar
 game/world/light_sequence.tscn o puzzle da Central de Dados: a sequência de luzes e os painéis (sequence_panel.tscn)
 game/core/sequence_rules.gd as regras da sequência: o sorteio, os tempos, o acerto e o erro
+game/world/code_safe.tscn   o puzzle do shopping: o cofre e as etiquetas nas vitrines (code_tag.tscn)
+game/core/safe_rules.gd     as regras do cofre: o sorteio da senha e dos lugares, e os números digitados
 game/world/shop_front.tscn  a vitrine de uma loja fechada, com manequins ou prateleiras; o nome e a cor ficam no Inspetor
 game/world/stage.tscn       o palco do shopping, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
@@ -497,6 +499,9 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Os lugares dos galões** são nós comuns na cena da região, indicados em `spots`.
 - **A sequência de luzes** (`LightSequence`) só existe no servidor: os outros PCs recebem a fase, a luz acesa agora e quantos acertos já foram, nunca a resposta. Apertar um painel é um pedido, e o servidor confere quem pediu, a distância e a fase. O piscar de cada aperto vai por um aviso a todos (`_show_press`).
 - **Os painéis** (`SequencePanel`) são nós comuns na cena da região, indicados em `panels`, um de cada símbolo.
+- **O cofre** (`CodeSafe`) guarda, no servidor, a senha, os lugares das etiquetas e os números digitados. A senha vai a todos os PCs, porque cada um desenha as etiquetas. Cada número é um pedido ao servidor, que confere quem pediu e a distância, e só ele compara com a senha.
+- **As teclas de número** chegam ao cofre antes da arma (`_input` vem antes de `_unhandled_input`), e só enquanto o jogador está digitando.
+- **As lojas** são indicadas em `shops`; os lugares das etiquetas em cada vitrine ficam em `ShopFront.TAG_PLACES`.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

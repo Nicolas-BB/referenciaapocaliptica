@@ -1831,5 +1831,6 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | H59-A | O que falta aparece em 3 luzes no armário de rede e uma em cada parada, sem texto na tela |
 | D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, o teste em grupo e a v0.7.0 |
 | X270-A | Os sons do gerador e do combustível ficam como estão, aprovados no teste do puzzle do posto |
+| X271-A | Os tons e o som de erro da sequência de luzes ficam como estão, aprovados no teste do puzzle da Central |
 
 As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. Os puzzles são feitos em branches separadas e só entram na `main` depois da v0.6.0.
