@@ -23,15 +23,15 @@ func update(machine: UpgradeMachine, slot: int) -> void:
 	var idle := machine.state == UpgradeRules.State.IDLE
 	var can_pay := _player.wallet.money >= UpgradeRules.PRICE
 	var poor := idle and UpgradeRules.can_upgrade(weapon) and not can_pay
-	_prompt.modulate = Gun.POOR_COLOR if poor else Color.WHITE
+	_prompt.modulate = GunShop.POOR_COLOR if poor else Color.WHITE
 	if idle and can_pay and UpgradeRules.can_upgrade(weapon):
-		if gun.taps():
+		if gun.shop.taps():
 			_player.wallet.ring_up()
 			if multiplayer.is_server():
 				_pay(slot)
 			else:
 				_request_pay.rpc_id(1, slot)
-	elif machine.state == UpgradeRules.State.READY and mine and gun.taps():
+	elif machine.state == UpgradeRules.State.READY and mine and gun.shop.taps():
 		var left := gun.ammo_in(slot)
 		if multiplayer.is_server():
 			_take(slot, left.x, left.y)
@@ -41,7 +41,7 @@ func update(machine: UpgradeMachine, slot: int) -> void:
 
 ## The closest machine within reach, or null. The server passes its [param slack].
 func closest(slack := 0.0) -> UpgradeMachine:
-	return gun.closest(UpgradeMachine.GROUP, UpgradeRules.can_use, slack) as UpgradeMachine
+	return gun.shop.closest(UpgradeMachine.GROUP, UpgradeRules.can_use, slack) as UpgradeMachine
 
 
 ## Sent by the PC of the player to the server: "I want to pay to upgrade the gun in this slot".
@@ -54,7 +54,7 @@ func _request_pay(slot: int) -> void:
 ## Server only: if she stands by a free machine, with the money and a gun it takes, the gun goes
 ## from her slots into it.
 func _pay(slot: int) -> void:
-	var machine := closest(Gun.BUY_SLACK)
+	var machine := closest(GunShop.BUY_SLACK)
 	if machine == null or machine.state != UpgradeRules.State.IDLE:
 		return
 	if not _player.health.is_standing() or not UpgradeRules.can_upgrade(gun.owned_in(slot)):
@@ -85,7 +85,7 @@ func _request_take(slot: int, hand_ammo: int, hand_reserve: int) -> void:
 ## Server only: if she stands by the machine with her gun ready, she gets it back, full. With both
 ## slots full by now, the gun in her hand falls to the floor, as on a purchase (N39).
 func _take(slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	var machine := closest(Gun.BUY_SLACK)
+	var machine := closest(GunShop.BUY_SLACK)
 	if machine == null or machine.state != UpgradeRules.State.READY:
 		return
 	if machine.buyer != get_multiplayer_authority() or not _player.health.is_standing():

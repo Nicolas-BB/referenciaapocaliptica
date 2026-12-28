@@ -4,11 +4,11 @@ extends Node3D
 ## bought on the wall, Daily or Sprint (G9-A, G12-A, G13-A).
 ## On the PC that owns the player: the buttons, the switch with 1, 2 and the mouse wheel
 ## (N30-A), the magazine and the reserve, the reload, the 3D guns, the 2D crosshair,
-## hit mark and ammo count (X10-A, H14-A), and the text to buy by a wall gun (K6-A, H13-A), by
-## the mystery box (K9-B, H18-Ok, H19-Ok) or to pick up a gun on the floor (K13-Ok, H20-Ok).
+## hit mark and ammo count (X10-A, H14-A). How she gets a gun, on the wall, from the mystery box or
+## from the floor, is in the Shop node ([GunShop]).
 ## Hits show right away from a local check, and the server, told "I shot from here, this way,
 ## with this gun", decides the damage and the money (L10-A, L12-A, G10-A, N29-A).
-## The server keeps the guns each player has: it sells them and checks each shot (L15-A). With
+## The server keeps the guns each player has, and checks each shot with them (L15-A). With
 ## both slots full, the gun in the hand falls to the floor, with the ammo her PC says (N39,
 ## N43-A).
 ## The shot only sees the map and the zombies, so it goes through the other players (N8-A).
@@ -51,9 +51,6 @@ const RELOAD_DROP := 0.35  # m the gun goes down while reloading or switching
 const BODY_MARK_COLOR := Color(1, 1, 1)
 const HEAD_MARK_COLOR := Color(0.95, 0.15, 0.15)
 const KILL_MARK_COLOR := Color(1.0, 0.78, 0.2)  # the skull, gold (H29-A, H35-B)
-const POOR_COLOR := Color(1.0, 0.35, 0.35)  # the text of a price without the money (H13-A)
-const BUY_WAIT := 0.5  # s between two requests to buy, while the answer of the server comes
-const BUY_SLACK := 0.5  # m the server adds to the distance: it knows the owner's position
 
 ## True while the own player holds the aim button: the player zooms, turns slower and does
 ## not run (G8-A).
@@ -62,19 +59,20 @@ var aiming := false
 ## [constant KnifeRules.HAND] with the knife (N49-A).
 var slots: Array[int] = [WeaponRules.Weapon.PISTOL]
 var hand := 0
+## Owner: the slot of the last gun in the hand, the one a new gun takes (N47-A).
+var gun_hand := 0
+## Server only: the guns she has.
+var owned: Array[int] = [WeaponRules.Weapon.PISTOL]
 
 var _ammo: Array[int] = [WeaponRules.MAGAZINE]  # owner, by slot
 var _reserve: Array[int] = [WeaponRules.INFINITE]  # owner, by slot
-var _owned: Array[int] = [WeaponRules.Weapon.PISTOL]  # server only: the guns she has
 var _reload_left := 0.0  # s; more than 0 while reloading
 var _switch_left := 0.0  # s; more than 0 while one gun goes down and the other comes up
 var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch, as in _held
-var _gun_hand := 0  # owner: the slot of the last gun in the hand, the one a new gun takes (N47-A)
 var _strike_left := 0.0  # s; more than 0 while the knife strikes (G20-A)
 var _quick := false  # the strike going on came from V, with a gun in the hand (K15-A)
 var _knife_shape := SphereShape3D.new()
 var _time_since_shot := 10.0
-var _buy_wait := 0.0
 var _aim_amount := 0.0  # 0 at the hip, 1 aiming
 var _recoil := 0.0  # 1 right after a shot, back to 0 in RECOIL_TIME
 var _flash_left := 0.0
@@ -85,6 +83,7 @@ var _rng := RandomNumberGenerator.new()
 @onready var megaphone: Megaphone = $Megaphone
 @onready var scanner: Scanner = $Scanner
 @onready var upgrader: Upgrader = $Upgrader
+@onready var shop: GunShop = $Shop
 
 @onready var _camera: Camera3D = get_parent()
 @onready var _player: Player = _camera.get_parent()
@@ -100,7 +99,6 @@ var _rng := RandomNumberGenerator.new()
 @onready var _weapon_label: WeaponName = $Hud/Ammo/Name
 @onready var _magazine_label: Label = $Hud/Ammo/Count/Magazine
 @onready var _reserve_label: Label = $Hud/Ammo/Count/Reserve
-@onready var _prompt: KeyPrompt = $Hud/Prompt
 @onready var _shot_sound: AudioStreamPlayer = $Sounds/Shot
 @onready var _reload_sound: AudioStreamPlayer = $Sounds/Reload
 @onready var _dry_fire_sound: AudioStreamPlayer = $Sounds/DryFire
@@ -116,7 +114,6 @@ func _ready() -> void:
 	_hit_mark.visible = false
 	_size_mark(HIT_MARK_SIZE)
 	_place_kill_mark()
-	_prompt.visible = false
 	_knife.visible = false
 	_knife_shape.radius = KnifeRules.RANGE
 	set_physics_process(is_mine)
@@ -147,7 +144,7 @@ func fill_up() -> void:
 
 ## Server only, at a new match: only the pistol again, here and on the PC of the owner (N31-A).
 func reset() -> void:
-	_owned = [WeaponRules.Weapon.PISTOL]
+	owned = [WeaponRules.Weapon.PISTOL]
 	_player.hand.reset()
 	if is_multiplayer_authority():
 		_keep_only_the_pistol()
@@ -157,17 +154,17 @@ func reset() -> void:
 
 ## Server only: true when she can have [param held] in the hand (L24-B).
 func has(held: int) -> bool:
-	return KnifeRules.can_hold(held, _owned)
+	return KnifeRules.can_hold(held, owned)
 
 
 ## Server only: her [param weapon], with the number it has now, upgraded or not, or -1.
 func version_of(weapon: int) -> int:
-	return owned_in(WeaponRules.find(_owned, weapon))
+	return owned_in(WeaponRules.find(owned, weapon))
 
 
 ## Server only: the gun in [param slot], or -1 with none.
 func owned_in(slot: int) -> int:
-	return _owned[slot] if slot >= 0 and slot < _owned.size() else -1
+	return owned[slot] if slot >= 0 and slot < owned.size() else -1
 
 
 ## On every PC: true when the gun the others see in her hand is upgraded.
@@ -178,15 +175,6 @@ func shows_upgraded() -> bool:
 ## Owner: the magazine and the reserve of the gun in [param slot], or none.
 func ammo_in(slot: int) -> Vector2i:
 	return Vector2i(_ammo[slot], _reserve[slot]) if slot < slots.size() else Vector2i.ZERO
-
-
-## Owner: true on a tap on E that may ask something of the server: not while the answer of the
-## last one is on the way.
-func taps() -> bool:
-	if not Input.is_action_just_pressed("interact") or _buy_wait > 0.0:
-		return false
-	_buy_wait = BUY_WAIT
-	return true
 
 
 ## In a message: true on the server, when it came from the owner of this player (L12-A).
@@ -200,7 +188,7 @@ func from_owner() -> bool:
 ## Server only: the gun in [param slot] leaves her, for the machine. The PC of the owner does the
 ## same with [method lose].
 func release(slot: int) -> int:
-	return _owned.pop_at(slot)
+	return owned.pop_at(slot)
 
 
 ## Owner: the gun in [param slot] went into the machine: the other one comes to the hand, or the
@@ -214,7 +202,7 @@ func lose(slot: int) -> void:
 	slots.remove_at(slot)
 	_ammo.remove_at(slot)
 	_reserve.remove_at(slot)
-	_gun_hand = 0
+	gun_hand = 0
 	hand = KnifeRules.HAND
 	_switch_to(next, true)
 	_previous = before
@@ -247,11 +235,10 @@ func _physics_process(delta: float) -> void:
 	# No aim with the knife, nor in a quick strike (G26-Ok).
 	aiming = free and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
 	_time_since_shot += delta
-	_buy_wait -= delta
 	_switch_left = maxf(0.0, _switch_left - delta)
 	_strike_left = maxf(0.0, _strike_left - delta)
 	if knife and _player.health.state == DownRules.State.DOWN:
-		_switch_to(_gun_hand)  # down, she only shoots: the last gun comes back (N48-A, N51-A)
+		_switch_to(gun_hand)  # down, she only shoots: the last gun comes back (N48-A, N51-A)
 	_update_reload(delta)
 	# No shot, reload or strike while switching or striking (N30-A, G20-A, G25-A).
 	var can_act := free and _switch_left <= 0.0 and _strike_left <= 0.0
@@ -264,7 +251,7 @@ func _physics_process(delta: float) -> void:
 		_strike(not knife)
 	elif can_act and not knife and megaphone.voice != DeployRules.Voice.SCREAM:
 		_use_gun()
-	_update_prompt(playing)
+	shop.update(playing, delta)
 	_player.hand.report(_held())  # the others see it in her hand (X21-A, L24-B)
 	_update_view(delta)
 
@@ -350,7 +337,7 @@ func _switch_to(slot: int, again := false) -> void:
 	_previous = _held()
 	hand = slot
 	if slot != KnifeRules.HAND:
-		_gun_hand = slot
+		gun_hand = slot
 	_reload_left = 0.0
 	_switch_left = WeaponRules.SWITCH_TIME
 	_show_ammo()
@@ -424,7 +411,7 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 		return
 	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
 		return
-	if not (weapon in _owned) or not origin.is_finite():
+	if not (weapon in owned) or not origin.is_finite():
 		return
 	if directions.is_empty() or directions.size() > WeaponRules.pellets(weapon):
 		return
@@ -577,212 +564,11 @@ func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
 	return hit
 
 
-## Owner: the text by the closest wall gun, box, upgrade or coffee machine or gun on the floor
-## within reach, and a tap on E (K6-A, K9-B, K13-Ok). Only standing; a colleague down within reach
-## comes first, and E revives her.
-func _update_prompt(playing: bool) -> void:
-	var nearest: Node3D = null
-	if playing and _player.health.is_standing() and _player.revive_target == null:
-		var wall := closest(WallWeapon.GROUP, WeaponRules.can_buy)
-		var coffee := _player.coffees.looked()
-		nearest = _nearest([wall, coffee, _closest_box(), upgrader.closest(), _closest_drop()])
-	_prompt.visible = nearest != null
-	_player.coffees.update(nearest as CoffeeMachine)
-	if nearest is WallWeapon:
-		_update_wall(nearest as WallWeapon)
-	elif nearest is MysteryBox:
-		_update_box(nearest as MysteryBox)
-	elif nearest is UpgradeMachine:
-		upgrader.update(nearest as UpgradeMachine, _gun_hand)
-	elif nearest is DroppedWeapon:
-		_update_drop(nearest as DroppedWeapon)
-
-
-## The closest place of [param group] that she reaches, or null. [param reaches] takes the position
-## of the place, hers and the [param slack], which only the server passes.
-func closest(group: StringName, reaches: Callable, slack := 0.0) -> Node3D:
-	var places: Array[Node] = []
-	for place: Node3D in get_tree().get_nodes_in_group(group):
-		if place.is_queued_for_deletion():
-			continue
-		if reaches.call(place.global_position, _player.global_position, slack):
-			places.append(place)
-	return _nearest(places)
-
-
-## The closest of [param places] to the player, leaving out the nulls.
-func _nearest(places: Array) -> Node3D:
-	var best: Node3D = null
-	var best_distance := INF
-	for place: Node3D in places:
-		if place == null:
-			continue
-		var distance := place.global_position.distance_to(_player.global_position)
-		if distance < best_distance:
-			best = place
-			best_distance = distance
-	return best
-
-
-## Owner: the text by [param wall] and a tap on E to buy the gun or its ammo (K6-A, H13-A).
-func _update_wall(wall: WallWeapon) -> void:
-	var weapon: int = wall.weapon
-	var slot := WeaponRules.find(slots, weapon)
-	var mine := slots[slot] if slot >= 0 else weapon  # hers may be upgraded
-	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], mine)
-	var affordable := _player.wallet.money >= WeaponRules.price(weapon, slots)
-	var key := Options.key_name("interact")
-	_prompt.show_prompt(WeaponRules.buy_prompt(key, mine, slot >= 0, full))
-	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
-	if affordable and not full and taps():
-		_player.wallet.ring_up()
-		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A)
-		var left := ammo_in(slot_out)
-		if multiplayer.is_server():
-			_buy(weapon, slot_out, left.x, left.y)
-		else:
-			_request_buy.rpc_id(1, weapon, slot_out, left.x, left.y)
-
-
-## Owner: the text by [param box], and a tap on E: to pay for a draw when it is free, or to
-## take the gun waiting over it, which anybody may take (K9-B, K11-B, H18-Ok, H19-Ok).
-func _update_box(box: MysteryBox) -> void:
-	var slot := WeaponRules.find(slots, box.prize)
-	var prize := slots[slot] if slot >= 0 else box.prize  # hers may be upgraded
-	var full := slot >= 0 and WeaponRules.ammo_full(_ammo[slot], _reserve[slot], prize)
-	var mine := box.buyer == multiplayer.get_unique_id()
-	var key := Options.key_name("interact")
-	_prompt.show_prompt(BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full))
-	var affordable := _player.wallet.money >= BoxRules.PRICE
-	var idle := box.state == BoxRules.State.IDLE
-	_prompt.modulate = Color.WHITE if affordable or not idle else POOR_COLOR
-	if idle and affordable and taps():
-		_player.wallet.ring_up()
-		if multiplayer.is_server():
-			_buy_box()
-		else:
-			_request_box_buy.rpc_id(1)
-	elif box.state == BoxRules.State.READY and not full and taps():
-		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A, N49-A)
-		var left := ammo_in(slot_out)
-		if multiplayer.is_server():
-			_take_box(slot_out, left.x, left.y)
-		else:
-			_request_box_take.rpc_id(1, slot_out, left.x, left.y)
-
-
-## The closest mystery box within reach. The server passes its [param slack].
-func _closest_box(slack := 0.0) -> MysteryBox:
-	return closest(MysteryBox.GROUP, BoxRules.can_use, slack) as MysteryBox
-
-
-## Sent by the PC of the player to the server: "I want to pay for a draw of this box" (L15-A).
-@rpc("any_peer", "call_remote", "reliable")
-func _request_box_buy() -> void:
-	if from_owner():
-		_buy_box()
-
-
-## Server only: if she stands by a free box with the money, takes the price and draws the gun
-## (N37-A, N38-B, L16-Ok).
-func _buy_box() -> void:
-	var box := _closest_box(BUY_SLACK)
-	if box == null or box.state != BoxRules.State.IDLE or not _player.health.is_standing():
-		return
-	if _player.wallet.spend(BoxRules.PRICE):
-		box.start(get_multiplayer_authority(), BoxRules.pick(_rng.randf()))
-
-
-## Sent by the PC of the player to the server: "I want to take the gun over this box; the gun
-## in my hand is in this slot, with this ammo" (L15-A, N43-A).
-@rpc("any_peer", "call_remote", "reliable")
-func _request_box_take(slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	if from_owner():
-		_take_box(slot, hand_ammo, hand_reserve)
-
-
-## Server only: if she stands by a box with a gun waiting, the box is free again and she gets
-## the gun, or its ammo when she has it (K11-B, N38-B, N39).
-func _take_box(slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	var box := _closest_box(BUY_SLACK)
-	if box == null or box.state != BoxRules.State.READY or not _player.health.is_standing():
-		return
-	var prize := box.prize
-	box.clear()
-	give_full(prize, slot, hand_ammo, hand_reserve)
-
-
-## Owner: the text by [param drop], and a tap on E to pick it up, unless she has that gun
-## (N41-A, N45-A, H20-Ok).
-func _update_drop(drop: DroppedWeapon) -> void:
-	var slot := WeaponRules.find(slots, drop.weapon)
-	var shown := slots[slot] if slot >= 0 else drop.weapon  # "Você já tem..." says hers
-	var key := Options.key_name("interact")
-	_prompt.show_prompt(DropRules.prompt(key, shown, slot >= 0, drop.ammo, drop.reserve))
-	_prompt.modulate = Color.WHITE
-	if slot < 0 and taps():
-		var slot_out := _gun_hand  # with the knife in the hand, the last gun held (N47-A, N49-A)
-		var left := ammo_in(slot_out)
-		if multiplayer.is_server():
-			_pick(drop.name, slot_out, left.x, left.y)
-		else:
-			_request_pick.rpc_id(1, drop.name, slot_out, left.x, left.y)
-
-
-## The closest gun on the floor within reach.
-func _closest_drop() -> DroppedWeapon:
-	return closest(DroppedWeapon.GROUP, DropRules.can_pick) as DroppedWeapon
-
-
-## Sent by the PC of the player to the server: "I want to pick up this gun on the floor; the
-## gun in my hand is in this slot, with this ammo" (L17-Ok, N43-A).
-@rpc("any_peer", "call_remote", "reliable")
-func _request_pick(drop_name: String, slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	if from_owner():
-		_pick(drop_name, slot, hand_ammo, hand_reserve)
-
-
-## Server only: if she stands by the gun on the floor named [param drop_name], still there, and
-## has no such gun, it leaves the floor for every PC and goes to her with its ammo (N41-A,
-## N43-A, N45-A). With both slots full, the gun in her hand falls in its place (N46-A).
-func _pick(drop_name: String, slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	var drops := _drops()
-	if drops == null or not _player.health.is_standing():
-		return
-	var drop := drops.get_node_or_null(NodePath(drop_name)) as DroppedWeapon
-	if drop == null or drop.is_queued_for_deletion() or version_of(drop.weapon) >= 0:
-		return
-	if not DropRules.can_pick(drop.global_position, _player.global_position, BUY_SLACK):
-		return
-	drop.queue_free()
-	_give(drop.weapon, slot, Vector2i(drop.ammo, drop.reserve), hand_ammo, hand_reserve)
-
-
-## Sent by the PC of the player to the server: "I want to buy this gun, or its ammo; the gun in
-## my hand is in this slot, with this ammo" (L15-A, N43-A).
-@rpc("any_peer", "call_remote", "reliable")
-func _request_buy(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	if from_owner():
-		_buy(weapon, slot, hand_ammo, hand_reserve)
-
-
-## Server only: sells [param weapon], or its ammo when she has it, if she stands by its wall
-## with the money (G14-A, K6-A).
-func _buy(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	var wall := _wall_of(weapon)
-	if wall == null or not _player.health.is_standing():
-		return
-	if not WeaponRules.can_buy(wall.global_position, _player.global_position, BUY_SLACK):
-		return
-	if _player.wallet.spend(WeaponRules.price(weapon, _owned)):
-		give_full(weapon, slot, hand_ammo, hand_reserve)
-
-
 ## Server only: [param weapon] with a full magazine and reserve, from the wall, the box or the
 ## upgrade machine.
 func give_full(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> void:
 	var full := Vector2i(WeaponRules.magazine(weapon), WeaponRules.max_reserve(weapon))
-	_give(weapon, slot, full, hand_ammo, hand_reserve)
+	give(weapon, slot, full, hand_ammo, hand_reserve)
 
 
 ## Server only: gives [param weapon] with [param ammo] (magazine, reserve), or fills its ammo
@@ -791,7 +577,7 @@ func give_full(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> voi
 ## which falls to the floor with the ammo her PC said it had (N39, N43-A, N44-A). The PC of the
 ## owner then takes the gun or the ammo. An upgraded gun takes the place of the same one not
 ## upgraded, bought while it was in the machine.
-func _give(weapon: int, slot: int, ammo: Vector2i, hand_ammo: int, hand_reserve: int) -> void:
+func give(weapon: int, slot: int, ammo: Vector2i, hand_ammo: int, hand_reserve: int) -> void:
 	var mine := version_of(weapon)
 	if mine >= weapon:
 		if is_multiplayer_authority():
@@ -799,28 +585,19 @@ func _give(weapon: int, slot: int, ammo: Vector2i, hand_ammo: int, hand_reserve:
 		else:
 			_fill_from_server.rpc_id(get_multiplayer_authority(), weapon)
 		return
-	slot = clampi(slot, 0, maxi(0, _owned.size() - 1))
-	if _owned.size() >= WeaponRules.MAX_WEAPONS and mine < 0:
-		var dropped := _owned[slot]
+	slot = clampi(slot, 0, maxi(0, owned.size() - 1))
+	if owned.size() >= WeaponRules.MAX_WEAPONS and mine < 0:
+		var dropped := owned[slot]
 		var left := DropRules.clean_ammo(dropped, hand_ammo, hand_reserve)
-		var drops := _drops()
+		var drops := get_tree().get_first_node_in_group(Drops.GROUP) as Drops
 		if drops != null:
 			drops.drop(dropped, left.x, left.y, _player)
-	_owned = WeaponRules.after_buying(_owned, slot, weapon)
-	var new_slot := _owned.find(weapon)
+	owned = WeaponRules.after_buying(owned, slot, weapon)
+	var new_slot := owned.find(weapon)
 	if is_multiplayer_authority():
 		_take(weapon, new_slot, ammo.x, ammo.y)
 	else:
 		_take_from_server.rpc_id(get_multiplayer_authority(), weapon, new_slot, ammo.x, ammo.y)
-
-
-func _drops() -> Drops:
-	return get_tree().get_first_node_in_group(Drops.GROUP) as Drops
-
-
-func _wall_of(weapon: int) -> WallWeapon:
-	var walls := get_tree().get_nodes_in_group(WallWeapon.GROUP)
-	return _nearest(walls.filter(func(wall: WallWeapon) -> bool: return wall.weapon == weapon))
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -890,7 +667,7 @@ func _keep_only_the_pistol() -> void:
 	_ammo = [WeaponRules.MAGAZINE]
 	_reserve = [WeaponRules.INFINITE]
 	hand = 0
-	_gun_hand = 0
+	gun_hand = 0
 	_previous = WeaponRules.Weapon.PISTOL
 	_reload_left = 0.0
 	_switch_left = 0.0

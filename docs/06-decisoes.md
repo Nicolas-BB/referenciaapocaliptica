@@ -1730,3 +1730,14 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | N252-A | Beber leva uns 2 s, andando, mas sem atirar |
 | X253-A | Os nomes são Café com Leite (vida), Expresso (velocidade) e Cappuccino (recarga) |
 | H57-A | Na tela, três xícaras pequenas perto da vida, com 1 a 3 pontinhos cada. Só aparece a que foi comprada |
+
+## Rodada 137 · Classes (2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N253-A | Quem a Bia (Suporte) reanima volta com 100 de vida; com os outros, continua voltando com 50 |
+| N254-A | O Jobis (Dev) leva 50% a mais de munição na reserva: Daily 45, Sprint 180 e Deadline 60 s |
+| N255-A | O desconto de 10% do Coronel (Comercial) vale em tudo o que ele paga: armas, munição, portas, caixa, impressora e café |
+| N256-A | A classe soma com o café: o João com 3 Cafés com Leite chega a 300 de vida, e o Jobis com 3 Cappuccinos recarrega 75% mais rápido (30% + 45%) |
+| H58-A | A classe aparece só no menu, com o nome e as duas vantagens embaixo do personagem. A tela da partida continua limpa |
+| D54-A | Primeiro, um PR só para dividir o `gun.gd`, que chegou ao limite de linhas, sem mudar o jogo e sem release; depois, as classes (v0.5.16) |
