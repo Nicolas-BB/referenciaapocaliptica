@@ -176,12 +176,13 @@ static func magazine(weapon: int) -> int:
 	return roundi(size * UpgradeRules.AMMO) if is_upgraded(weapon) else size
 
 
-## The reserve of a full gun, or [constant INFINITE]. Bigger when upgraded (N195-A).
-static func max_reserve(weapon: int) -> int:
+## The reserve of a full gun, or [constant INFINITE]. Bigger when upgraded (N195-A), and
+## [param share] times that for the class of the player, in [method ClassRules.reserve] (N254-A).
+static func max_reserve(weapon: int, share := 1.0) -> int:
 	var reserve: int = _stats(weapon).reserve
-	if reserve == INFINITE or not is_upgraded(weapon):
-		return reserve
-	return roundi(reserve * UpgradeRules.AMMO)
+	if reserve == INFINITE:
+		return INFINITE
+	return roundi(reserve * share * (UpgradeRules.AMMO if is_upgraded(weapon) else 1.0))
 
 
 static func reload_time(weapon: int) -> float:
@@ -233,8 +234,9 @@ static func after_reload(ammo: int, reserve: int, weapon: int) -> Vector2i:
 
 
 ## True when the magazine and the reserve are full: buying ammo does nothing (G14-A).
-static func ammo_full(ammo: int, reserve: int, weapon: int) -> bool:
-	var full_reserve := reserve == INFINITE or reserve >= max_reserve(weapon)
+## [param share] is the one of [method max_reserve].
+static func ammo_full(ammo: int, reserve: int, weapon: int, share := 1.0) -> bool:
+	var full_reserve := reserve == INFINITE or reserve >= max_reserve(weapon, share)
 	return ammo >= magazine(weapon) and full_reserve
 
 
@@ -295,15 +297,16 @@ static func after_buying(owned: Array[int], hand: int, weapon: int) -> Array[int
 
 
 ## The key and the text by the wall gun (H13-A, H28-A): buy the gun, buy its ammo, or
-## "Munição cheia", with no key. [param key] is the name of the key to interact (K24-Ok).
-static func buy_prompt(key: String, weapon: int, owned: bool, full: bool) -> PackedStringArray:
+## "Munição cheia", with no key. [param key] is the name of the key to interact (K24-Ok), and
+## [param cost] is what this player pays, by her class (N255-A).
+static func buy_prompt(
+	key: String, weapon: int, owned: bool, full: bool, cost: int
+) -> PackedStringArray:
 	if owned and full:
 		return ["", "Munição cheia"]
 	if owned:
-		var ammo_price := MoneyRules.format(_stats(weapon).ammo_price)
-		return [key, "%s · %s" % [ammo_text(weapon), ammo_price]]
-	var gun_price := MoneyRules.format(_stats(weapon).price)
-	return [key, "Comprar %s · %s" % [weapon_name(weapon), gun_price]]
+		return [key, "%s · %s" % [ammo_text(weapon), MoneyRules.format(cost)]]
+	return [key, "Comprar %s · %s" % [weapon_name(weapon), MoneyRules.format(cost)]]
 
 
 ## The reserve on the screen: "∞" on the pistol (H14-A).

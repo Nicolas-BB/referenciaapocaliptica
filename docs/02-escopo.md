@@ -150,7 +150,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-66 | Ambientação pelo mapa: sujeira, latas, poste piscando, estrada de terra e túnel | W70-Ok, W73-A |
 | RF-67 | Torre de energia no meio do mapa, onde o chefe secreto é invocado (a invocação em si é do M8, RF-34) | W71-Ok, W74-A, W75-A |
 | RF-68 | Tela mais limpa, sem avisos do que já dá para ver jogando | H56-Ok, H51-A a H55-A |
-| RF-69 | 4 classes de jogador (Suporte, Infra, Dev e Comercial), uma fixa para cada personagem | N230-Ok, N233-A a N235-A |
+| RF-69 | 4 classes de jogador (Suporte, Infra, Dev e Comercial), uma fixa para cada personagem | N230-Ok, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A |
 | RF-70 | Melhorar o próprio jogador (vida, velocidade e recarga) numa máquina de café | N232-Ok, N236-A a N239-A, N251-A, N252-A, W94-A |
 | RF-71 | Metralhadora do teto do ônibus que funciona (tarefa futura, sem data) | X244-B |
 | RF-72 | Skybox (a imagem do céu) e efeitos atmosféricos | W85-Ok |

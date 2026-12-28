@@ -65,10 +65,12 @@ static func prompt(
 
 
 ## The ammo a player says her gun has, kept inside what the gun holds: the server does not
-## know it (N43-A, L12-A). Returns (magazine, reserve).
-static func clean_ammo(weapon: int, ammo: int, reserve: int) -> Vector2i:
+## know it (N43-A, L12-A). It is also what she takes of the ammo of a gun on the floor. The
+## [param share] of her class is the one of [method WeaponRules.max_reserve].
+## Returns (magazine, reserve).
+static func clean_ammo(weapon: int, ammo: int, reserve: int, share := 1.0) -> Vector2i:
 	var clean_magazine := clampi(ammo, 0, WeaponRules.magazine(weapon))
-	var full := WeaponRules.max_reserve(weapon)
+	var full := WeaponRules.max_reserve(weapon, share)
 	if full == WeaponRules.INFINITE:
 		return Vector2i(clean_magazine, WeaponRules.INFINITE)
 	return Vector2i(clean_magazine, clampi(reserve, 0, full))

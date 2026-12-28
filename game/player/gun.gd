@@ -129,7 +129,7 @@ func _ready() -> void:
 func refill() -> void:
 	for slot in slots.size():
 		_ammo[slot] = WeaponRules.magazine(slots[slot])
-		_reserve[slot] = WeaponRules.max_reserve(slots[slot])
+		_reserve[slot] = WeaponRules.max_reserve(slots[slot], reserve_share())
 	_reload_left = 0.0
 	_show_ammo()
 
@@ -175,6 +175,11 @@ func shows_upgraded() -> bool:
 ## Owner: the magazine and the reserve of the gun in [param slot], or none.
 func ammo_in(slot: int) -> Vector2i:
 	return Vector2i(_ammo[slot], _reserve[slot]) if slot < slots.size() else Vector2i.ZERO
+
+
+## Times the reserve of the others, by her class (N254-A).
+func reserve_share() -> float:
+	return ClassRules.reserve(_player.character)
 
 
 ## In a message: true on the server, when it came from the owner of this player (L12-A).
@@ -310,7 +315,7 @@ func _trigger(weapon: int) -> bool:
 func _update_reload(delta: float) -> void:
 	if _reload_left <= 0.0:
 		return
-	var own := CoffeeRules.reload_pace(_player.coffees.levels)  # N237-A
+	var own := ClassRules.reload_pace(_player.character, _player.coffees.levels)  # N256-A
 	_reload_left -= delta * own * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N189-A
 	if _reload_left <= 0.0:
 		var after := WeaponRules.after_reload(_ammo[hand], _reserve[hand], slots[hand])
@@ -567,8 +572,8 @@ func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
 ## Server only: [param weapon] with a full magazine and reserve, from the wall, the box or the
 ## upgrade machine.
 func give_full(weapon: int, slot: int, hand_ammo: int, hand_reserve: int) -> void:
-	var full := Vector2i(WeaponRules.magazine(weapon), WeaponRules.max_reserve(weapon))
-	give(weapon, slot, full, hand_ammo, hand_reserve)
+	var reserve := WeaponRules.max_reserve(weapon, reserve_share())
+	give(weapon, slot, Vector2i(WeaponRules.magazine(weapon), reserve), hand_ammo, hand_reserve)
 
 
 ## Server only: gives [param weapon] with [param ammo] (magazine, reserve), or fills its ammo
@@ -588,7 +593,7 @@ func give(weapon: int, slot: int, ammo: Vector2i, hand_ammo: int, hand_reserve: 
 	slot = clampi(slot, 0, maxi(0, owned.size() - 1))
 	if owned.size() >= WeaponRules.MAX_WEAPONS and mine < 0:
 		var dropped := owned[slot]
-		var left := DropRules.clean_ammo(dropped, hand_ammo, hand_reserve)
+		var left := DropRules.clean_ammo(dropped, hand_ammo, hand_reserve, reserve_share())
 		var drops := get_tree().get_first_node_in_group(Drops.GROUP) as Drops
 		if drops != null:
 			drops.drop(dropped, left.x, left.y, _player)
@@ -655,7 +660,7 @@ func _fill(weapon: int) -> void:
 	if slot < 0:
 		return
 	_ammo[slot] = WeaponRules.magazine(slots[slot])
-	_reserve[slot] = WeaponRules.max_reserve(slots[slot])
+	_reserve[slot] = WeaponRules.max_reserve(slots[slot], reserve_share())
 	if slot == hand:
 		_reload_left = 0.0
 	_show_ammo()

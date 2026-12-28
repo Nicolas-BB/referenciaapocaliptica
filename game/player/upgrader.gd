@@ -19,9 +19,10 @@ func update(machine: UpgradeMachine, slot: int) -> void:
 	var weapon := gun.slots[slot] if slot < gun.slots.size() else -1
 	var mine := machine.buyer == multiplayer.get_unique_id()
 	var key := Options.key_name("interact")
-	_prompt.show_prompt(UpgradeRules.prompt(key, machine.state, machine.weapon, mine, weapon))
+	var cost := _player.wallet.cost(UpgradeRules.PRICE)
+	_prompt.show_prompt(UpgradeRules.prompt(key, machine.state, machine.weapon, mine, weapon, cost))
 	var idle := machine.state == UpgradeRules.State.IDLE
-	var can_pay := _player.wallet.money >= UpgradeRules.PRICE
+	var can_pay := _player.wallet.can_pay(UpgradeRules.PRICE)
 	var poor := idle and UpgradeRules.can_upgrade(weapon) and not can_pay
 	_prompt.modulate = GunShop.POOR_COLOR if poor else Color.WHITE
 	if idle and can_pay and UpgradeRules.can_upgrade(weapon):

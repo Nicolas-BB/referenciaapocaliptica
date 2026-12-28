@@ -12,7 +12,14 @@
 - **Entrar:** os outros digitam esse IP e clicam em **Entrar**.
 - **Servidor dedicado:** um PC só hospeda (mostra o IP e quem entrou), e todos entram nele.
 
-No menu, escolha o seu personagem: **Bia**, **Jobis**, **João** ou **Coronel**.
+No menu, escolha o seu personagem. Cada um tem uma classe, com duas vantagens:
+
+| Personagem | Classe | Vantagens |
+|---|---|---|
+| **Bia** | Suporte | Reanima 2 vezes mais rápido, e quem ela reanima volta com 100 de vida, em vez de 50 |
+| **Jobis** | Dev | Recarrega 30% mais rápido e leva 50% a mais de munição na reserva |
+| **João** | Infra | Prega tábuas 2 vezes mais rápido e começa com 150 de vida, em vez de 100 |
+| **Coronel** | Comercial | Ganha 20% a mais de dinheiro e paga 10% a menos em tudo |
 
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 

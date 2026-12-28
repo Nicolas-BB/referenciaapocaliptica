@@ -85,7 +85,7 @@ func _nearest(places: Array) -> Node3D:
 ## Owner: true when the gun in [param slot] has no room for ammo.
 func _is_full(slot: int) -> bool:
 	var ammo := gun.ammo_in(slot)
-	return WeaponRules.ammo_full(ammo.x, ammo.y, gun.slots[slot])
+	return WeaponRules.ammo_full(ammo.x, ammo.y, gun.slots[slot], gun.reserve_share())
 
 
 ## Owner: the text by [param wall] and a tap on E to buy the gun or its ammo (K6-A, H13-A).
@@ -94,9 +94,11 @@ func _update_wall(wall: WallWeapon) -> void:
 	var slot := WeaponRules.find(gun.slots, weapon)
 	var mine := gun.slots[slot] if slot >= 0 else weapon  # hers may be upgraded
 	var full := slot >= 0 and _is_full(slot)
-	var affordable := _player.wallet.money >= WeaponRules.price(weapon, gun.slots)
+	var price := WeaponRules.price(weapon, gun.slots)
+	var affordable := _player.wallet.can_pay(price)
 	var key := Options.key_name("interact")
-	_prompt.show_prompt(WeaponRules.buy_prompt(key, mine, slot >= 0, full))
+	var cost := _player.wallet.cost(price)
+	_prompt.show_prompt(WeaponRules.buy_prompt(key, mine, slot >= 0, full, cost))
 	_prompt.modulate = Color.WHITE if affordable or full else POOR_COLOR
 	if affordable and not full and taps():
 		_player.wallet.ring_up()
@@ -141,8 +143,9 @@ func _update_box(box: MysteryBox) -> void:
 	var full := slot >= 0 and _is_full(slot)
 	var mine := box.buyer == multiplayer.get_unique_id()
 	var key := Options.key_name("interact")
-	_prompt.show_prompt(BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full))
-	var affordable := _player.wallet.money >= BoxRules.PRICE
+	var cost := _player.wallet.cost(BoxRules.PRICE)
+	_prompt.show_prompt(BoxRules.prompt(key, box.state, prize, mine, slot >= 0, full, cost))
+	var affordable := _player.wallet.can_pay(BoxRules.PRICE)
 	var idle := box.state == BoxRules.State.IDLE
 	_prompt.modulate = Color.WHITE if affordable or not idle else POOR_COLOR
 	if idle and affordable and taps():
@@ -207,7 +210,8 @@ func _update_drop(drop: DroppedWeapon) -> void:
 	var slot := WeaponRules.find(gun.slots, drop.weapon)
 	var shown := gun.slots[slot] if slot >= 0 else drop.weapon  # "Você já tem..." says hers
 	var key := Options.key_name("interact")
-	_prompt.show_prompt(DropRules.prompt(key, shown, slot >= 0, drop.ammo, drop.reserve))
+	var ammo := _ammo_of(drop)
+	_prompt.show_prompt(DropRules.prompt(key, shown, slot >= 0, ammo.x, ammo.y))
 	_prompt.modulate = Color.WHITE
 	if slot < 0 and taps():
 		var slot_out := gun.gun_hand  # with the knife, the last gun held (N47-A, N49-A)
@@ -216,6 +220,12 @@ func _update_drop(drop: DroppedWeapon) -> void:
 			_pick(drop.name, slot_out, left.x, left.y)
 		else:
 			_request_pick.rpc_id(1, drop.name, slot_out, left.x, left.y)
+
+
+## What she gets of the ammo of [param drop] (magazine, reserve): all of it, unless it comes from
+## a class that carries more than hers (N254-A).
+func _ammo_of(drop: DroppedWeapon) -> Vector2i:
+	return DropRules.clean_ammo(drop.weapon, drop.ammo, drop.reserve, gun.reserve_share())
 
 
 ## The closest gun on the floor within reach.
@@ -244,4 +254,4 @@ func _pick(drop_name: String, slot: int, hand_ammo: int, hand_reserve: int) -> v
 	if not DropRules.can_pick(drop.global_position, _player.global_position, BUY_SLACK):
 		return
 	drop.queue_free()
-	gun.give(drop.weapon, slot, Vector2i(drop.ammo, drop.reserve), hand_ammo, hand_reserve)
+	gun.give(drop.weapon, slot, _ammo_of(drop), hand_ammo, hand_reserve)
