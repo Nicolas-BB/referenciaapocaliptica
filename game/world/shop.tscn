@@ -37,8 +37,9 @@ mesh = SubResource("QuadMesh_glass")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 0.12)
 pixel_size = 0.0062
 text = "MODA"
-font_size = 64
+font_size = 50
 outline_size = 0
+line_spacing = -14.0
 
 [node name="Light" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -2.8)

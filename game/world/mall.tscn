@@ -151,7 +151,8 @@ outline_size = 0
 
 [node name="Bakery" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.75, 0, -4)
-title = "PADARIA"
+title = "PADARIA
+ESPIGA QUENTE"
 color = Color(0.72, 0.6, 0.45, 1)
 sign_color = Color(0.5, 0.26, 0.1, 1)
 kind = 0
@@ -159,7 +160,8 @@ number = 1
 
 [node name="Pharmacy" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 0, -4)
-title = "FARMÁCIA"
+title = "FARMÁCIA
+SARA LOGO"
 color = Color(0.7, 0.74, 0.72, 1)
 sign_color = Color(0.08, 0.4, 0.24, 1)
 is_open = true
@@ -169,7 +171,8 @@ number = 2
 
 [node name="Clothes" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, 0, -4)
-title = "MODA"
+title = "MODA
+DONA FILÓ"
 color = Color(0.5, 0.42, 0.5, 1)
 sign_color = Color(0.5, 0.2, 0.35, 1)
 kind = 2
@@ -177,7 +180,8 @@ number = 3
 
 [node name="Flowers" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.25, 0, -4)
-title = "FLORICULTURA"
+title = "FLORICULTURA
+PÉTALA AZUL"
 color = Color(0.62, 0.68, 0.55, 1)
 sign_color = Color(0.3, 0.42, 0.16, 1)
 floors = 2
@@ -186,7 +190,8 @@ number = 4
 
 [node name="Diner" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.75, 0, 4)
-title = "LANCHONETE"
+title = "LANCHONETE
+FOME DE LEÃO"
 color = Color(0.74, 0.66, 0.5, 1)
 sign_color = Color(0.6, 0.14, 0.1, 1)
 is_open = true
@@ -195,7 +200,8 @@ number = 5
 
 [node name="Barber" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.25, 0, 4)
-title = "BARBEARIA"
+title = "BARBEARIA
+BIGODE TORTO"
 color = Color(0.45, 0.48, 0.54, 1)
 sign_color = Color(0.12, 0.2, 0.42, 1)
 floors = 2
@@ -204,7 +210,8 @@ number = 6
 
 [node name="Books" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.75, 0, 4)
-title = "LIVRARIA"
+title = "LIVRARIA
+PÁGINA VIRADA"
 color = Color(0.55, 0.47, 0.4, 1)
 sign_color = Color(0.3, 0.2, 0.42, 1)
 floors = 2
@@ -213,7 +220,8 @@ number = 7
 
 [node name="Shoes" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 29.25, 0, 4)
-title = "CALÇADOS"
+title = "CALÇADOS
+PASSO MANSO"
 color = Color(0.55, 0.6, 0.66, 1)
 sign_color = Color(0.2, 0.34, 0.5, 1)
 kind = 7
@@ -221,7 +229,8 @@ number = 8
 
 [node name="Jewelry" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -22)
-title = "JOALHERIA"
+title = "JOALHERIA
+PEDRA LUNAR"
 color = Color(0.4, 0.38, 0.42, 1)
 sign_color = Color(0.45, 0.33, 0.1, 1)
 is_open = true
@@ -231,7 +240,8 @@ number = 9
 
 [node name="Glasses" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -16.5)
-title = "ÓTICA"
+title = "ÓTICA
+VISTA LONGA"
 color = Color(0.68, 0.7, 0.72, 1)
 sign_color = Color(0.1, 0.36, 0.46, 1)
 kind = 9
@@ -239,7 +249,8 @@ number = 10
 
 [node name="Pets" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -11)
-title = "PET SHOP"
+title = "PET SHOP
+PATA SUJA"
 color = Color(0.7, 0.6, 0.42, 1)
 sign_color = Color(0.75, 0.38, 0.08, 1)
 kind = 10
@@ -247,7 +258,8 @@ number = 11
 
 [node name="Furniture" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, -5.5)
-title = "MÓVEIS"
+title = "MÓVEIS
+PÉ DE MESA"
 color = Color(0.5, 0.42, 0.34, 1)
 sign_color = Color(0.36, 0.22, 0.12, 1)
 floors = 2
@@ -256,7 +268,8 @@ number = 12
 
 [node name="Electronics" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, 0)
-title = "ELETRÔNICOS"
+title = "ELETRÔNICOS
+LIGA TUDO"
 color = Color(0.36, 0.4, 0.46, 1)
 sign_color = Color(0.1, 0.24, 0.55, 1)
 floors = 2
@@ -265,7 +278,8 @@ number = 13
 
 [node name="Paper" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, 5.5)
-title = "PAPELARIA"
+title = "PAPELARIA
+LÁPIS TORTO"
 color = Color(0.74, 0.7, 0.58, 1)
 sign_color = Color(0.62, 0.42, 0.08, 1)
 kind = 13
@@ -273,7 +287,8 @@ number = 14
 
 [node name="Toys" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, 16.5)
-title = "BRINQUEDOS"
+title = "BRINQUEDOS
+PIÃO MALUCO"
 color = Color(0.72, 0.62, 0.66, 1)
 sign_color = Color(0.2, 0.45, 0.3, 1)
 is_open = true
@@ -282,7 +297,8 @@ number = 15
 
 [node name="Perfumes" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, 22)
-title = "PERFUMARIA"
+title = "PERFUMARIA
+BRISA ROXA"
 color = Color(0.62, 0.52, 0.6, 1)
 sign_color = Color(0.42, 0.14, 0.4, 1)
 floors = 2
@@ -291,7 +307,8 @@ number = 16
 
 [node name="Party" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -12.75)
-title = "FESTAS"
+title = "FESTAS
+BALÃO FUJÃO"
 color = Color(0.72, 0.64, 0.42, 1)
 sign_color = Color(0.6, 0.2, 0.42, 1)
 kind = 16
@@ -299,7 +316,8 @@ number = 17
 
 [node name="Hardware" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -18.25)
-title = "FERRAGENS"
+title = "FERRAGENS
+PREGO CERTO"
 color = Color(0.5, 0.5, 0.48, 1)
 sign_color = Color(0.6, 0.3, 0.06, 1)
 is_open = true
@@ -309,7 +327,8 @@ number = 18
 
 [node name="Music" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -23.75)
-title = "INSTRUMENTOS"
+title = "INSTRUMENTOS
+CORDA SOLTA"
 color = Color(0.48, 0.36, 0.32, 1)
 sign_color = Color(0.4, 0.1, 0.1, 1)
 kind = 18
@@ -317,7 +336,8 @@ number = 19
 
 [node name="Fishing" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 12.75)
-title = "PESCA E CAÇA"
+title = "PESCA E CAÇA
+ISCA BRABA"
 color = Color(0.46, 0.52, 0.44, 1)
 sign_color = Color(0.14, 0.3, 0.2, 1)
 is_open = true
@@ -326,7 +346,8 @@ number = 20
 
 [node name="Sports" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 18.25)
-title = "ESPORTES"
+title = "ESPORTES
+BOLA MURCHA"
 color = Color(0.64, 0.6, 0.58, 1)
 sign_color = Color(0.55, 0.18, 0.16, 1)
 floors = 2
@@ -335,7 +356,8 @@ number = 21
 
 [node name="Laundry" parent="Shops" instance=ExtResource("10_shop")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 23.75)
-title = "LAVANDERIA"
+title = "LAVANDERIA
+MEIA PERDIDA"
 color = Color(0.6, 0.68, 0.72, 1)
 sign_color = Color(0.12, 0.42, 0.56, 1)
 kind = 21

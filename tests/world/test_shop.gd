@@ -86,6 +86,17 @@ func test_the_street_has_about_20_shops_and_6_are_open() -> void:
 	assert_eq(kinds.size(), shops.size(), "each one sells something else")
 
 
+func test_every_sign_has_the_kind_and_a_name_and_fits() -> void:
+	var mall := autofree(MALL.instantiate()) as Node3D
+	for shop: Shop in mall.get_node("Shops").get_children():
+		assert_eq(shop.title.split("\n").size(), 2, shop.title)
+		var label := shop.get_node("Name") as Label3D
+		var size := ThemeDB.fallback_font.get_multiline_string_size(
+			shop.title, HORIZONTAL_ALIGNMENT_CENTER, -1, label.font_size
+		)
+		assert_lt(size.x * label.pixel_size, Shop.WIDTH - 0.4, shop.title)
+
+
 func test_no_goods_hide_a_tag() -> void:
 	for kind: ShopGoods.Kind in ShopGoods.Kind.values():
 		for open: bool in [true, false]:

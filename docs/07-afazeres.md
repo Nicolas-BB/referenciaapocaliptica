@@ -47,8 +47,7 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 - [ ] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A). Pronto numa branch, espera a v0.6.0
 - [ ] Puzzle do cofre e da peça da antena (RF-51, N279-A). Pronto numa branch, espera a v0.6.0
 - [ ] Centro comercial no lugar do shopping, na mesma branch: a rua e a busca (W98-A a W100-A, N287-A a N290-A, X274-A)
-- [ ] Centro comercial: a arte de cada loja, a praça com a Torre Eiffel e o portal da cidade, na mesma branch (X273-A, W101-A, W103-A a W106-A, D61-A)
-- [ ] Nomes das lojas (W102, em aberto)
+- [ ] Centro comercial: a arte de cada loja, os nomes inventados, a praça com a Torre Eiffel e o portal da cidade, na mesma branch (X273-A, W101-A, W103-A a W106-A, W108-A, D61-A)
 - [ ] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A)
 - [ ] Mais lugares de Ivaiporã na beira da estrada: o lago com pedalinhos, o torii, a igreja e a araucária (W107-A)
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)

@@ -1861,7 +1861,8 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | Código | Decisão |
 |---|---|
 | W101-A | O nome "Ivaiporã" aparece no portal e nas placas |
-| W102 | **Em aberto.** O usuário escolheu nomes de lojas reais (B), contando que nada seria público, mas o repositório e as releases são públicos. Até uma nova resposta, os letreiros mostram só o tipo da loja |
+| W102 | ~~Nomes de lojas reais (B)~~: a escolha contava que nada seria público, mas o repositório e as releases são públicos. Trocada pela W108-A |
+| W108-A | As lojas têm nomes inventados |
 | W103-A | A réplica da Torre Eiffel fica na pracinha do centro comercial, iluminada, para ser vista de longe |
 | W104-A | Ela tem uns 20 m (a da cidade tem 32 m), para caber na pracinha |
 | W105-A | A pracinha é como a praça do centro: chafariz, canteiros, postes de globo e o palco |

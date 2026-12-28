@@ -38,8 +38,8 @@ const TAG_PLACES := 5  # in every shop, for a tag of the [CodeSafe] or a common 
 const NO_PRICE := 0.3  # share of the places left empty
 const PRICE_RANGE := 22.0  # m from the camera
 
-## What is written on the front.
-@export var title := "MODA"
+## What is written on the front: the kind of shop and, below it, a made-up name (W108-A).
+@export_multiline var title := "MODA"
 ## Of the walls and of the sign.
 @export var color := Color(0.6, 0.55, 0.5)
 @export var sign_color := Color(0.5, 0.2, 0.35)
