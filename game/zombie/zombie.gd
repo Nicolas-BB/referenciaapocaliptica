@@ -110,6 +110,7 @@ var _at_opening := false  # server only: reached the front of its entry, outside
 var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off the next board
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
+var _slowed_at := -INF  # server only: the last physics frame in which something slowed it down
 var _dead_left := 0.0  # server only: s until a dead zombie is removed
 var _attack_left := 0.0  # s of the attack still to show
 var _last_place := Vector3.ZERO  # on the map or, riding, inside the bus
@@ -245,6 +246,12 @@ func take_damage(amount: int, bursts := true) -> bool:
 	return false
 
 
+## Server only, at every physics frame in which it is in the gas (N267-A, N268-A): it walks and hits
+## slower. Out of there, it is back to normal at once (N270-A).
+func slow_down() -> void:
+	_slowed_at = Engine.get_physics_frames()
+
+
 ## Server only: true while nobody walks to where it is, or where it died: in the yard of its entry,
 ## or hanging on to the bus. A power-up left there would be lost (W17-A).
 func is_outside() -> bool:
@@ -369,15 +376,17 @@ func _physics_process(delta: float) -> void:
 		walk = _walk_towards(_stalker.goal(delta))
 	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
-	velocity.x = walk.x
-	velocity.z = walk.z
+	# The trap may work before or after it in the same frame.
+	var pace := TrapRules.GAS_PACE if Engine.get_physics_frames() - _slowed_at <= 1 else 1.0
+	velocity.x = walk.x * pace
+	velocity.z = walk.z * pace
 	if is_on_floor():
 		velocity.y = 0.0
 	else:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
 	riding = _bus != null and BusRules.is_inside(_bus.to_local(global_position))
-	_attack(delta)
+	_attack(delta * pace)
 
 
 func _show_place() -> void:

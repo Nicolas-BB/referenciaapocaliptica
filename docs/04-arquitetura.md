@@ -107,7 +107,10 @@ game/player/upgrade_glow.gd o brilho azul das armas melhoradas
 game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três botões e a luz
 game/world/trap.gd          uma armadilha paga, para qualquer mapa: o painel, o estado e o relógio; cada tipo estende este arquivo
 game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do flames.gdshader
-game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo e os textos
+game/world/gas_trap.tscn    a armadilha de gás do data center, com as nuvens do mist.gdshader
+game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo, lentidão do gás e os textos
+game/world/rack.gdshader    a frente dos armários do data center, com as luzinhas; o rack_lights.gd obedece à opção "Luz piscando"
+game/world/ceiling_lines.gd os cabos e os canos do teto do data center, desenhados de uma vez só
 game/world/products.gd      os produtos de uma prateleira ou geladeira, desenhados de uma vez só
 game/world/materials/       os materiais que servem a mais de uma cena
 game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor enviados quando mudam, a compra e a xícara na frente da câmera
@@ -470,6 +473,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Comprar** (L15-A): o PC do dono pede (`_request_buy`), e o servidor confere quem pediu, se está em pé, a distância (com 0,5 m de folga), o estado e o dinheiro.
 - **O dano do fogo** usa `Zombie.full_health`, a vida com que o zumbi nasceu, e chama `take_damage` direto: sem um jogador por trás, ninguém ganha dinheiro.
 - **As labaredas** são cartões presos ao chão, desenhados de uma vez só, com a forma calculada pelo `flames.gdshader`. A luz varia devagar, sem piscar. O menu prepara o efeito antes, para o jogo não engasgar no primeiro fogo.
+- **A lentidão do gás** (N267-A a N270-A): a cada quadro da física, a `GasTrap` chama `slow_down` em cada zumbi dentro da área, só no servidor. O zumbi que passa um quadro sem essa chamada volta ao normal sozinho: não há nada para desfazer quando ele sai, morre ou o gás acaba.
+- **A névoa branca** é de cada PC: a `Fog` pergunta à `GasTrap` quanto gás há na câmera (`gas_at`) e encurta a visão. De fora, o que se vê são nuvens no mesmo desenho da névoa rasteira. Num mapa sem o nó `Fog`, o gás funciona, mas só com as nuvens.
 - **Partida nova:** a `Horde` chama `clear` em todas.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)

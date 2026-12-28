@@ -59,6 +59,15 @@ func test_in_the_rain_the_stops_see_30_to_40_m_and_the_fog_the_same() -> void:
 	assert_almost_eq(FogRules.sight(tunnel, 1.0), FogRules.TUNNEL_SIGHT, 0.01)
 
 
+func test_the_gas_of_a_trap_hides_the_place_and_never_clears_it() -> void:
+	assert_almost_eq(FogRules.sight_in_gas(FogRules.CLEAR_SIGHT, 1.0), FogRules.GAS_SIGHT, 0.01)
+	assert_almost_eq(FogRules.sight_in_gas(FogRules.NO_FOG, 1.0), FogRules.GAS_SIGHT, 0.01)
+	assert_eq(FogRules.sight_in_gas(FogRules.CLEAR_SIGHT, 0.0), FogRules.CLEAR_SIGHT)
+	var half := FogRules.sight_in_gas(FogRules.CLEAR_SIGHT, 0.5)
+	assert_between(half, FogRules.GAS_SIGHT, FogRules.CLEAR_SIGHT)
+	assert_almost_eq(FogRules.sight_in_gas(5.0, 1.0), 5.0, 0.01, "already darker than the gas")
+
+
 func _flat(point: Variant) -> Vector2:
 	var place: Vector3 = point.origin if point is Transform3D else point
 	return Vector2(place.x, place.z)

@@ -18,6 +18,7 @@ const RAIN_COVER := 0.6  # how much of the sky the rain hides, from 0 to 1
 @export var color := Color(0.14, 0.165, 0.21)
 @export var tunnel_color := Color(0.11, 0.065, 0.035)  # with its orange lamps
 @export var far_color := Color(0.03, 0.04, 0.07)  # seen from afar, from a place with no fog
+@export var gas_color := Color(0.42, 0.47, 0.53)  # inside the gas of a trap (N269-A)
 ## m over the origin: with the camera higher than this, in the office, there is no fog.
 @export var height := 4.0
 
@@ -28,6 +29,7 @@ var _sight := FogRules.NO_FOG
 var _past_bus := 0.0  # from 0 to 1: how much the camera is in the bus
 var _in_tunnel := 0.0  # from 0 to 1
 var _rain := 0.0  # from 0 to 1
+var _gas := 0.0  # from 0 to 1: how much the camera is in the gas of a trap
 var _environment: Environment
 
 
@@ -70,6 +72,8 @@ func _process(delta: float) -> void:
 	_rain = Storm.rain_in(get_tree())
 	var sight := FogRules.NO_FOG if upstairs else FogRules.sight(_flat(eye), _rain)
 	var thick := 0.0 if upstairs else FogRules.thickness(_flat(eye))
+	var gas := GasTrap.gas_at(get_tree(), eye)
+	sight = FogRules.sight_in_gas(sight, gas)
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	var aboard := bus != null and BusRules.is_inside(bus.to_local(eye) + Vector3.DOWN)
 	var share := 1.0 - exp(-SMOOTH * delta)
@@ -80,12 +84,15 @@ func _process(delta: float) -> void:
 	shown = lerpf(shown, thick, share)
 	if absf(shown - thick) < 0.001:
 		shown = thick
+	_gas = lerpf(_gas, gas, share)
+	if absf(_gas - gas) < 0.001:
+		_gas = gas
 	_in_tunnel = lerpf(_in_tunnel, 0.0 if upstairs else FogRules.in_tunnel(_flat(eye)), share)
 	_past_bus = lerpf(_past_bus, 1.0 if aboard else 0.0, share)
 	_show()
 	# With the sky covered too, nothing after the fog shows: the weak PCs do not draw it.
 	var end := _environment.fog_depth_end + FAR_SLACK
-	camera.far = minf(FAR, end) if shown >= COVERED else FAR
+	camera.far = minf(FAR, end) if maxf(shown, _gas) >= COVERED else FAR
 
 
 func _show() -> void:
@@ -94,9 +101,11 @@ func _show() -> void:
 	_environment.fog_depth_begin = reach.x
 	_environment.fog_depth_end = reach.y
 	var close := far_color.lerp(color, shown).lerp(tunnel_color, _in_tunnel)
+	close = close.lerp(gas_color, _gas)
 	_environment.fog_light_color = close
 	# In the rain, the clouds hide part of the moon.
-	var cover := Vector4(close.r, close.g, close.b, maxf(shown, RAIN_COVER * _rain))
+	var hidden := maxf(maxf(shown, _gas), RAIN_COVER * _rain)
+	var cover := Vector4(close.r, close.g, close.b, hidden)
 	RenderingServer.global_shader_parameter_set(SKY_PARAMETER, cover)
 	RenderingServer.global_shader_parameter_set(DEPTH_PARAMETER, reach)
 

@@ -15,6 +15,8 @@ const USE_DISTANCE := 1.5  # m from the panel, measured from the feet, as by the
 const FIRE_INTERVAL := 0.5  # s between two damages of the fire
 const FIRE_HITS := 10  # until it burns down any whole zombie, in any wave: 5 s
 
+const GAS_PACE := 0.4  # times how fast a zombie walks and hits in the gas (N267-A, N268-A)
+
 
 ## True when the feet of the player are close enough to the panel. The server adds a little
 ## [param slack], since the position it knows comes from the owner.

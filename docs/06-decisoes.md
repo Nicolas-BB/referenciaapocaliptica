@@ -1769,3 +1769,15 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | N266-A | Usa com a tecla H; leva 2 s, só andando e sem atirar |
 | W95-A | Um armário no salão do escritório e um em cada prédio das paradas (posto, data center e shopping) |
 | D56-A | Tudo isso sai primeiro, na v0.5.18. O data center passa para a v0.5.19, e o shopping, para a v0.5.20 (muda a D55-A) |
+
+## Rodada 140 · Central de Dados e a armadilha de gás (2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N267-A | No gás, os zumbis andam a 40% da velocidade: o Estagiário cai de 6,5 para 2,6 m/s |
+| N268-A | O gás também atrasa os golpes, no mesmo ritmo |
+| N269-A | O gás não machuca nem atrasa os jogadores, mas a névoa branca atrapalha a visão lá dentro |
+| N270-A | O zumbi que sai do prédio volta ao normal na hora |
+| X258-A | O data center ganha um visual frio e azulado: piso claro, fileiras de armários com luzinhas que mudam devagar, cabos no teto, cilindros de gás vermelhos e o nome "Central de Dados" na fachada, sem piadas de programação |
+| X259-A | Ao ligar, um alarme curto e depois o chiado do gás |
+| W96-A | O painel da armadilha fica dentro do prédio, ao lado da porta da frente |

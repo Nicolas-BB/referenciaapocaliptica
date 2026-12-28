@@ -92,7 +92,18 @@ static func _puff() -> QuadMesh:
 		var image := noise.get_seamless_image(CLOUDS, CLOUDS)
 		image.generate_mipmaps()
 		_material.set_shader_parameter(&"clouds", ImageTexture.create_from_image(image))
+	return puff_of(_material)
+
+
+## The same square, of another [param material] that uses [constant SHADER].
+static func puff_of(material: ShaderMaterial) -> QuadMesh:
 	var quad := QuadMesh.new()
 	quad.center_offset = Vector3.UP * 0.5
-	quad.material = _material
+	quad.material = material
 	return quad
+
+
+## A copy of the material of the mist, for something else to have its own color and strength.
+static func new_material() -> ShaderMaterial:
+	_puff()  # makes the first one, with its picture
+	return _material.duplicate() as ShaderMaterial

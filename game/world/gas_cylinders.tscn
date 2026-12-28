@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(0.7, 0.1, 0.08, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.5, 0.52, 0.55, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cylinder"]
+material = SubResource("StandardMaterial3D_red")
+radius = 0.19
+height = 1.45
+radial_segments = 16
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_valve"]
+material = SubResource("StandardMaterial3D_metal")
+top_radius = 0.05
+bottom_radius = 0.07
+height = 0.16
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(1.9, 0.07, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_all"]
+size = Vector3(1.9, 1.6, 0.44)
+
+[node name="GasCylinders" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Quatro cilindros vermelhos do gás contra incêndio (X258-A), presos na parede. A origem fica no chão, no meio, encostada na parede de trás (-Z)."
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.22)
+shape = SubResource("BoxShape3D_all")
+
+[node name="Cylinder1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69, 0.7, 0.24)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_cylinder")
+
+[node name="Cylinder2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0.7, 0.24)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_cylinder")
+
+[node name="Cylinder3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.7, 0.24)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_cylinder")
+
+[node name="Cylinder4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 0.7, 0.24)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_cylinder")
+
+[node name="Valve1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69, 1.48, 0.24)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_valve")
+
+[node name="Valve2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 1.48, 0.24)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_valve")
+
+[node name="Valve3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 1.48, 0.24)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_valve")
+
+[node name="Valve4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 1.48, 0.24)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_valve")
+
+[node name="BarLow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.44)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bar")
+
+[node name="BarTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57, 0.24)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bar")

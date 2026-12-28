@@ -46,6 +46,12 @@ func test_the_fire_burns_any_zombie_down_in_five_seconds() -> void:
 			assert_gt(hits * TrapRules.FIRE_INTERVAL, 4.0)
 
 
+func test_the_gas_slows_down_and_does_not_stop() -> void:
+	var fastest := ZombieKinds.speed(ZombieKinds.Kind.COMMON, 20) * TrapRules.GAS_PACE
+	assert_gt(fastest, 0.0)
+	assert_lt(fastest, Movement.WALK_SPEED, "anybody walks away from it")
+
+
 func test_the_text_by_the_panel() -> void:
 	assert_eq(
 		TrapRules.prompt("E", READY, "Incendiar as bombas", 1000),
