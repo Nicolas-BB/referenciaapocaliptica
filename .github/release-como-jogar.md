@@ -79,6 +79,7 @@ Cada parada fora do escritório tem uma **armadilha**: um painel que você liga 
 Cada região também tem um **puzzle** que ajuda a religar a internet e paga R$ 1.500 a cada jogador. A luz em cima da placa da parada fica **vermelha** enquanto há um puzzle a resolver ali, e **verde** quando ele está pronto.
 
 - **Posto de gasolina:** ache os 3 galões vermelhos e leve um de cada vez ao gerador, ao lado da loja. Quem carrega não corre nem atira: peça proteção. Um clique solta o galão no chão.
+- **Central de Dados:** na mesa de controle, ao lado da porta da frente, aperte E e observe a ordem em que as fileiras de armários acendem. Depois, repita a ordem nos painéis, na ponta de cada fileira. Se errar, volte à mesa: a sequência é a mesma a partida toda.
 
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
@@ -106,7 +107,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Recarregar | R |
 | Golpe de régua | V |
 | Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
-| Comprar arma, munição, porta ou kit médico; usar a caixa, a Oficina, a máquina de café e a armadilha; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
+| Comprar arma, munição, porta ou kit médico; usar a caixa, a Oficina, a máquina de café, a armadilha e os painéis dos puzzles; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Despejar o galão no gerador | Segurar E perto do gerador |
