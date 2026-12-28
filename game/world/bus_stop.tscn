@@ -23,6 +23,12 @@ size = Vector3(0.08, 0.5, 2.4)
 [sub_resource type="BoxMesh" id="BoxMesh_button"]
 size = Vector3(0.1, 0.2, 0.2)
 
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.13
+height = 0.26
+radial_segments = 14
+rings = 7
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_post"]
 size = Vector3(0.14, 2.8, 0.14)
 
@@ -47,6 +53,13 @@ mesh = SubResource("BoxMesh_board")
 [node name="Button" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.2, 0)
 mesh = SubResource("BoxMesh_button")
+
+[node name="PuzzleLamp" type="MeshInstance3D" parent="."]
+editor_description = "Vermelha, falta resolver o puzzle desta região; verde, está resolvido; some onde não há puzzle (H59-A)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, 0)
+visible = false
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
 
 [node name="Sign" type="Label3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.05, 2.95, 0)

@@ -221,9 +221,15 @@ func _update_riding() -> void:
 	velocity += -bus_velocity if inside else bus_velocity
 
 
-## True while she drinks a coffee (N252-A) or uses a medical kit (N266-A): she only walks.
+## True while she drinks a coffee (N252-A), uses a medical kit (N266-A) or carries a fuel can
+## (N277-A): she only walks.
 func has_hands_busy() -> bool:
-	return coffees.is_drinking() or medkits.is_using()
+	return coffees.is_drinking() or medkits.is_using() or is_carrying()
+
+
+## True while she carries a fuel can, on every PC.
+func is_carrying() -> bool:
+	return FuelGenerator.is_carried_by(get_tree(), name.to_int())
 
 
 func _unhandled_input(event: InputEvent) -> void:

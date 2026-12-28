@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://game/world/shop_fridge.tscn" id="12_fridge"]
 [ext_resource type="PackedScene" path="res://game/world/fire_trap.tscn" id="13_trap"]
 [ext_resource type="PackedScene" path="res://game/world/medkit_cabinet.tscn" id="14_medkit_cabinet"]
+[ext_resource type="PackedScene" path="res://game/world/fuel_generator.tscn" id="15_generator"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
 albedo_color = Color(0.62, 0.62, 0.66, 1)
@@ -468,5 +469,37 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, 0.8)
 
 [node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -4.7)
+
+[node name="FuelGenerator" parent="." node_paths=PackedStringArray("spots") instance=ExtResource("15_generator")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37, 0, -5.7)
+spots = NodePath("../FuelSpots")
+stop = 1
+
+[node name="FuelSpots" type="Node3D" parent="."]
+editor_description = "Onde os galões do puzzle podem estar. A cada partida, 3 destes lugares são sorteados (N277-A)."
+
+[node name="ShopCorner" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8, 0, 3.9)
+
+[node name="BehindShop" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.2, 0, 2)
+
+[node name="SideOfShop" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0, 5.8)
+
+[node name="Totem" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -12)
+
+[node name="FarCorner" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -16.5)
+
+[node name="SouthCorner" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 17)
+
+[node name="BackCorner" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, 17)
+
+[node name="NorthLamp" type="Marker3D" parent="FuelSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -17)
 
 [editable path="FireTrap"]

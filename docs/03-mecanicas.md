@@ -1053,6 +1053,28 @@ Uma partida nova começa com todas as armadilhas livres.
 
 As contas ficam em `game/core/bus_route.gd` (a rota e as paradas), `game/core/bus_rules.gd` (a velocidade e o que o ônibus toca), `game/core/bus_trip.gd` (a viagem, os textos e a luz do botão) e `game/core/boarding_rules.gd` (os zumbis que sobem), com testes no GUT.
 
+## Puzzles das regiões (M7, RF-51)
+
+Cada região fora do escritório tem um puzzle que conserta uma parte da internet (E20-A). Eles se resolvem em qualquer ordem, com as ondas normais, e as respostas mudam a cada partida (N275-A, N276-A). Resolver um paga **R$ 1.500 a cada jogador**, o mesmo para todas as classes, inclusive a quem está caído ou como espectador (N280-A; os detalhes são (proposto)).
+
+**A luz em cima da placa da parada** diz o que falta (H59-A): vermelha, há um puzzle a resolver ali; verde, está resolvido.
+
+### Posto: os galões e o gerador (N277-A)
+
+O gerador, ao lado da loja, está sem combustível. Há **3 galões** vermelhos espalhados pelo posto, em 3 de 8 lugares sorteados a cada partida.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Pegar | Um toque no E, a até 1,5 m, um galão por pessoa | N277-A; o resto é (proposto) |
+| Carregando | Só anda: não corre, não atira, não usa a régua, o kit nem o café. A arma some da mão | N277-A; não correr é (proposto) |
+| Soltar | Um clique; o galão fica no chão, onde a pessoa está | (proposto) |
+| Despejar | Segurar o E por 3 s a até 1,8 m do gerador, uma pessoa por vez. Soltar a tecla recomeça os 3 s | (proposto) |
+| Quem cai ou sai da partida | O galão fica no chão, onde a pessoa estava | (proposto) |
+| Entrar no ônibus ou ir a mais de 45 m do gerador | O galão volta ao lugar em que nasceu, para não se perder | (proposto) |
+| Fim | Com os 3 despejados, o gerador liga e fica roncando | (proposto) |
+
+Três luzes no painel do gerador mostram quantos galões já foram. As contas ficam em `game/core/fuel_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

@@ -110,6 +110,9 @@ game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do fl
 game/world/gas_trap.tscn    a armadilha de gás do data center, com as nuvens do mist.gdshader
 game/world/lure_trap.tscn   a armadilha de som do shopping, com os anéis no chão do sound_rings.gdshader
 game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo, lentidão do gás, alcance do som e os textos
+game/world/region_puzzle.gd um puzzle que conserta uma parte da internet, para qualquer mapa: resolvido ou não, e o prêmio
+game/world/fuel_generator.tscn o puzzle do posto: o gerador e os galões (fuel_can.tscn)
+game/core/fuel_rules.gd     os números do puzzle do posto: o sorteio dos lugares, as distâncias e o tempo de despejar
 game/world/shop_front.tscn  a vitrine de uma loja fechada, com manequins ou prateleiras; o nome e a cor ficam no Inspetor
 game/world/stage.tscn       o palco do shopping, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
@@ -481,6 +484,15 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O som que atrai** (N271-A a N274-A) segue a mesma ideia: a cada quadro da física, a `LureTrap` chama `lure` em cada zumbi da área, só no servidor. Enquanto é chamado, o zumbi troca o alvo dado pela `Horde` por quem estiver a até 2 m ou, sem ninguém, pelo som. Sem as chamadas, vale de novo o alvo da `Horde`, que escolhe a cada 0,5 s.
 - **A névoa branca** é de cada PC: a `Fog` pergunta à `GasTrap` quanto gás há na câmera (`gas_at`) e encurta a visão. De fora, o que se vê são nuvens no mesmo desenho da névoa rasteira. Num mapa sem o nó `Fog`, o gás funciona, mas só com as nuvens.
 - **Partida nova:** a `Horde` chama `clear` em todas.
+
+#### Puzzles das regiões (RF-51)
+
+- **Uma peça para qualquer mapa** (W50-Ok): a classe `RegionPuzzle` (`game/world/region_puzzle.gd`), no grupo `region_puzzles`, guarda só se está resolvido e paga o prêmio. Cada puzzle a estende e chama `_solve`, no servidor. O número em `stop` liga o puzzle à luz da `BusStop`.
+- **O gerador** (`FuelGenerator`) guarda, no servidor, duas listas com um item por galão: quem o carrega (`holders`) e onde ele está no chão (`places`). O `Synchronizer` as envia quando mudam e a quem entra no meio. Cada mudança cria uma lista nova: mexer na mesma lista não seria notado.
+- **O galão nas mãos** é desenhado por cada PC, preso à câmera de quem carrega ou ao corpo dos outros. Nada disso passa pela rede.
+- **Mãos ocupadas:** `Player.is_carrying` pergunta aos geradores do mapa se o jogador está na lista; o resto usa o mesmo caminho do café e do kit (`has_hands_busy`).
+- **Pegar e soltar** são pedidos ao servidor, que confere quem pediu, se está em pé e a distância, com 0,5 m de folga. **Despejar** não tem pedido: o servidor já sabe quem está segurando o E (`reviving`, o mesmo de reanimar e reconstruir).
+- **Os lugares dos galões** são nós comuns na cena da região, indicados em `spots`.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

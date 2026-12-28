@@ -76,7 +76,7 @@ func _process(delta: float) -> void:
 	_waves.rotation.x = _player.flashlight.pitch  # the scream goes where she looks (N174-A)
 	for index in _models.get_child_count():  # in the order of the enum, and then the knife
 		var model := _models.get_child(index)
-		model.visible = index == WeaponRules.base(_player.hand.held)
+		model.visible = index == WeaponRules.base(_player.hand.held) and not _player.is_carrying()
 		if model.visible:
 			UpgradeGlow.show_on(model, WeaponRules.is_upgraded(_player.hand.held))
 		var flash := model.get_node_or_null("Flash") as Node3D

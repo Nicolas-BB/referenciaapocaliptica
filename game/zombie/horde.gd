@@ -126,6 +126,8 @@ func _start() -> void:
 		machine.clear()
 	for trap: Trap in get_tree().get_nodes_in_group(Trap.GROUP):
 		trap.clear()
+	for puzzle: RegionPuzzle in get_tree().get_nodes_in_group(RegionPuzzle.GROUP):
+		puzzle.clear()
 	for drops: Drops in get_tree().get_nodes_in_group(Drops.GROUP):
 		drops.clear()
 	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):
