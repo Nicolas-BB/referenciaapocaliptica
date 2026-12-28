@@ -52,6 +52,22 @@ func test_the_gas_slows_down_and_does_not_stop() -> void:
 	assert_lt(fastest, Movement.WALK_SPEED, "anybody walks away from it")
 
 
+func test_the_crowd_spreads_around_the_sound() -> void:
+	var stops := {}
+	for number in 20:
+		stops[TrapRules.lure_stop(number)] = true
+		assert_between(TrapRules.lure_stop(number), 2.99, 4.81)
+	assert_eq(stops.size(), TrapRules.LURE_PLACES)
+	assert_eq(TrapRules.lure_stop(-3), TrapRules.lure_stop(-3 + TrapRules.LURE_PLACES))
+
+
+func test_only_a_player_very_close_takes_a_zombie_from_the_sound() -> void:
+	assert_true(TrapRules.breaks_lure(Vector3.ZERO, Vector3(1.9, 0.4, 0)))
+	assert_false(TrapRules.breaks_lure(Vector3.ZERO, Vector3(2.1, 0, 0)))
+	assert_false(TrapRules.breaks_lure(Vector3.ZERO, Vector3(0, 3, 0)), "on another floor")
+	assert_gt(TrapRules.LURE_REACH, HealthRules.ATTACK_REACH, "it gets close enough to hit")
+
+
 func test_the_text_by_the_panel() -> void:
 	assert_eq(
 		TrapRules.prompt("E", READY, "Incendiar as bombas", 1000),

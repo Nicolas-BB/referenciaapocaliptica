@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/stage.gd" id="1_stage"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(4, 0.4, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tower"]
+size = Vector3(3.3, 2.3, 2.3)
+
+[node name="Stage" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "O palco do shopping (X261-A), com a torre de caixas de som. A origem fica no chão, no meio."
+collision_mask = 0
+script = ExtResource("1_stage")
+
+[node name="Deck" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_deck")
+
+[node name="Tower" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+shape = SubResource("BoxShape3D_tower")

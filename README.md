@@ -56,6 +56,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Foley_Object_Flame_Thrower_Loop_Stereo](https://freesound.org/s/563138/), de Nox_Sound (CC0): o fogo no posto
 - [Factory Warning Buzzer](https://freesound.org/s/832414/), de qubodup (CC0): o alarme do gás na Central de Dados
 - [Compressed Air Pressure Release Valve Loop (Synthetic)](https://freesound.org/s/861613/), de kkenny101 (CC0): o chiado do gás
+- [(Bossa Nova Loop) Thank You for Shopping!](https://freesound.org/s/464924/), de plasterbrain (CC0): a música do shopping
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu

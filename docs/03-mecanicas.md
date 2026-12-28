@@ -1009,7 +1009,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Escritório | — | Escopeta, na recepção |
 | Posto de gasolina | Cobertura com 2 bombas e uma loja de 12 × 10 m, com 1 porta e 2 janelas | Escopeta |
 | Data center (no jogo, "Central de Dados", X258-A) | 20 × 16 m, com 4 fileiras de armários e 2 portas | Metralhadora |
-| Shopping | 22 × 26 m, um salão com um quiosque e 2 portas | Escopeta e Metralhadora |
+| Shopping | 22 × 26 m, um salão com um palco no meio, 6 vitrines (não dá para entrar nas lojas) e 2 portas | Escopeta e Metralhadora |
 
 **As armadilhas** (RF-50, N257-A): cada região fora do escritório tem uma, para usar quando o grupo quiser. Um toque no **E** perto do painel paga e liga. Todos veem o painel mudar de cor: verde, livre; vermelho, ligada; amarelo, recarregando. Só dá para ligar com a luz verde.
 
@@ -1017,7 +1017,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 |---|---|---|
 | Posto de gasolina | O chão em volta das bombas pega fogo e queima os zumbis que passarem por ali. O painel fica ao lado da porta da loja | v0.5.17 |
 | Data center | O gás contra incêndio enche o prédio e deixa lentos os zumbis lá dentro. O painel fica do lado de dentro, ao lado da porta da frente (W96-A) | v0.5.19 |
-| Shopping | O som liga e atrai todos os zumbis da região para o meio do prédio | v0.5.20, a fazer (D56-A) |
+| Shopping | Uma música toca no palco e atrai todos os zumbis da região para o meio do prédio. O painel fica do lado de dentro, ao lado da porta da frente (W97-A) | v0.5.20 |
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -1032,6 +1032,10 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Pavio do Estufado no gás | O mesmo de sempre | (proposto) |
 | Jogadores no gás | Não perdem vida nem velocidade, mas enxergam só uns 7 m | N269-A; os 7 m são (proposto) |
 | Dinheiro no gás | Quem mata um zumbi lento ganha o normal: o gás sozinho não mata | (proposto) |
+| Zumbis no som | Deixam os jogadores e se juntam em volta do palco, a uma distância de 3 a 4,8 m do meio dele | N271-A; as distâncias são (proposto) |
+| Jogador perto deles | A até 2 m, o zumbi larga o som e ataca essa pessoa. Quando ela se afasta, ele volta para o som | N272-A |
+| Quem o som chama | Todos na área de 40 × 40 m do shopping, dentro e fora do prédio, menos o Vulto e os que estão no ônibus | N273-A; o ônibus é (proposto) |
+| Fim do som | Em até meio segundo, voltam a perseguir o jogador mais perto | N274-A |
 
 Uma partida nova começa com todas as armadilhas livres.
 
