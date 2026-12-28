@@ -9,8 +9,8 @@ uniform vec3 color : source_color = vec3(0.35, 0.65, 1.0);
 uniform vec3 edge_color : source_color = vec3(0.7, 0.9, 1.0);
 uniform float strength = 1.0; // From 0, gone, to 1
 
-const float BODY = 0.38; // How solid it is in the middle
-const float EDGE = 0.85; // And on the edges
+const float BODY = 0.6; // How solid it is in the middle: with less, a bright floor hides it
+const float EDGE = 0.9; // And on the edges
 const float FAR_FROM = 20.0; // m from the camera where it starts to go out
 const float FAR_TO = 32.0;
 

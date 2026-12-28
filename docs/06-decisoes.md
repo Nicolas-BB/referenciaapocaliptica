@@ -1880,4 +1880,4 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N293-A | Anda a 6 m/s, a velocidade de quem anda, e espera se todos ficarem a mais de 10 m |
 | N294-A | Um só, igual para todos, na região onde o grupo está |
 | N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
-| X275-A | O modelo é o "Somali Cat Animated", do Sketchfab (CC BY 4.0) |
+| X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |

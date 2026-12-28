@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
 Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
@@ -62,6 +62,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Generator StartUp, Run, Shutdown.wav](https://freesound.org/s/169940/), de JeffWojo (CC0): o gerador do posto
 - [Pouring Water Into Metal Pot or Kettle](https://freesound.org/s/585516/), de ahriik (CC0): o combustível caindo no gerador
 - [vault](https://freesound.org/s/445100/), de lezaarth (CC0): o cofre do centro comercial abrindo
+- [cat meow](https://freesound.org/s/110011/), de tuberatanka (CC0): o miado do gato guia
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu

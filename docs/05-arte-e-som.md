@@ -130,6 +130,12 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
 | Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
 
+## Gato guia (X268-A, X275)
+
+- **Azulado e transparente**, com as bordas mais claras e um brilho fraco próprio, sem luz na cena. A névoa não o esconde, mas ele se apaga entre 20 e 32 m.
+- **O modelo** é do usuário, gerado na Meshy, em `assets/cat/cat.glb`: 2,9 mil triângulos, textura de 1024 px, 1,4 MB. O original fica em `assets/cat/meshy/`, fora do git. No jogo, tem uns 65 cm com a cauda.
+- **As animações** são do arquivo dele: corre para guiar, fica parado em pé para esperar e, na pista, senta e lambe a pata de vez em quando.
+
 ## Céu (RF-72)
 
 - **A imagem** foi gerada pelo usuário com uma ferramenta de IA da OpenAI, a partir de um prompt escrito pelo Claude: noite, nuvens de tempestade e lua cheia, em volta inteira (360°). O arquivo original tem 1774 × 887 pontos.
@@ -278,6 +284,7 @@ O repositório é público, então:
 | Erro na sequência de luzes | `puzzle_wrong.ogg` | [832414 · Factory Warning Buzzer](https://freesound.org/s/832414/) (um trecho de 0,7 s, X271-A), também na senha errada do cofre | qubodup | CC0 |
 | Tons da sequência de luzes | `upgrade_ready.ogg` | O mesmo da arma pronta, mais grave ou mais agudo para cada símbolo (X271-A) | samplecat | CC0 |
 | Cofre abrindo | `safe_open.ogg` | [445100 · vault](https://freesound.org/s/445100/) (um trecho de 0,9 s; X272-Ok). As teclas usam o clique dos menus | lezaarth | CC0 |
+| Miado do gato guia | `cat_meow.ogg` | [110011 · cat meow](https://freesound.org/s/110011/) | tuberatanka | CC0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |

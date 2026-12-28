@@ -13,5 +13,7 @@
 /assets/weapons/meshy/
 # Originais dos móveis; no git fica a cópia reduzida
 /assets/furniture/meshy/
+# Original do gato guia; no git fica a cópia reduzida
+/assets/cat/meshy/
 # Prévias do Freesound baixadas para o teste; no git fica a cópia em .ogg do escolhido (X144-B)
 /assets/sounds/test/
