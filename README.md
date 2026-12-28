@@ -47,6 +47,8 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Wooden Door breaks](https://freesound.org/s/723974/), de Saladsounds (CC0): a última tábua
 - [Hammer on Wood](https://freesound.org/s/707864/), de L.i.Z.e.L.l.E_+ (CC0): a tábua pregada
 - [school bus truck int horn honk.flac](https://freesound.org/s/451697/), de kyles (CC0): a buzina do ônibus
+- [school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/), de kyles (CC0): o motor do ônibus
+- [Subway Station Chime](https://freesound.org/s/419491/), de plasterbrain (CC0): o sinal dos avisos do ônibus
 - [metal bang.mp3](https://freesound.org/s/414848/), de Link-Boy (CC0): a batida na lataria do ônibus
 - [VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/), de zazz.sound.design (CC0): o farfalhar do milho
 - [electric transformer.wav](https://freesound.org/s/649260/), de Fedor_Ogon (CC0): o zumbido da torre
