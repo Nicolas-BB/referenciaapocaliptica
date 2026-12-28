@@ -14,6 +14,9 @@ const EDGE_STRIP := 4.0  # m with no corn before the fence
 const CLEARING := Rect2(-14.4, -25.0, 63.5, 50.0)
 ## m more on each side of the clearing of each stop: the shopping street is longer (W99-A).
 const WIDER: Array[float] = [0.0, 0.0, 0.0, 5.0]
+## m more at the end of it: the shops around the square of the shopping street are behind the
+## others (W105-A).
+const DEEPER: Array[float] = [0.0, 0.0, 0.0, 5.0]
 const STEP := 0.7  # m between the points that clear the ground: no cell is missed
 
 const RUSTLE_FROM := 0.4  # m/s: slower than this, it makes no sound
@@ -55,7 +58,7 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 
 ## The place with no corn around the stop [param stop], in the space of the bus standing there.
 static func clearing(stop: int) -> Rect2:
-	return CLEARING.grow_individual(0.0, WIDER[stop], 0.0, WIDER[stop])
+	return CLEARING.grow_individual(0.0, WIDER[stop], DEEPER[stop], WIDER[stop])
 
 
 static func grid_size(bounds: Rect2) -> Vector2i:

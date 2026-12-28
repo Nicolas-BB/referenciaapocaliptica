@@ -1853,3 +1853,19 @@ O usuário testou o puzzle do cofre e pediu para trocar o shopping por um centro
 | D60-A | Entra no mesmo PR do cofre, depois da v0.6.0; o grupo testa a v0.5.21 com o shopping antigo |
 
 É feito em duas etapas: primeiro a rua com os prédios simples, para testar o tamanho e a busca; depois, a arte de cada loja.
+
+## Rodada 145 · A cidade é Ivaiporã (M7, 2026-12-28)
+
+O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do jogo. As fotos dos lugares serviram só de referência e não entram no repositório.
+
+| Código | Decisão |
+|---|---|
+| W101-A | O nome "Ivaiporã" aparece no portal e nas placas |
+| W102 | **Em aberto.** O usuário escolheu nomes de lojas reais (B), contando que nada seria público, mas o repositório e as releases são públicos. Até uma nova resposta, os letreiros mostram só o tipo da loja |
+| W103-A | A réplica da Torre Eiffel fica na pracinha do centro comercial, iluminada, para ser vista de longe |
+| W104-A | Ela tem uns 20 m (a da cidade tem 32 m), para caber na pracinha |
+| W105-A | A pracinha é como a praça do centro: chafariz, canteiros, postes de globo e o palco |
+| W106-A | O portal fica sobre a estrada, depois do túnel, na chegada ao escritório |
+| W107-A | O lago, o torii, a igreja e a araucária ficam para depois, na beira da estrada, numa versão só deles |
+| D61-A | A torre, a pracinha e o portal entram agora, com a arte das lojas; o resto, depois do puzzle da internet |
+| X272-Ok | O som do cofre abrindo |

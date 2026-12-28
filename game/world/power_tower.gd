@@ -76,18 +76,18 @@ func _build_bars() -> ArrayMesh:
 		var high := _corners(OUTLINE[level + 1])
 		for corner in 4:
 			var next := (corner + 1) % 4
-			_add_bar(tool, low[corner], high[corner], LEG)
-			_add_bar(tool, low[corner], high[next], BAR)
-			_add_bar(tool, low[next], high[corner], BAR)
-			_add_bar(tool, high[corner], high[next], BAR)
+			add_bar(tool, low[corner], high[corner], LEG)
+			add_bar(tool, low[corner], high[next], BAR)
+			add_bar(tool, low[next], high[corner], BAR)
+			add_bar(tool, high[corner], high[next], BAR)
 	for arm in ARMS:
 		for side: float in [-1.0, 1.0]:
 			var tip := Vector3(arm.y * side, arm.x + 0.3, 0)
 			for depth: float in [-0.7, 0.7]:
-				_add_bar(tool, Vector3(0, arm.x, depth), tip, BAR)
-				_add_bar(tool, Vector3(0, arm.x + 1.6, depth), tip, BAR)
-			_add_bar(tool, tip, tip + Vector3.DOWN * 1.2, BAR * 1.6)
-	_add_bar(tool, Vector3(0, OUTLINE[-1].x, 0), Vector3(0, TowerRules.HEIGHT, 0), BAR)
+				add_bar(tool, Vector3(0, arm.x, depth), tip, BAR)
+				add_bar(tool, Vector3(0, arm.x + 1.6, depth), tip, BAR)
+			add_bar(tool, tip, tip + Vector3.DOWN * 1.2, BAR * 1.6)
+	add_bar(tool, Vector3(0, OUTLINE[-1].x, 0), Vector3(0, TowerRules.HEIGHT, 0), BAR)
 	tool.set_material(iron)
 	return tool.commit()
 
@@ -103,7 +103,8 @@ func _corners(level: Vector2) -> Array[Vector3]:
 	]
 
 
-func _add_bar(tool: SurfaceTool, from: Vector3, to: Vector3, width: float) -> void:
+## A bar from one point to the other, also for the other towers made of iron.
+static func add_bar(tool: SurfaceTool, from: Vector3, to: Vector3, width: float) -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3(width, width, from.distance_to(to))
 	var way := from.direction_to(to)

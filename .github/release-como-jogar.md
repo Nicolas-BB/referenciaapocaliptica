@@ -74,7 +74,7 @@ Cada parada fora do escritório tem uma **armadilha**: um painel que você liga 
 |---|---|---|
 | Posto de gasolina | Ao lado da porta da loja | Põe fogo em volta das bombas. Os zumbis que ele mata não dão dinheiro |
 | Central de Dados | Dentro do prédio, ao lado da porta da frente | Enche o prédio de gás: os zumbis andam e batem bem mais devagar, mas você também enxerga pouco |
-| Centro comercial | Na parede de frente para o palco | Toca uma música no palco: os zumbis da área largam você e se juntam lá. Fique a mais de 2 m deles |
+| Centro comercial | Na praça da Torre Eiffel, na parede da floricultura | Toca uma música no palco: os zumbis da área largam você e se juntam lá. Fique a mais de 2 m deles |
 
 Cada região também tem um **puzzle** que ajuda a religar a internet e paga R$ 1.500 a cada jogador. A luz em cima da placa da parada fica **vermelha** enquanto há um puzzle a resolver ali, e **verde** quando ele está pronto.
 

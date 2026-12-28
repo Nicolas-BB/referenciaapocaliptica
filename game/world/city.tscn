@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://game/world/rainfall.gd" id="15_rainfall"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain_open.ogg" id="16_rain_open"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="17_rain_roof"]
+[ext_resource type="PackedScene" path="res://game/world/city_gate.tscn" id="18_gate"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
@@ -66,6 +67,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
 
 [node name="Tunnel" parent="Land" instance=ExtResource("10_tunnel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 72)
+
+[node name="CityGate" parent="Land" instance=ExtResource("18_gate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 22.5)
 
 [node name="Litter" type="Node3D" parent="Land"]
 script = ExtResource("11_litter")

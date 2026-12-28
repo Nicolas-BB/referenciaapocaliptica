@@ -78,6 +78,36 @@ func test_the_street_has_about_20_shops_and_6_are_open() -> void:
 	assert_between(shops.size(), 18, 24)
 	assert_eq(shops.filter(func(shop: Shop) -> bool: return shop.is_open).size(), 6)
 	var numbers := {}
+	var kinds := {}
 	for shop: Shop in shops:
 		numbers[shop.number] = true
+		kinds[shop.kind] = true
 	assert_eq(numbers.size(), shops.size(), "no two shops alike")
+	assert_eq(kinds.size(), shops.size(), "each one sells something else")
+
+
+func test_no_goods_hide_a_tag() -> void:
+	for kind: ShopGoods.Kind in ShopGoods.Kind.values():
+		for open: bool in [true, false]:
+			var shop := SHOP.instantiate() as Shop
+			shop.kind = kind
+			shop.is_open = open
+			add_child_autofree(shop)
+			for index in Shop.TAG_PLACES:
+				var tag := shop.tag_place(index)
+				for side: float in [-0.08, 0.0, 0.08]:
+					for away: float in [0.02, 0.1, 0.2, 0.35]:
+						var point := tag * Vector3(side, 0.0, away)
+						var name_of: String = ShopGoods.Kind.keys()[kind]
+						assert_false(
+							_has_goods_at(shop, point), "%s, open %s, %d" % [name_of, open, index]
+						)
+
+
+func _has_goods_at(shop: Shop, point: Vector3) -> bool:
+	for art: BlockArt in shop.get_node(^"Goods").get_children():
+		for place in art.places():
+			var local := (place.affine_inverse() * point).abs()
+			if maxf(local.x, maxf(local.y, local.z)) <= 0.5:
+				return true
+	return false

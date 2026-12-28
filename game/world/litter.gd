@@ -13,7 +13,7 @@ const THINGS := 2
 const PLAZA_THINGS := 6
 const PLAZA_PAPERS := 10
 ## m from the bus where the sides of each open area end: the shopping street has shops after that.
-const PLAZA_ENDS: Array[float] = [40.0, 40.0, 40.0, 26.0]
+const PLAZA_ENDS: Array[float] = [40.0, 40.0, 40.0, 21.0]
 const CANS := 5  # at each stop
 const TUNNEL_CANS := 4
 ## m from the middle of the road: at its edge, out of the way of the bus.

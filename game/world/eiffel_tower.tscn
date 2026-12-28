@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/eiffel_tower.gd" id="1_tower"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iron"]
+albedo_color = Color(0.36, 0.28, 0.2, 1)
+metallic_specular = 0.3
+emission_enabled = true
+emission = Color(0.1, 0.06, 0.025, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lights"]
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(1, 0.78, 0.36, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
+albedo_color = Color(0.5, 0.48, 0.45, 1)
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 0.75, 0.35, 1, 0.4, 0.24, 0.07, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+disable_fog = true
+albedo_texture = SubResource("GradientTexture2D_glow")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+size = Vector2(6, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+material = SubResource("StandardMaterial3D_concrete")
+size = Vector3(1.25, 0.3, 1.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_foot"]
+size = Vector3(1.1, 3, 1.1)
+
+[node name="EiffelTower" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "A réplica da Torre Eiffel de Ivaiporã (W103-A), com 20 m (W104-A) e luzes douradas. A origem fica no chão, no meio. Os ferros nascem por código; passa-se por baixo dela, entre os 4 pés."
+collision_mask = 0
+script = ExtResource("1_tower")
+iron = SubResource("StandardMaterial3D_iron")
+lights = SubResource("StandardMaterial3D_lights")
+
+[node name="ShapeNorthEast" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, -3)
+shape = SubResource("BoxShape3D_foot")
+
+[node name="ShapeNorthWest" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, -3)
+shape = SubResource("BoxShape3D_foot")
+
+[node name="ShapeSouthEast" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 3)
+shape = SubResource("BoxShape3D_foot")
+
+[node name="ShapeSouthWest" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 3)
+shape = SubResource("BoxShape3D_foot")
+
+[node name="FootNorthEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.15, -3.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_foot")
+
+[node name="FootNorthWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.15, -3.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_foot")
+
+[node name="FootSouthEast" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.15, 3.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_foot")
+
+[node name="FootSouthWest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0.15, 3.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_foot")
+
+[node name="Picture" type="Node3D" parent="."]
+
+[node name="Glow" type="MeshInstance3D" parent="Picture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17, 0)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_glow")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
+light_color = Color(1, 0.76, 0.42, 1)
+light_energy = 4.0
+omni_range = 13.0

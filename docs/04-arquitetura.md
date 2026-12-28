@@ -117,7 +117,11 @@ game/world/light_sequence.tscn o puzzle da Central de Dados: a sequência de luz
 game/core/sequence_rules.gd as regras da sequência: o sorteio, os tempos, o acerto e o erro
 game/world/code_safe.tscn   o puzzle do centro comercial: o cofre e as etiquetas nas lojas (code_tag.tscn)
 game/core/safe_rules.gd     as regras do cofre: o sorteio da senha e dos lugares, e os números digitados
-game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares e se dá para entrar ficam no Inspetor
+game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
+game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
+game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
+game/world/fountain.tscn    o chafariz da praça; os canteiros são o flower_bed.tscn, e os postes, o globe_post.tscn
+game/world/city_gate.tscn   o portal "Bem-vindos a Ivaiporã", sobre a estrada
 game/world/stage.tscn       o palco da pracinha do centro comercial, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
 game/world/rack.gdshader    a frente dos armários do data center, com as luzinhas; o rack_lights.gd obedece à opção "Luz piscando"
@@ -503,7 +507,7 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **As teclas de número** chegam ao cofre antes da arma (`_input` vem antes de `_unhandled_input`), e só enquanto o jogador está digitando.
 - **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.
 - **Cada loja esconde o que está atrás dela** (`OccluderInstance3D`), e os preços só são desenhados a até 22 m. O telhado fica abaixo de `OpenArea.ROOF_HEIGHT`, para nenhum zumbi nascer dentro.
-- **O tamanho da clareira** de cada parada vem de `CornRules.clearing`: a do centro comercial tem 5 m a mais de cada lado. A névoa e a neblina seguem a mesma conta.
+- **O tamanho da clareira** de cada parada vem de `CornRules.clearing`: a do centro comercial tem 5 m a mais de cada lado e no fundo. A névoa e a neblina seguem a mesma conta.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

@@ -19,6 +19,12 @@ const RECESS := 0.95  # m from the glass of a closed shop to the wall behind
 const DOOR_SIDE := 0.35
 const DOOR_TOP := 2.6
 const LAYER_WORLD := 1
+const LAYER_BLOCKERS := 8  # physics layer 4: only the players bump into it
+## The counter of an open shop, along the wall on the right, from one corner to the other. The tag
+## on that wall is over it.
+const COUNTER_FROM := Vector3(1.95, 0.0, -4.7)
+const COUNTER_TO := Vector3(2.55, 1.0, -2.5)
+const WITH_MANNEQUINS: Array[ShopGoods.Kind] = [ShopGoods.Kind.CLOTHES, ShopGoods.Kind.SPORTS]
 
 const FRAME := Color(0.13, 0.12, 0.14)
 const FLOOR := Color(0.42, 0.38, 0.34)
@@ -40,13 +46,14 @@ const PRICE_RANGE := 22.0  # m from the camera
 ## True to go in.
 @export var is_open := false
 @export var floors := 1
-## Mannequins in the window, or shelves.
-@export var mannequins := false
+## What it sells (X273-A).
+@export var kind := ShopGoods.Kind.CLOTHES
 @export var number := 1
 
 var _art := BlockArt.new()
 var _prices: Array[CodeTag] = []
 var _random := RandomNumberGenerator.new()
+var _goods := ShopGoods.new(_random)
 
 @onready var _name: Label3D = $Name
 @onready var _light: OmniLight3D = $Light
@@ -61,12 +68,15 @@ func _ready() -> void:
 	else:
 		_build_closed()
 	_build_front()
-	if mannequins:
+	_build_back()
+	if kind in WITH_MANNEQUINS:
 		_add_mannequins()
-	else:
-		_add_window_shelves()
+	_fill_window()
+	_goods.hang_outside(kind)
 	_art.build()
 	add_child(_art)
+	_goods.name = "Goods"
+	add_child(_goods)
 	_add_prices()
 
 
@@ -142,7 +152,22 @@ func _build_open() -> void:
 	_add_solid(Vector3(DOOR_SIDE, DOOR_TOP, -WALL), lintel, color, false)
 	_add_glass(left, DOOR_SIDE - 0.1)
 	_add_strip(Vector3(0, CEILING - 0.05, -2.8), 3.0)
-	_add_inside_shelf(left)
+	_furnish(left)
+
+
+## The sides and the back, for the shops at the end of a row: a dark strip by the ground, a door, a
+## window and the box of the air conditioner.
+func _build_back() -> void:
+	var half := WIDTH / 2.0
+	var back := -DEPTH
+	var from := Vector3(-half - 0.02, 0, back - 0.02)
+	_add_block(from, Vector3(-half, 0.5, -0.05), color.darkened(0.5))
+	_add_block(Vector3(half, 0, from.z), Vector3(half + 0.02, 0.5, -0.05), color.darkened(0.5))
+	_add_block(from, Vector3(half + 0.02, 0.5, back), color.darkened(0.5))
+	_add_block(Vector3(-1.9, 0, back - 0.05), Vector3(-0.9, 2.1, back), FRAME.lightened(0.15))
+	_add_block(Vector3(0.6, 1.7, back - 0.04), Vector3(1.8, 2.3, back), FRAME)
+	_add_block(Vector3(0.7, 2.7, back - 0.35), Vector3(1.6, 3.3, back), Color(0.62, 0.62, 0.6))
+	_add_block(Vector3(0.78, 2.78, back - 0.37), Vector3(1.3, 3.22, back), FRAME)
 
 
 ## The sign, the awning and, over a second floor, its windows.
@@ -199,19 +224,14 @@ func _add_mannequins() -> void:
 	add_child(picture)
 
 
-func _add_window_shelves() -> void:
+func _fill_window() -> void:
 	var from := -WIDTH / 2.0 + 0.25
 	var to := DOOR_SIDE - 0.15 if is_open else -from
-	var heights: Array[float] = [SILL, SILL + 0.65, SILL + 1.3]
-	var z := -0.36 if is_open else -0.62
-	var goods := _add_goods(to - from, heights, number)
-	goods.position = Vector3((from + to) / 2.0, 0, z)
-	for height in heights.slice(1):
-		_add_block(Vector3(from, height - 0.04, z - 0.2), Vector3(to, height, z + 0.2), SHELF)
+	_goods.fill_window(kind, from, to, -0.38 if is_open else -0.62, SILL)
 
 
-## Along the wall on the left, behind the window.
-func _add_inside_shelf(left: float) -> void:
+## A shelf along the wall on the left, behind the window, and the counter on the right.
+func _furnish(left: float) -> void:
 	var from := Vector3(left, 0, -4.6)
 	var to := Vector3(left + 0.5, 1.9, -1.4)
 	_add_collision(from, to)
@@ -219,23 +239,29 @@ func _add_inside_shelf(left: float) -> void:
 	var heights: Array[float] = [0.15, 0.7, 1.25]
 	for height in heights:
 		_add_block(Vector3(from.x, height - 0.05, from.z), Vector3(to.x, height, to.z), SHELF)
-	var goods := _add_goods(to.z - from.z, heights, number + 100)
-	goods.transform = Transform3D(
-		Basis(Vector3.UP, PI / 2.0), Vector3(left + 0.28, 0, (from.z + to.z) / 2.0)
-	)
+	_add_collision(COUNTER_FROM, COUNTER_TO)
+	_add_block(COUNTER_FROM, COUNTER_TO - Vector3.UP * 0.05, sign_color.darkened(0.25))
+	var edge := Vector3(COUNTER_FROM.x - 0.05, COUNTER_TO.y - 0.05, COUNTER_FROM.z - 0.05)
+	_add_block(edge, COUNTER_TO + Vector3.BACK * 0.05, SHELF)
+	_block_the_top()
+	var shelf := Vector3(left + 0.28, 0, (from.z + to.z) / 2.0)
+	var counter := (COUNTER_FROM + COUNTER_TO) / 2.0
+	counter.y = COUNTER_TO.y
+	_goods.furnish(kind, shelf, to.z - from.z, heights, counter)
 
 
-func _add_goods(length: float, heights: Array[float], seed_number: int) -> Products:
-	var goods := Products.new()
-	goods.length = length
-	goods.shelves = heights
-	goods.depths = [0.0] as Array[float]
-	goods.spacing = 0.3
-	goods.size = Vector3(0.24, 0.36, 0.2)
-	goods.number = seed_number
-	goods.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(goods)
-	return goods
+## Nobody stands on the counter, out of the reach of the zombies. The shots go through.
+func _block_the_top() -> void:
+	var box := BoxShape3D.new()
+	box.size = Vector3(COUNTER_TO.x - COUNTER_FROM.x, 2.0, COUNTER_TO.z - COUNTER_FROM.z)
+	var shape := CollisionShape3D.new()
+	shape.shape = box
+	var body := StaticBody3D.new()
+	body.collision_layer = LAYER_BLOCKERS
+	body.collision_mask = 0
+	body.position = (COUNTER_FROM + COUNTER_TO) / 2.0 + Vector3.UP * 1.5
+	body.add_child(shape)
+	add_child(body)
 
 
 ## Common prices, so that the tags of the code do not stand out (N289-A).
