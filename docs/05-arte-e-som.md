@@ -117,6 +117,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 
 - **Posto Estrela** (v0.5.17; o nome é da v0.5.18, X257): vermelho e branco, com a cobertura acesa, 2 bombas, a loja "Estrela Conveniência" (gôndola, geladeira, balcão e cardápio) e a placa de preços na rua, com preços comuns: comum a 6,29, aditivada a 6,49 e diesel a 6,15.
 - **Central de Dados** (v0.5.19, X258-A): frio e azulado, com uma faixa de luz azul na fachada, piso claro, 4 fileiras de armários pretos com luzinhas azuis, verdes e laranja, cabos no teto, canos e cilindros de gás vermelhos e uma mesa de controle com 3 telas. As luzinhas mudam devagar, em 2 a 6 s, e ficam paradas com a opção "Luz piscando" desligada.
+- **Shopping** (v0.5.20, X261-A): abandonado, em tons de rosa e roxo escuros, com uma faixa de luz rosa na fachada. Dentro, 6 vitrines (Moda, Calçados, Festas, Brinquedos, Esportes e Livraria), com manequins sem rosto ou prateleiras meio vazias, 2 bancos com plantas e o palco com uma torre de caixas de som. Com o som ligado, uma luz passa devagar do rosa ao laranja e anéis saem do palco pelo chão, um a cada 1,4 s, sem piscar.
 - **Sem piadas de programação** (X256-B): os textos do cenário servem para qualquer pessoa.
 - **O armário de primeiros socorros** e a maleta (v0.5.18, RF-74) são verdes, com a cruz branca, e feitos com formas simples. A cruz vermelha não é usada: é um emblema protegido por lei.
 
@@ -267,6 +268,7 @@ O repositório é público, então:
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
 | Fogo no posto | `fire.ogg` | [563138 · Foley_Object_Flame_Thrower_Loop_Stereo](https://freesound.org/s/563138/) (em loop) | Nox_Sound | CC0 |
 | Gás na Central de Dados | `gas.ogg` | O alarme: [832414 · Factory Warning Buzzer](https://freesound.org/s/832414/). O chiado: [861613 · Compressed Air Pressure Release Valve Loop (Synthetic)](https://freesound.org/s/861613/). Juntos num arquivo só, de 15 s, sem loop (X259-A) | qubodup e kkenny101 | CC0 |
+| Música do shopping | `mall_music.ogg` | [464924 · (Bossa Nova Loop) Thank You for Shopping!](https://freesound.org/s/464924/) (15 s, com menos graves e agudos, para parecer caixa de som de loja, X262-A) | plasterbrain | CC0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |

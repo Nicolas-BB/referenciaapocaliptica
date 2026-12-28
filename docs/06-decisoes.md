@@ -1781,3 +1781,16 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X258-A | O data center ganha um visual frio e azulado: piso claro, fileiras de armários com luzinhas que mudam devagar, cabos no teto, cilindros de gás vermelhos e o nome "Central de Dados" na fachada, sem piadas de programação |
 | X259-A | Ao ligar, um alarme curto e depois o chiado do gás |
 | W96-A | O painel da armadilha fica dentro do prédio, ao lado da porta da frente |
+| X260 | (proposto) O som do gás é a opção A, buzina de fábrica com ar comprimido: saiu na v0.5.19, sem o usuário ter escolhido entre as três |
+
+## Rodada 141 · Shopping e a armadilha de som (2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N271-A | Com o som ligado, os zumbis ignoram os jogadores e se juntam em volta do palco |
+| N272-A | Quem chega a uns 2 m de um zumbi leva golpe, para o meio deles não virar um abrigo |
+| N273-A | O som chama todos os zumbis da área do shopping, menos o Vulto, que é da névoa |
+| N274-A | Quando o som acaba, eles voltam na hora a perseguir o jogador mais perto |
+| X261-A | Um shopping abandonado: vitrines, manequins, bancos, plantas e um palco com caixas de som no meio |
+| X262-A | Toca uma música animada de loja, em contraste com o terror |
+| W97-A | O painel fica dentro, ao lado da porta da frente, longe do palco |

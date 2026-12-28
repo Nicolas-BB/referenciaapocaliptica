@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/lure_trap.gd" id="1_trap"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/mall_music.ogg" id="3_music"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
+albedo_color = Color(0.2, 0.18, 0.24, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knob"]
+albedo_color = Color(0.85, 0.65, 0.2, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+material = SubResource("StandardMaterial3D_box")
+size = Vector3(0.7, 0.8, 0.16)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_knob"]
+material = SubResource("StandardMaterial3D_knob")
+top_radius = 0.08
+bottom_radius = 0.09
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_slider"]
+material = SubResource("StandardMaterial3D_knob")
+size = Vector3(0.07, 0.04, 0.04)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_trap"]
+properties/0/path = NodePath(".:state")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="LureTrap" type="Node3D" groups=["traps"]]
+editor_description = "A armadilha de som (N258-A): o painel que se paga com o E; o nó Area, de onde os zumbis são chamados; e o nó Sound, para onde eles vão. A origem fica no chão, embaixo do painel, que fica virado para +Z. Uma peça para qualquer mapa: basta mover o Area e o Sound e mudar o tamanho em area_size."
+script = ExtResource("1_trap")
+action = "Ligar o som"
+
+[node name="Panel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Panel"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_box")
+
+[node name="Knob" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.18, 0.02, 0.11)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_knob")
+
+[node name="Slider1" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.08, 0.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_slider")
+
+[node name="Slider2" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.04, 0.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_slider")
+
+[node name="Slider3" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0.04, 0.1)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_slider")
+
+[node name="Lamp" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.09)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Warning" type="Label3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.085)
+pixel_size = 0.0025
+text = "SOM DO PALCO"
+font_size = 36
+outline_size = 0
+
+[node name="Area" type="Node3D" parent="."]
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Area"]
+stream = ExtResource("3_music")
+bus = &"Effects"
+
+[node name="Glow" type="OmniLight3D" parent="Area/Sound"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+visible = false
+light_energy = 3.0
+omni_range = 9.0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_trap")

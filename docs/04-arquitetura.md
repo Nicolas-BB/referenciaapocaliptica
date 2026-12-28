@@ -108,7 +108,11 @@ game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três
 game/world/trap.gd          uma armadilha paga, para qualquer mapa: o painel, o estado e o relógio; cada tipo estende este arquivo
 game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do flames.gdshader
 game/world/gas_trap.tscn    a armadilha de gás do data center, com as nuvens do mist.gdshader
-game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo, lentidão do gás e os textos
+game/world/lure_trap.tscn   a armadilha de som do shopping, com os anéis no chão do sound_rings.gdshader
+game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo, lentidão do gás, alcance do som e os textos
+game/world/shop_front.tscn  a vitrine de uma loja fechada, com manequins ou prateleiras; o nome e a cor ficam no Inspetor
+game/world/stage.tscn       o palco do shopping, com a torre de caixas de som
+game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
 game/world/rack.gdshader    a frente dos armários do data center, com as luzinhas; o rack_lights.gd obedece à opção "Luz piscando"
 game/world/ceiling_lines.gd os cabos e os canos do teto do data center, desenhados de uma vez só
 game/world/products.gd      os produtos de uma prateleira ou geladeira, desenhados de uma vez só
@@ -474,6 +478,7 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O dano do fogo** usa `Zombie.full_health`, a vida com que o zumbi nasceu, e chama `take_damage` direto: sem um jogador por trás, ninguém ganha dinheiro.
 - **As labaredas** são cartões presos ao chão, desenhados de uma vez só, com a forma calculada pelo `flames.gdshader`. A luz varia devagar, sem piscar. O menu prepara o efeito antes, para o jogo não engasgar no primeiro fogo.
 - **A lentidão do gás** (N267-A a N270-A): a cada quadro da física, a `GasTrap` chama `slow_down` em cada zumbi dentro da área, só no servidor. O zumbi que passa um quadro sem essa chamada volta ao normal sozinho: não há nada para desfazer quando ele sai, morre ou o gás acaba.
+- **O som que atrai** (N271-A a N274-A) segue a mesma ideia: a cada quadro da física, a `LureTrap` chama `lure` em cada zumbi da área, só no servidor. Enquanto é chamado, o zumbi troca o alvo dado pela `Horde` por quem estiver a até 2 m ou, sem ninguém, pelo som. Sem as chamadas, vale de novo o alvo da `Horde`, que escolhe a cada 0,5 s.
 - **A névoa branca** é de cada PC: a `Fog` pergunta à `GasTrap` quanto gás há na câmera (`gas_at`) e encurta a visão. De fora, o que se vê são nuvens no mesmo desenho da névoa rasteira. Num mapa sem o nó `Fog`, o gás funciona, mas só com as nuvens.
 - **Partida nova:** a `Horde` chama `clear` em todas.
 

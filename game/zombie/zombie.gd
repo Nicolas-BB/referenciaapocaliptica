@@ -111,6 +111,8 @@ var _tear_wait := BarricadeRules.TEAR_TIME  # server only: s until it tears off 
 var _was_in_reach := false  # server only
 var _attack_wait := 0.0  # server only: s until the next hit
 var _slowed_at := -INF  # server only: the last physics frame in which something slowed it down
+var _lured_at := -INF  # server only: the last physics frame in which a sound called it
+var _lure := Vector3.ZERO  # server only: where that sound is
 var _dead_left := 0.0  # server only: s until a dead zombie is removed
 var _attack_left := 0.0  # s of the attack still to show
 var _last_place := Vector3.ZERO  # on the map or, riding, inside the bus
@@ -252,6 +254,14 @@ func slow_down() -> void:
 	_slowed_at = Engine.get_physics_frames()
 
 
+## Server only, at every physics frame in which the sound at [param point] calls it (N271-A): it
+## leaves the players and goes there. Without the calls, the horde soon gives it a target again
+## (N274-A).
+func lure(point: Vector3) -> void:
+	_lured_at = Engine.get_physics_frames()
+	_lure = point
+
+
 ## Server only: true while nobody walks to where it is, or where it died: in the yard of its entry,
 ## or hanging on to the bus. A power-up left there would be lost (W17-A).
 func is_outside() -> bool:
@@ -367,6 +377,11 @@ func _physics_process(delta: float) -> void:
 		_climb_in(delta)
 		return
 	var walk := Vector3.ZERO
+	# The trap may work before or after it in the same frame.
+	var now := Engine.get_physics_frames()
+	var lured := now - _lured_at <= 1
+	if lured:
+		target = _player_too_close()
 	if _burster != null and _burster.is_lit():
 		if _burster.burn(delta):
 			take_damage(health)  # nobody earns for it
@@ -376,8 +391,9 @@ func _physics_process(delta: float) -> void:
 		walk = _walk_towards(_stalker.goal(delta))
 	elif is_instance_valid(target):
 		walk = _walk_towards(target.global_position)
-	# The trap may work before or after it in the same frame.
-	var pace := TrapRules.GAS_PACE if Engine.get_physics_frames() - _slowed_at <= 1 else 1.0
+	elif lured:
+		walk = _walk_to_sound()
+	var pace := TrapRules.GAS_PACE if now - _slowed_at <= 1 else 1.0
 	velocity.x = walk.x * pace
 	velocity.z = walk.z * pace
 	if is_on_floor():
@@ -630,6 +646,30 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
 	return to_corner.normalized() * speed
+
+
+## Up to its own distance from the sound that calls it, then it stands there, facing it.
+func _walk_to_sound() -> Vector3:
+	var to_sound := _lure - global_position
+	to_sound.y = 0.0
+	if to_sound.length() <= TrapRules.lure_stop(get_instance_id()):
+		_face(to_sound)
+		return Vector3.ZERO
+	return _walk_towards(_lure)
+
+
+## The nearest standing player so close that the sound does not hold it (N272-A), or null.
+func _player_too_close() -> Player:
+	var nearest: Player = null
+	var least := INF
+	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
+		var away := global_position.distance_to(player.global_position)
+		if away >= least or not player.health.is_standing():
+			continue
+		if TrapRules.breaks_lure(global_position, player.global_position):
+			nearest = player
+			least = away
+	return nearest
 
 
 ## Server only, outside: straight to the front of the entry, then through the opening to the

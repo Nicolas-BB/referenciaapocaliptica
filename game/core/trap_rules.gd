@@ -17,6 +17,10 @@ const FIRE_HITS := 10  # until it burns down any whole zombie, in any wave: 5 s
 
 const GAS_PACE := 0.4  # times how fast a zombie walks and hits in the gas (N267-A, N268-A)
 
+const LURE_REACH := 2.0  # m: the sound does not hold a zombie this close to a player (N272-A)
+const LURE_STOPS := Vector2(3.0, 4.8)  # m from the sound: where the first and the last ones stop
+const LURE_PLACES := 5  # different distances between those two, for the crowd to spread
+
 
 ## True when the feet of the player are close enough to the panel. The server adds a little
 ## [param slack], since the position it knows comes from the owner.
@@ -54,6 +58,19 @@ static func is_inside(place: Vector3, size: Vector3) -> bool:
 ## [param full_health]. Rounded up, so that it always burns down in time.
 static func fire_damage(full_health: int) -> int:
 	return ceili(full_health / float(FIRE_HITS))
+
+
+## m from the sound where a zombie stops, for its own [param number]: always the same for each one.
+static func lure_stop(number: int) -> float:
+	var share := float(posmod(number, LURE_PLACES)) / (LURE_PLACES - 1)
+	return lerpf(LURE_STOPS.x, LURE_STOPS.y, share)
+
+
+## True when a zombie called by the sound, at [param zombie], goes for the player at
+## [param player] (N272-A).
+static func breaks_lure(zombie: Vector3, player: Vector3) -> bool:
+	var sideways := Vector2(player.x - zombie.x, player.z - zombie.z).length()
+	return sideways <= LURE_REACH and absf(player.y - zombie.y) <= HealthRules.ATTACK_HEIGHT
 
 
 ## The key and the text by the panel, with no key when there is nothing to do. [param action] is
