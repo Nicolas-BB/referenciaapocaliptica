@@ -2,7 +2,7 @@ class_name Burster
 extends Node3D
 ## What makes a zombie burst (E18, PES-41): the "Estufado" has one, in place of the attack.
 ## The server lights the fuse when the zombie reaches its target, and it bursts when the fuse
-## ends or as soon as it dies (N148-A), except by the "Formatar" (N160-A). The blast hurts the
+## ends or as soon as it dies (N148-A), except by "Limpa Tudo" (N160-A). The blast hurts the
 ## players and the other zombies around, unless a wall is between (N149-A, N150-A, N158-A);
 ## one more of its kind killed by it bursts on the next frame (N159-A). Two messages tell
 ## every PC: the belly swells, and it burst.

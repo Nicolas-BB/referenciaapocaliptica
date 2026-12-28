@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/medkit_cabinet.gd" id="1_cabinet"]
+[ext_resource type="PackedScene" path="res://game/player/models/medkit.tscn" id="2_medkit"]
+[ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="3_font"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
+albedo_color = Color(0.8, 0.8, 0.77, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_inside"]
+albedo_color = Color(0.75, 0.85, 0.78, 1)
+emission_enabled = true
+emission = Color(0.6, 0.95, 0.72, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_green"]
+albedo_color = Color(0.12, 0.5, 0.27, 1)
+emission_enabled = true
+emission = Color(0.1, 0.55, 0.28, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = SubResource("StandardMaterial3D_inside")
+size = Vector3(0.66, 0.6, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = SubResource("StandardMaterial3D_white")
+size = Vector3(0.04, 0.6, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_white")
+size = Vector3(0.74, 0.04, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+material = SubResource("StandardMaterial3D_green")
+size = Vector3(0.74, 0.18, 0.2)
+
+[node name="MedkitCabinet" type="Node3D" groups=["medkit_cabinets"]]
+editor_description = "O armário de primeiros socorros (RF-74, W95-A), onde se compra o kit médico. A origem fica no chão, encostada na parede, e a frente é o +Z."
+script = ExtResource("1_cabinet")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.01)
+mesh = SubResource("BoxMesh_back")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.4, 0.11)
+mesh = SubResource("BoxMesh_side")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.4, 0.11)
+mesh = SubResource("BoxMesh_side")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.11)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Middle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.11)
+mesh = SubResource("BoxMesh_board")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.1)
+mesh = SubResource("BoxMesh_sign")
+
+[node name="Name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.205)
+pixel_size = 0.002
+text = "PRIMEIROS SOCORROS"
+font = ExtResource("3_font")
+font_size = 48
+outline_size = 0
+
+[node name="KitLow" parent="." instance=ExtResource("2_medkit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 1.22, 0.12)
+
+[node name="KitHigh" parent="." instance=ExtResource("2_medkit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.52, 0.12)

@@ -1,8 +1,9 @@
 class_name StalkerRules
 extends RefCounted
-## Pure rules for the 404, the zombie that only exists in the fog (N220-A, N221-A, N240-A): it
-## runs in, hits once, goes back out of sight and comes again from another side. How strong it is
-## is in [ZombieKinds]. The values are proposed, to be tuned by playing.
+## Pure rules for the "Vulto", the zombie that only exists in the fog (N220-A, N221-A, N240-A),
+## called "404" in the comments of the code, its first name (X257): it runs in, hits once, goes
+## back out of sight and comes again from another side. How strong it is is in [ZombieKinds]. The
+## values are proposed, to be tuned by playing.
 
 ## CHARGE: straight to the player. BACK: away from her. CIRCLE: around her, out of sight. LEAVE:
 ## she left the fog, and it goes away for good (N222-A).

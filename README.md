@@ -11,8 +11,8 @@ Os modelos e as animações dos zumbis e dos personagens e os modelos do grampea
 Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
 - [Stapler 12](https://freesound.org/s/759397/), de Geoff-Bremner-Audio ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): o tiro do Grampeador
-- [swoosh-1.mp3](https://freesound.org/s/585257/), de lesaucisson (CC0): o tiro da Daily
-- [Toss.ogg](https://freesound.org/s/536764/), de egomassive ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o tiro da Sprint
+- [swoosh-1.mp3](https://freesound.org/s/585257/), de lesaucisson (CC0): o tiro da Escopeta
+- [Toss.ogg](https://freesound.org/s/536764/), de egomassive ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o tiro da Metralhadora
 - [Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/), de Nightflame (CC0): a régua no ar
 - [Rolled paper,slapping 8](https://freesound.org/s/131359/), de nahmandub (CC0): a régua no zumbi
 - [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga
@@ -24,11 +24,11 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
 - [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
 - [Messy Splat 3a](https://freesound.org/s/237928/), de FoolBoyMedia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), misturado com [Muffled Boom](https://freesound.org/s/191697/), de UnderlinedDesigns (CC0): a explosão do Estufado
-- [Barcode Scanner Beep](https://freesound.org/s/883510/), de Qvantor (CC0): o bipe da Deadline
-- [paper explosion.wav](https://freesound.org/s/264167/), de Reitanna (CC0), misturado com [paper_debris.wav](https://freesound.org/s/45825/), de themfish ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o estouro da Deadline
+- [Barcode Scanner Beep](https://freesound.org/s/883510/), de Qvantor (CC0): o bipe do Leitor a Laser
+- [paper explosion.wav](https://freesound.org/s/264167/), de Reitanna (CC0), misturado com [paper_debris.wav](https://freesound.org/s/45825/), de themfish ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o estouro do Leitor a Laser
 - [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
 - [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
-- [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado
+- [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado e o kit médico
 - [Heartbeat loop](https://freesound.org/s/506909/), de StarNinjas37 (CC0): o coração
 - [Sneakers wood (Footsteps SFX Free)](https://freesound.org/s/874028/), de heyheytheree ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): os passos
 - [Crowd Of Zombies Groaning](https://freesound.org/s/764032/), de ShangusBurger (CC0): a horda no começo da onda
@@ -40,7 +40,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Spacey 1up/Power up](https://freesound.org/s/220173/), de GameAudio (CC0): o power-up
 - [Vintage Camera Flash Powder and Shutter](https://freesound.org/s/232130/), de Werra (CC0): a Fotografia
 - [coffeedrinking.aif](https://freesound.org/s/482887/), de ssalo (CC0): o Café
-- [3D Printer](https://freesound.org/s/258148/), de reynoldsconor (CC0): a impressora "Refatorar" trabalhando
+- [3D Printer](https://freesound.org/s/258148/), de reynoldsconor (CC0): a impressora "Oficina" trabalhando
 - [microwave ding.WAV](https://freesound.org/s/11587/), de samplecat (CC0): a arma pronta na impressora
 - [Wood Crack 4](https://freesound.org/s/183451/), de utsuru (CC0): uma tábua arrancada
 - [Cracking wood](https://freesound.org/s/501302/), de JappeHallunken (CC0): a outra tábua arrancada

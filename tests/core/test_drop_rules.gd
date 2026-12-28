@@ -87,9 +87,9 @@ func test_the_gun_blinks_in_the_last_3_s() -> void:
 
 func test_the_text_shows_the_gun_and_its_ammo() -> void:
 	var daily := DropRules.prompt("E", DAILY, false, 6, 30)
-	assert_eq(daily, PackedStringArray(["E", "Pegar Daily · 6 / 30"]))
+	assert_eq(daily, PackedStringArray(["E", "Pegar Escopeta · 6 / 30"]))
 	var sprint := DropRules.prompt("E", SPRINT, false, 0, 0)
-	assert_eq(sprint, PackedStringArray(["E", "Pegar Sprint · 0 / 0"]))
+	assert_eq(sprint, PackedStringArray(["E", "Pegar Metralhadora · 0 / 0"]))
 
 
 func test_the_pistol_shows_the_infinite_reserve() -> void:
@@ -99,13 +99,13 @@ func test_the_pistol_shows_the_infinite_reserve() -> void:
 
 func test_a_gun_she_has_cannot_be_picked_and_shows_no_key() -> void:
 	var daily := DropRules.prompt("E", DAILY, true, 6, 30)
-	assert_eq(daily, PackedStringArray(["", "Você já tem a Daily"]))
+	assert_eq(daily, PackedStringArray(["", "Você já tem a Escopeta"]))
 	var pistol := DropRules.prompt("E", PISTOL, true, 12, WeaponRules.INFINITE)
 	assert_eq(pistol, PackedStringArray(["", "Você já tem o Grampeador"]))
 	var deploy := DropRules.prompt("E", WeaponRules.Weapon.DEPLOY, true, 4, 20)
-	assert_eq(deploy, PackedStringArray(["", "Você já tem o Deploy"]))
+	assert_eq(deploy, PackedStringArray(["", "Você já tem o Megafone"]))
 	var deadline := DropRules.prompt("E", WeaponRules.Weapon.DEADLINE, true, 10, 40)
-	assert_eq(deadline, PackedStringArray(["", "Você já tem a Deadline"]))
+	assert_eq(deadline, PackedStringArray(["", "Você já tem o Leitor a Laser"]))
 
 
 func test_the_ammo_said_by_the_player_stays_inside_the_gun() -> void:

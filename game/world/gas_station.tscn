@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://game/world/shop_shelf.tscn" id="11_shelf"]
 [ext_resource type="PackedScene" path="res://game/world/shop_fridge.tscn" id="12_fridge"]
 [ext_resource type="PackedScene" path="res://game/world/fire_trap.tscn" id="13_trap"]
+[ext_resource type="PackedScene" path="res://game/world/medkit_cabinet.tscn" id="14_medkit_cabinet"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
 albedo_color = Color(0.62, 0.62, 0.66, 1)
@@ -237,15 +238,15 @@ mesh = SubResource("BoxMesh_shop_band")
 [node name="Name" type="Label3D" parent="ShopArt"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.86, 3.12, 0)
 pixel_size = 0.006
-text = "CACHE CONVENIÊNCIA"
+text = "ESTRELA CONVENIÊNCIA"
 font_size = 72
 outline_size = 0
 
 [node name="Hours" type="Label3D" parent="ShopArt"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29.95, 2.25, 3.2)
 pixel_size = 0.004
-text = "ABERTO 24/7
-SEM DEPLOY NA SEXTA"
+text = "ABERTO
+24 HORAS"
 font_size = 40
 outline_size = 0
 modulate = Color(1, 0.85, 0.4, 1)
@@ -279,9 +280,9 @@ mesh = SubResource("BoxMesh_register")
 [node name="Menu" type="Label3D" parent="ShopArt"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38.5, 2.2, 4.68)
 pixel_size = 0.005
-text = "PÃO DE QUEIJO   R$ 4,04
-COXINHA   R$ 5,00
-FIADO   403"
+text = "PÃO DE QUEIJO   R$ 5,50
+COXINHA   R$ 7,90
+CAFÉ   R$ 4,00"
 font_size = 48
 outline_size = 0
 modulate = Color(1, 0.9, 0.7, 1)
@@ -329,7 +330,7 @@ mesh = SubResource("BoxMesh_band")
 [node name="Name" type="Label3D" parent="CanopyArt"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.42, 4.72, 0)
 pixel_size = 0.004
-text = "POSTO CACHE"
+text = "POSTO ESTRELA"
 font_size = 64
 outline_size = 0
 
@@ -384,7 +385,7 @@ mesh = SubResource("BoxMesh_totem_top")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.22)
 pixel_size = 0.006
 text = "POSTO
-CACHE"
+ESTRELA"
 font_size = 80
 outline_size = 0
 
@@ -392,7 +393,7 @@ outline_size = 0
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.95, -0.22)
 pixel_size = 0.006
 text = "POSTO
-CACHE"
+ESTRELA"
 font_size = 80
 outline_size = 0
 
@@ -400,11 +401,11 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0.19)
 pixel_size = 0.005
 text = "COMUM
-4,04
+6,29
 ADITIVADA
-5,00
+6,49
 DIESEL
-5,03"
+6,15"
 font_size = 64
 outline_size = 0
 modulate = Color(0.12, 0.1, 0.1, 1)
@@ -413,11 +414,11 @@ modulate = Color(0.12, 0.1, 0.1, 1)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.45, -0.19)
 pixel_size = 0.005
 text = "COMUM
-4,04
+6,29
 ADITIVADA
-5,00
+6,49
 DIESEL
-5,03"
+6,15"
 font_size = 64
 outline_size = 0
 modulate = Color(0.12, 0.1, 0.1, 1)
@@ -461,6 +462,9 @@ omni_range = 11.0
 [node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, -1.5)
 weapon = 1
+
+[node name="MedkitCabinet" parent="." instance=ExtResource("14_medkit_cabinet")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, 0.8)
 
 [node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -4.7)

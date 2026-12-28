@@ -1,6 +1,6 @@
 class_name UpgradeMachine
 extends Node3D
-## The machine that upgrades the guns (PES-62, RF-29): the 3D printer "Refatorar" (X229-A). It
+## The machine that upgrades the guns (PES-62, RF-29): the 3D printer "Oficina" (X257). It
 ## knows nothing of the map: any map, or the bus, may have it, as many times as it wants. The
 ## origin of the node is on the floor, against the wall, and the machine faces +Z.
 ## On the server: the state, the gun inside, who paid and the clock; the Synchronizer node sends

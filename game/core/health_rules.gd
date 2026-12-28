@@ -5,9 +5,11 @@ extends RefCounted
 ## and are where the zombies start: the waves of M3 make them stronger (W3-Ok).
 
 const PLAYER_HEALTH := 100  # with no coffee (B3-A); see CoffeeRules.max_health
-const REGEN_DELAY := 4.0  # s without damage before the health comes back (B3-A)
-const REGEN_RATE := 25.0  # health per second, up to the full health (B3-A)
-const ZOMBIE_DAMAGE := 25  # per hit (Z16-A)
+const REGEN_DELAY := 8.0  # s without damage before the health comes back (N263-B; was 4, B3-A)
+const REGEN_RATE := 10.0  # health per second: 100 in 10 s (N263-B; was 25, B3-A)
+## Per hit of a common zombie, in waves 1, 2, 3... The last one goes on for ever, and starts when
+## they begin to run (N262-A; was always 25, Z16-A).
+const ZOMBIE_DAMAGE: Array[int] = [10, 10, 15, 15, 20, 25]
 const ATTACK_INTERVAL := 1.0  # s between two hits (Z16-A)
 const FIRST_ATTACK_DELAY := 0.5  # s from reaching the player to the first hit (Z16-A)
 const ATTACK_REACH := 1.5  # m, sideways, between the zombie and the player (Z17-A)
@@ -18,6 +20,11 @@ const LOW_HEALTH := 30  # below it, the bar on the screen turns red (H27-B)
 ## True when the bar of [param health] shows the alert: red, with no blinking (H27-B).
 static func is_low(health: int) -> bool:
 	return health < LOW_HEALTH
+
+
+## What a hit of a common zombie of [param wave] takes (N262-A).
+static func zombie_damage(wave: int) -> int:
+	return ZOMBIE_DAMAGE[clampi(wave, 1, ZOMBIE_DAMAGE.size()) - 1]
 
 
 ## The health left after a hit: never below zero.

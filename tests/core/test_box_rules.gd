@@ -118,16 +118,16 @@ func test_during_the_draw_the_buyer_and_the_others_see_different_texts_with_no_k
 
 func test_the_waiting_gun_is_taken_with_the_key_to_interact() -> void:
 	var prompt := BoxRules.prompt("E", BoxRules.State.READY, SPRINT, false, false, false)
-	assert_eq(prompt, PackedStringArray(["E", "Pegar Sprint"]))
+	assert_eq(prompt, PackedStringArray(["E", "Pegar Metralhadora"]))
 	prompt = BoxRules.prompt("G", BoxRules.State.READY, SPRINT, false, false, false)
-	assert_eq(prompt, PackedStringArray(["G", "Pegar Sprint"]))
+	assert_eq(prompt, PackedStringArray(["G", "Pegar Metralhadora"]))
 
 
 func test_the_waiting_gun_she_has_fills_its_ammo() -> void:
 	var prompt := BoxRules.prompt("E", BoxRules.State.READY, DAILY, true, true, false)
-	assert_eq(prompt, PackedStringArray(["E", "Munição da Daily"]))
+	assert_eq(prompt, PackedStringArray(["E", "Munição da Escopeta"]))
 	prompt = BoxRules.prompt("E", BoxRules.State.READY, DEPLOY, true, true, false)
-	assert_eq(prompt, PackedStringArray(["E", "Munição do Deploy"]))
+	assert_eq(prompt, PackedStringArray(["E", "Munição do Megafone"]))
 
 
 func test_the_waiting_gun_she_has_with_full_ammo_does_nothing() -> void:

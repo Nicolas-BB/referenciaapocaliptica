@@ -32,12 +32,12 @@ func test_the_7_are_as_likely() -> void:  # N53-A, N193-A
 	assert_eq(PowerUpRules.pick(1.0), KIND.COFFEE)
 
 
-func test_the_names() -> void:
-	assert_eq(PowerUpRules.kind_name(KIND.FORMAT), "Formatar")
-	assert_eq(PowerUpRules.kind_name(KIND.HOTFIX), "Hotfix")
-	assert_eq(PowerUpRules.kind_name(KIND.BACKUP), "Backup")
+func test_the_names() -> void:  # X257
+	assert_eq(PowerUpRules.kind_name(KIND.FORMAT), "Limpa Tudo")
+	assert_eq(PowerUpRules.kind_name(KIND.HOTFIX), "Reparo Geral")
+	assert_eq(PowerUpRules.kind_name(KIND.BACKUP), "Munição Cheia")
 	assert_eq(PowerUpRules.kind_name(KIND.DOUBLE_MONEY), "PLR em Dobro")
-	assert_eq(PowerUpRules.kind_name(KIND.OVERCLOCK), "Overclock")
+	assert_eq(PowerUpRules.kind_name(KIND.OVERCLOCK), "Fúria")
 	assert_eq(PowerUpRules.kind_name(KIND.PHOTO), "Fotografia")  # X224-A
 	assert_eq(PowerUpRules.kind_name(KIND.COFFEE), "Café")
 

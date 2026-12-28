@@ -100,7 +100,7 @@ game/world/wall_weapon.tscn uma arma na parede: a placa com o modelo da arma, co
 game/world/door.tscn        uma porta paga: a placa, o texto para abrir, o som e o envio do "aberta" a todos
 game/world/barricade.tscn   uma entrada dos zumbis: o pátio, a moldura, a barreira das Bias, as tábuas, o texto, os sons e o envio das tábuas
 game/world/mystery_box.tscn a caixa misteriosa: a caixa, as armas que se alternam por cima, a roleta e o envio do estado do sorteio
-game/world/upgrade_machine.tscn a impressora "Refatorar", para qualquer mapa: a arma dentro dela, as luzes, os sons e o envio do estado
+game/world/upgrade_machine.tscn a impressora "Oficina", para qualquer mapa: a arma dentro dela, as luzes, os sons e o envio do estado
 game/player/gun_shop.gd     o que o jogador faz com o E perto das coisas do mapa (nó Shop da gun.tscn): acha a mais perto, mostra o texto e compra na parede, usa a caixa ou pega do chão
 game/player/upgrader.gd     o que o jogador faz na impressora (nó Upgrader da gun.tscn): o texto, o pedido de pagar e o de pegar
 game/player/upgrade_glow.gd o brilho azul das armas melhoradas
@@ -111,6 +111,9 @@ game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distânc
 game/world/products.gd      os produtos de uma prateleira ou geladeira, desenhados de uma vez só
 game/world/materials/       os materiais que servem a mais de uma cena
 game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor enviados quando mudam, a compra e a xícara na frente da câmera
+game/world/medkit_cabinet.tscn o armário de primeiros socorros, para qualquer mapa: só o lugar e o desenho
+game/player/medkits.tscn    o kit médico que a Bia leva: valor do servidor, a compra, o uso com o H, a maleta na frente da câmera e o ícone
+game/core/medkit_rules.gd   os números do kit médico: preço, tempo, distância e os textos
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
 game/core/class_rules.gd    as classes dos jogadores: nomes, vantagens e números
 game/core/coffee_rules.gd   os números da máquina de café: preços, efeitos, qual botão se olha e os textos
@@ -447,6 +450,17 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O gole é um aviso à parte** (`_start_drink`), e não uma dedução de "o nível subiu": quem entra no meio recebe os níveis de uma vez, e pareceria que todos estão bebendo.
 - **Quem usa os níveis:** o servidor, na vida máxima (`Health.full`), e o PC do dono, na velocidade (`Player._walk`, L1-A) e na recarga (`Gun._update_reload`).
 - **Perder e recomeçar:** `Health` tira um nível de cada quando o jogador vira espectador, e `GameOver` zera tudo antes de encher a vida da partida nova.
+
+#### Kit médico (RF-74)
+
+- **O armário** (`MedkitCabinet`, no grupo `medkit_cabinets`) não guarda nada nem fala com a rede: qualquer mapa pode receber um (W50-Ok). Ele precisa ficar a uns 3,5 m das portas pagas e das entradas com tábuas, porque elas também leem o E, e um toque valeria para as duas coisas.
+- **O kit é do jogador** (nó `Medkits` da `player.tscn`), que pertence ao servidor, como o café: o PC do dono pede para comprar e para usar, e o servidor confere quem pediu, a distância, o dinheiro, a vida e se a pessoa está livre.
+- **O uso é um aviso** (`_start_use`) a todos os PCs, e cada um conta os 2 s. Só o servidor gasta o kit e enche a vida, no fim.
+- **As mãos ocupadas** (`Player.has_hands_busy`): beber café ou usar o kit impede correr, atirar e começar o outro. Uma coisa nova desse tipo entra ali.
+
+#### Nomes no código (X257)
+
+Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os primeiros (`Weapon.DAILY`, `DeployRules`, `Kind.NOT_FOUND`...), porque trocá-los mexeria em dezenas de arquivos sem mudar o jogo. A lista do que virou o quê está no começo do [03-mecanicas.md](03-mecanicas.md).
 
 #### Armadilhas das regiões (RF-50)
 

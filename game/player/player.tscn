@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://game/player/gun.tscn" id="2_gun"]
@@ -17,6 +17,8 @@
 [ext_resource type="PackedScene" path="res://game/player/coffees.tscn" id="15_coffees"]
 [ext_resource type="PackedScene" path="res://game/player/models/coffee_cup.tscn" id="16_cup"]
 [ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="17_drink"]
+[ext_resource type="PackedScene" path="res://game/player/medkits.tscn" id="18_medkits"]
+[ext_resource type="PackedScene" path="res://game/player/models/medkit.tscn" id="19_medkit"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -84,6 +86,9 @@ far = 150.0
 [node name="Cup" parent="Camera3D" instance=ExtResource("16_cup")]
 visible = false
 
+[node name="Medkit" parent="Camera3D" instance=ExtResource("19_medkit")]
+visible = false
+
 [node name="Flashlight" parent="." instance=ExtResource("7_flashlight")]
 
 [node name="NameTag" type="Label3D" parent="."]
@@ -104,6 +109,8 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Hand" parent="." instance=ExtResource("6_hand")]
 
 [node name="Coffees" parent="." instance=ExtResource("15_coffees")]
+
+[node name="Medkits" parent="." instance=ExtResource("18_medkits")]
 
 [node name="Sounds" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

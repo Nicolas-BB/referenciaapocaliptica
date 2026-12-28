@@ -6,7 +6,8 @@ extends Node3D
 ## [constant SoundRules.STEP_RANGE], one every [constant SoundRules.STEP_DISTANCE] m walked on
 ## the floor and softer crouched (X157-A, N105-A, N106-A, N107-A); and, for the owner only, the
 ## heart while the health is low (X156-A, X159-A).
-## A drink of the coffee machine sounds up to the range of the steps (RF-70).
+## A drink of the coffee machine sounds up to the range of the steps (RF-70). A medical kit sounds
+## like the revive (RF-74).
 ## The owner hears her own sounds with no side (X154-A): the same nodes, with no panning.
 ## The steps come from how far she moved, as the animations do (L16-Ok): inside the bus, what
 ## counts is how she moves over its floor (K19-Ok).
@@ -49,6 +50,7 @@ func _ready() -> void:
 		for sound: AudioStreamPlayer3D in [_hit, _fall, _revive, _step, _drink]:
 			sound.panning_strength = 0.0
 	(_player.get_node("Coffees") as Coffees).drank.connect(_drink.play)
+	(_player.get_node("Medkits") as Medkits).started.connect(_revive.play)
 	_health.hurt.connect(_hit.play)
 	_health.state_changed.connect(_on_state_changed)
 	_last_place = _player.place

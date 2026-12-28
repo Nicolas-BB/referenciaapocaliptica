@@ -8,10 +8,10 @@ const DAILY := WeaponRules.Weapon.DAILY
 const SPRINT := WeaponRules.Weapon.SPRINT
 
 
-func test_the_guns_have_their_names() -> void:
+func test_the_guns_have_their_names() -> void:  # X257
 	assert_eq(WeaponRules.weapon_name(PISTOL), "Grampeador")
-	assert_eq(WeaponRules.weapon_name(DAILY), "Daily")
-	assert_eq(WeaponRules.weapon_name(SPRINT), "Sprint")
+	assert_eq(WeaponRules.weapon_name(DAILY), "Escopeta")
+	assert_eq(WeaponRules.weapon_name(SPRINT), "Metralhadora")
 
 
 func test_the_daily_spreads_8_pellets_of_15() -> void:
@@ -121,11 +121,11 @@ func test_buys_up_to_1_5_m_from_the_wall() -> void:
 
 func test_the_texts_by_the_wall() -> void:
 	var buy := WeaponRules.buy_prompt("E", DAILY, false, false, 750)
-	assert_eq(buy, PackedStringArray(["E", "Comprar Daily · R$ 750"]))
+	assert_eq(buy, PackedStringArray(["E", "Comprar Escopeta · R$ 750"]))
 	buy = WeaponRules.buy_prompt("E", SPRINT, false, false, 1250)
-	assert_eq(buy, PackedStringArray(["E", "Comprar Sprint · R$ 1.250"]))
+	assert_eq(buy, PackedStringArray(["E", "Comprar Metralhadora · R$ 1.250"]))
 	var ammo := WeaponRules.buy_prompt("E", DAILY, true, false, 300)
-	assert_eq(ammo, PackedStringArray(["E", "Munição da Daily · R$ 300"]))
+	assert_eq(ammo, PackedStringArray(["E", "Munição da Escopeta · R$ 300"]))
 	var full := WeaponRules.buy_prompt("E", SPRINT, true, true, 500)
 	assert_eq(full, PackedStringArray(["", "Munição cheia"]))
 

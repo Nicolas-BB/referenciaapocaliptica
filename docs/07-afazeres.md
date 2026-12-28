@@ -26,8 +26,9 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Dividir o `gun.gd`, para as classes caberem (D54-A, sem release)
 - [x] Classes de jogador (RF-69, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A, v0.5.16)
 - [x] Arte do posto de gasolina, com a armadilha de fogo (RF-50, N257-A a N260-A, X254-A, D55-A, v0.5.17)
-- [ ] Arte do data center, com a armadilha de gás (RF-50, N258-A, v0.5.18)
-- [ ] Arte do shopping, com a armadilha de som (RF-50, N258-A, v0.5.19)
+- [x] Nomes sem piadas de programação, dano menor nas primeiras ondas, regeneração mais lenta e kit médico (RF-74, X256-B, X257, N262-A a N266-A, W95-A, v0.5.18)
+- [ ] Arte do data center, com a armadilha de gás (RF-50, N258-A, D56-A, v0.5.19)
+- [ ] Arte do shopping, com a armadilha de som (RF-50, N258-A, D56-A, v0.5.20)
 - [ ] Sons definitivos do motor do ônibus e do sinal dos avisos
 - [ ] Voz do GPS do ônibus: a equipe grava (X232-A)
 - [ ] Teste em grupo e release v0.6.0
@@ -35,8 +36,8 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 ## Pendências do M5 · Variedade
 
 - [ ] Teste em grupo da v0.5.0 (PES-63)
-- [ ] Modelo 3D da impressora "Refatorar" (PES-62)
-- [ ] Voz do Deploy: a equipe grava "Caralho...", "Caraca..." e "...Craudeeeee"; depois, a arma entra na caixa (PES-30, D42-A)
+- [ ] Modelo 3D da impressora "Oficina" (PES-62)
+- [ ] Voz do Megafone: a equipe grava "Caralho...", "Caraca..." e "...Craudeeeee"; depois, a arma entra na caixa (PES-30, D42-A)
 
 ## Depois
 

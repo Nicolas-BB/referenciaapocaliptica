@@ -2,8 +2,9 @@ class_name GunShop
 extends Node
 ## What a player does with a tap on E by the things of the map (K6-A, K9-B, K13-Ok): buys a gun or
 ## its ammo on the wall (H13-A), pays and takes from the mystery box (H18-Ok, H19-Ok) and picks up a
-## gun on the floor (H20-Ok). The upgrade machine and the coffee machine have their own nodes, the
-## Upgrader and the Coffees; this one says which of them all is the closest.
+## gun on the floor (H20-Ok). The upgrade machine, the coffee machine and the first aid cabinet have
+## their own nodes, the Upgrader, the Coffees and the Medkits; this one says which of them all is
+## the closest.
 ## On the PC of the owner: the text and the tap. The server decides (L15-A): it takes the money,
 ## and the Gun, which keeps the guns she has, gives her the new one. Every request says the slot
 ## and the ammo of the gun in her hand, which may fall to the floor (N43-A).
@@ -25,8 +26,8 @@ func _ready() -> void:
 	_prompt.visible = false
 
 
-## Owner, every frame: the text by the closest wall gun, box, upgrade or coffee machine or gun on
-## the floor within reach, and a tap on E. Only standing; a colleague down within reach comes
+## Owner, every frame: the text by the closest wall gun, box, upgrade or coffee machine, cabinet or
+## gun on the floor within reach, and a tap on E. Only standing; a colleague down within reach comes
 ## first, and E revives her.
 func update(playing: bool, delta: float) -> void:
 	_buy_wait -= delta
@@ -34,7 +35,9 @@ func update(playing: bool, delta: float) -> void:
 	if playing and _player.health.is_standing() and _player.revive_target == null:
 		var wall := closest(WallWeapon.GROUP, WeaponRules.can_buy)
 		var coffee := _player.coffees.looked()
-		nearest = _nearest([wall, coffee, _closest_box(), gun.upgrader.closest(), _closest_drop()])
+		var cabinet := _player.medkits.closest()
+		var machine := gun.upgrader.closest()
+		nearest = _nearest([wall, coffee, cabinet, _closest_box(), machine, _closest_drop()])
 	_prompt.visible = nearest != null
 	_player.coffees.update(nearest as CoffeeMachine)
 	if nearest is WallWeapon:
@@ -43,6 +46,8 @@ func update(playing: bool, delta: float) -> void:
 		_update_box(nearest as MysteryBox)
 	elif nearest is UpgradeMachine:
 		gun.upgrader.update(nearest as UpgradeMachine, gun.gun_hand)
+	elif nearest is MedkitCabinet:
+		_player.medkits.offer()
 	elif nearest is DroppedWeapon:
 		_update_drop(nearest as DroppedWeapon)
 

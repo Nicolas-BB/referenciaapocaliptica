@@ -64,6 +64,8 @@ var health := WeaponRules.ZOMBIE_HEALTH
 var full_health := WeaponRules.ZOMBIE_HEALTH
 ## Server only: how fast it goes, in m/s. The horde sets it by the wave (N226-A).
 var speed := ZombieRules.SPEED
+## Server only: what a hit takes. The horde sets it by the wave (N262-A).
+var damage := 0
 ## How many hits it gave and boards it tore off (N58-A). The server counts them, the
 ## Synchronizer node sends each change, and every PC plays the attack when it changes.
 var attacks := 0:
@@ -443,7 +445,7 @@ func _attack(delta: float) -> void:
 	if _attack_wait > 0.0:
 		return
 	_attack_wait += HealthRules.ATTACK_INTERVAL
-	target_health.take_damage(ZombieKinds.damage(kind))
+	target_health.take_damage(damage)
 	attacks += 1
 	if _stalker != null:
 		_stalker.withdraw()

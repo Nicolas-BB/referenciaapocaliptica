@@ -1753,3 +1753,19 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | X254-A | A arte das regiões é montada pelo agente, com formas simples e texturas e modelos grátis (CC0). O usuário só faz na Meshy o que ficar ruim |
 | D55-A | Uma região por versão, cada uma já com a sua armadilha: posto (v0.5.17), data center (v0.5.18) e shopping (v0.5.19) |
 | N261 | (proposto) O fogo tira 20% da vida cheia do zumbi por segundo: qualquer um, em qualquer onda, morre em 5 s dentro dele |
+
+## Rodada 139 · Jogo mais geral, vida e kit médico (2026-12-28)
+
+O usuário pediu para parar com as piadas de programação e deixar o jogo mais geral, diminuir o dano dos primeiros zumbis, atrasar a regeneração e criar kits médicos.
+
+| Código | Decisão |
+|---|---|
+| X256-B | Trocar as placas do posto e todos os nomes de programação. As classes (Dev, Infra...) e o zumbi Estagiário ficam como estão |
+| X257 | Os nomes novos: Posto Estrela (era Cache), com preços comuns; Escopeta (Daily); Metralhadora (Sprint); Megafone (Deploy); Leitor a Laser (Deadline); arma Turbo (2.0); Oficina (Refatorar); Limpa Tudo (Formatar); Reparo Geral (Hotfix); Munição Cheia (Backup); Fúria (Overclock); Vulto (404) |
+| N262-A | O golpe do zumbi comum tira 10 nas ondas 1 e 2, 15 nas 3 e 4, 20 na 5 e 25 da 6 em diante (era sempre 25, Z16-A) |
+| N263-B | A vida volta 8 s depois do último golpe, 10 por segundo: 10 s para encher 100 (eram 4 s e 25 por segundo, B3-A) |
+| N264-C | O kit é comprado num armário, a pessoa leva 1 consigo e usa quando precisar |
+| N265-A | Custa R$ 500 e cura toda a vida |
+| N266-A | Usa com a tecla H; leva 2 s, só andando e sem atirar |
+| W95-A | Um armário no salão do escritório e um em cada prédio das paradas (posto, data center e shopping) |
+| D56-A | Tudo isso sai primeiro, na v0.5.18. O data center passa para a v0.5.19, e o shopping, para a v0.5.20 (muda a D55-A) |

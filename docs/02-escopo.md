@@ -155,6 +155,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-71 | Metralhadora do teto do ônibus que funciona (tarefa futura, sem data) | X244-B |
 | RF-72 | Skybox (a imagem do céu) e efeitos atmosféricos | W85-Ok |
 | RF-73 | Texturas em tudo (tarefa futura, sem data) | X249-Ok |
+| RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
 
 Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 
@@ -162,7 +163,8 @@ Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 - as regiões (RF-50) ficam na mesma partida, ligadas por um ônibus de 4 paradas: a rua do escritório, o posto de gasolina, o data center e o shopping (E19-A, W51-B, W53-Ok);
 - em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte e são armadilhas pagas contra os zumbis: fogo no posto, gás no data center e som no shopping (rodada 138, N257-A, N258-A);
 - tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte;
-- a partir da v0.5.5, a ordem é: ritmo e tela limpa → mapa, torre e ambientação → névoa e 404 → chuva → melhorias do jogador → classes (D49-A), e a arte de cada região vem depois.
+- a partir da v0.5.5, a ordem é: ritmo e tela limpa → mapa, torre e ambientação → névoa e 404 → chuva → melhorias do jogador → classes (D49-A), e a arte de cada região vem depois;
+- desde a rodada 139 (2026-12-28), o jogo é para qualquer pessoa, sem piadas de programação: os nomes de armas, power-ups, lugares e zumbis são comuns (X256-B, X257). A lista do que mudou fica no começo do [03-mecanicas.md](03-mecanicas.md).
 
 ## M7 · Puzzles e internet (v0.7.0)
 

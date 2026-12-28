@@ -56,6 +56,7 @@ func _end() -> void:
 func _restart() -> void:
 	for player: Player in players.get_children():
 		player.coffees.reset()  # before the health, which fills up to what they allow
+		player.medkits.reset()
 		player.health.reset()
 		player.wallet.reset()  # N25-A
 		player.gun.reset()  # only the pistol (N31-A), before the respawn fills its ammo

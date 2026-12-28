@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/wall_weapon.tscn" id="1_wall_weapon"]
 [ext_resource type="PackedScene" path="res://game/world/door.tscn" id="2_door"]
@@ -23,6 +23,7 @@
 [ext_resource type="Shader" path="res://game/world/night_sky.gdshader" id="21_night_sky"]
 [ext_resource type="Texture2D" path="res://assets/sky/night.png" id="22_night"]
 [ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="23_coffee_machine"]
+[ext_resource type="PackedScene" path="res://game/world/medkit_cabinet.tscn" id="24_medkit_cabinet"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
 shader = ExtResource("21_night_sky")
@@ -868,6 +869,9 @@ weapon = 1
 [node name="Sprint" parent="WallWeapons" instance=ExtResource("1_wall_weapon")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, -0.54, -2.9)
 weapon = 2
+
+[node name="MedkitCabinet" parent="." instance=ExtResource("24_medkit_cabinet")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 4.2)
 
 [node name="MysteryBox" parent="." instance=ExtResource("4_mystery_box")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)

@@ -70,9 +70,9 @@ func test_the_rest_does_not_change() -> void:
 	assert_true(DeadlineRules.sticks(WeaponRules.upgrade(DEADLINE)))
 
 
-func test_the_name_says_2_0() -> void:
-	assert_eq(WeaponRules.weapon_name(WeaponRules.upgrade(SPRINT)), "Sprint 2.0")
-	assert_eq(WeaponRules.ammo_text(WeaponRules.upgrade(DAILY)), "Munição da Daily 2.0")
+func test_the_name_says_turbo() -> void:  # X257
+	assert_eq(WeaponRules.weapon_name(WeaponRules.upgrade(SPRINT)), "Metralhadora Turbo")
+	assert_eq(WeaponRules.ammo_text(WeaponRules.upgrade(DAILY)), "Munição da Escopeta Turbo")
 
 
 func test_who_has_it_upgraded_buys_its_ammo() -> void:
@@ -92,19 +92,19 @@ func test_the_upgraded_gun_takes_the_place_of_the_same_one() -> void:
 func test_the_text_of_a_free_machine() -> void:
 	var better := WeaponRules.upgrade(SPRINT)
 	var pay := UpgradeRules.prompt("E", IDLE, PISTOL, false, SPRINT)
-	assert_eq(pay, PackedStringArray(["E", "Refatorar Sprint · R$ 2.500"]))
+	assert_eq(pay, PackedStringArray(["E", "Melhorar Metralhadora · R$ 2.500"]))
 	var done := UpgradeRules.prompt("E", IDLE, PISTOL, false, better)
-	assert_eq(done, PackedStringArray(["", "Esta arma já foi refatorada"]))
+	assert_eq(done, PackedStringArray(["", "Esta arma já foi melhorada"]))
 	var none := UpgradeRules.prompt("E", IDLE, PISTOL, false, -1)
-	assert_eq(none, PackedStringArray(["", "Nenhuma arma para refatorar"]))
+	assert_eq(none, PackedStringArray(["", "Nenhuma arma para melhorar"]))
 
 
 func test_the_text_of_a_busy_machine() -> void:
 	var better := WeaponRules.upgrade(SPRINT)
 	var work := UpgradeRules.prompt("E", WORKING, better, true, PISTOL)
-	assert_eq(work, PackedStringArray(["", "Refatorando..."]))
+	assert_eq(work, PackedStringArray(["", "Melhorando..."]))
 	var take := UpgradeRules.prompt("E", READY, better, true, PISTOL)
-	assert_eq(take, PackedStringArray(["E", "Pegar Sprint 2.0"]))
+	assert_eq(take, PackedStringArray(["E", "Pegar Metralhadora Turbo"]))
 	for state: UpgradeRules.State in [WORKING, READY]:
 		var other := UpgradeRules.prompt("E", state, better, false, PISTOL)
-		assert_eq(other, PackedStringArray(["", "Impressora ocupada"]))
+		assert_eq(other, PackedStringArray(["", "Oficina ocupada"]))

@@ -99,7 +99,7 @@ mesh = SubResource("BoxMesh_top")
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.37, 1.65, 0)
 pixel_size = 0.003
 text = "COMUM
-R$ 4,04"
+R$ 6,29"
 font_size = 48
 outline_size = 0
 modulate = Color(0.75, 1, 0.8, 1)
@@ -108,7 +108,7 @@ modulate = Color(0.75, 1, 0.8, 1)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.37, 1.65, 0)
 pixel_size = 0.003
 text = "ADITIVADA
-R$ 5,00"
+R$ 6,49"
 font_size = 40
 outline_size = 0
 modulate = Color(0.75, 1, 0.8, 1)
@@ -116,14 +116,14 @@ modulate = Color(0.75, 1, 0.8, 1)
 [node name="NameStreet" type="Label3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.26, 2.15, 0)
 pixel_size = 0.004
-text = "CACHE"
+text = "ESTRELA"
 font_size = 56
 outline_size = 0
 
 [node name="NameShop" type="Label3D" parent="."]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.26, 2.15, 0)
 pixel_size = 0.004
-text = "CACHE"
+text = "ESTRELA"
 font_size = 56
 outline_size = 0
 

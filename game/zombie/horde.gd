@@ -334,6 +334,7 @@ func _package(kind: ZombieKinds.Kind) -> Dictionary:
 		"kind": kind,
 		"health": ZombieKinds.health(kind, wave),
 		"speed": ZombieKinds.speed(kind, wave),
+		"damage": ZombieKinds.damage(kind, wave),
 	}
 
 
@@ -382,9 +383,10 @@ func _pick_entry(player: Vector3, zombie_positions: Array[Vector3]) -> Barricade
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.kind = data.kind
-	zombie.health = data.health  # only the server uses these three (Z26-A, N226-A)
+	zombie.health = data.health  # only the server uses these four (Z26-A, N226-A, N262-A)
 	zombie.full_health = data.health
 	zombie.speed = data.speed
+	zombie.damage = data.damage
 	if data.has("door"):
 		zombie.board_door = data.door
 		return zombie
