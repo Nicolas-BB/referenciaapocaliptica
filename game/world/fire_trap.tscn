@@ -1,0 +1,79 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://game/world/fire_trap.gd" id="1_trap"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/fire.ogg" id="3_fire"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
+albedo_color = Color(0.7, 0.12, 0.1, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+material = SubResource("StandardMaterial3D_box")
+size = Vector3(0.6, 0.8, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lever"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.1, 0.3, 0.1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_trap"]
+properties/0/path = NodePath(".:state")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="FireTrap" type="Node3D" groups=["traps"]]
+editor_description = "A armadilha do posto (N258-A): o painel que se paga com o E e, no nó Area, o lugar que pega fogo. A origem fica no chão, embaixo do painel, que fica virado para +Z. Uma peça para qualquer mapa: basta mover o Area e mudar o tamanho em area_size."
+script = ExtResource("1_trap")
+action = "Incendiar as bombas"
+
+[node name="Panel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Panel"]
+mesh = SubResource("BoxMesh_box")
+
+[node name="Lever" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 0.94, -0.34, 0, 0.34, 0.94, 0, -0.05, 0.13)
+mesh = SubResource("BoxMesh_lever")
+
+[node name="Lamp" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.09)
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Warning" type="Label3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29, 0.085)
+pixel_size = 0.0025
+text = "NÃO PUXE"
+font_size = 40
+outline_size = 0
+
+[node name="Area" type="Node3D" parent="."]
+
+[node name="Glow" type="OmniLight3D" parent="Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+visible = false
+light_color = Color(1, 0.5, 0.15, 1)
+light_energy = 5.0
+omni_range = 13.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("3_fire")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_trap")

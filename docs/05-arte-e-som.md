@@ -111,6 +111,20 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **A metralhadora do teto** é só enfeite, por enquanto.
 - **A placa do destino** fica na frente, acima do vidro, com letras de LED.
 
+## Regiões (X254-A)
+
+A arte das regiões é montada pelo agente, com formas simples do Godot e texturas grátis. Nada delas vem da Meshy, por enquanto.
+
+- **Posto Cache** (v0.5.17): vermelho e branco, com a cobertura acesa, 2 bombas, a loja "Cache Conveniência" (gôndola, geladeira, balcão e cardápio) e a placa de preços na rua. As piadas são de programação: comum a 4,04, aditivada a 5,00, diesel a 5,03, "Aberto 24/7, sem deploy na sexta" e "Fiado 403".
+
+**Texturas**, do [ambientCG](https://ambientcg.com), em CC0, reduzidas para 512 × 512 pontos em WebP:
+
+| Uso | Arquivo | Original |
+|---|---|---|
+| Paredes e piso de concreto | `assets/textures/plaster.webp` | [Concrete034](https://ambientcg.com/a/Concrete034) |
+| Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
+| Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
+
 ## Céu (RF-72)
 
 - **A imagem** foi gerada pelo usuário com uma ferramenta de IA da OpenAI, a partir de um prompt escrito pelo Claude: noite, nuvens de tempestade e lua cheia, em volta inteira (360°). O arquivo original tem 1774 × 887 pontos.
@@ -248,6 +262,7 @@ O repositório é público, então:
 | Chuva na varanda e nos telhados | `rain.ogg` | [509113 · Gentle rain on metal roof](https://freesound.org/s/509113/) (em loop) | wlabarron | CC0 |
 | Chuva na rua | `rain_open.ogg` | [860133 · RAIN_Heavy Rain Outdoor 01_KVV_FREE](https://freesound.org/s/860133/) (um trecho de 20 s, em loop) | KVV_Audio | CC BY 4.0 |
 | Trovões 1, 2 e 3 | `thunder_1.ogg`, `thunder_2.ogg` e `thunder_3.ogg` | [681517 · Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/) (três trechos: de 97,6 a 106,6 s, de 122,6 a 130,6 s e de 173,6 a 181 s, sumindo aos poucos no fim, X174-A) | PNMCarrieRailfan | CC BY-NC 4.0 |
+| Fogo no posto | `fire.ogg` | [563138 · Foley_Object_Flame_Thrower_Loop_Stereo](https://freesound.org/s/563138/) (em loop) | Nox_Sound | CC0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |

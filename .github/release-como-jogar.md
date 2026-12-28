@@ -66,6 +66,8 @@ A **máquina de café** melhora você. Há uma na copa e uma dentro do prédio d
 | Expresso | +5% de velocidade |
 | Cappuccino | Recarga 15% mais rápida |
 
+No posto de gasolina há uma **armadilha**: o painel vermelho ao lado da porta da loja põe fogo em volta das bombas por 15 s. Custa R$ 1.000, queima só os zumbis e não paga pelos que mata. Depois, ela recarrega por 60 s; com a luz verde, está pronta.
+
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
 | Power-up | O que faz |
@@ -92,7 +94,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Recarregar | R |
 | Golpe de régua | V |
 | Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
-| Comprar arma, munição ou porta; usar a caixa, a impressora e a máquina de café; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
+| Comprar arma, munição ou porta; usar a caixa, a impressora, a máquina de café e a armadilha; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Ligar ou desligar a lanterna | F |
@@ -108,4 +110,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design e Fedor_Ogon (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon e Nox_Sound (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

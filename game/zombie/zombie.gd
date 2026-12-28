@@ -60,6 +60,8 @@ var kind := ZombieKinds.Kind.COMMON
 var target: Node3D = null
 ## Server only (G3-B). The horde sets it by the wave (Z26-A); the others never need it.
 var health := WeaponRules.ZOMBIE_HEALTH
+## Server only: the health it was born with, for the damage that takes a share of it.
+var full_health := WeaponRules.ZOMBIE_HEALTH
 ## Server only: how fast it goes, in m/s. The horde sets it by the wave (N226-A).
 var speed := ZombieRules.SPEED
 ## How many hits it gave and boards it tore off (N58-A). The server counts them, the

@@ -1741,3 +1741,15 @@ As decisões H51-A a H55-A foram perguntadas e respondidas no chat como H46 a H5
 | N256-A | A classe soma com o café: o João com 3 Cafés com Leite chega a 300 de vida, e o Jobis com 3 Cappuccinos recarrega 75% mais rápido (30% + 45%) |
 | H58-A | A classe aparece só no menu, com o nome e as duas vantagens embaixo do personagem. A tela da partida continua limpa |
 | D54-A | Primeiro, um PR só para dividir o `gun.gd`, que chegou ao limite de linhas, sem mudar o jogo e sem release; depois, as classes (v0.5.16) |
+
+## Rodada 138 · Arte das regiões e armadilhas (2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N257-A | O evento único de cada região é uma armadilha paga, que o grupo liga com o E quando quiser |
+| N258-A | As três: no posto, as bombas pegam fogo e queimam os zumbis que passam perto; no data center, o gás contra incêndio dispara e deixa lentos os zumbis dentro do prédio; no shopping, o som liga e atrai todos os zumbis da região para o meio do prédio |
+| N259-A | Custa R$ 1.000, dura 15 s e recarrega em 60 s |
+| N260-A | O fogo não machuca os jogadores e não paga pelos zumbis que mata |
+| X254-A | A arte das regiões é montada pelo agente, com formas simples e texturas e modelos grátis (CC0). O usuário só faz na Meshy o que ficar ruim |
+| D55-A | Uma região por versão, cada uma já com a sua armadilha: posto (v0.5.17), data center (v0.5.18) e shopping (v0.5.19) |
+| N261 | (proposto) O fogo tira 20% da vida cheia do zumbi por segundo: qualquer um, em qualquer onda, morre em 5 s dentro dele |

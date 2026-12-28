@@ -975,6 +975,26 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Data center | 20 × 16 m, com 4 fileiras de servidores e 2 portas | Sprint |
 | Shopping | 22 × 26 m, um salão com um quiosque e 2 portas | Daily e Sprint |
 
+**As armadilhas** (RF-50, N257-A): cada região fora do escritório tem uma, para usar quando o grupo quiser. Um toque no **E** perto do painel paga e liga. Todos veem o painel mudar de cor: verde, livre; vermelho, ligada; amarelo, recarregando. Só dá para ligar com a luz verde.
+
+| Região | O que faz (N258-A) | Situação |
+|---|---|---|
+| Posto de gasolina | O chão em volta das bombas pega fogo e queima os zumbis que passarem por ali. O painel fica ao lado da porta da loja | v0.5.17 |
+| Data center | O gás contra incêndio dispara e deixa lentos os zumbis dentro do prédio | v0.5.18, a fazer |
+| Shopping | O som liga e atrai todos os zumbis da região para o meio do prédio | v0.5.19, a fazer |
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Preço | R$ 1.000 (R$ 900 para o Coronel) | N259-A, N255-A |
+| Duração | 15 s | N259-A |
+| Recarga | 60 s, contados do fim do fogo | N259-A |
+| Área do fogo | 12 × 9 m, em volta das 2 bombas | (proposto) |
+| Dano do fogo | 20% da vida cheia do zumbi por segundo: qualquer um morre em 5 s, em qualquer onda | N261 (proposto) |
+| Jogadores | O fogo não machuca | N260-A |
+| Dinheiro | Os zumbis que o fogo mata não pagam ninguém | N260-A |
+
+Uma partida nova começa com todas as armadilhas livres.
+
 | O quê | Valor | Decisão |
 |---|---|---|
 | Tamanho | 3 × 9 m, corredor livre, sem bancos | W46-Ok |
