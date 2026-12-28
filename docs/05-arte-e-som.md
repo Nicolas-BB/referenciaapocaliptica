@@ -198,6 +198,7 @@ O repositório é público, então:
   - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
   - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
   - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).
+- **Com a internet de volta** (N284-A), as luminárias do salão e o letreiro acendem, e o salão, as salas e a copa ganham uma luz clara e quente, que cresce em 1,5 s, sem piscar. A luz vermelha de emergência se apaga. O armário de rede é preto, com equipamentos, cabos coloridos e a placa "INTERNET", feito de blocos no próprio Godot. Os sons são os que já existiam: o da arma pronta, mais agudo a cada tecla certa, e o do erro dos puzzles (tudo (proposto)).
 
 ## Sons e música (PES-60)
 

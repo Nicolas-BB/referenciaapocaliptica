@@ -11,6 +11,8 @@ const PRIZE := 1500  # for each player, the same for every class (N280-A)
 
 ## The number of the stop of the bus where it is, from 0 to [constant BusRules.STOPS] - 1.
 @export var stop := 0
+## What it repairs, by its light on the [InternetRack] (H59-A).
+@export var part := ""
 
 ## Set by the server only.
 var solved := false:
@@ -40,7 +42,12 @@ func _solve() -> void:
 		return
 	solved = true
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
-		player.wallet.money += PRIZE
+		_reward(player)
+
+
+## Server only: what each player earns.
+func _reward(player: Player) -> void:
+	player.wallet.money += PRIZE
 
 
 ## On every PC: it was solved, or a new match started.

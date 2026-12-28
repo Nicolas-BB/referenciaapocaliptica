@@ -117,6 +117,9 @@ game/world/light_sequence.tscn o puzzle da Central de Dados: a sequência de luz
 game/core/sequence_rules.gd as regras da sequência: o sorteio, os tempos, o acerto e o erro
 game/world/code_safe.tscn   o puzzle do centro comercial: o cofre e as etiquetas nas lojas (code_tag.tscn)
 game/core/safe_rules.gd     as regras do cofre: o sorteio da senha e dos lugares, e os números digitados
+game/world/internet_rack.tscn o armário de rede que religa a internet, com as teclas do QTE
+game/world/internet_lights.gd as luzes de um mapa que acendem quando a internet volta
+game/core/internet_rules.gd as regras de religar a internet: as teclas, os tempos, o erro e o prêmio
 game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
 game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
@@ -505,6 +508,9 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Os painéis** (`SequencePanel`) são nós comuns na cena da região, indicados em `panels`, um de cada símbolo.
 - **O cofre** (`CodeSafe`) guarda, no servidor, a senha, os lugares das etiquetas e os números digitados. A senha vai a todos os PCs, porque cada um desenha as etiquetas. Cada número é um pedido ao servidor, que confere quem pediu e a distância, e só ele compara com a senha.
 - **As teclas de número** chegam ao cofre antes da arma (`_input` vem antes de `_unhandled_input`), e só enquanto o jogador está digitando.
+- **O armário de rede** (`InternetRack`) também é um `RegionPuzzle`, com outro prêmio (`_reward`). Ele acha os outros puzzles pelo grupo e só funciona com todos resolvidos; num mapa sem nenhum, funciona logo. O nome ao lado de cada luz vem de `part`, no puzzle.
+- **As teclas do QTE** são sorteadas no servidor, que manda a tecla e o número da vez (`turn`). O PC de quem aperta responde com esse número, então uma resposta atrasada não conta para a tecla seguinte. O servidor espera 0,25 s a mais que o 1,5 s mostrado, por causa do caminho pela rede.
+- **As luzes que voltam** (`InternetLights`) são do mapa, não do armário. As paredes do escritório são uma peça só, e o renderizador Compatibility põe até 8 luzes em cada peça: por isso as luzes fracas se apagam quando as novas acendem.
 - **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.
 - **Cada loja esconde o que está atrás dela** (`OccluderInstance3D`), e os preços só são desenhados a até 22 m. O telhado fica abaixo de `OpenArea.ROOF_HEIGHT`, para nenhum zumbi nascer dentro.
 - **O tamanho da clareira** de cada parada vem de `CornRules.clearing`: a do centro comercial tem 5 m a mais de cada lado e no fundo. A névoa e a neblina seguem a mesma conta.

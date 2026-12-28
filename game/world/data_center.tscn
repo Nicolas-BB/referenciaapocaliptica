@@ -426,5 +426,6 @@ symbol = 3
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24.3, 0, 4.6)
 panels = NodePath("../SequencePanels")
 stop = 2
+part = "Cabos"
 
 [editable path="GasTrap"]

@@ -29,6 +29,18 @@ static func can_upgrade(weapon: int) -> bool:
 	return weapon >= 0 and not WeaponRules.is_upgraded(weapon)
 
 
+## The gun among the [param owned] ones that gets better when the internet comes back (N284-A):
+## the one in the hand, [param held], or, with the knife there, the last one she got that still
+## may. -1 with none.
+static func pick(held: int, owned: Array[int]) -> int:
+	if held != KnifeRules.HELD:
+		return held if can_upgrade(held) and held in owned else -1
+	for index in range(owned.size() - 1, -1, -1):
+		if can_upgrade(owned[index]):
+			return owned[index]
+	return -1
+
+
 ## The key and the text by the machine, with no key when there is nothing to do. [param mine] is
 ## true for who paid; [param inside] is the gun in the machine, and [param weapon] the one she
 ## would put in, or -1 with none. [param key] is the name of the key to interact (K24-Ok), and

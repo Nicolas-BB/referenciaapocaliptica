@@ -474,6 +474,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -4.7)
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37, 0, -5.7)
 spots = NodePath("../FuelSpots")
 stop = 1
+part = "Energia"
 
 [node name="FuelSpots" type="Node3D" parent="."]
 editor_description = "Onde os galões do puzzle podem estar. A cada partida, 3 destes lugares são sorteados (N277-A)."

@@ -1112,6 +1112,26 @@ O cofre, no fundo da joalheria, guarda a peça da antena. A senha tem 3 números
 
 As contas ficam em `game/core/safe_rules.gd`, com testes no GUT.
 
+### Escritório: religar a internet (RF-53, E21-A)
+
+O armário de rede fica na copa, na parede de tijolinho, ao lado da porta (o lugar é (proposto)). Três luzes nele mostram o que falta: energia, cabos e antena (H59-A). Com as três verdes, uma pessoa aperta as teclas que ele pede, e as outras a protegem (N281-A). As ondas continuam normais (N276-A).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Começar | Um toque no E, a até 1,9 m do armário. Antes das três partes prontas, não aparece texto: só as luzes | E21-A, H59-A; o resto é (proposto) |
+| Teclas | 10, com 1,5 s para cada | N282-A |
+| Quais | Sorteadas entre Q, W, E, R, A, S, D e F, nunca a mesma duas vezes seguidas | (proposto) |
+| Errar ou demorar | Volta 2 teclas; a próxima vem 0,8 s depois | N283-A; demorar valer como erro e os 0,8 s são (proposto) |
+| Enquanto aperta | Só olha em volta: não anda, não atira, não usa o kit nem reanima | (proposto) |
+| Sair | Atirar | (proposto) |
+| Cair, sair da partida ou desistir | As teclas já feitas ficam, e outra pessoa continua dali | N281-A; ficarem é (proposto) |
+| Ninguém no teclado | 3 teclas seguidas sem apertar nada liberam o armário | (proposto) |
+| Prêmio | A arma da mão de cada jogador fica Turbo, com a munição cheia. Se ela já for Turbo, R$ 5.000. Não há os R$ 1.500 das regiões | N284-A; a munição e não somar os R$ 1.500 são (proposto) |
+| Com a Régua na mão | Melhora a última arma que ainda não é Turbo; sem nenhuma, R$ 5.000 | (proposto) |
+| Fim | As luzes do escritório acendem até o fim da partida, e a lâmpada que falhava fica firme | N284-A; a lâmpada é (proposto) |
+
+A luz da parada do escritório fica verde quando a internet volta. As contas ficam em `game/core/internet_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).
