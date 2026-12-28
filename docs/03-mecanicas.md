@@ -2,6 +2,25 @@
 
 Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. **Os valores exatos** (velocidades, tempos, danos) são decididos na rodada de cada fase, começam como "proposto" e são ajustados jogando.
 
+**Nomes que mudaram** (X256-B, X257): na v0.5.18, os nomes de programação saíram da tela, para o jogo servir a qualquer pessoa. Este arquivo mostra os nomes novos nos títulos, nas tabelas e nos textos da tela; as explicações mais antigas e o código continuam com o primeiro nome.
+
+| Antes | Agora | O que é |
+|---|---|---|
+| Daily | **Escopeta** | A arma da parede que atira 8 bolinhas |
+| Sprint | **Metralhadora** | A arma automática da parede |
+| Deadline | **Leitor a Laser** | O leitor de código de barras |
+| Deploy | **Megafone** | O megafone que grita |
+| Arma 2.0 | Arma **Turbo** | A arma melhorada |
+| Refatorar | **Oficina** | A impressora que melhora as armas |
+| Formatar | **Limpa Tudo** | Power-up que mata todos os zumbis |
+| Hotfix | **Reparo Geral** | Power-up que conserta as barricadas |
+| Backup | **Munição Cheia** | Power-up que enche a munição |
+| Overclock | **Fúria** | Power-up em que qualquer acerto mata |
+| 404 | **Vulto** | O zumbi da névoa |
+| Posto Cache | **Posto Estrela** | O posto de gasolina |
+
+Ficam como estavam: Grampeador, PLR em Dobro, Fotografia, Café, Segurança, Estufado, Estagiário e as classes.
+
 ## Controles (M1 a M3)
 
 | Ação | Tecla | Decisão |
@@ -23,6 +42,7 @@ Como o jogo funciona nas mãos. Este arquivo cresce a cada rodada de decisões. 
 | Pegar arma do chão (M4) | Um toque no **E**, perto dela | K13-Ok |
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
+| Usar o kit médico (M6) | Um toque no **H** | N266-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
@@ -193,7 +213,7 @@ Os tipos novos ocupam o lugar de zumbis comuns: o total da onda não muda. A vid
 | Altura | 1,8 m | 1,76 m | 2,10 m | X186-A, X191-A |
 | Velocidade | 1 a 4,5 m/s, conforme a onda | 6,5 m/s: alcança quem anda, mas não quem corre (era 4) | 1,5 m/s (era 0,5) | N226-A, N241-A, N242-A |
 | Vida | A da onda | Metade | 4 vezes | N139-A, N143-A |
-| Golpe | 25 | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N140-A, N144-A |
+| Golpe | ~~25~~ 10 nas ondas 1 e 2; 15 nas 3 e 4; 20 na 5; 25 da 6 em diante. Vale a onda em que ele nasceu | 15, no mesmo ritmo | 50, no mesmo ritmo: dois derrubam | N262-A, N140-A, N144-A |
 | Quando vem | Sempre | Da onda 4 em diante: 20% da onda, mais 5% por onda, até 40%, arredondado para baixo e sorteado no meio dos comuns | Da onda 7 em diante: 1, e mais 1 a cada 3 ondas, só na segunda metade da onda. Em grupo, aumenta como o total (Z23-A), arredondado para baixo | N141-A, N145-A, N147-A |
 | Tábuas | Uma a cada 1,5 s | Igual | Uma a cada 0,75 s | N146-A |
 | Reação ao tiro | 15° por tiro, até 30° | Igual | 5° por tiro, até 10° | N155-A |
@@ -219,14 +239,14 @@ Ele não golpeia: quando alcança o alvo, para, rosna e incha por 1 s, e então 
 | Quem ela atinge | Jogadores e outros zumbis; ninguém ganha dinheiro pelos zumbis que ela mata, e eles não deixam power-up | N150-A |
 | O que ela não atravessa | Paredes e portas fechadas. As tábuas não a param, e ela não as quebra | N158-A, N154-A |
 | Em cadeia | Um Estufado morto por uma explosão também explode | N159-A |
-| Com o Formatar | Ele só cai, sem explodir | N160-A |
+| Com o Limpa Tudo | Ele só cai, sem explodir | N160-A |
 | Corpo que leva tiro | 90 cm de largura, até 1,60 m; cabeça de 15 cm de raio; e uma área fina nos ombros e nos braços, só para os tiros | N161-A |
 | Na tela | Uma nuvem verde de gosma e fumaça até os 3 m, que some em cerca de 1 s, sem clarão; o corpo some junto | X194-A |
 | Voz | Os mesmos sons, 10% mais graves | X198-A |
 
 Matar um Estufado com um tiro ou com a faca paga como qualquer abate (G36-A).
 
-#### 404, o zumbi da névoa (M6, PES-68, X238-A)
+#### Vulto, o zumbi da névoa (M6, PES-68, X238-A, X257)
 
 Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé seja a última opção (N231-Ok). Vem correndo, dá um golpe, recua até sumir, dá a volta por fora da vista e ataca por outro lado.
 
@@ -242,17 +262,33 @@ Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé sej
 | Som | Não geme: só rosna ao golpear | N220-A |
 | Quando desiste | Quando o jogador sai da névoa, entra no túnel, sobe no ônibus ou cai | N222-A, W88-A, W89-A |
 | O que rende | Nada: não conta na onda, não dá dinheiro e não deixa power-up | N221-A |
-| Deadline | Enche a barra em 0,75 s, como no Estagiário | — |
+| Leitor a Laser | Enche a barra em 0,75 s, como no Estagiário | — |
 
 ## Vida da Bia (M2)
 
-- **Vida de 100** (B3-A). Depois de 4 s sem levar dano, ela **recupera sozinha** 25 por segundo, até 100. O Café com Leite aumenta esse máximo (veja a máquina de café).
+- **Vida de 100** (B3-A). Depois de ~~4 s~~ **8 s** sem levar dano, ela **recupera sozinha** ~~25~~ **10 por segundo**, até 100: 10 s para encher do zero (N263-B). O Café com Leite e a classe do João aumentam esse máximo, e aí demora mais. Para curar na hora, há o kit médico (veja abaixo).
 - **Quem decide é o servidor** (L10-A, L13-A): ele aplica os golpes e conta a recuperação; os PCs só mostram o valor.
 - **Na tela, só para o dono** (H4-A): ~~uma barra vermelha de 200 × 16 px no canto inferior esquerdo, com o número dentro~~ (desde a PES-57, H25-A, H27-B) no canto inferior esquerdo, o número grande (sem a palavra "VIDA" ao lado desde a H55-A) e, embaixo, uma barra fina branca, que fica vermelha (sem piscar) quando a vida baixa de 30. A munição fica no canto inferior direito (veja a pistola).
 - **Aviso de dano** (H5-A): ao levar um golpe, a tela inteira pisca num vermelho transparente que some em 0,3 s.
 - ~~**Vida zerada no M2** (N11-A): até a PES-20 trazer o "cair", a Bia continua jogando, com o aviso "Sem vida (cair chega na PES-20)" no centro de baixo da tela; a vida volta sozinha do mesmo jeito.~~ (substituído na rodada 18) Com a vida zerada, a Bia **cai** (veja "Cair e reanimar"). Caída ou espectadora, a vida não volta sozinha.
 
 As contas ficam em `game/core/health_rules.gd`, com testes no GUT (Z3-Ok).
+
+### Kit médico (M6, RF-74)
+
+Uma maleta que cura toda a vida na hora em que o jogador precisar (N264-C). Sai de um **armário de primeiros socorros**, uma peça solta que qualquer mapa pode receber (W50-Ok).
+
+- **Comprar** (N265-A): a até 1,5 m do armário, em pé, um toque no E. Custa R$ 500 (R$ 450 para o Coronel). O armário nunca fica vazio.
+- **Levar** (N264-C): 1 por pessoa. Com um kit, o armário mostra "Você já tem um kit médico", sem tecla.
+- **Usar** (N266-A): a tecla **H**, em qualquer lugar. Leva 2 s, em que dá para andar, mas não para correr, atirar, mirar, recarregar nem dar golpe de régua. No fim, a vida enche até o máximo da pessoa.
+- **Quando não dá:** com a vida cheia, caído ou bebendo café. O kit não é gasto.
+- **Cair no meio** cancela, e o kit continua com a pessoa. Quem é eliminado também o mantém. Numa partida nova, todos começam sem kit.
+- **Na tela:** uma maleta verde com cruz branca e a tecla, na ponta direita da barra de vida, só para quem tem um kit. No uso, a maleta sobe no lugar da arma.
+- **O som** é o de roupa da reanimação, e os colegas perto também ouvem.
+- **No mapa** (W95-A): um no salão do escritório, entre a escopeta e o logotipo, e um dentro da loja do posto, do data center e do shopping.
+- **Textos:** **[E]** "Kit médico · R$ 500", vermelho sem dinheiro.
+
+As contas ficam em `game/core/medkit_rules.gd`, com testes no GUT.
 
 ## Ondas (M3)
 
@@ -318,7 +354,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 ## Armas na parede (M3)
 
 - **Até 2 armas por jogador** (G9-A): a pistola do começo e mais 1 comprada. Comprar com as duas cheias troca a arma que está na mão. Desde a PES-39, a arma da mão cai no chão, com a munição que tinha (N39, N43-A; veja "Armas no chão").
-- **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Daily**, uma espingarda, e a **Sprint**, um fuzil automático. Os nomes brincam com a rotina do time. Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A). São duas, que só saem na caixa: o Deploy (veja "Deploy, o megafone") e a Deadline, a que explode o zumbi (veja "Deadline, o leitor de código de barras").
+- **2 armas novas na parede** (G9-A, G12-A, G13-A): a **Escopeta** (era Daily) e a **Metralhadora** (era Sprint), automática. ~~Os nomes brincam com a rotina do time.~~ (revisto na rodada 139, X257) Armas temáticas mais elaboradas, como uma que acumula tarefas no zumbi até ele explodir, ficam para depois, na PES-30 (G15-A). São duas, que só saem na caixa: o Deploy (veja "Deploy, o megafone") e a Deadline, a que explode o zumbi (veja "Deadline, o leitor de código de barras").
 - **Trocar de arma** (N30-A): o **1** pega a primeira vaga, o **2** a segunda, e a roda do mouse alterna. A troca leva 0,4 s: uma arma desce e a outra sobe, e nesse tempo não dá para atirar. Trocar cancela a recarga.
 - **A munição de reserva das armas da parede acaba** (G9-A); a da pistola, não (N28-A). A munição é comprada na mesma parede da arma e enche o pente e a reserva. Com tudo cheio, o E não faz nada (G14-A).
 - **Bolinhas da Daily** (N29-A): cada tiro solta 8 bolinhas. Cada zumbi atingido paga uma vez por tiro (o acerto, ou o abate no lugar dele), na cabeça se alguma bolinha pegou na cabeça.
@@ -328,7 +364,7 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 
 ### Valores iniciais das armas (proposto, a ajustar jogando; rodada 24)
 
-| O quê | Pistola | Daily (espingarda) | Sprint (fuzil automático) | Decisão |
+| O quê | Pistola | Escopeta | Metralhadora | Decisão |
 |---|---|---|---|---|
 | Dano | 25 (cabeça 50) | 8 bolinhas de 15 (cabeça 30) | 30 (cabeça 60) | G3-B, G12-A, G13-A |
 | Intervalo entre tiros | 0,15 s, um por clique | 0,8 s, um por clique | 0,1 s, segurando | G5-A, G12-A, G13-A |
@@ -345,16 +381,16 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 
 | Quando | Texto |
 |---|---|
-| Perto de uma arma que não tem (centro de baixo) | **[E]** "Comprar Daily · R$ 750", em vermelho sem dinheiro |
-| Perto de uma arma que já tem | **[E]** "Munição da Daily · R$ 300", em vermelho sem dinheiro |
+| Perto de uma arma que não tem (centro de baixo) | **[E]** "Comprar Escopeta · R$ 750", em vermelho sem dinheiro |
+| Perto de uma arma que já tem | **[E]** "Munição da Escopeta · R$ 300", em vermelho sem dinheiro |
 | Perto, com a munição cheia | "Munição cheia", sem tecla |
-| Munição (canto inferior direito, H25-A) | "DAILY" em cima e "**6** / 30" embaixo, com o pente grande; a pistola é "GRAMPEADOR" e "**12** / ∞" (H24-A). A reserva fica vermelha quando zera. O nome some 2 s depois de a arma vir para a mão, e a recarga já não tem texto: a arma mostra (H55-A) |
+| Munição (canto inferior direito, H25-A) | "ESCOPETA" em cima e "**6** / 30" embaixo, com o pente grande; a pistola é "GRAMPEADOR" e "**12** / ∞" (H24-A). A reserva fica vermelha quando zera. O nome some 2 s depois de a arma vir para a mão, e a recarga já não tem texto: a arma mostra (H55-A) |
 
 **[E]** é a tecla num quadrado vermelho, com o texto ao lado (H28-A). Todos os avisos com tecla seguem esse desenho.
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
-### Deadline, o leitor de código de barras (PES-30, X214-A, X215-A)
+### Leitor a Laser, o leitor de código de barras (PES-30, X214-A, X257)
 
 Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras com um laser que **gruda** num zumbi e enche uma barra em cima dele. Com a barra cheia, o zumbi explode em papéis.
 
@@ -382,9 +418,9 @@ Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras
 
 As contas ficam em `game/core/deadline_rules.gd`, com testes.
 
-### Deploy, o megafone (PES-30, X199-A, X200-A)
+### Megafone (PES-30, X199-A, X200-A, X257)
 
-Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na primeira palavra e depois **grita** "...Craudeeeee", causando dano num cone à frente enquanto o grito dura (rodada 115). "Craudeeeee" é só o apelido; na tela, ela se chama "Deploy".
+Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na primeira palavra e depois **grita** "...Craudeeeee", causando dano num cone à frente enquanto o grito dura (rodada 115). "Craudeeeee" é só o apelido; na tela, ela se chama "Megafone" (era "Deploy").
 
 **Ainda não sai no jogo** (D42-A): o código está pronto, mas ela só entra na caixa quando a equipe gravar a voz. Até lá, a chave do palavrão fica escondida nas Opções.
 
@@ -396,7 +432,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na pri
 - **Dinheiro** (G40-A, G37-A): R$ 10 por zumbi atingido, uma vez por grito, e R$ 50 por morte.
 - **O que se vê** (X207-A): ondas laranja saindo do megafone. Os colegas também as veem.
 - **O que se ouve** (L27-A, X209-A): só a voz, com efeito de megafone (X208-A). Todos por perto ouvem, até 40 m, e a voz para se a carga for cancelada ou o grito, cortado.
-- **A primeira palavra** (X210-A, X211-A): "Caralho..." de fábrica, ou "Caraca..." com a chave "Palavrão no grito do Deploy" desligada nas Opções. A chave vale para tudo o que aquele PC toca, inclusive o grito dos colegas.
+- **A primeira palavra** (X210-A, X211-A): "Caralho..." de fábrica, ou "Caraca..." com a chave "Palavrão no grito do Megafone" desligada nas Opções. A chave vale para tudo o que aquele PC toca, inclusive o grito dos colegas.
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -494,7 +530,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) a Daily (40%), a Sprint (40%) ou a Deadline (20%), mesmo que você já tenha a arma. Quando o Deploy entrar: Daily 35%, Sprint 35%, Deploy 15% e Deadline 15%. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
-- **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Sprint" (ou o nome da que saiu), **[E]** "Munição da Daily" (ou "do Deploy") para quem já tem a arma, ou "Munição cheia", sem tecla.
+- **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
 - **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
 - **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
 
@@ -510,7 +546,7 @@ As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 - **Com as duas vagas cheias** (N46-A): a arma do chão vai para a mão, e a da mão cai no lugar dela.
 - **Tempo no chão** (N42-A): 30 s, piscando nos últimos 3 s; depois, ela some. Numa partida nova, as armas do chão somem.
 - **Visual** (H20-Ok): o modelo da arma, deitado no chão, girando devagar.
-- **Textos** (H20-Ok, N45-A, H28-A): **[E]** "Pegar Daily · 6 / 30" (a pistola é "Grampeador · 12 / ∞", H24-A) e "Você já tem a Daily", sem tecla.
+- **Textos** (H20-Ok, N45-A, H28-A): **[E]** "Pegar Escopeta · 6 / 30" (a pistola é "Grampeador · 12 / ∞", H24-A) e "Você já tem a Escopeta", sem tecla.
 
 As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
@@ -531,7 +567,7 @@ As contas ficam em `game/core/drop_rules.gd`, com testes no GUT (F18-Ok).
 
 As contas ficam em `game/core/knife_rules.gd`, com testes no GUT (F19-A).
 
-### Refatorar, a máquina de melhorar armas (M5, PES-62)
+### Oficina, a máquina de melhorar armas (M5, PES-62, X257)
 
 Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peça solta: qualquer mapa, ou o ônibus, pode ter uma ou mais (W50-Ok).
 
@@ -541,18 +577,18 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 
 | Arma melhorada | Dano (corpo) | Pente / reserva |
 |---|---|---|
-| Grampeador 2.0 | 50 | 18 / ∞ |
-| Daily 2.0 | 30 por bolinha | 9 / 45 |
-| Sprint 2.0 | 60 | 45 / 180 |
-| Deadline 2.0 | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
+| Grampeador Turbo | 50 | 18 / ∞ |
+| Escopeta Turbo | 30 por bolinha | 9 / 45 |
+| Metralhadora Turbo | 60 | 45 / 180 |
+| Leitor a Laser Turbo | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
 
 - **Como funciona** (N197-A): a até 1,5 m, em pé, um toque no E paga e a arma entra na máquina. Ela trabalha por 3 s, e outro toque no E pega a arma de volta, com a munição cheia. Nesse tempo, a pessoa usa a outra arma; se só tinha aquela, fica com a régua (e, se cair, não atira).
 - **Quem pega:** só quem pagou. Depois de 30 s sem ninguém pegar, a arma cai na frente da máquina e segue a regra das armas no chão: qualquer pessoa pega. A máquina atende uma arma por vez.
-- **A arma continua melhorada** (N198-A): no chão e na mão de um colega que a pegar. Quem tem a Sprint comum não pega do chão a Sprint 2.0, como em qualquer arma repetida (N45-A).
+- **A arma continua melhorada** (N198-A): no chão e na mão de um colega que a pegar. Quem tem a Metralhadora comum não pega do chão a Turbo, como em qualquer arma repetida (N45-A).
 - **Munição:** na parede, custa o mesmo e enche o pente maior. Quem compra a mesma arma enquanto a sua está na máquina fica só com a melhorada ao pegá-la.
-- **Com o Café,** os efeitos somam: na Deadline 2.0, a barra enche 4 vezes mais rápido.
-- **Visual** (X230-A): o nome ganha "2.0", e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
-- **Textos:** **[E]** "Refatorar Sprint · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi refatorada" e "Nenhuma arma para refatorar", sem tecla; para quem pagou, "Refatorando..." e depois **[E]** "Pegar Sprint 2.0"; para os outros, "Impressora ocupada".
+- **Com o Café,** os efeitos somam: no Leitor a Laser Turbo, a barra enche 4 vezes mais rápido.
+- **Visual** (X230-A): o nome ganha "Turbo" (era "2.0"), e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
+- **Textos:** **[E]** "Melhorar Metralhadora · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi melhorada" e "Nenhuma arma para melhorar", sem tecla; para quem pagou, "Melhorando..." e depois **[E]** "Pegar Metralhadora Turbo"; para os outros, "Oficina ocupada".
 - **No mapa** (W49-A): no escritório 1, encostada no vidro da varanda, depois da P1. O mapa cinza também tem uma, na Sala 1.
 - **Nova partida:** a máquina volta a ficar livre.
 
@@ -565,7 +601,7 @@ Cada personagem tem a sua classe, com duas vantagens (N233-A, N234-B, N244-A). D
 | Personagem | Classe | Vantagens |
 |---|---|---|
 | Bia | Suporte | Reanima em 1,5 s, em vez de 3 s, e quem ela reanima volta com 100 de vida, em vez de 50 (N253-A) |
-| Jobis | Dev | Recarrega 30% mais rápido (o grampeador cai de 1,5 s para 1,15 s) e leva 50% a mais na reserva: Daily 45, Sprint 180, Deadline 60 s (N254-A) |
+| Jobis | Dev | Recarrega 30% mais rápido (o grampeador cai de 1,5 s para 1,15 s) e leva 50% a mais na reserva: Escopeta 45, Metralhadora 180, Leitor a Laser 60 s (N254-A) |
 | João | Infra | Prega uma tábua a cada 0,5 s, em vez de 1 s, e começa com 150 de vida |
 | Coronel | Comercial | Ganha 20% a mais em tudo e paga 10% a menos em tudo: armas, munição, portas, caixa, impressora e café (N255-A) |
 
@@ -573,7 +609,7 @@ Cada personagem tem a sua classe, com duas vantagens (N233-A, N234-B, N244-A). D
 - **O dinheiro do Coronel:** 12 por acerto, 60 por abate e 96 por abate na cabeça. Vale também para as tábuas e os prêmios dos power-ups. O começo é igual para todos, R$ 500, e o limite de R$ 100 por onda nas tábuas vira R$ 120 para ele. Os textos já mostram o preço com o desconto.
 - **Dois reanimando a mesma pessoa:** vale a classe de quem está mais perto dela.
 - **Arma no chão:** a arma do Jobis cai com toda a munição. Quem é de outra classe pega só o que cabe na sua reserva.
-- **Arma melhorada:** a reserva maior do Jobis vale por cima da melhoria (Sprint 2.0: 270).
+- **Arma melhorada:** a reserva maior do Jobis vale por cima da melhoria (Metralhadora Turbo: 270).
 - **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe e as duas vantagens.
 
 As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
@@ -592,7 +628,7 @@ Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peç
 - **Como funciona** (N251-A): a até 1,5 m, em pé, o jogador olha para um dos três botões, que acende, e um toque no E paga e serve. Vale o botão mais perto do meio da tela, até 35° dele.
 - **Beber leva 2 s** (N252-A): dá para andar, mas não para correr, atirar, mirar, recarregar nem dar golpe de régua. Uma recarga que já tinha começado continua. O nível vale desde o pagamento, então cair no meio do gole não perde nada.
 - **Várias pessoas** usam a mesma máquina ao mesmo tempo: ela nunca fica ocupada.
-- **Vida:** a barra tem sempre o mesmo tamanho, e o número mostra a vida de verdade. O nível novo não cura na hora: a vida sobe sozinha até o novo máximo, 25 por segundo.
+- **Vida:** a barra tem sempre o mesmo tamanho, e o número mostra a vida de verdade. O nível novo não cura na hora: a vida sobe sozinha até o novo máximo, ~~25~~ 10 por segundo (N263-B).
 - **O slide não muda.** Com o power-up Café, os efeitos na recarga se multiplicam.
 - **Perder** (N239-A): quem é eliminado (vira espectador) perde um nível de cada. Quem cai e é reanimado não perde nada. Numa partida nova, todos começam do zero.
 - **Na tela** (H57-A): uma xícara pequena para cada bebida comprada, à direita do número da vida, com 1 a 3 pontinhos. Coração, raio e seta em volta são a vida, a velocidade e a recarga, com as mesmas cores dos botões.
@@ -603,13 +639,13 @@ As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
 
 ### Power-ups (PES-33, PES-61)
 
-| Nome (X26-A, X224-A) | Cor (X27-Ok, X225-A) | O que faz |
+| Nome (X257, X224-A) | Cor (X27-Ok, X225-A) | O que faz |
 |---|---|---|
-| **Formatar** | Vermelho | Mata na hora todos os zumbis vivos, inclusive os do pátio. Os que ainda faltam na onda continuam vindo. Cada jogador ganha R$ 400 (G27-A) |
-| **Hotfix** | Laranja | Todas as barricadas ficam inteiras. Cada jogador ganha R$ 200 (G28-B) |
-| **Backup** | Amarelo | Enche o pente e a reserva de todas as armas de todos os jogadores, inclusive dos caídos (G29-Ok) |
+| **Limpa Tudo** | Vermelho | Mata na hora todos os zumbis vivos, inclusive os do pátio. Os que ainda faltam na onda continuam vindo. Cada jogador ganha R$ 400 (G27-A) |
+| **Reparo Geral** | Laranja | Todas as barricadas ficam inteiras. Cada jogador ganha R$ 200 (G28-B) |
+| **Munição Cheia** | Amarelo | Enche o pente e a reserva de todas as armas de todos os jogadores, inclusive dos caídos (G29-Ok) |
 | **PLR em Dobro** | Verde | Por 30 s, o dinheiro dos zumbis (acerto e abate, por tiro ou faca) e o das tábuas vale o dobro (G30-A, G31-A) |
-| **Overclock** | Roxo | Por 30 s, qualquer acerto mata: cada bala, cada bolinha da Daily e a faca. Paga como abate (G30-A, G32-Ok) |
+| **Fúria** | Roxo | Por 30 s, qualquer acerto mata: cada bala, cada bolinha da Escopeta e a faca. Paga como abate (G30-A, G32-Ok) |
 | **Fotografia** | Branco | Por 10 s, congela todos os zumbis (N183-A). Veja abaixo |
 | **Café** | Café com leite | Por 30 s, as armas trabalham em dobro (N188-A, N189-A). Veja abaixo |
 
@@ -843,7 +879,7 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
   | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
-  | Palavrão no grito do Deploy | Ligado ou desligado. Desligado, a primeira palavra vira "Caraca...", só neste PC | Ligado | X210-A, X211-A, X212-A |
+  | Palavrão no grito do Megafone | Ligado ou desligado. Desligado, a primeira palavra vira "Caraca...", só neste PC | Ligado | X210-A, X211-A, X212-A |
   | Teclas | Abre a tela de teclas | | U13-A |
   | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).
@@ -970,18 +1006,18 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 
 | Parada | O prédio | Armas na parede (G44-A) |
 |---|---|---|
-| Escritório | — | Daily, na recepção |
-| Posto de gasolina | Cobertura com 2 bombas e uma loja de 12 × 10 m, com 1 porta e 2 janelas | Daily |
-| Data center | 20 × 16 m, com 4 fileiras de servidores e 2 portas | Sprint |
-| Shopping | 22 × 26 m, um salão com um quiosque e 2 portas | Daily e Sprint |
+| Escritório | — | Escopeta, na recepção |
+| Posto de gasolina | Cobertura com 2 bombas e uma loja de 12 × 10 m, com 1 porta e 2 janelas | Escopeta |
+| Data center | 20 × 16 m, com 4 fileiras de servidores e 2 portas | Metralhadora |
+| Shopping | 22 × 26 m, um salão com um quiosque e 2 portas | Escopeta e Metralhadora |
 
 **As armadilhas** (RF-50, N257-A): cada região fora do escritório tem uma, para usar quando o grupo quiser. Um toque no **E** perto do painel paga e liga. Todos veem o painel mudar de cor: verde, livre; vermelho, ligada; amarelo, recarregando. Só dá para ligar com a luz verde.
 
 | Região | O que faz (N258-A) | Situação |
 |---|---|---|
 | Posto de gasolina | O chão em volta das bombas pega fogo e queima os zumbis que passarem por ali. O painel fica ao lado da porta da loja | v0.5.17 |
-| Data center | O gás contra incêndio dispara e deixa lentos os zumbis dentro do prédio | v0.5.18, a fazer |
-| Shopping | O som liga e atrai todos os zumbis da região para o meio do prédio | v0.5.19, a fazer |
+| Data center | O gás contra incêndio dispara e deixa lentos os zumbis dentro do prédio | v0.5.19, a fazer (D56-A) |
+| Shopping | O som liga e atrai todos os zumbis da região para o meio do prédio | v0.5.20, a fazer (D56-A) |
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -989,7 +1025,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Duração | 15 s | N259-A |
 | Recarga | 60 s, contados do fim do fogo | N259-A |
 | Área do fogo | 12 × 9 m, em volta das 2 bombas | (proposto) |
-| Dano do fogo | 20% da vida cheia do zumbi por segundo: qualquer um morre em 5 s, em qualquer onda | N261 (proposto) |
+| Dano do fogo | 20% da vida cheia do zumbi por segundo: qualquer um morre em 5 s, em qualquer onda | N261 (proposto, testado na v0.5.17) |
 | Jogadores | O fogo não machuca | N260-A |
 | Dinheiro | Os zumbis que o fogo mata não pagam ninguém | N260-A |
 

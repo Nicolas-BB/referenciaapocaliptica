@@ -236,7 +236,7 @@ func _physics_process(delta: float) -> void:
 	_hud.visible = not watching
 	var playing := Player.controls_enabled and not watching
 	var knife := hand == KnifeRules.HAND
-	var free := playing and not _player.coffees.is_drinking()  # N252-A
+	var free := playing and not _player.has_hands_busy()
 	# No aim with the knife, nor in a quick strike (G26-Ok).
 	aiming = free and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
 	_time_since_shot += delta
@@ -759,7 +759,8 @@ func _update_view(delta: float) -> void:
 	elif _reload_left > 0.0:
 		var progress := 1.0 - _reload_left / WeaponRules.reload_time(slots[hand])
 		drop = RELOAD_DROP * sin(PI * progress)
-	drop = maxf(drop, RELOAD_DROP * _player.coffees.lift())  # the cup is in front of her
+	# The cup or the medical kit is in front of her.
+	drop = maxf(drop, RELOAD_DROP * maxf(_player.coffees.lift(), _player.medkits.lift()))
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(RECOIL_DEG) * _recoil
 	for weapon in _models.size():

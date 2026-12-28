@@ -3,6 +3,8 @@ extends RefCounted
 ## Pure rules for the guns and the zombie health (Z3-Ok, F14-A): the pistol of M2, the two
 ## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A), and the two
 ## of the mystery box (G38-A): the megaphone, Deploy (N164-A), and the scanner, Deadline (N169-A).
+## On the screen they have plain names, "Escopeta", "Metralhadora", "Megafone" and "Leitor a Laser"
+## (X257); the code keeps the first ones.
 ## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
@@ -47,7 +49,7 @@ const STATS := {
 	},
 	Weapon.DAILY:
 	{
-		"name": "Daily",
+		"name": "Escopeta",
 		"article": "a",
 		"damage": 15,
 		"pellets": 8,
@@ -63,7 +65,7 @@ const STATS := {
 	},
 	Weapon.SPRINT:
 	{
-		"name": "Sprint",
+		"name": "Metralhadora",
 		"article": "a",
 		"damage": 30,
 		"pellets": 1,
@@ -79,7 +81,7 @@ const STATS := {
 	},
 	Weapon.DEPLOY:
 	{
-		"name": "Deploy",
+		"name": "Megafone",
 		"article": "o",
 		"damage": 50,  # each hit of the scream, 4 per second (N175-A)
 		"pellets": 1,
@@ -95,8 +97,8 @@ const STATS := {
 	},
 	Weapon.DEADLINE:
 	{
-		"name": "Deadline",
-		"article": "a",
+		"name": "Leitor a Laser",
+		"article": "o",
 		"damage": 0,  # the laser does not hurt: only the blast does (N182-A, DeadlineRules)
 		"pellets": 1,
 		"interval": 0.0,
@@ -137,18 +139,18 @@ static func find(guns: Array[int], weapon: int) -> int:
 	return -1
 
 
-## "Sprint", or "Sprint 2.0" when upgraded (X230-A).
+## "Escopeta", or "Escopeta Turbo" when upgraded (X257; it was "2.0", X230-A).
 static func weapon_name(weapon: int) -> String:
 	var gun_name: String = _stats(weapon).name
-	return "%s 2.0" % gun_name if is_upgraded(weapon) else gun_name
+	return "%s Turbo" % gun_name if is_upgraded(weapon) else gun_name
 
 
-## "Munição da Daily", "Munição do Deploy".
+## "Munição da Escopeta", "Munição do Megafone".
 static func ammo_text(weapon: int) -> String:
 	return "Munição d%s %s" % [_stats(weapon).article, weapon_name(weapon)]
 
 
-## The name with its article: "a Daily", "o Deploy".
+## The name with its article: "a Escopeta", "o Megafone".
 static func name_with_article(weapon: int) -> String:
 	return "%s %s" % [_stats(weapon).article, weapon_name(weapon)]
 

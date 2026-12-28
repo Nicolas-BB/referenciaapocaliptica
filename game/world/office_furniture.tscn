@@ -672,7 +672,7 @@ transform = Transform3D(0, 0, -6, 0, 2.7, 0, 2.7, 0, 0, 5.96, 1.2, -5)
 material_override = SubResource("StandardMaterial3D_world_map")
 
 [node name="LogoHall" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2, 6)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.97, 2, 6.85)
 mesh = SubResource("QuadMesh_logo_hall")
 script = ExtResource("11_relief_picture")
 side_material = SubResource("StandardMaterial3D_white")

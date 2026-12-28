@@ -4,7 +4,8 @@ extends RefCounted
 ## come in each wave. The values are proposed, to be tuned by playing.
 
 ## The common one, the "Estagiário", who runs, the "Segurança", the tank (X187-A), the
-## "Estufado", who bursts (E18, X190-A), and the "404", who only exists in the fog (X238-A).
+## "Estufado", who bursts (E18, X190-A), and the "Vulto", who only exists in the fog (X257; it was
+## the "404", X238-A, and NOT_FOUND comes from there).
 enum Kind { COMMON, FAST, TANK, BLOATED, NOT_FOUND }
 
 ## "speed" is in m/s, and the one of the common grows with the waves (see [method speed]); over
@@ -17,7 +18,7 @@ const STATS := {
 	{
 		"speed": ZombieRules.SPEED,
 		"health": 1.0,
-		"damage": HealthRules.ZOMBIE_DAMAGE,
+		"damage": 0,  # it grows with the waves, see [method damage]
 		"tear": BarricadeRules.TEAR_TIME,
 		"flinch": 1.0,
 		"run_from": 2.5,  # it walks in waves 1 to 5, and runs from the sixth on (N245)
@@ -83,8 +84,9 @@ static func speed(kind: Kind, wave := 1) -> float:
 	return ZombieRules.common_speed(wave) if kind == Kind.COMMON else STATS[kind].speed
 
 
-static func damage(kind: Kind) -> int:
-	return STATS[kind].damage
+## What a hit of [param kind] takes in [param wave]: only the common one gets stronger (N262-A).
+static func damage(kind: Kind, wave := 1) -> int:
+	return HealthRules.zombie_damage(wave) if kind == Kind.COMMON else STATS[kind].damage
 
 
 static func tear_time(kind: Kind) -> float:

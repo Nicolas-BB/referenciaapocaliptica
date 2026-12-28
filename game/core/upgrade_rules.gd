@@ -1,9 +1,9 @@
 class_name UpgradeRules
 extends RefCounted
-## Pure rules for the machine that upgrades the guns (PES-62, RF-29, E14-A): the 3D printer
-## "Refatorar" (X229-A). It takes the gun of the hand for a price and gives it back better: twice
-## the damage and more ammo (N195-A), once for each gun (N194-A). The machine knows nothing of the
-## map it stands on: any map, or the bus, may have one, many or none.
+## Pure rules for the machine that upgrades the guns (PES-62, RF-29, E14-A): the 3D printer, called
+## "Oficina" (X257; it was "Refatorar", X229-A). It takes the gun of the hand for a price and gives
+## it back better: twice the damage and more ammo (N195-A), once for each gun (N194-A). The machine
+## knows nothing of the map it stands on: any map, or the bus, may have one, many or none.
 ## An upgraded gun is told apart by its number, in [method WeaponRules.upgrade].
 
 ## Free; working on a gun; the gun waiting for its owner (N197-A).
@@ -38,12 +38,12 @@ static func prompt(
 ) -> PackedStringArray:
 	if state != State.IDLE:
 		if not mine:
-			return ["", "Impressora ocupada"]
+			return ["", "Oficina ocupada"]
 		if state == State.WORKING:
-			return ["", "Refatorando..."]
+			return ["", "Melhorando..."]
 		return [key, "Pegar %s" % WeaponRules.weapon_name(inside)]
 	if weapon < 0:
-		return ["", "Nenhuma arma para refatorar"]
+		return ["", "Nenhuma arma para melhorar"]
 	if not can_upgrade(weapon):
-		return ["", "Esta arma já foi refatorada"]
-	return [key, "Refatorar %s · %s" % [WeaponRules.weapon_name(weapon), MoneyRules.format(cost)]]
+		return ["", "Esta arma já foi melhorada"]
+	return [key, "Melhorar %s · %s" % [WeaponRules.weapon_name(weapon), MoneyRules.format(cost)]]

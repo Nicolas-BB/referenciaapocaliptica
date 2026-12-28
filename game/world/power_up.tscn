@@ -19,4 +19,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 billboard = 1
 font_size = 48
 outline_size = 12
-text = "Formatar"
+text = "Limpa Tudo"

@@ -115,7 +115,9 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 
 A arte das regiões é montada pelo agente, com formas simples do Godot e texturas grátis. Nada delas vem da Meshy, por enquanto.
 
-- **Posto Cache** (v0.5.17): vermelho e branco, com a cobertura acesa, 2 bombas, a loja "Cache Conveniência" (gôndola, geladeira, balcão e cardápio) e a placa de preços na rua. As piadas são de programação: comum a 4,04, aditivada a 5,00, diesel a 5,03, "Aberto 24/7, sem deploy na sexta" e "Fiado 403".
+- **Posto Estrela** (v0.5.17; o nome é da v0.5.18, X257): vermelho e branco, com a cobertura acesa, 2 bombas, a loja "Estrela Conveniência" (gôndola, geladeira, balcão e cardápio) e a placa de preços na rua, com preços comuns: comum a 6,29, aditivada a 6,49 e diesel a 6,15.
+- **Sem piadas de programação** (X256-B): os textos do cenário servem para qualquer pessoa.
+- **O armário de primeiros socorros** e a maleta (v0.5.18, RF-74) são verdes, com a cruz branca, e feitos com formas simples. A cruz vermelha não é usada: é um emblema protegido por lei.
 
 **Texturas**, do [ambientCG](https://ambientcg.com), em CC0, reduzidas para 512 × 512 pontos em WebP:
 

@@ -11,7 +11,7 @@ const BLOATED := ZombieKinds.Kind.BLOATED
 func test_the_common_one_has_the_values_of_the_wave() -> void:
 	assert_eq(ZombieKinds.speed(COMMON), ZombieRules.SPEED)
 	assert_eq(ZombieKinds.speed(COMMON, 4), ZombieRules.common_speed(4))
-	assert_eq(ZombieKinds.damage(COMMON), HealthRules.ZOMBIE_DAMAGE)
+	assert_eq(ZombieKinds.damage(COMMON, 3), HealthRules.zombie_damage(3))
 	assert_eq(ZombieKinds.health(COMMON, 4), WaveRules.zombie_health(4))
 
 

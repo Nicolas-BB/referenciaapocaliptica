@@ -21,10 +21,10 @@ const HOTFIX_PAY := 200  # to each player, never doubled (G28-B, G34-A)
 const ICON_TIME := 2.0  # s the icon shows at least, for the ones that do not last (H53-A)
 const FLASH_TIME := 0.3  # s of the white flash of the format (X27-Ok) and of the photo
 
-## The names (X26-A, X224-A) and the colors of the cubes (X27-Ok, X225-A), in the order of
-## [enum Kind].
+## The names (X26-A, X224-A, X257) and the colors of the cubes (X27-Ok, X225-A), in the order of
+## [enum Kind], which keeps the first ones.
 const NAMES: Array[String] = [
-	"Formatar", "Hotfix", "Backup", "PLR em Dobro", "Overclock", "Fotografia", "Café"
+	"Limpa Tudo", "Reparo Geral", "Munição Cheia", "PLR em Dobro", "Fúria", "Fotografia", "Café"
 ]
 const COLORS: Array[Color] = [
 	Color(0.9, 0.15, 0.15),  # red

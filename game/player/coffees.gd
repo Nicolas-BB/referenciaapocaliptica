@@ -56,7 +56,7 @@ func lift() -> float:
 
 ## Owner: the closest machine within reach with a button she looks at, or null.
 func looked() -> CoffeeMachine:
-	var machine: CoffeeMachine = null if is_drinking() else _closest()
+	var machine: CoffeeMachine = null if _player.has_hands_busy() else _closest()
 	return machine if machine != null and _button(machine) >= 0 else null
 
 
@@ -131,7 +131,7 @@ func _request_buy(drink: int) -> void:
 
 ## Server only: if she stands by a machine, with the money and a level to go, she drinks.
 func _buy(drink: int) -> void:
-	if drink < 0 or drink >= levels.size() or is_drinking():
+	if drink < 0 or drink >= levels.size() or _player.has_hands_busy():
 		return
 	if not _player.health.is_standing() or _closest(GunShop.BUY_SLACK) == null:
 		return

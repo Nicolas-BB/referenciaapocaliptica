@@ -84,6 +84,13 @@ func take_damage(amount: int) -> void:
 		_go_down()
 
 
+## Server only: she finished using a medical kit (RF-74). The wait of the regen goes on.
+func heal() -> void:
+	if is_standing() and not frozen:
+		_exact = full()
+		health = full()
+
+
 ## Server only: the start of a new match, standing with full health (N17-A).
 func reset() -> void:
 	frozen = false

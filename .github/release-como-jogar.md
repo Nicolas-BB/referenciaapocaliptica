@@ -25,7 +25,9 @@ Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em
 
 ### Sobreviver
 
-Os zumbis vêm em ondas, cada uma com mais zumbis e mais resistentes. Nas primeiras eles andam; da onda 6 em diante, correm, cada vez mais rápido até a 11. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
+Os zumbis vêm em ondas, cada uma com mais zumbis, mais resistentes e, até a onda 6, com golpes mais fortes. Nas primeiras eles andam; da onda 6 em diante, correm, cada vez mais rápido até a 11. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
+
+A vida volta sozinha, devagar, depois de 8 s sem levar golpes. Para curar tudo de uma vez, compre um **kit médico** (R$ 500) num armário de primeiros socorros: há um no salão do escritório e um dentro do prédio de cada parada do ônibus. Você leva um por vez e usa com **H**; por 2 s, só dá para andar.
 
 O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chegam zumbis diferentes:
 
@@ -34,7 +36,7 @@ O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chega
 | Estagiário | 4 | Alcança quem anda: corra ou atire |
 | Estufado | 5 | A barriga verde explode quando ele chega perto ou morre. Mate de longe |
 | Segurança | 7 | Lento, mas muito resistente. Dois golpes dele derrubam você |
-| 404 | Só na névoa | Uma sombra de olhos acesos, mais rápida que você. Ataca, some e volta por outro lado. Saia da névoa |
+| Vulto | Só na névoa | Uma sombra de olhos acesos, mais rápida que você. Ataca, some e volta por outro lado. Saia da névoa |
 
 ### Ondas e dinheiro
 
@@ -48,15 +50,15 @@ Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data cen
 
 O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, do data center e do shopping sai uma trilha até ela.
 
-A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **404**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
+A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **Vulto**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
 
 Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. Ouviu uma batida na lataria? Atire antes que eles entrem.
 
 ### Caixa e power-ups
 
-Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai a **Deadline**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
+Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai o **Leitor a Laser**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
 
-Num dos escritórios de vidro, a impressora 3D **Refatorar** melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "2.0" no nome, um brilho azul, o dobro do dano e 50% mais munição.
+Num dos escritórios de vidro, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
 
 A **máquina de café** melhora você. Há uma na copa e uma dentro do prédio de cada parada do ônibus. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
 
@@ -72,11 +74,11 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 
 | Power-up | O que faz |
 |---|---|
-| Formatar | Mata todos os zumbis |
-| Hotfix | Conserta todas as barricadas |
-| Backup | Enche a munição de todos |
+| Limpa Tudo | Mata todos os zumbis |
+| Reparo Geral | Conserta todas as barricadas |
+| Munição Cheia | Enche a munição de todos |
 | PLR em Dobro | Dinheiro em dobro por 30 s |
-| Overclock | Qualquer acerto mata por 30 s |
+| Fúria | Qualquer acerto mata por 30 s |
 | Fotografia | Congela todos os zumbis por 10 s; quando a cor volta, eles voltam a andar |
 | Café | Tiros e recargas duas vezes mais rápidos por 30 s |
 
@@ -94,9 +96,10 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Recarregar | R |
 | Golpe de régua | V |
 | Trocar de arma | 1, 2, 3 (régua) ou roda do mouse |
-| Comprar arma, munição ou porta; usar a caixa, a impressora, a máquina de café e a armadilha; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
+| Comprar arma, munição, porta ou kit médico; usar a caixa, a Oficina, a máquina de café e a armadilha; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
+| Usar o kit médico | H |
 | Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |

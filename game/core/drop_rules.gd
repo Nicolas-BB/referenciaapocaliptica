@@ -51,8 +51,8 @@ static func shows(time_left: float) -> bool:
 	return floori(maxf(time_left, 0.0) / BLINK_PERIOD) % 2 == 1
 
 
-## The key and the text by a gun on the floor (H20-Ok, N45-A, H28-A): "E" and "Pegar Daily · 6 /
-## 30", or "Você já tem a Daily" ("o Grampeador", H24-A), with no key, when [param owned].
+## The key and the text by a gun on the floor (H20-Ok, N45-A, H28-A): "E" and "Pegar Escopeta ·
+## 6 / 30", or "Você já tem a Escopeta" ("o Grampeador", H24-A), with no key, when [param owned].
 ## [param key] is the name of the key to interact (K24-Ok).
 static func prompt(
 	key: String, weapon: int, owned: bool, ammo: int, reserve: int

@@ -88,5 +88,5 @@ func test_the_cup_comes_up_and_goes_down() -> void:
 
 
 func test_a_player_with_more_health_heals_up_to_it() -> void:
-	assert_eq(HealthRules.regenerated(140.0, 5.0, 1.0, 150), 150.0)
-	assert_eq(HealthRules.regenerated(100.0, 5.0, 1.0, 150), 125.0)
+	assert_eq(HealthRules.regenerated(145.0, 9.0, 1.0, 150), 150.0)
+	assert_eq(HealthRules.regenerated(100.0, 9.0, 1.0, 150), 110.0)
