@@ -1881,3 +1881,4 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N294-A | Um só, igual para todos, na região onde o grupo está |
 | N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
 | X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |
+| X276-1 | O miado é o "cat meow", de tuberatanka |

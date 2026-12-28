@@ -284,7 +284,7 @@ O repositório é público, então:
 | Erro na sequência de luzes | `puzzle_wrong.ogg` | [832414 · Factory Warning Buzzer](https://freesound.org/s/832414/) (um trecho de 0,7 s, X271-A), também na senha errada do cofre | qubodup | CC0 |
 | Tons da sequência de luzes | `upgrade_ready.ogg` | O mesmo da arma pronta, mais grave ou mais agudo para cada símbolo (X271-A) | samplecat | CC0 |
 | Cofre abrindo | `safe_open.ogg` | [445100 · vault](https://freesound.org/s/445100/) (um trecho de 0,9 s; X272-Ok). As teclas usam o clique dos menus | lezaarth | CC0 |
-| Miado do gato guia | `cat_meow.ogg` | [110011 · cat meow](https://freesound.org/s/110011/) | tuberatanka | CC0 |
+| Miado do gato guia | `cat_meow.ogg` | [110011 · cat meow](https://freesound.org/s/110011/) (X276-1) | tuberatanka | CC0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |
