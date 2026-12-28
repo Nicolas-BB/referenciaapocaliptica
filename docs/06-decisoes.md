@@ -1804,5 +1804,5 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X265-A | Antes dos avisos, toca um "ding-dong" de terminal rodoviário |
 | D57-A | A v0.6.0 não espera a voz do GPS: sai com a placa e o sinal, e a voz entra depois, numa versão pequena, como no Megafone |
 | D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
-| X266 | (proposto) O motor é a opção A, um ônibus escolar velho e chacoalhando |
-| X267 | (proposto) O sinal é a opção A, de duas notas, a segunda mais grave |
+| X266-A | O motor é um ônibus escolar velho e chacoalhando |
+| X267-A | O sinal tem duas notas, a segunda mais grave |

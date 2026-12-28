@@ -260,8 +260,8 @@ O repositório é público, então:
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
-| Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266) | kyles | CC0 |
-| Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267) | plasterbrain | CC0 |
+| Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266-A) | kyles | CC0 |
+| Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267-A) | plasterbrain | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |
 | Farfalhar do milho | `corn_rustle.ogg` | [613567 · VEGEMisc_Walking Through Corn Field_FC_KOKORIN_8040.ORTF.wav](https://freesound.org/s/613567/) (um trecho de uns 10 s, em loop) | zazz.sound.design | CC0 |
 | Zumbido da torre | `tower_hum.ogg` | [649260 · electric transformer.wav](https://freesound.org/s/649260/) (um trecho de 10 s, em loop, X248) | Fedor_Ogon | CC0 |
