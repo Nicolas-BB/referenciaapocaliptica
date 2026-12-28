@@ -74,8 +74,8 @@ func update(machine: CoffeeMachine) -> void:
 	var cost := CoffeeRules.price(level)
 	var can_pay := _player.wallet.money >= cost
 	_prompt.show_prompt(CoffeeRules.prompt(Options.key_name("interact"), drink, level))
-	_prompt.modulate = Color.WHITE if can_pay else Gun.POOR_COLOR
-	if cost < 0 or not can_pay or not _gun.taps():
+	_prompt.modulate = Color.WHITE if can_pay else GunShop.POOR_COLOR
+	if cost < 0 or not can_pay or not _gun.shop.taps():
 		return
 	_player.wallet.ring_up()
 	if multiplayer.is_server():
@@ -110,7 +110,7 @@ func _is_mine() -> bool:
 
 ## The closest machine within reach, or null. The server passes its [param slack].
 func _closest(slack := 0.0) -> CoffeeMachine:
-	return _gun.closest(CoffeeMachine.GROUP, CoffeeRules.can_use, slack) as CoffeeMachine
+	return _gun.shop.closest(CoffeeMachine.GROUP, CoffeeRules.can_use, slack) as CoffeeMachine
 
 
 func _button(machine: CoffeeMachine) -> int:
@@ -132,7 +132,7 @@ func _request_buy(drink: int) -> void:
 func _buy(drink: int) -> void:
 	if drink < 0 or drink >= levels.size() or is_drinking():
 		return
-	if not _player.health.is_standing() or _closest(Gun.BUY_SLACK) == null:
+	if not _player.health.is_standing() or _closest(GunShop.BUY_SLACK) == null:
 		return
 	if _player.wallet.spend(CoffeeRules.price(levels[drink])):  # -1, with no level left, pays not
 		levels = CoffeeRules.raised(levels, drink)
