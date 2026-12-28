@@ -1920,3 +1920,22 @@ O efeito vem de movimento, luz e cor, por causa dos PCs fracos (RNF-01), e nenhu
 | H62-A | Câmera lenta só no golpe final no Fabiano |
 | X281-A | O usuário gera na Meshy os objetos vistos de perto que ainda são blocos: caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. O agente cuida do cenário, com texturas e acabamento (RF-73) |
 | D64-A | Depois da v0.7.0 e antes do Fabiano, em versões pequenas: armas, câmera e imagem, modelos e texturas. As cenas entram com cada parte do M8 |
+
+## Rodada 149 · Os números do Fabiano (M8, 2026-12-28)
+
+São valores iniciais, para ajustar jogando.
+
+| Código | Decisão |
+|---|---|
+| N304-A | O fantasma aparece a cada 4 min, e 1 min mais rápido por puzzle resolvido, a até uns 25 m. Some se alguém chega a 10 m ou depois de 6 s |
+| N305-A | O objeto vai no bolso: dá para correr e atirar. Quem cai o deixa no chão |
+| N306-A | A equipe escolhe os 3 objetos do Fabiano. **Faltam os nomes** |
+| N307-A | O cerco dura 60 s, com zumbis de todos os lados na força da onda atual |
+| N308-A | Vida de 9.000 para uma pessoa, mais 6.000 por jogador extra (27.000 com 4), dividida igualmente entre as 3 fases |
+| N309-A | O escudo cai por 15 s depois de quebradas as 3 caixas; depois volta, com caixas novas |
+| N310-A | Dano: corrida 40, arremesso 25, choque 35 |
+| N311-A | Contra ele, Fúria dobra o dano, em vez de matar num tiro; Fotografia o para por 3 s; Limpa Tudo só mata os zumbis |
+| N312-A | Prêmio: R$ 5.000 e a munição cheia para cada um |
+| N313-A | O ônibus da fuga chega 20 s depois da vitória e espera o tempo que for |
+
+Quem continua jogando não o enfrenta de novo na mesma partida.

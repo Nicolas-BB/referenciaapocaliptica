@@ -64,7 +64,8 @@ As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte do M8.
 
 M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
 
-- [ ] Os números do M8: vida, dano e tempos
+- [x] Os números do M8: vida, dano e tempos (N304-A a N313-A)
+- [ ] Os nomes dos 3 objetos do Fabiano, com a equipe (N306-A)
 - [ ] Fantasma do Fabiano (RF-33, E22-A, N296-A)
 - [ ] Puzzle secreto: os 3 objetos e o cerco na torre (RF-34, E23-A, N297-A, N298-A)
 - [ ] Luta, em blocos cinza (RF-35, N299-A a N302-A)
