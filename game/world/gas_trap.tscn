@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/gas_trap.gd" id="1_trap"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/gas.ogg" id="3_gas"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
+albedo_color = Color(0.72, 0.75, 0.78, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(0.72, 0.1, 0.08, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_box"]
+material = SubResource("StandardMaterial3D_box")
+size = Vector3(0.6, 0.8, 0.16)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_button"]
+material = SubResource("StandardMaterial3D_red")
+top_radius = 0.1
+bottom_radius = 0.12
+height = 0.1
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_trap"]
+properties/0/path = NodePath(".:state")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="GasTrap" type="Node3D" groups=["traps"]]
+editor_description = "A armadilha de gás (N258-A): o painel que se paga com o E e, no nó Area, o lugar que enche de gás. A origem fica no chão, embaixo do painel, que fica virado para +Z. Uma peça para qualquer mapa: basta mover o Area e mudar o tamanho em area_size."
+script = ExtResource("1_trap")
+action = "Soltar o gás"
+
+[node name="Panel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Panel"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_box")
+
+[node name="Button" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.02, 0.12)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_button")
+
+[node name="Lamp" type="MeshInstance3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.09)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Warning" type="Label3D" parent="Panel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0.085)
+pixel_size = 0.0025
+text = "GÁS CONTRA
+INCÊNDIO"
+modulate = Color(0.6, 0.06, 0.05, 1)
+font_size = 34
+outline_size = 0
+
+[node name="Area" type="Node3D" parent="."]
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+stream = ExtResource("3_gas")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_trap")

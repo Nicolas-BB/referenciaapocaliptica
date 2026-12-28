@@ -46,9 +46,9 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 
 ### Ônibus
 
-Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, ao **data center** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
+Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, à **Central de Dados** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
 
-O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, do data center e do shopping sai uma trilha até ela.
+O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, da Central de Dados e do shopping sai uma trilha até ela.
 
 A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **Vulto**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
 
@@ -68,7 +68,12 @@ A **máquina de café** melhora você. Há uma na copa e uma dentro do prédio d
 | Expresso | +5% de velocidade |
 | Cappuccino | Recarga 15% mais rápida |
 
-No posto de gasolina há uma **armadilha**: o painel vermelho ao lado da porta da loja põe fogo em volta das bombas por 15 s. Custa R$ 1.000, queima só os zumbis e não paga pelos que mata. Depois, ela recarrega por 60 s; com a luz verde, está pronta.
+Algumas paradas têm uma **armadilha**: um painel que você liga com **E** por R$ 1.000. Ela funciona por 15 s e recarrega por 60 s; com a luz verde, está pronta. Nenhuma machuca os jogadores.
+
+| Onde | O painel | O que faz |
+|---|---|---|
+| Posto de gasolina | Ao lado da porta da loja | Põe fogo em volta das bombas. Os zumbis que ele mata não dão dinheiro |
+| Central de Dados | Dentro do prédio, ao lado da porta da frente | Enche o prédio de gás: os zumbis andam e batem bem mais devagar, mas você também enxerga pouco |
 
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
@@ -113,4 +118,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon e Nox_Sound (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound e kkenny101 (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

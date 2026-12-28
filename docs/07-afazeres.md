@@ -27,7 +27,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Classes de jogador (RF-69, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A, v0.5.16)
 - [x] Arte do posto de gasolina, com a armadilha de fogo (RF-50, N257-A a N260-A, X254-A, D55-A, v0.5.17)
 - [x] Nomes sem piadas de programação, dano menor nas primeiras ondas, regeneração mais lenta e kit médico (RF-74, X256-B, X257, N262-A a N266-A, W95-A, v0.5.18)
-- [ ] Arte do data center, com a armadilha de gás (RF-50, N258-A, D56-A, v0.5.19)
+- [x] Arte do data center, com a armadilha de gás (RF-50, N258-A, D56-A, N267-A a N270-A, X258-A, X259-A, W96-A, v0.5.19)
 - [ ] Arte do shopping, com a armadilha de som (RF-50, N258-A, D56-A, v0.5.20)
 - [ ] Sons definitivos do motor do ônibus e do sinal dos avisos
 - [ ] Voz do GPS do ônibus: a equipe grava (X232-A)

@@ -8,6 +8,7 @@ const SIGHT := 8.0  # m seen in the fog (X235-A)
 const TUNNEL_SIGHT := 20.0  # m (W89-A)
 const CLEAR_SIGHT := 60.0  # m seen from a place with no fog: farther, there is fog again
 const RAIN_SIGHT := 28.0  # m seen from there in the rain (W90-A)
+const GAS_SIGHT := 7.0  # m seen in the gas of a trap (N269-A)
 const NO_FOG := 1000.0  # m: up in the office, the fog of the street does not show
 const EDGE := 16.0  # m for the fog to close, out of a clear place (W60-A)
 const TUNNEL_EDGE := 8.0  # m for it to thin out, from the mouth of the tunnel in
@@ -43,6 +44,12 @@ static func sight(point: Vector2, rain := 0.0) -> float:
 	var clear := lerpf(CLEAR_SIGHT, RAIN_SIGHT, rain)
 	var outside := clear * pow(SIGHT / clear, thickness(point))
 	return lerpf(outside, maxf(outside, TUNNEL_SIGHT), in_tunnel(point))
+
+
+## m seen with the camera in the gas of a trap (N269-A), [param gas] from 0 to 1, where it would see
+## [param outside]. It never makes a place clearer.
+static func sight_in_gas(outside: float, gas: float) -> float:
+	return outside * pow(minf(GAS_SIGHT, outside) / outside, gas)
 
 
 ## True where the 404 hunts: deep in the fog, and not in the tunnel (W89-A).

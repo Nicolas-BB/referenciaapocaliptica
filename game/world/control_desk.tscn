@@ -1,0 +1,121 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_desk"]
+albedo_color = Color(0.3, 0.33, 0.37, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.05, 0.12, 0.2, 1)
+emission_enabled = true
+emission = Color(0.15, 0.45, 0.8, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+material = SubResource("StandardMaterial3D_desk")
+size = Vector3(2.4, 0.06, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+material = SubResource("StandardMaterial3D_desk")
+size = Vector3(0.06, 0.72, 0.74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_monitor"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.66, 0.42, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.2, 0.2, 0.12)
+
+[sub_resource type="QuadMesh" id="QuadMesh_screen"]
+material = SubResource("StandardMaterial3D_screen")
+size = Vector2(0.6, 0.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_keyboard"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.45, 0.03, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(2.4, 1.2, 0.8)
+
+[node name="ControlDesk" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "A mesa de controle (X258-A), com três telas viradas para +Z. A origem fica no chão, no meio da parte de trás (-Z), que encosta na parede."
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.4)
+shape = SubResource("BoxShape3D_desk")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.4)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_desk")
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.36, 0.4)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.36, 0.4)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_leg")
+
+[node name="Left" type="Node3D" parent="."]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -0.74, 1.12, 0.28)
+
+[node name="Monitor" type="MeshInstance3D" parent="Left"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_monitor")
+
+[node name="Screen" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_screen")
+
+[node name="Stand" type="MeshInstance3D" parent="Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, -0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Middle" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.2)
+
+[node name="Monitor" type="MeshInstance3D" parent="Middle"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_monitor")
+
+[node name="Screen" type="MeshInstance3D" parent="Middle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_screen")
+
+[node name="Stand" type="MeshInstance3D" parent="Middle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, -0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Right" type="Node3D" parent="."]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, 0.74, 1.12, 0.28)
+
+[node name="Monitor" type="MeshInstance3D" parent="Right"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_monitor")
+
+[node name="Screen" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_screen")
+
+[node name="Stand" type="MeshInstance3D" parent="Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, -0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_stand")
+
+[node name="Keyboard" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.6)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_keyboard")
