@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/photo.ogg" id="20_photo_sound"]
 [ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="21_coffee_sound"]
 [ext_resource type="Script" path="res://game/world/photo_look.gd" id="22_photo_look"]
+[ext_resource type="PackedScene" path="res://game/world/guide_cat.tscn" id="23_guide_cat"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -110,6 +111,8 @@ power_ups = NodePath("../PowerUps")
 
 [node name="PowerUpSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("../PowerUps")
+
+[node name="GuideCat" parent="." instance=ExtResource("23_guide_cat")]
 
 [node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points")]
 script = ExtResource("6_horde")

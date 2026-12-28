@@ -50,7 +50,7 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 - [ ] Centro comercial: a arte de cada loja, os nomes inventados, a praça com a Torre Eiffel e o portal da cidade, na mesma branch (X273-A, W101-A, W103-A a W106-A, W108-A, D61-A)
 - [ ] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A). Pronto numa branch, espera a v0.6.0
 - [ ] Mais lugares de Ivaiporã na beira da estrada: o lago com pedalinhos, o torii, a igreja e a araucária (W107-A). Pronto numa branch, espera a v0.6.0
-- [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)
+- [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, N291-A a N295-A, X268-A, X269-A, X275-A). As regras estão prontas numa branch, com um corpo provisório; faltam o modelo e a escolha do miado
 - [ ] Teste em grupo e release v0.7.0
 
 Outras:

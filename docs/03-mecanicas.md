@@ -1143,6 +1143,27 @@ O armário de rede fica na copa, na parede de tijolinho, ao lado da porta (o lug
 
 A luz da parada do escritório fica verde quando a internet volta. As contas ficam em `game/core/internet_rules.gd`, com testes no GUT.
 
+### O gato guia (RF-30, E17-B)
+
+A alma de um gato, azulada e transparente (X268-A), aparece quando o grupo está parado num puzzle: anda até a próxima pista, senta e mia (N285-A). Ninguém o acerta, e os zumbis o ignoram (N286-A; os zumbis são (proposto)).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Quando aparece | 60 s na região sem nada novo no puzzle. Depois disso, fica até resolver | N292-A; ficar é (proposto) |
+| Quantos | Um só, igual para todos, na região com mais gente. Empate não o faz mudar | N294-A; o empate é (proposto) |
+| Região | Até 75 m do puzzle. Quem está no ônibus, caído, ou onde não há nada a fazer não conta | (proposto) |
+| Onde aparece | 4 m à frente de quem está mais perto de uma pista, já no caminho | (proposto) |
+| Velocidade | 6 m/s | N293-A |
+| Espera | Com todos a mais de 10 m, até alguém chegar a 7 m. Não espera se alguém já passou à frente dele | N293-A; os 7 m e a exceção são (proposto) |
+| Perdido | A mais de 30 m de todos, some e volta perto do grupo 5 s depois | (proposto) |
+| Miado | Ao aparecer, ao sentar e a cada 7 s, ouvido a até 25 m | (proposto) |
+| Posto | O galão mais próximo; com alguém carregando um, o gerador | N291-A |
+| Central de Dados | A mesa, nunca a ordem das luzes | N291-A |
+| Centro comercial | A frente de cada loja com etiqueta. Depois de 15 s com alguém a até 5 m, vai para outra; por fim, o cofre, e recomeça | N291-A; os 15 s e a volta são (proposto) |
+| Escritório | O armário de rede, com os três puzzles prontos. Se uma porta fechada impede, senta perto dela | N295-A; a porta é (proposto) |
+
+As contas ficam em `game/core/guide_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

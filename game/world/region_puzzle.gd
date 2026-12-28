@@ -36,6 +36,28 @@ func clear() -> void:
 	solved = false
 
 
+## Server only, for the [GuideCat]: where the next clues are, on the map; none when there is nothing
+## to do here now. The cat goes to the closest one.
+func clues() -> Array[Vector3]:
+	return []
+
+
+## Server only, for the [GuideCat]: how far the puzzle is. When it goes up, the group is doing well.
+func steps() -> int:
+	return 0
+
+
+## s with a player by a clue until the [GuideCat] goes to another one. By default, it stays until
+## the clue is used.
+func clue_time() -> float:
+	return INF
+
+
+## In front of the puzzle, on the floor.
+func front() -> Vector3:
+	return to_global(Vector3(0.0, 0.0, 1.0))
+
+
 ## Server only: it is done, and everybody earns the prize, spectators included.
 func _solve() -> void:
 	if solved:

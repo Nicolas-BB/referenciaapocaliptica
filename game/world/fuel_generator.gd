@@ -80,6 +80,22 @@ func clear() -> void:
 	_draw()
 
 
+## The generator while somebody carries a can; if not, the ones on the floor (N291-A).
+func clues() -> Array[Vector3]:
+	var found: Array[Vector3] = []
+	for index in holders.size():
+		if holders[index] > 0:
+			return [front()]
+		if holders[index] == FuelRules.ON_FLOOR:
+			found.append(to_global(places[index]))
+	return found
+
+
+func steps() -> int:
+	var carried := FuelRules.CANS - holders.count(FuelRules.ON_FLOOR) - FuelRules.poured(holders)
+	return FuelRules.poured(holders) * 2 + carried
+
+
 ## Server only: other places for the cans.
 func _draw() -> void:
 	_rng.randomize()

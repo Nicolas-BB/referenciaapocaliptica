@@ -17,6 +17,8 @@ const DISPLAY_COLOR := Color(0.5, 0.9, 1.0)
 const WRONG_COLOR := Color(1.0, 0.2, 0.15)
 const DONE_COLOR := Color(0.2, 1.0, 0.45)
 const TAG_SCENE := preload("res://game/world/code_tag.tscn")
+const DOORSTEP := Vector3(-1.2, 0.0, 1.4)  # of a shop: where the cat sits, off the way in
+const CLUE_TIME := 15.0  # s with a player by a shop until the cat goes to the next one
 
 ## Its children are the [Shop]s that may have a tag. They must come before the safe in the map.
 @export var shops: Node3D
@@ -65,6 +67,26 @@ func _ready() -> void:
 func clear() -> void:
 	super()
 	_draw()
+
+
+## The front of the shops with a tag, never the tag itself: to look for it is up to the group
+## (N291-A).
+func clues() -> Array[Vector3]:
+	var fronts: Array[Vector3] = []
+	if solved:
+		return fronts
+	for pair in floori(spots.size() / 2.0):
+		fronts.append((shops.get_child(spots[pair * 2]) as Shop).to_global(DOORSTEP))
+	return fronts
+
+
+func steps() -> int:
+	return typed.size()
+
+
+## Nobody tells the server that a tag was read, so the cat goes round the shops.
+func clue_time() -> float:
+	return CLUE_TIME
 
 
 ## Server only: another code, in other shops.

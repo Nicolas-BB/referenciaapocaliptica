@@ -64,6 +64,17 @@ func clear() -> void:
 	_draw()
 
 
+## Only the desk: the order of the lights is for the group to remember (N291-A).
+func clues() -> Array[Vector3]:
+	if solved:
+		return []
+	return [front()]
+
+
+func steps() -> int:
+	return entered if phase == SequenceRules.Phase.IDLE else entered + 1
+
+
 ## Server only: another sequence.
 func _draw() -> void:
 	_rng.randomize()

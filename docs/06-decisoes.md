@@ -1870,3 +1870,14 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | W107-A | O lago, o torii, a igreja e a araucária ficam para depois, na beira da estrada, numa versão só deles |
 | D61-A | A torre, a pracinha e o portal entram agora, com a arte das lojas; o resto, depois do puzzle da internet |
 | X272-Ok | O som do cofre abrindo |
+
+## Rodada 146 · Gato guia (M7, 2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N291-A | No centro comercial, o gato senta na frente da loja certa, e achar a etiqueta continua com o grupo. No posto, leva ao galão mais próximo e depois ao gerador; na Central, só à mesa. Ele nunca mostra a ordem das luzes |
+| N292-A | Aparece depois de 60 s na região sem avançar no puzzle |
+| N293-A | Anda a 6 m/s, a velocidade de quem anda, e espera se todos ficarem a mais de 10 m |
+| N294-A | Um só, igual para todos, na região onde o grupo está |
+| N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
+| X275-A | O modelo é o "Somali Cat Animated", do Sketchfab (CC BY 4.0) |
