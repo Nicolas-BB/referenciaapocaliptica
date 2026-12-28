@@ -191,10 +191,11 @@ Era o M6 até a rodada 70 (E10-A) e o M7 até a rodada 72 (E12-A).
 
 | ID | Requisito | Origem |
 |---|---|---|
-| RF-33 | Fabiano aparece como fantasma | E1-A |
-| RF-34 | Puzzle secreto que invoca o Fabiano em forma física, liberado depois de religar a internet | E1-A, N5-A, E13-A |
-| RF-35 | Luta contra o Fabiano | E1-A |
-| RF-36 | Fuga da Referência Digital: o final do jogo | E1-A |
+| RF-33 | Fabiano aparece como fantasma, que só assusta | E1-A, E22-A, N296-A |
+| RF-34 | Puzzle secreto que invoca o Fabiano em forma física, liberado depois de religar a internet: achar 3 objetos dele e levar à torre | E1-A, N5-A, E13-A, E23-A, N297-A, N298-A |
+| RF-35 | Luta contra o Fabiano, na clareira da torre | E1-A, N299-A a N302-A |
+| RF-36 | Fuga no ônibus, pelo portal da cidade: o final do jogo | E1-A, E24-A, N303-A |
+| RF-75 | Jogo cinemático (cenas, armas e câmera) e modelos muito bem feitos. Os detalhes são da rodada 148 | Pedido do usuário, 2026-12-28 |
 
 ## Ferramentas de desenvolvimento
 

@@ -1882,3 +1882,25 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
 | X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |
 | X276-1 | O miado é o "cat meow", de tuberatanka |
+| D62-A | Enquanto o grupo não testa a v0.5.21, só as perguntas do M8, sem código |
+
+## Rodada 147 · Fabiano e fuga (M8, 2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| E22-A | O fantasma só assusta: aparece longe, olha para o grupo e some quando alguém chega perto |
+| N296-A | Aparece de vez em quando, desde as primeiras ondas, e mais a cada puzzle resolvido |
+| E23-A | O puzzle secreto: achar 3 objetos do Fabiano e levar à torre. Eles ficam no torii, no lago, na araucária ou na igreja |
+| N297-A | Com a internet de volta, as telas do escritório mostram o desenho de 3 dos 4 lugares, sorteados a cada partida |
+| N298-A | Com os 3 objetos na torre, vem um cerco: o grupo a defende por cerca de 1 minuto, e ele surge |
+| N299-A | A cerca da clareira fecha com eletricidade até alguém vencer. O cerco só começa com todos os que estão de pé lá dentro |
+| N300-A | A luta tem 3 fases, cada uma com um golpe novo: corre para cima; arremessa coisas; dá choques no chão, com aviso antes |
+| N301-A | Um escudo ligado à torre o protege. O grupo quebra 3 caixas de energia, o escudo cai por um tempo, e aí os tiros valem |
+| N302-A | Poucos zumbis na luta, para ainda caírem power-ups; a contagem de ondas para |
+| E24-A | O ônibus busca o grupo perto da torre e sai da cidade pelo portal. Depois, a tela de vitória, com os números de cada um |
+| N303-A | Dá para continuar: quem quiser não embarca, e as ondas seguem. A fuga acontece quando todos os que estão de pé entram |
+| X277-A | Um modelo que o usuário gera na Meshy. O fantasma é o mesmo, transparente; na luta, tem uns 2,5 m e faíscas da torre |
+| X278-B | Sem fala: só sons |
+| D63-A | Uma versão por peça: fantasma, puzzle, luta em blocos cinza, arte e sons, fuga, e o teste em grupo com a v1.0.0 |
+
+O usuário também pediu que o jogo todo (cenas, armas, jogo de câmera) seja cinemático, com modelos muito bem feitos (RF-75). O que isso quer dizer em cada parte é da rodada 148.

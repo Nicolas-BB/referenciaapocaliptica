@@ -53,9 +53,18 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, N291-A a N295-A, X268-A, X275). Pronto numa branch, espera a v0.6.0
 - [ ] Teste em grupo e release v0.7.0
 
-Outras:
+M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
 
-- [ ] M8 · Fabiano e fuga (v1.0.0): puzzle secreto, Fabiano fantasma e chefe, final
+- [ ] Rodada 148: o que é ser cinemático em cada parte (RF-75)
+- [ ] Os números do M8: vida, dano e tempos
+- [ ] Fantasma do Fabiano (RF-33, E22-A, N296-A)
+- [ ] Puzzle secreto: os 3 objetos e o cerco na torre (RF-34, E23-A, N297-A, N298-A)
+- [ ] Luta, em blocos cinza (RF-35, N299-A a N302-A)
+- [ ] Arte e sons do Fabiano (X277-A, X278-B)
+- [ ] Fuga no ônibus e tela de vitória (RF-36, E24-A, N303-A)
+- [ ] Teste em grupo e release v1.0.0
+
+Outras:
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
 - [ ] Texturas em tudo (RF-73), sem data: o usuário pediu, mas não é para agora
