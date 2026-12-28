@@ -133,7 +133,7 @@ properties/4/spawn = true
 properties/4/replication_mode = 2
 
 [node name="CodeSafe" type="Node3D"]
-editor_description = "O puzzle do shopping (N279-A): um cofre com a peça da antena e uma senha de 3 números, em etiquetas nas vitrines. A origem fica no chão, encostada na parede, com a frente no +Z. Uma peça para qualquer mapa: em shops, um nó com as ShopFront; em stop, o número da parada."
+editor_description = "O puzzle do shopping (N279-A): um cofre com a peça da antena e uma senha de 3 números, em etiquetas nas lojas. A origem fica no chão, encostada na parede, com a frente no +Z. Uma peça para qualquer mapa: em shops, um nó com as lojas (Shop), que precisa vir antes do cofre; em stop, o número da parada."
 script = ExtResource("1_safe")
 
 [node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
@@ -256,7 +256,7 @@ outline_size = 0
 [node name="Hint" type="Label3D" parent="Sign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.025)
 pixel_size = 0.0022
-text = "Senha nas etiquetas das vitrines"
+text = "Senha nas etiquetas das lojas"
 font_size = 40
 outline_size = 0
 

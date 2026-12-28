@@ -1,9 +1,10 @@
 class_name CodeSafe
 extends RegionPuzzle
 ## The puzzle of the mall (N279-A): a safe with the part of the antenna, and a code of 3 numbers on
-## tags in the windows of the shops. By the safe, E starts the typing: from then on the number keys
-## go to the safe, and no longer change the gun, until the player walks away or taps E again. The
-## keypad is one for the whole group. The origin is on the floor, against the wall; it faces +Z.
+## tags spread around the shops, among common prices. By the safe, E starts the typing: from then
+## on the number keys go to the safe, and no longer change the gun, until the player walks away or
+## taps E again. The keypad is one for the whole group. The origin is on the floor, against the
+## wall; it faces +Z.
 ## On the server: the code, the keys and the clocks. The Synchronizer sends the tags, the numbers
 ## typed and the mistake.
 ## On every PC: the tags, the display and the door; for its player, the text and the keys.
@@ -17,7 +18,7 @@ const WRONG_COLOR := Color(1.0, 0.2, 0.15)
 const DONE_COLOR := Color(0.2, 1.0, 0.45)
 const TAG_SCENE := preload("res://game/world/code_tag.tscn")
 
-## Its children are the [ShopFront]s that may have a tag.
+## Its children are the [Shop]s that may have a tag. They must come before the safe in the map.
 @export var shops: Node3D
 
 ## Set by the server only: the number of each tag, and its shop and place in the window, in pairs.
@@ -66,11 +67,14 @@ func clear() -> void:
 	_draw()
 
 
-## Server only: another code, in other windows.
+## Server only: another code, in other shops.
 func _draw() -> void:
 	_rng.randomize()
 	code = SafeRules.draw_code(_rng)
-	spots = SafeRules.draw_spots(shops.get_child_count(), ShopFront.TAG_PLACES.size(), _rng)
+	var middles := PackedVector2Array()
+	for shop: Shop in shops.get_children():
+		middles.append(Vector2(shop.position.x, shop.position.z))
+	spots = SafeRules.draw_spots(middles, Shop.TAG_PLACES, _rng)
 	_forget()
 
 
@@ -163,18 +167,24 @@ func _set_spots(value: PackedInt32Array) -> void:
 	_place_tags()
 
 
-## Each tag in the window of its shop.
+## Each tag in its shop, instead of the common price there.
 func _place_tags() -> void:
 	if not is_node_ready():
 		return
+	for index in shops.get_child_count():
+		var taken := PackedInt32Array()
+		for pair in floori(spots.size() / 2.0):
+			if spots[pair * 2] == index:
+				taken.append(spots[pair * 2 + 1])
+		(shops.get_child(index) as Shop).leave_free(taken)
 	for index in _tags.size():
 		var known := index < code.size() and index * 2 + 1 < spots.size()
 		_tags[index].visible = known
 		if not known:
 			continue
-		var shop := shops.get_child(spots[index * 2]) as Node3D
-		var place := ShopFront.TAG_PLACES[spots[index * 2 + 1]]
-		_tags[index].global_transform = shop.global_transform.translated_local(place)
+		var shop := shops.get_child(spots[index * 2]) as Shop
+		var place := shop.tag_place(spots[index * 2 + 1])
+		_tags[index].global_transform = shop.global_transform * place
 		_tags[index].show_digit(code[index], index)
 
 

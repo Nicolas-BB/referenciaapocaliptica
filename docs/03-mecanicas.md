@@ -285,7 +285,7 @@ Uma maleta que cura toda a vida na hora em que o jogador precisar (N264-C). Sai 
 - **Cair no meio** cancela, e o kit continua com a pessoa. Quem é eliminado também o mantém. Numa partida nova, todos começam sem kit.
 - **Na tela:** uma maleta verde com cruz branca e a tecla, na ponta direita da barra de vida, só para quem tem um kit. No uso, a maleta sobe no lugar da arma.
 - **O som** é o de roupa da reanimação, e os colegas perto também ouvem.
-- **No mapa** (W95-A): um no salão do escritório, entre a escopeta e o logotipo, e um dentro da loja do posto, do data center e do shopping.
+- **No mapa** (W95-A): um no salão do escritório, entre a escopeta e o logotipo, e um dentro da loja do posto, do data center e da farmácia do centro comercial.
 - **Textos:** **[E]** "Kit médico · R$ 500", vermelho sem dinheiro.
 
 As contas ficam em `game/core/medkit_rules.gd`, com testes no GUT.
@@ -633,7 +633,7 @@ Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peç
 - **Perder** (N239-A): quem é eliminado (vira espectador) perde um nível de cada. Quem cai e é reanimado não perde nada. Numa partida nova, todos começam do zero.
 - **Na tela** (H57-A): uma xícara pequena para cada bebida comprada, à direita do número da vida, com 1 a 3 pontinhos. Coração, raio e seta em volta são a vida, a velocidade e a recarga, com as mesmas cores dos botões.
 - **Textos:** **[E]** "Expresso nível 1 · +5% de velocidade · R$ 2.000" (vermelho sem dinheiro) e "Expresso já está no nível 3", sem tecla.
-- **No mapa** (W94-A): na copa do escritório, no andar de cima, encostada no vidro; e dentro da loja do posto, do data center e do shopping, na parede à esquerda de quem entra pela porta da frente.
+- **No mapa** (W94-A): na copa do escritório, no andar de cima, encostada no vidro; dentro da loja do posto e do data center, na parede à esquerda de quem entra pela porta da frente; e na lanchonete do centro comercial.
 
 As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
 
@@ -966,17 +966,17 @@ As contas ficam em `game/core/rise_rules.gd` e `game/core/zombie_rules.gd`, com 
 
 O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida (E19-A). A cidade ainda está em blocos cinza (D45-A); o ônibus já é um modelo antigo, amarelo e enferrujado (X241-Ok). Antes dele, houve um teste num mapa à parte (PES-49), que já saiu do projeto.
 
-- **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → shopping → escritório.
+- **As paradas** (W51-B, W52-A, W53-Ok), sempre nesta ordem: escritório → posto de gasolina → data center → centro comercial (antes, shopping; X274-A) → escritório.
 - **A rota** (W72-A) é um laço irregular, de curvas abertas. As distâncias entre as paradas mudam: 214, 297, 217 e 286 m, ou de 19 a 25 s de ônibus (eram 220 m iguais, num quadrado, W55-A).
 - **O descampado** (W63-A): tudo fora do escritório é aberto, sem paredes, e dá para sair da estrada em qualquer ponto e cortar caminho. O terreno tem uns 340 × 416 m e acaba numa cerca de madeira, com um barranco de terra atrás (W65-A). Ninguém passa por ela, nem pulando.
 - **O milharal** (W64-A, W76-A) cobre quase todo o descampado. É seco e tem uns 2,5 m de altura, mais que o jogador: lá dentro, só se vê o que está bem perto. Ficam livres uma faixa de 4 m de cada lado da estrada, outra junto da cerca e uma clareira em cada parada.
 - **Andar e atirar no milho** (N247-A, N248-A): ele não atrasa ninguém, nem jogador nem zumbi, e os tiros o atravessam. Ele esconde, mas não protege.
 - **O milho denuncia os zumbis** (N249-A): as plantas balançam e farfalham por onde alguém passa, zumbi ou jogador. O som se ouve a até 18 m e vem do lado certo.
 - **A torre de energia** (W74-A, W75-A, W77-A) fica no meio do mapa e tem 40 m. A luz vermelha no topo pisca a cada 2 s, se vê do mapa inteiro e serve para não se perder. De perto, ouve-se um zumbido elétrico (X247-A). Por enquanto ela só aparece; o chefe secreto vem no M8.
-- **As trilhas** (W78-B): três, de uns 3 m de largura, cada uma saindo do outro lado da estrada em frente à parada do posto, do data center e do shopping. Elas fazem curvas, então da estrada não se vê o fim. Do escritório não sai nenhuma: dali, só pelo meio do milho.
+- **As trilhas** (W78-B): três, de uns 3 m de largura, cada uma saindo do outro lado da estrada em frente à parada do posto, do data center e do centro comercial. Elas fazem curvas, então da estrada não se vê o fim. Do escritório não sai nenhuma: dali, só pelo meio do milho.
 - **A clareira da torre** (W79-A) tem uns 30 m de largura, com uma cerca de arame quebrada em volta. A cerca segura os jogadores, mas não os tiros. Entra-se por onde chegam as trilhas ou por onde a cerca caiu; os zumbis usam as mesmas passagens.
-- **A estrada de terra** (W80-A): do data center ao shopping, o asfalto se quebra aos poucos, vira terra com marcas de roda e volta perto do shopping. Na terra não há postes, só a lanterna e os faróis do ônibus.
-- **O túnel** (W81-A, W82-A), de 40 m, fica entre o shopping e o escritório. Tem três luzes alaranjadas, uma delas falhando, e dois carros abandonados do lado esquerdo; o ônibus passa pelo direito. Os zumbis não nascem lá dentro, só entram pelas pontas (N250-A).
+- **A estrada de terra** (W80-A): do data center ao centro comercial, o asfalto se quebra aos poucos, vira terra com marcas de roda e volta perto da parada. Na terra não há postes, só a lanterna e os faróis do ônibus.
+- **O túnel** (W81-A, W82-A), de 40 m, fica entre o centro comercial e o escritório. Tem três luzes alaranjadas, uma delas falhando, e dois carros abandonados do lado esquerdo; o ônibus passa pelo direito. Os zumbis não nascem lá dentro, só entram pelas pontas (N250-A).
 - **A sujeira** (W83-A): papéis, pneus, sacos de lixo, caixas, cones e placas tortas na beira da estrada e nas paradas, que não atrapalham ninguém. As latas rolam quando alguém as chuta.
 - **Os postes** (W84-A): cerca de 1 em cada 5 falha de vez em quando, e alguns já estão apagados. Os acesos têm um halo em volta (W86-A). Na névoa, ele se vê de mais longe que o poste, a até uns 15 a 20 m, e ajuda a seguir a estrada.
 - **O céu** (RF-72): noite de nuvens pesadas, com a lua cheia do lado de onde vem a luz dela. Ele clareia junto com os relâmpagos. Dentro da névoa, não aparece.
@@ -1009,7 +1009,9 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Escritório | — | Escopeta, na recepção |
 | Posto de gasolina | Cobertura com 2 bombas e uma loja de 12 × 10 m, com 1 porta e 2 janelas | Escopeta |
 | Data center (no jogo, "Central de Dados", X258-A) | 20 × 16 m, com 4 fileiras de armários e 2 portas | Metralhadora |
-| Shopping | 22 × 26 m, um salão com um palco no meio, 6 vitrines (não dá para entrar nas lojas) e 2 portas | Escopeta e Metralhadora |
+| Centro comercial (no lugar do shopping, W98-A) | Um calçadão aberto em T, com 22 lojas de 5,5 × 6 m; em 6 dá para entrar | Escopeta, na loja de ferragens, e Metralhadora, na de pesca |
+
+**O centro comercial** (rodada 144) sai da parada por uma rua de pedestres de 24 m, chega à pracinha do palco e segue para os dois lados, 26 m para cada um (W98-A, W99-A; o T é (proposto), porque uma rua reta de 60 m passaria da cerca do descampado). É a céu aberto, então a chuva e a névoa chegam até lá (W100-A). As lojas abertas são a farmácia (kit médico), a lanchonete (café), a joalheria (cofre), a de ferragens, a de pesca e a de brinquedos (N287-A, N290-A). Um beco entre a papelaria e a loja de brinquedos leva ao descampado, e atrás da rua de entrada há um estacionamento de cada lado.
 
 **As armadilhas** (RF-50, N257-A): cada região fora do escritório tem uma, para usar quando o grupo quiser. Um toque no **E** perto do painel paga e liga. Todos veem o painel mudar de cor: verde, livre; vermelho, ligada; amarelo, recarregando. Só dá para ligar com a luz verde.
 
@@ -1017,7 +1019,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 |---|---|---|
 | Posto de gasolina | O chão em volta das bombas pega fogo e queima os zumbis que passarem por ali. O painel fica ao lado da porta da loja | v0.5.17 |
 | Data center | O gás contra incêndio enche o prédio e deixa lentos os zumbis lá dentro. O painel fica do lado de dentro, ao lado da porta da frente (W96-A) | v0.5.19 |
-| Shopping | Uma música toca no palco e atrai todos os zumbis da região para o meio do prédio. O painel fica do lado de dentro, ao lado da porta da frente (W97-A) | v0.5.20 |
+| Centro comercial | Uma música toca no palco e atrai todos os zumbis da região para a pracinha. O painel fica na parede da floricultura, de frente para o palco (N290-A; antes, W97-A) | v0.5.20, no shopping |
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -1034,7 +1036,7 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 | Dinheiro no gás | Quem mata um zumbi lento ganha o normal: o gás sozinho não mata | (proposto) |
 | Zumbis no som | Deixam os jogadores e se juntam em volta do palco, a uma distância de 3 a 4,8 m do meio dele | N271-A; as distâncias são (proposto) |
 | Jogador perto deles | A até 2 m, o zumbi larga o som e ataca essa pessoa. Quando ela se afasta, ele volta para o som | N272-A |
-| Quem o som chama | Todos na área de 40 × 40 m do shopping, dentro e fora do prédio, menos o Vulto e os que estão no ônibus | N273-A; o ônibus é (proposto) |
+| Quem o som chama | Todos na área de 44 × 56 m do centro comercial, dentro e fora das lojas, menos o Vulto e os que estão no ônibus | N273-A; o ônibus é (proposto) |
 | Fim do som | Em até meio segundo, voltam a perseguir o jogador mais perto | N274-A |
 
 Uma partida nova começa com todas as armadilhas livres.
@@ -1090,14 +1092,15 @@ Cada uma das 4 fileiras de armários tem uma cor e um símbolo: triângulo amare
 
 Cinco luzes no quadro em cima da mesa mostram quantas já foram certas. As contas ficam em `game/core/sequence_rules.gd`, com testes no GUT.
 
-### Shopping: o cofre e a peça da antena (N279-A)
+### Centro comercial: o cofre e a peça da antena (N279-A)
 
-O cofre, no canto ao lado da saída lateral, guarda a peça da antena. A senha tem 3 números, cada um numa etiqueta na vitrine de uma loja diferente. Embaixo do número, 3 quadradinhos dizem a posição dele na senha: o vermelho é o lugar.
+O cofre, no fundo da joalheria, guarda a peça da antena. A senha tem 3 números, cada um numa etiqueta de uma loja diferente, no meio de etiquetas de preço comuns (N289-A). Só as da senha têm 3 quadradinhos embaixo do número, e o vermelho diz a posição dele na senha.
 
 | O quê | Valor | Decisão |
 |---|---|---|
 | Senha | 3 números de 0 a 9, sorteados a cada partida; pode repetir número | N279-A; o resto é (proposto) |
-| Etiquetas | Em 3 das 6 lojas, cada uma num de 5 lugares da vitrine | N279-A; os lugares são (proposto) |
+| Etiquetas | Em 3 das 22 lojas, a pelo menos 13 m umas das outras, cada uma num de 5 lugares: na vitrine ou, nas lojas abertas, também do lado de dentro | N288-A; os 13 m e os lugares são (proposto) |
+| Preços comuns | De 2 a 5 por loja, sempre os mesmos. A etiqueta da senha fica no lugar de um deles | N289-A; a quantidade é (proposto) |
 | Digitar | E no cofre, a até 1,9 m, e depois as teclas de 0 a 9, da fileira de cima ou do teclado numérico. Enquanto digita, 1, 2 e 3 não trocam a arma. Andar para longe ou outro E sai | (proposto) |
 | Teclado do cofre | Um só para o grupo: todos veem os números digitados. 8 s sem ninguém digitar apagam tudo | (proposto) |
 | Errar | O visor fica vermelho e o teclado trava por 2 s | (proposto) |

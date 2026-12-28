@@ -108,17 +108,17 @@ game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três
 game/world/trap.gd          uma armadilha paga, para qualquer mapa: o painel, o estado e o relógio; cada tipo estende este arquivo
 game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do flames.gdshader
 game/world/gas_trap.tscn    a armadilha de gás do data center, com as nuvens do mist.gdshader
-game/world/lure_trap.tscn   a armadilha de som do shopping, com os anéis no chão do sound_rings.gdshader
+game/world/lure_trap.tscn   a armadilha de som do centro comercial, com os anéis no chão do sound_rings.gdshader
 game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo, lentidão do gás, alcance do som e os textos
 game/world/region_puzzle.gd um puzzle que conserta uma parte da internet, para qualquer mapa: resolvido ou não, e o prêmio
 game/world/fuel_generator.tscn o puzzle do posto: o gerador e os galões (fuel_can.tscn)
 game/core/fuel_rules.gd     os números do puzzle do posto: o sorteio dos lugares, as distâncias e o tempo de despejar
 game/world/light_sequence.tscn o puzzle da Central de Dados: a sequência de luzes e os painéis (sequence_panel.tscn)
 game/core/sequence_rules.gd as regras da sequência: o sorteio, os tempos, o acerto e o erro
-game/world/code_safe.tscn   o puzzle do shopping: o cofre e as etiquetas nas vitrines (code_tag.tscn)
+game/world/code_safe.tscn   o puzzle do centro comercial: o cofre e as etiquetas nas lojas (code_tag.tscn)
 game/core/safe_rules.gd     as regras do cofre: o sorteio da senha e dos lugares, e os números digitados
-game/world/shop_front.tscn  a vitrine de uma loja fechada, com manequins ou prateleiras; o nome e a cor ficam no Inspetor
-game/world/stage.tscn       o palco do shopping, com a torre de caixas de som
+game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares e se dá para entrar ficam no Inspetor
+game/world/stage.tscn       o palco da pracinha do centro comercial, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
 game/world/rack.gdshader    a frente dos armários do data center, com as luzinhas; o rack_lights.gd obedece à opção "Luz piscando"
 game/world/ceiling_lines.gd os cabos e os canos do teto do data center, desenhados de uma vez só
@@ -501,7 +501,9 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Os painéis** (`SequencePanel`) são nós comuns na cena da região, indicados em `panels`, um de cada símbolo.
 - **O cofre** (`CodeSafe`) guarda, no servidor, a senha, os lugares das etiquetas e os números digitados. A senha vai a todos os PCs, porque cada um desenha as etiquetas. Cada número é um pedido ao servidor, que confere quem pediu e a distância, e só ele compara com a senha.
 - **As teclas de número** chegam ao cofre antes da arma (`_input` vem antes de `_unhandled_input`), e só enquanto o jogador está digitando.
-- **As lojas** são indicadas em `shops`; os lugares das etiquetas em cada vitrine ficam em `ShopFront.TAG_PLACES`.
+- **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.
+- **Cada loja esconde o que está atrás dela** (`OccluderInstance3D`), e os preços só são desenhados a até 22 m. O telhado fica abaixo de `OpenArea.ROOF_HEIGHT`, para nenhum zumbi nascer dentro.
+- **O tamanho da clareira** de cada parada vem de `CornRules.clearing`: a do centro comercial tem 5 m a mais de cada lado. A névoa e a neblina seguem a mesma conta.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

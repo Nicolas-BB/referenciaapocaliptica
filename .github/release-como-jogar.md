@@ -46,9 +46,9 @@ A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não h
 
 ### Ônibus
 
-Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, à **Central de Dados** e ao **shopping**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
+Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, à **Central de Dados** e ao **centro comercial**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
 
-O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, da Central de Dados e do shopping sai uma trilha até ela.
+O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros. Se as plantas balançarem ou farfalharem, tem alguém ali. Está perdido? Procure a luz vermelha da **torre**, no meio do mapa: do posto, da Central de Dados e do centro comercial sai uma trilha até ela.
 
 A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **Vulto**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
 
@@ -60,7 +60,7 @@ Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sort
 
 Num dos escritórios de vidro, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
 
-A **máquina de café** melhora você. Há uma na copa e uma dentro do prédio de cada parada do ônibus. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
+A **máquina de café** melhora você. Há uma na copa e uma em cada parada do ônibus: na loja do posto, na Central de Dados e na lanchonete do centro comercial. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
 
 | Café | A cada nível |
 |---|---|
@@ -74,13 +74,13 @@ Cada parada fora do escritório tem uma **armadilha**: um painel que você liga 
 |---|---|---|
 | Posto de gasolina | Ao lado da porta da loja | Põe fogo em volta das bombas. Os zumbis que ele mata não dão dinheiro |
 | Central de Dados | Dentro do prédio, ao lado da porta da frente | Enche o prédio de gás: os zumbis andam e batem bem mais devagar, mas você também enxerga pouco |
-| Shopping | Dentro do prédio, ao lado da porta da frente | Toca uma música no palco: os zumbis da área largam você e se juntam lá. Fique a mais de 2 m deles |
+| Centro comercial | Na parede de frente para o palco | Toca uma música no palco: os zumbis da área largam você e se juntam lá. Fique a mais de 2 m deles |
 
 Cada região também tem um **puzzle** que ajuda a religar a internet e paga R$ 1.500 a cada jogador. A luz em cima da placa da parada fica **vermelha** enquanto há um puzzle a resolver ali, e **verde** quando ele está pronto.
 
 - **Posto de gasolina:** ache os 3 galões vermelhos e leve um de cada vez ao gerador, ao lado da loja. Quem carrega não corre nem atira: peça proteção. Um clique solta o galão no chão.
 - **Central de Dados:** na mesa de controle, ao lado da porta da frente, aperte E e observe a ordem em que as fileiras de armários acendem. Depois, repita a ordem nos painéis, na ponta de cada fileira. Se errar, volte à mesa: a sequência é a mesma a partida toda.
-- **Shopping:** ache as 3 etiquetas com números nas vitrines das lojas. O quadradinho vermelho de cada uma diz se o número é o primeiro, o segundo ou o terceiro da senha. Depois, aperte E no cofre, ao lado da saída lateral, e digite a senha com as teclas de número.
+- **Centro comercial:** ache as 3 etiquetas da senha, espalhadas pelas lojas no meio dos preços comuns. Elas têm 3 quadradinhos, e o vermelho diz se o número é o primeiro, o segundo ou o terceiro da senha. Em algumas lojas dá para entrar. Depois, aperte E no cofre, no fundo da joalheria, e digite a senha com as teclas de número.
 
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 

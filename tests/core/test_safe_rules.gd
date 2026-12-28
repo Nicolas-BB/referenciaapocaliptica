@@ -15,18 +15,29 @@ func test_draws_a_code_of_three_numbers() -> void:
 	assert_gt(seen.size(), 30, "it changes between matches")
 
 
-func test_each_number_is_in_a_different_shop() -> void:
+func test_the_numbers_are_in_shops_far_from_each_other() -> void:
 	var rng := RandomNumberGenerator.new()
+	var shops := PackedVector2Array()
+	for index in 12:
+		shops.append(Vector2(index * 5.5, 0.0))
 	for number in 50:
 		rng.seed = number
-		var spots := SafeRules.draw_spots(6, 5, rng)
+		var spots := SafeRules.draw_spots(shops, 5, rng)
 		assert_eq(spots.size(), 6)
-		var shops := {}
 		for index in 3:
-			shops[spots[index * 2]] = true
-			assert_between(spots[index * 2], 0, 5)
+			assert_between(spots[index * 2], 0, 11)
 			assert_between(spots[index * 2 + 1], 0, 4)
-		assert_eq(shops.size(), 3)
+			var next := spots[(index * 2 + 2) % 6]
+			assert_gt(shops[spots[index * 2]].distance_to(shops[next]), SafeRules.APART - 0.01)
+
+
+func test_with_few_shops_each_number_is_still_in_a_different_one() -> void:
+	var rng := RandomNumberGenerator.new()
+	var shops := PackedVector2Array([Vector2.ZERO, Vector2(5, 0), Vector2(10, 0)])
+	for number in 20:
+		rng.seed = number
+		var spots := SafeRules.draw_spots(shops, 5, rng)
+		assert_eq(spots[0] + spots[2] + spots[4], 3, "the shops 0, 1 and 2")
 
 
 func test_typing_adds_until_it_is_full() -> void:

@@ -12,6 +12,8 @@ const ROAD_STRIP := 4.0  # m with no corn on each side of the road
 const EDGE_STRIP := 4.0  # m with no corn before the fence
 ## The clearing around each stop, in the space of the bus standing there: its doors face +X.
 const CLEARING := Rect2(-14.4, -25.0, 63.5, 50.0)
+## m more on each side of the clearing of each stop: the shopping street is longer (W99-A).
+const WIDER: Array[float] = [0.0, 0.0, 0.0, 5.0]
 const STEP := 0.7  # m between the points that clear the ground: no cell is missed
 
 const RUSTLE_FROM := 0.4  # m/s: slower than this, it makes no sound
@@ -36,7 +38,7 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 		var place := BusRoute.pose(index * STEP)
 		_clear(cells, bounds, place, Rect2(-Road.LANE - half, 0.0, 2.0 * half, 0.0))
 	for stop in BusRoute.STOPS.size():
-		_clear(cells, bounds, BusRoute.stop_pose(stop), CLEARING)
+		_clear(cells, bounds, BusRoute.stop_pose(stop), clearing(stop))
 	var over := RoadRules.TUNNEL_SIDE
 	var length := RoadRules.TUNNEL_LENGTH + 2.0
 	var hill := Rect2(-Road.LANE - over, -length / 2.0, 2.0 * over, length)
@@ -49,6 +51,11 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 				_clear_circle(cells, bounds, point, TowerRules.TRAIL_WIDTH / 2.0)
 	_clear_circle(cells, bounds, TowerRules.PLACE, TowerRules.CLEARING)
 	return cells
+
+
+## The place with no corn around the stop [param stop], in the space of the bus standing there.
+static func clearing(stop: int) -> Rect2:
+	return CLEARING.grow_individual(0.0, WIDER[stop], 0.0, WIDER[stop])
 
 
 static func grid_size(bounds: Rect2) -> Vector2i:

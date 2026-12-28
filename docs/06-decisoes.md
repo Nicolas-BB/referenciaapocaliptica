@@ -1834,3 +1834,22 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X271-A | Os tons e o som de erro da sequência de luzes ficam como estão, aprovados no teste do puzzle da Central |
 
 As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. Os puzzles são feitos em branches separadas e só entram na `main` depois da v0.6.0.
+
+## Rodada 144 · Centro comercial (M7, 2026-12-28)
+
+O usuário testou o puzzle do cofre e pediu para trocar o shopping por um centro comercial, com várias lojas bem ambientadas ao longo da rua, para a busca do código ficar mais difícil.
+
+| Código | Decisão |
+|---|---|
+| W98-A | Uma rua só de pedestres, que sai da parada, com lojas dos dois lados |
+| W99-A | Cerca de 60 m de rua e umas 20 lojas; o milharal recua um pouco |
+| W100-A | A céu aberto, com toldos, postes e letreiros |
+| N287-A | Em umas 6 lojas dá para entrar; as outras são só vitrine |
+| N288-A | As 3 etiquetas da senha ficam em qualquer loja, na vitrine ou dentro das abertas, afastadas entre si |
+| N289-A | Há etiquetas de preço comuns pelas lojas; as da senha são as que têm os quadradinhos |
+| N290-A | O palco com a armadilha de som vai para uma pracinha no meio da rua; as armas, o kit, o café e o cofre (na joalheria) ficam dentro de lojas abertas |
+| X273-A | Lojas de tipos variados, cada uma com fachada, letreiro e objetos próprios |
+| X274-A | A parada se chama "Centro comercial" |
+| D60-A | Entra no mesmo PR do cofre, depois da v0.6.0; o grupo testa a v0.5.21 com o shopping antigo |
+
+É feito em duas etapas: primeiro a rua com os prédios simples, para testar o tamanho e a busca; depois, a arte de cada loja.

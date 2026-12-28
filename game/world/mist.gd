@@ -31,7 +31,7 @@ func _physics_process(_delta: float) -> void:
 static func places(stop: int) -> Array[Vector3]:
 	var random := RandomNumberGenerator.new()
 	random.seed = SEED + stop
-	var area := CornRules.CLEARING
+	var area := CornRules.clearing(stop)
 	var found: Array[Vector3] = []
 	for index in PUFFS:
 		var x := random.randf_range(area.position.x, area.end.x)

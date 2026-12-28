@@ -1,9 +1,10 @@
 class_name SafeRules
 extends RefCounted
 ## Pure rules for the puzzle of the mall (RF-51, N279-A): a safe with a code of 3 numbers, each one
-## on a tag in the window of a different shop. The dots of the tag say its place in the code.
+## on a tag in a different shop. The dots of the tag say its place in the code.
 
 const DIGITS := 3  # N279-A
+const APART := 13.0  # m between two shops with a tag, whenever the place has room for it
 const DISTANCE := 1.9  # m from the wall behind the safe, measured from the feet
 const WRONG_TIME := 2.0  # s without typing after a mistake
 const FORGET_TIME := 8.0  # s without a key until the numbers typed go away
@@ -17,14 +18,22 @@ static func draw_code(rng: RandomNumberGenerator) -> PackedInt32Array:
 	return code
 
 
-## Where the tag of each number is, in pairs: the shop, never twice the same, and the place in its
-## window.
-static func draw_spots(shops: int, places: int, rng: RandomNumberGenerator) -> PackedInt32Array:
-	var left := range(shops)
+## Where the tag of each number is, in pairs: the shop, never twice the same nor near another one
+## with a tag (N288-A), and the place in it. Each shop is given by where it is, in m.
+static func draw_spots(
+	shops: PackedVector2Array, places: int, rng: RandomNumberGenerator
+) -> PackedInt32Array:
+	var left := range(shops.size())
 	var spots := PackedInt32Array()
 	while spots.size() < DIGITS * 2 and not left.is_empty():
-		spots.append(left.pop_at(rng.randi_range(0, left.size() - 1)))
+		var shop: int = left.pop_at(rng.randi_range(0, left.size() - 1))
+		spots.append(shop)
 		spots.append(rng.randi_range(0, places - 1))
+		var far := left.filter(
+			func(other: int) -> bool: return shops[other].distance_to(shops[shop]) >= APART
+		)
+		if not far.is_empty():
+			left = far
 	return spots
 
 

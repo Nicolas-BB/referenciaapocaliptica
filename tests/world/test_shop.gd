@@ -1,0 +1,83 @@
+extends GutTest
+## Tests for the shops of the shopping street, in game/world/shop.gd (W98-A, N287-A, N289-A).
+
+const SHOP := preload("res://game/world/shop.tscn")
+const MALL := preload("res://game/world/mall.tscn")
+
+
+func _shop(open: bool, number := 1) -> Shop:
+	var shop := SHOP.instantiate() as Shop
+	shop.is_open = open
+	shop.number = number
+	return add_child_autofree(shop)
+
+
+func _is_solid(shop: Shop, point: Vector3) -> bool:
+	for shape: CollisionShape3D in shop.find_children("*", "CollisionShape3D", false, false):
+		var half := (shape.shape as BoxShape3D).size / 2.0
+		if AABB(shape.position - half, half * 2.0).has_point(point):
+			return true
+	return false
+
+
+func test_only_an_open_shop_has_a_way_in() -> void:
+	var door := Vector3(1.4, 1.0, -0.1)
+	assert_false(_is_solid(_shop(true), door))
+	assert_true(_is_solid(_shop(false), door))
+	assert_true(_is_solid(_shop(true), Vector3(-1.0, 1.0, -0.1)), "the window is closed")
+
+
+func test_every_tag_place_is_in_sight() -> void:
+	var open := _shop(true)
+	var closed := _shop(false)
+	for index in Shop.TAG_PLACES:
+		for shop: Shop in [open, closed]:
+			var place := shop.tag_place(index).origin
+			assert_between(place.x, -Shop.WIDTH / 2.0, Shop.WIDTH / 2.0)
+			assert_between(place.y, 0.4, 2.6)
+			assert_between(place.z, -Shop.DEPTH + Shop.WALL, 0.0)
+		assert_gt(closed.tag_place(index).origin.z, -Shop.RECESS, "in the window")
+
+
+func test_the_same_number_always_makes_the_same_shop() -> void:
+	var prices := func(shop: Shop) -> Array:
+		return shop.find_children("*", "CodeTag", false, false).map(
+			func(tag: CodeTag) -> Array:
+				return [tag.position, (tag.get_node("Number") as Label3D).text]
+		)
+	assert_eq(prices.call(_shop(false, 7)), prices.call(_shop(false, 7)))
+
+
+func test_a_tag_of_the_code_takes_the_place_of_a_price() -> void:
+	var shop := _shop(false, 7)
+	var all := PackedInt32Array(range(Shop.TAG_PLACES))
+	shop.leave_free(all)
+	for tag: CodeTag in shop.find_children("*", "CodeTag", false, false):
+		assert_false(tag.visible)
+	shop.leave_free(PackedInt32Array())
+	for tag: CodeTag in shop.find_children("*", "CodeTag", false, false):
+		assert_true(tag.visible)
+
+
+func test_no_zombie_comes_out_inside_a_shop() -> void:
+	for floors: int in [1, 2]:
+		for open: bool in [true, false]:
+			var shop := SHOP.instantiate() as Shop
+			shop.is_open = open
+			shop.floors = floors
+			shop.position = Vector3(300.0 + 20.0 * floors, 0, 40.0 if open else 0.0)
+			add_child_autofree(shop)
+			await wait_physics_frames(2)
+			var inside := shop.global_position + Vector3(0.5, 0, -3.0)
+			assert_true(OpenArea.is_covered(shop.get_world_3d(), inside), "%d floors" % floors)
+
+
+func test_the_street_has_about_20_shops_and_6_are_open() -> void:
+	var mall := autofree(MALL.instantiate()) as Node3D
+	var shops := mall.get_node("Shops").get_children()
+	assert_between(shops.size(), 18, 24)
+	assert_eq(shops.filter(func(shop: Shop) -> bool: return shop.is_open).size(), 6)
+	var numbers := {}
+	for shop: Shop in shops:
+		numbers[shop.number] = true
+	assert_eq(numbers.size(), shops.size(), "no two shops alike")
