@@ -1,8 +1,9 @@
 class_name FogRules
 extends RefCounted
 ## Pure rules for the fog of the city (RF-52): it covers the road and the corn, and leaves out the
-## stops and the clearing of the tower (W66-A, W88-A). In the tunnel it is thinner (W89-A). The
-## points are in the space of the city (see [BusRoute]), as (x, z).
+## stops and the clearing of the tower (W66-A, W88-A). In the tunnel it is thinner (W89-A), and also
+## around the places by the road (see [RoadsideRules]). The points are in the space of the city
+## (see [BusRoute]), as (x, z).
 
 const SIGHT := 8.0  # m seen in the fog (X235-A)
 const TUNNEL_SIGHT := 20.0  # m (W89-A)
@@ -26,7 +27,7 @@ static func thickness(point: Vector2) -> float:
 	for stop in BusRoute.STOPS.size():
 		var local := BusRoute.stop_pose(stop).affine_inverse() * Vector3(point.x, 0.0, point.y)
 		away = minf(away, _distance_to(CornRules.clearing(stop), Vector2(local.x, local.z)))
-	return smoothstep(0.0, EDGE, away)
+	return minf(smoothstep(0.0, EDGE, away), RoadsideRules.fog_at(point, EDGE))
 
 
 ## How much [param point] is in the tunnel, from 0 at its mouths to 1 inside.

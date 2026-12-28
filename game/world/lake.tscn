@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/lake.gd" id="1_lake"]
+[ext_resource type="Script" path="res://game/world/swan_boat.gd" id="2_swan"]
+[ext_resource type="PackedScene" path="res://game/world/globe_post.tscn" id="3_post"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0.1, 0.24, 0.3, 1)
+roughness = 0.2
+metallic_specular = 0.8
+emission_enabled = true
+emission = Color(0.025, 0.06, 0.085, 1)
+
+[node name="Lake" type="Node3D"]
+editor_description = "O lago com pedalinhos de cisne da beira da estrada, como o do Jardim Botânico de Ivaiporã (W107-A). A origem fica no chão, no meio do lugar, com a frente para +Z. Ninguém entra na água, mas os tiros passam por cima. O lugar dele vem da RoadsideRules."
+script = ExtResource("1_lake")
+water = SubResource("StandardMaterial3D_water")
+
+[node name="SwanWhite" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, -3.4, 0.03, 3.9)
+script = ExtResource("2_swan")
+
+[node name="SwanGreen" type="Node3D" parent="."]
+transform = Transform3D(-0.259, 0, 0.966, 0, 1, 0, -0.966, 0, -0.259, 3.6, 0.03, 3.2)
+script = ExtResource("2_swan")
+paint = Color(0.13, 0.42, 0.16, 1)
+phase = 2.1
+
+[node name="SwanFar" type="Node3D" parent="."]
+transform = Transform3D(-0.707, 0, -0.707, 0, 1, 0, 0.707, 0, -0.707, 0.4, 0.03, -1.4)
+script = ExtResource("2_swan")
+phase = 4.4
+
+[node name="PostLeft" parent="." instance=ExtResource("3_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 10)
+
+[node name="PostRight" parent="." instance=ExtResource("3_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 10)
+
+[node name="LightLeft" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 4.2, 5.4)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 6.0
+omni_range = 14.0
+
+[node name="LightRight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 4.2, 5.4)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 6.0
+omni_range = 14.0
