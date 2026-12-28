@@ -1904,3 +1904,19 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | D63-A | Uma versão por peça: fantasma, puzzle, luta em blocos cinza, arte e sons, fuga, e o teste em grupo com a v1.0.0 |
 
 O usuário também pediu que o jogo todo (cenas, armas, jogo de câmera) seja cinemático, com modelos muito bem feitos (RF-75). O que isso quer dizer em cada parte é da rodada 148.
+
+## Rodada 148 · Jogo cinemático (RF-75, 2026-12-28)
+
+O efeito vem de movimento, luz e cor, por causa dos PCs fracos (RNF-01), e nenhuma cena tira o controle no meio de um tiroteio.
+
+| Código | Decisão |
+|---|---|
+| X279-A | Mãos segurando a arma e uma recarga visível para cada uma |
+| X280-A | Cada arma tem um coice próprio, balança atrasada quando o jogador vira e se mexe quando ele cai de um pulo |
+| H60-A | Câmera discreta: coice nos tiros, tremor perto de explosões, baque ao cair e solavanco ao levar dano. Desliga junto com "Balanço da câmera" |
+| H61-A | Cores mais trabalhadas e bordas um pouco escuras, com opção de desligar |
+| W109-A | Cinco cenas curtas, de 3 a 8 s: começo da partida, Fabiano surgindo, Fabiano derrotado, fuga no ônibus e todos caídos |
+| W110-A | Durante a cena, os zumbis congelam e ninguém leva dano. Ela pula se todos apertarem uma tecla |
+| H62-A | Câmera lenta só no golpe final no Fabiano |
+| X281-A | O usuário gera na Meshy os objetos vistos de perto que ainda são blocos: caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. O agente cuida do cenário, com texturas e acabamento (RF-73) |
+| D64-A | Depois da v0.7.0 e antes do Fabiano, em versões pequenas: armas, câmera e imagem, modelos e texturas. As cenas entram com cada parte do M8 |

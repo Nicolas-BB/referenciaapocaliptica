@@ -53,9 +53,17 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, N291-A a N295-A, X268-A, X275). Pronto numa branch, espera a v0.6.0
 - [ ] Teste em grupo e release v0.7.0
 
+Jogo cinemático (RF-75), entre a v0.7.0 e o Fabiano, em versões pequenas (D64-A):
+
+- [ ] Armas: mãos, recarga visível, coice e peso de cada uma (X279-A, X280-A)
+- [ ] Câmera e imagem: coice, tremor, baque, cores e bordas, com as opções de desligar (H60-A, H61-A)
+- [ ] Modelos da Meshy: caixa misteriosa, Oficina (PES-62), máquina de café, gerador, cofre e armário de rede (X281-A)
+- [ ] Texturas e acabamento do cenário (RF-73, X281-A)
+
+As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte do M8.
+
 M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
 
-- [ ] Rodada 148: o que é ser cinemático em cada parte (RF-75)
 - [ ] Os números do M8: vida, dano e tempos
 - [ ] Fantasma do Fabiano (RF-33, E22-A, N296-A)
 - [ ] Puzzle secreto: os 3 objetos e o cerco na torre (RF-34, E23-A, N297-A, N298-A)
@@ -67,7 +75,6 @@ M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
 Outras:
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
-- [ ] Texturas em tudo (RF-73), sem data: o usuário pediu, mas não é para agora
 
 ## Ideias sem data
 
