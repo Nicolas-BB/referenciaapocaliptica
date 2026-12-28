@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com).
+Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
 Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
@@ -53,6 +53,7 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Gentle rain on metal roof](https://freesound.org/s/509113/), de wlabarron (CC0): a chuva na varanda e nos telhados
 - [RAIN_Heavy Rain Outdoor 01_KVV_FREE](https://freesound.org/s/860133/), de KVV_Audio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a chuva na rua
 - [Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/), de PNMCarrieRailfan ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): os trovões (três trechos)
+- [Foley_Object_Flame_Thrower_Loop_Stereo](https://freesound.org/s/563138/), de Nox_Sound (CC0): o fogo no posto
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu

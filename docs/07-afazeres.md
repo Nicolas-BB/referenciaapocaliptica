@@ -25,7 +25,9 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Melhorar o próprio jogador na máquina de café (RF-70, N236-A a N239-A, N251-A, N252-A, W94-A, v0.5.15)
 - [x] Dividir o `gun.gd`, para as classes caberem (D54-A, sem release)
 - [x] Classes de jogador (RF-69, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A, v0.5.16)
-- [ ] Arte de cada região, com os eventos únicos (RF-50)
+- [x] Arte do posto de gasolina, com a armadilha de fogo (RF-50, N257-A a N260-A, X254-A, D55-A, v0.5.17)
+- [ ] Arte do data center, com a armadilha de gás (RF-50, N258-A, v0.5.18)
+- [ ] Arte do shopping, com a armadilha de som (RF-50, N258-A, v0.5.19)
 - [ ] Sons definitivos do motor do ônibus e do sinal dos avisos
 - [ ] Voz do GPS do ônibus: a equipe grava (X232-A)
 - [ ] Teste em grupo e release v0.6.0

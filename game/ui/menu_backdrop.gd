@@ -115,6 +115,7 @@ func _prepare_effects() -> void:
 		Mist.sample(),
 		Breeze.sample(),
 		Rainfall.sample(),
+		FireTrap.sample(),
 	]
 	for effect in effects:
 		effect.position = Vector3.FORWARD * EFFECT_DISTANCE

@@ -105,6 +105,11 @@ game/player/gun_shop.gd     o que o jogador faz com o E perto das coisas do mapa
 game/player/upgrader.gd     o que o jogador faz na impressora (nó Upgrader da gun.tscn): o texto, o pedido de pagar e o de pegar
 game/player/upgrade_glow.gd o brilho azul das armas melhoradas
 game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três botões e a luz
+game/world/trap.gd          uma armadilha paga, para qualquer mapa: o painel, o estado e o relógio; cada tipo estende este arquivo
+game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do flames.gdshader
+game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distância, dano do fogo e os textos
+game/world/products.gd      os produtos de uma prateleira ou geladeira, desenhados de uma vez só
+game/world/materials/       os materiais que servem a mais de uma cena
 game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor enviados quando mudam, a compra e a xícara na frente da câmera
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
 game/core/class_rules.gd    as classes dos jogadores: nomes, vantagens e números
@@ -443,6 +448,16 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Quem usa os níveis:** o servidor, na vida máxima (`Health.full`), e o PC do dono, na velocidade (`Player._walk`, L1-A) e na recarga (`Gun._update_reload`).
 - **Perder e recomeçar:** `Health` tira um nível de cada quando o jogador vira espectador, e `GameOver` zera tudo antes de encher a vida da partida nova.
 
+#### Armadilhas das regiões (RF-50)
+
+- **Uma peça para qualquer mapa** (W50-Ok): a classe `Trap` (`game/world/trap.gd`), no grupo `traps`, com a origem no chão, embaixo do painel, e a frente no +Z. O nó `Area` diz onde ela age, e `area_size`, o tamanho desse lugar. Ela não conhece o posto.
+- **Cada tipo estende a `Trap`** e só escreve duas coisas: `_work`, o que acontece com os zumbis (no servidor), e `_show_work`, o que se vê e ouve (em todos os PCs). A `FireTrap` é a primeira.
+- **O estado** (livre, ligada ou recarregando) é um valor só, do servidor, que o `Synchronizer` envia quando muda e a quem entra no meio. O relógio fica só no servidor.
+- **Comprar** (L15-A): o PC do dono pede (`_request_buy`), e o servidor confere quem pediu, se está em pé, a distância (com 0,5 m de folga), o estado e o dinheiro.
+- **O dano do fogo** usa `Zombie.full_health`, a vida com que o zumbi nasceu, e chama `take_damage` direto: sem um jogador por trás, ninguém ganha dinheiro.
+- **As labaredas** são cartões presos ao chão, desenhados de uma vez só, com a forma calculada pelo `flames.gdshader`. A luz varia devagar, sem piscar. O menu prepara o efeito antes, para o jogo não engasgar no primeiro fogo.
+- **Partida nova:** a `Horde` chama `clear` em todas.
+
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 
 - **A fábrica dos power-ups:** o nó `PowerUps` (`game/world/power_ups.gd`, no grupo `power_ups`) e o `PowerUpSpawner`, na partida, funcionam como a fábrica das armas do chão. O servidor manda a todos os PCs um pacotinho com o tipo e o lugar, e cada PC monta o cubo (`game/world/power_up.tscn`, a classe `PowerUp`, no grupo `power_ups_on_floor`). O giro e o piscar são de cada PC. O tempo de 30 s é contado só no servidor, que apaga o cubo no fim. As contas (chance, limite por onda, sorteio, distância, pagamento, dano, piscar e textos) ficam em `game/core/power_up_rules.gd` (`PowerUpRules`), com testes.
@@ -601,7 +616,8 @@ game/
 assets/      arte gerada por IA (a partir do M4); o zumbi em assets/zombie/,
              os personagens em assets/characters/; a letra Barlow Condensed, com a
              licença, em assets/fonts/; os sons do Freesound em assets/sounds/;
-             a caveira do abate (Font Awesome) em assets/ui/
+             a caveira do abate (Font Awesome) em assets/ui/; as texturas de
+             parede e chão em assets/textures/
 tests/       testes do GUT (arquivos test_*.gd)
 addons/gut/  o GUT 9.7.1, copiado do repositório oficial (S2-A)
 ```

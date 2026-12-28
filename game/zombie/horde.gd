@@ -124,6 +124,8 @@ func _start() -> void:
 		box.clear()
 	for machine: UpgradeMachine in get_tree().get_nodes_in_group(UpgradeMachine.GROUP):
 		machine.clear()
+	for trap: Trap in get_tree().get_nodes_in_group(Trap.GROUP):
+		trap.clear()
 	for drops: Drops in get_tree().get_nodes_in_group(Drops.GROUP):
 		drops.clear()
 	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):
@@ -380,7 +382,8 @@ func _pick_entry(player: Vector3, zombie_positions: Array[Vector3]) -> Barricade
 func _create_zombie(data: Dictionary) -> Node:
 	var zombie := ZOMBIE_SCENE.instantiate() as Zombie
 	zombie.kind = data.kind
-	zombie.health = data.health  # only the server uses these two (Z26-A, N226-A)
+	zombie.health = data.health  # only the server uses these three (Z26-A, N226-A)
+	zombie.full_health = data.health
 	zombie.speed = data.speed
 	if data.has("door"):
 		zombie.board_door = data.door

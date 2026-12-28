@@ -1,0 +1,57 @@
+extends GutTest
+## Tests for the traps of the regions, in game/core/trap_rules.gd (RF-50, N257-A to N260-A).
+
+const READY := TrapRules.State.READY
+const WORKING := TrapRules.State.WORKING
+const COOLING := TrapRules.State.COOLING
+
+const SIZE := Vector3(12, 3, 9)
+
+
+func test_works_then_recharges_then_is_free_again() -> void:
+	assert_eq(TrapRules.next(WORKING), COOLING)
+	assert_eq(TrapRules.next(COOLING), READY)
+
+
+func test_the_times_of_each_state() -> void:
+	assert_eq(TrapRules.duration(WORKING), 15.0)
+	assert_eq(TrapRules.duration(COOLING), 60.0)
+	assert_eq(TrapRules.duration(READY), INF, "it waits for somebody to pay")
+
+
+func test_only_close_to_the_panel() -> void:
+	assert_true(TrapRules.can_use(Vector3.ZERO, Vector3(0, 0, 1.4)))
+	assert_false(TrapRules.can_use(Vector3.ZERO, Vector3(0, 0, 1.8)))
+	assert_true(TrapRules.can_use(Vector3.ZERO, Vector3(0, 0, 1.8), 0.5), "the slack of the server")
+
+
+func test_inside_the_area() -> void:
+	assert_true(TrapRules.is_inside(Vector3.ZERO, SIZE))
+	assert_true(TrapRules.is_inside(Vector3(5.9, 0, -4.4), SIZE))
+	assert_true(TrapRules.is_inside(Vector3(0, -0.1, 0), SIZE), "feet a little under the floor")
+
+
+func test_outside_the_area() -> void:
+	assert_false(TrapRules.is_inside(Vector3(6.1, 0, 0), SIZE))
+	assert_false(TrapRules.is_inside(Vector3(0, 0, 4.6), SIZE))
+	assert_false(TrapRules.is_inside(Vector3(0, 4.9, 0), SIZE), "on the roof")
+
+
+func test_the_fire_burns_any_zombie_down_in_five_seconds() -> void:
+	for wave in [1, 5, 20]:
+		for kind: ZombieKinds.Kind in ZombieKinds.STATS:
+			var health := ZombieKinds.health(kind, wave)
+			var hits := ceili(health / float(TrapRules.fire_damage(health)))
+			assert_lte(hits * TrapRules.FIRE_INTERVAL, 5.0)
+			assert_gt(hits * TrapRules.FIRE_INTERVAL, 4.0)
+
+
+func test_the_text_by_the_panel() -> void:
+	assert_eq(
+		TrapRules.prompt("E", READY, "Incendiar as bombas", 1000),
+		PackedStringArray(["E", "Incendiar as bombas · R$ 1.000"])
+	)
+	assert_eq(TrapRules.prompt("E", WORKING, "", 1000), PackedStringArray(["", "Armadilha ligada"]))
+	assert_eq(
+		TrapRules.prompt("E", COOLING, "", 1000), PackedStringArray(["", "Armadilha recarregando"])
+	)

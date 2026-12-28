@@ -160,7 +160,7 @@ Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 
 - a névoa (RF-52) cobre a estrada e o milharal, com cerca de 8 m de visão a pé na estrada e um zumbi próprio, o 404, perigoso o bastante para que andar nela seja a última opção (rodada 124, W66-A, N231-Ok);
 - as regiões (RF-50) ficam na mesma partida, ligadas por um ônibus de 4 paradas: a rua do escritório, o posto de gasolina, o data center e o shopping (E19-A, W51-B, W53-Ok);
-- em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte;
+- em blocos cinza, cada região tem uma área aberta, um prédio em que dá para entrar e armas na parede (W59-A, G44-A); os eventos únicos vêm com a arte e são armadilhas pagas contra os zumbis: fogo no posto, gás no data center e som no shopping (rodada 138, N257-A, N258-A);
 - tudo nasce em blocos cinza, nesta ordem: andar de baixo e rua (PES-47) → ônibus com 4 paradas (PES-48) → zumbis no ônibus (PES-67) → névoa → arte de cada região (D45-A). A chuva em gotas na rua (RF-57) entra com a arte;
 - a partir da v0.5.5, a ordem é: ritmo e tela limpa → mapa, torre e ambientação → névoa e 404 → chuva → melhorias do jogador → classes (D49-A), e a arte de cada região vem depois.
 
