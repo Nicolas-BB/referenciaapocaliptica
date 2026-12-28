@@ -70,13 +70,13 @@ func test_looking_away_picks_none() -> void:
 
 
 func test_the_text_of_a_button() -> void:
-	var first := CoffeeRules.prompt("E", LATTE, 0)
+	var first := CoffeeRules.prompt("E", LATTE, 0, 2000)
 	assert_eq(first, PackedStringArray(["E", "Café com Leite nível 1 · +50 de vida · R$ 2.000"]))
-	var last := CoffeeRules.prompt("E", CAPPUCCINO, 2)
+	var last := CoffeeRules.prompt("E", CAPPUCCINO, 2, 8000)
 	assert_eq(
 		last, PackedStringArray(["E", "Cappuccino nível 3 · recarga 15% mais rápida · R$ 8.000"])
 	)
-	var full := CoffeeRules.prompt("E", ESPRESSO, 3)
+	var full := CoffeeRules.prompt("E", ESPRESSO, 3, -1)
 	assert_eq(full, PackedStringArray(["", "Expresso já está no nível 3"]))
 
 

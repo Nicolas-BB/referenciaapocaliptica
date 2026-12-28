@@ -59,6 +59,8 @@ func _ready() -> void:
 	_revive_bar.max_value = DownRules.REVIVE_TIME
 	set_physics_process(multiplayer.is_server())
 	set_process(is_mine)
+	if multiplayer.is_server():
+		_stand_up(full())  # some classes start with more (N233-A)
 	_show_health()
 
 
@@ -66,9 +68,9 @@ func is_standing() -> bool:
 	return state == DownRules.State.STANDING
 
 
-## The full health: it grows with the coffee (N237-A).
+## The full health, by her class (N233-A) and her coffee (N237-A).
 func full() -> int:
-	return CoffeeRules.max_health(_coffees.levels)
+	return ClassRules.max_health(_player.character, _coffees.levels)
 
 
 ## Server only: a zombie hit this player (Z16-A). With no health left, she goes down (N6-A).
@@ -107,15 +109,17 @@ func _go_down() -> void:
 	state = DownRules.State.DOWN
 
 
-## The time on the floor runs out, unless a colleague holds E close by (N13-B, N14-A).
+## The time on the floor runs out, unless a colleague holds E close by (N13-B, N14-A). The class
+## of the colleague says how fast she stands up, and with how much health (N233-A, N253-A).
 func _update_down(delta: float) -> void:
 	var reviver := _find_reviver()
 	reviver_id = reviver.name.to_int() if reviver else 0
-	revive_progress = DownRules.revive_progress(revive_progress, reviver != null, delta)
+	var pace := ClassRules.revive_pace(reviver.character) if reviver else 1.0
+	revive_progress = DownRules.revive_progress(revive_progress, reviver != null, delta * pace)
 	_bleed_left = DownRules.bleed_left(_bleed_left, reviver != null, delta)
 	bleed_seconds = ceili(_bleed_left)
 	if revive_progress >= DownRules.REVIVE_TIME:
-		_stand_up(DownRules.REVIVE_HEALTH)  # B4-B
+		_stand_up(ClassRules.revive_health(reviver.character))  # B4-B
 	elif _bleed_left <= 0.0:
 		reviver_id = 0
 		revive_progress = 0.0

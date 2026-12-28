@@ -68,8 +68,9 @@ func _physics_process(delta: float) -> void:
 	_prompt.visible = near
 	if not near:
 		return
-	var affordable := player.wallet.money >= price
-	_prompt.show_prompt(DoorRules.prompt(Options.key_name("interact"), price))
+	var affordable := player.wallet.can_pay(price)
+	var cost := player.wallet.cost(price)  # by her class (N255-A)
+	_prompt.show_prompt(DoorRules.prompt(Options.key_name("interact"), cost))
 	_prompt.modulate = Color.WHITE if affordable else POOR_COLOR
 	if Input.is_action_just_pressed("interact") and affordable and _request_wait <= 0.0:
 		_request_wait = REQUEST_WAIT

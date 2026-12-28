@@ -31,9 +31,10 @@ static func can_upgrade(weapon: int) -> bool:
 
 ## The key and the text by the machine, with no key when there is nothing to do. [param mine] is
 ## true for who paid; [param inside] is the gun in the machine, and [param weapon] the one she
-## would put in, or -1 with none. [param key] is the name of the key to interact (K24-Ok).
+## would put in, or -1 with none. [param key] is the name of the key to interact (K24-Ok), and
+## [param cost] is what this player pays, by her class (N255-A).
 static func prompt(
-	key: String, state: State, inside: int, mine: bool, weapon: int
+	key: String, state: State, inside: int, mine: bool, weapon: int, cost := PRICE
 ) -> PackedStringArray:
 	if state != State.IDLE:
 		if not mine:
@@ -45,5 +46,4 @@ static func prompt(
 		return ["", "Nenhuma arma para refatorar"]
 	if not can_upgrade(weapon):
 		return ["", "Esta arma já foi refatorada"]
-	var price := MoneyRules.format(PRICE)
-	return [key, "Refatorar %s · %s" % [WeaponRules.weapon_name(weapon), price]]
+	return [key, "Refatorar %s · %s" % [WeaponRules.weapon_name(weapon), MoneyRules.format(cost)]]

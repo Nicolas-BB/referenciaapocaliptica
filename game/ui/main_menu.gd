@@ -14,6 +14,8 @@ signal character_changed(character: int)
 @onready var _options_button: Button = %OptionsButton
 @onready var _name_field: LineEdit = %NameField
 @onready var _character_field: OptionButton = %CharacterField
+@onready var _class_name: Label = %ClassName  # and its two advantages, below it (H58-A)
+@onready var _class_perks: Label = %ClassPerks
 @onready var _address_field: LineEdit = %AddressField
 @onready var _host_button: Button = %HostButton
 @onready var _dedicated_button: Button = %DedicatedButton
@@ -27,6 +29,8 @@ func _ready() -> void:
 		_character_field.add_item(character_name)
 	_character_field.select(PlayerRules.DEFAULT_CHARACTER)
 	_load_settings()
+	_show_class(_character_field.selected)
+	_character_field.item_selected.connect(_show_class)
 	_host_button.pressed.connect(_on_host_pressed)
 	_dedicated_button.pressed.connect(_on_dedicated_pressed)
 	_join_button.pressed.connect(_on_join_pressed)
@@ -43,6 +47,12 @@ func _ready() -> void:
 ## The character picked in the menu, an index of [constant PlayerRules.CHARACTERS].
 func character() -> int:
 	return _character_field.selected
+
+
+## The class of [param picked], the character in the list, right below it (H58-A).
+func _show_class(picked: int) -> void:
+	_class_name.text = "Classe: %s" % ClassRules.NAMES[picked]
+	_class_perks.text = ClassRules.PERKS[picked]
 
 
 func _on_host_pressed() -> void:

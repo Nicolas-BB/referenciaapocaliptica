@@ -107,6 +107,7 @@ game/player/upgrade_glow.gd o brilho azul das armas melhoradas
 game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três botões e a luz
 game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor enviados quando mudam, a compra e a xícara na frente da câmera
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
+game/core/class_rules.gd    as classes dos jogadores: nomes, vantagens e números
 game/core/coffee_rules.gd   os números da máquina de café: preços, efeitos, qual botão se olha e os textos
 game/zombie/wave_sounds.gd  os sons das ondas (nó WaveSounds da main.tscn): o suspense no fim da pausa e a música do fim da onda
 game/world/dropped_weapon.tscn uma arma no chão: o modelo deitado, o arco do arremesso, o piscar e o tempo no servidor
@@ -426,6 +427,12 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Ninguém prende a máquina:** se quem pagou não volta em 30 s, ou saiu da partida, o servidor solta a arma na frente dela pelo `Drops`.
 - **O brilho** (`UpgradeGlow`) é uma camada desenhada por cima do material do modelo (`material_overlay`), sem luz de verdade, para não pesar nos PCs fracos. O menu a prepara junto com os outros efeitos, para o jogo não travar na primeira vez.
 - **Nova partida:** o diretor (`Horde`) libera as máquinas (`UpgradeMachine.clear`).
+
+#### Classes (RF-69)
+
+- **A classe é o personagem:** `Player.character` já chega a todos os PCs no pacotinho que cria o jogador (L22-A), então nada novo passa pela rede. As contas ficam em `game/core/class_rules.gd` (`ClassRules`), com testes, e nenhum outro arquivo pergunta "é a Bia?": todos pedem o valor pronto.
+- **O dinheiro passa pela carteira** (`Wallet`): `earn` aplica o ganho a mais, e `cost`, `can_pay` e `spend` aplicam o desconto. Quem vende algo passa sempre o preço cheio, e por isso uma coisa nova à venda já nasce com o desconto.
+- **Quem usa o resto:** no servidor, a `Health` (vida máxima e reanimação), a `Barricade` (tábuas) e a `Gun` ao entregar uma arma; no PC do dono, a `Gun` (recarga e reserva).
 
 #### Máquina de café (RF-70)
 

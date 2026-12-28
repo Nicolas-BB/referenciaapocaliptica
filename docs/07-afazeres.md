@@ -24,7 +24,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Chuva como evento aleatório (RF-62, RF-57, W67-A, W68-A, W90-A a W93-A, v0.5.14)
 - [x] Melhorar o próprio jogador na máquina de café (RF-70, N236-A a N239-A, N251-A, N252-A, W94-A, v0.5.15)
 - [x] Dividir o `gun.gd`, para as classes caberem (D54-A, sem release)
-- [ ] Classes de jogador (RF-69, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A)
+- [x] Classes de jogador (RF-69, N233-A a N235-A, N244-A, N253-A a N256-A, H58-A, v0.5.16)
 - [ ] Arte de cada região, com os eventos únicos (RF-50)
 - [ ] Sons definitivos do motor do ônibus e do sinal dos avisos
 - [ ] Voz do GPS do ônibus: a equipe grava (X232-A)

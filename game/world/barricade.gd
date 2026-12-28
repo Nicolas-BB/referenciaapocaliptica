@@ -113,15 +113,17 @@ func _show_prompt() -> void:
 
 
 ## Server only: each player holding E here puts a board back every
-## [constant BarricadeRules.REBUILD_TIME], at her own pace; letting go starts over (G17-A).
-## A board never goes in while a zombie is passing through the opening.
+## [constant BarricadeRules.REBUILD_TIME], at her own pace, faster for some classes (N233-A);
+## letting go starts over (G17-A). A board never goes in while a zombie is passing through the
+## opening.
 func _rebuild(delta: float) -> void:
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
 		var id := player.name.to_int()
 		if not player.reviving or not _may_rebuild(player) or _down_within_reach(player):
 			_progress.erase(id)
 			continue
-		var held: float = _progress.get(id, 0.0) + delta
+		var pace := ClassRules.rebuild_pace(player.character)
+		var held: float = _progress.get(id, 0.0) + delta * pace
 		if held >= BarricadeRules.REBUILD_TIME and _zombie_in_opening():
 			held = BarricadeRules.REBUILD_TIME  # goes in as soon as the opening is free
 		elif held >= BarricadeRules.REBUILD_TIME:

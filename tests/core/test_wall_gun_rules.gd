@@ -120,13 +120,13 @@ func test_buys_up_to_1_5_m_from_the_wall() -> void:
 
 
 func test_the_texts_by_the_wall() -> void:
-	var buy := WeaponRules.buy_prompt("E", DAILY, false, false)
+	var buy := WeaponRules.buy_prompt("E", DAILY, false, false, 750)
 	assert_eq(buy, PackedStringArray(["E", "Comprar Daily · R$ 750"]))
-	buy = WeaponRules.buy_prompt("E", SPRINT, false, false)
+	buy = WeaponRules.buy_prompt("E", SPRINT, false, false, 1250)
 	assert_eq(buy, PackedStringArray(["E", "Comprar Sprint · R$ 1.250"]))
-	var ammo := WeaponRules.buy_prompt("E", DAILY, true, false)
+	var ammo := WeaponRules.buy_prompt("E", DAILY, true, false, 300)
 	assert_eq(ammo, PackedStringArray(["E", "Munição da Daily · R$ 300"]))
-	var full := WeaponRules.buy_prompt("E", SPRINT, true, true)
+	var full := WeaponRules.buy_prompt("E", SPRINT, true, true, 500)
 	assert_eq(full, PackedStringArray(["", "Munição cheia"]))
 
 

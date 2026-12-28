@@ -71,11 +71,12 @@ func update(machine: CoffeeMachine) -> void:
 	var drink := _button(machine)
 	machine.light(drink)
 	var level := levels[drink]
-	var cost := CoffeeRules.price(level)
-	var can_pay := _player.wallet.money >= cost
-	_prompt.show_prompt(CoffeeRules.prompt(Options.key_name("interact"), drink, level))
+	var price := CoffeeRules.price(level)
+	var can_pay := _player.wallet.can_pay(price)
+	var cost := _player.wallet.cost(price)
+	_prompt.show_prompt(CoffeeRules.prompt(Options.key_name("interact"), drink, level, cost))
 	_prompt.modulate = Color.WHITE if can_pay else GunShop.POOR_COLOR
-	if cost < 0 or not can_pay or not _gun.shop.taps():
+	if price < 0 or not can_pay or not _gun.shop.taps():
 		return
 	_player.wallet.ring_up()
 	if multiplayer.is_server():

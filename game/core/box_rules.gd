@@ -61,9 +61,10 @@ static func shows_waiting_gun(time_left: float) -> bool:
 ## The key and the text by the box (H18-Ok, H19-Ok, H28-A), with no key when there is nothing to
 ## do. [param mine] is true for the player who paid for the draw; [param owned] and [param full]
 ## say whether she has the [param prize], with full ammo.
-## [param key] is the name of the key to interact (K24-Ok).
+## [param key] is the name of the key to interact (K24-Ok), and [param cost] is what this player
+## pays, by her class (N255-A).
 static func prompt(
-	key: String, state: State, prize: int, mine: bool, owned: bool, full: bool
+	key: String, state: State, prize: int, mine: bool, owned: bool, full: bool, cost := PRICE
 ) -> PackedStringArray:
 	match state:
 		State.ROLLING:
@@ -74,4 +75,4 @@ static func prompt(
 			if owned:
 				return [key, WeaponRules.ammo_text(prize)]
 			return [key, "Pegar %s" % WeaponRules.weapon_name(prize)]
-	return [key, "Caixa misteriosa · %s" % MoneyRules.format(PRICE)]
+	return [key, "Caixa misteriosa · %s" % MoneyRules.format(cost)]

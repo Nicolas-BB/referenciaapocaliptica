@@ -38,17 +38,28 @@ func _ready() -> void:
 	_show_money()
 
 
-## Server only: a shot of this player hit a zombie (G10-A, N23-A).
+## Server only: the pay for a shot that hit a zombie (G10-A, N23-A), a board or a power-up. The
+## class of the player may raise it (N233-A).
 func earn(amount: int) -> void:
-	money += amount
+	money += ClassRules.earned(_player.character, amount)
 
 
-## Server only: pays [param amount] for something bought, if there is enough money; true when
+## What this player pays for something that costs [param price], by her class (N255-A).
+func cost(price: int) -> int:
+	return ClassRules.cost(_player.character, price)
+
+
+## True when she has the money for something that costs [param price].
+func can_pay(price: int) -> bool:
+	return money >= cost(price)
+
+
+## Server only: pays for something that costs [param price], if there is enough money; true when
 ## it paid (G14-A).
-func spend(amount: int) -> bool:
-	if amount < 0 or amount > money:
+func spend(price: int) -> bool:
+	if price < 0 or not can_pay(price):
 		return false
-	money -= amount
+	money -= cost(price)
 	return true
 
 

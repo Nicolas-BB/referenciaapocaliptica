@@ -82,12 +82,13 @@ static func pick(eye: Vector3, forward: Vector3, buttons: Array[Vector3]) -> int
 
 
 ## The key and the text by the button of [param drink], for who has it at [param level]; with no
-## key at the last one. [param key] is the name of the key to interact (K24-Ok).
-static func prompt(key: String, drink: Drink, level: int) -> PackedStringArray:
+## key at the last one. [param key] is the name of the key to interact (K24-Ok), and [param cost]
+## is what this player pays, by her class (N255-A).
+static func prompt(key: String, drink: Drink, level: int, cost: int) -> PackedStringArray:
 	if level >= MAX_LEVEL:
 		return ["", "%s já está no nível %d" % [NAMES[drink], MAX_LEVEL]]
-	var cost := MoneyRules.format(price(level))
-	return [key, "%s nível %d · %s · %s" % [NAMES[drink], level + 1, EFFECTS[drink], cost]]
+	var money := MoneyRules.format(cost)
+	return [key, "%s nível %d · %s · %s" % [NAMES[drink], level + 1, EFFECTS[drink], money]]
 
 
 ## How high the cup is, from 0, out of the screen, to 1, by the mouth, with [param left] s of the

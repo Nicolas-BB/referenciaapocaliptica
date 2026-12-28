@@ -558,6 +558,26 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 
 As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, com testes no GUT.
 
+### Classes de jogador (M6, RF-69)
+
+Cada personagem tem a sua classe, com duas vantagens (N233-A, N234-B, N244-A). Dois jogadores podem escolher o mesmo personagem, e aí os dois têm a mesma classe (N60-A).
+
+| Personagem | Classe | Vantagens |
+|---|---|---|
+| Bia | Suporte | Reanima em 1,5 s, em vez de 3 s, e quem ela reanima volta com 100 de vida, em vez de 50 (N253-A) |
+| Jobis | Dev | Recarrega 30% mais rápido (o grampeador cai de 1,5 s para 1,15 s) e leva 50% a mais na reserva: Daily 45, Sprint 180, Deadline 60 s (N254-A) |
+| João | Infra | Prega uma tábua a cada 0,5 s, em vez de 1 s, e começa com 150 de vida |
+| Coronel | Comercial | Ganha 20% a mais em tudo e paga 10% a menos em tudo: armas, munição, portas, caixa, impressora e café (N255-A) |
+
+- **Com o café** (N256-A), os efeitos somam: o João com 3 Cafés com Leite tem 300 de vida, e o Jobis com 3 Cappuccinos recarrega 75% mais rápido.
+- **O dinheiro do Coronel:** 12 por acerto, 60 por abate e 96 por abate na cabeça. Vale também para as tábuas e os prêmios dos power-ups. O começo é igual para todos, R$ 500, e o limite de R$ 100 por onda nas tábuas vira R$ 120 para ele. Os textos já mostram o preço com o desconto.
+- **Dois reanimando a mesma pessoa:** vale a classe de quem está mais perto dela.
+- **Arma no chão:** a arma do Jobis cai com toda a munição. Quem é de outra classe pega só o que cabe na sua reserva.
+- **Arma melhorada:** a reserva maior do Jobis vale por cima da melhoria (Sprint 2.0: 270).
+- **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe e as duas vantagens.
+
+As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
+
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
 Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peça solta: qualquer mapa pode ter uma ou mais (W50-Ok). Não confundir com o power-up Café, que acelera as armas do grupo por 30 s.
@@ -753,6 +773,9 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
 
      Seu nome    [ Nícolas__________ ]
      Personagem  [ Bia             ▾ ]
+     Classe: Suporte
+     Reanima 2 vezes mais rápido
+     Quem ela reanima volta com 100 de vida
 
           [   Hospedar e jogar   ]
           [  Servidor dedicado   ]
