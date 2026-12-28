@@ -1794,3 +1794,15 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X261-A | Um shopping abandonado: vitrines, manequins, bancos, plantas e um palco com caixas de som no meio |
 | X262-A | Toca uma música animada de loja, em contraste com o terror |
 | W97-A | O painel fica dentro, ao lado da porta da frente, longe do palco |
+| X263 | (proposto) A música do shopping é a opção A, a bossa nova: saiu na v0.5.20, sem o usuário ter escolhido entre as três |
+
+## Rodada 142 · Sons do ônibus (2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| X264-A | O motor é um diesel velho e pesado, como o ônibus da foto (X241-Ok) |
+| X265-A | Antes dos avisos, toca um "ding-dong" de terminal rodoviário |
+| D57-A | A v0.6.0 não espera a voz do GPS: sai com a placa e o sinal, e a voz entra depois, numa versão pequena, como no Megafone |
+| D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
+| X266-A | O motor é um ônibus escolar velho e chacoalhando |
+| X267-A | O sinal tem duas notas, a segunda mais grave |
