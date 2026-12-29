@@ -16,6 +16,14 @@ const PERKS: Array[String] = [
 	"Ganha 20% a mais de dinheiro\nPaga 10% a menos em tudo",
 ]
 
+## The skill of each class, for the menu, after its key (RF-80).
+const SKILLS: Array[String] = [
+	"Cura um colega à distância, ou a si mesma",
+	"Arma uma torreta que atira sozinha",
+	"Levanta uma barreira que segura os zumbis",
+	"Grita, e quem está perto causa mais dano",
+]
+
 const REVIVE_PACE := 2.0  # times faster, the Support (N233-A)
 const REVIVE_HEALTH := 100  # of who the Support revives (N253-A)
 const RELOAD := 0.3  # share faster, the Dev (N233-A)

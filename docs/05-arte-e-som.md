@@ -22,11 +22,11 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 - **Lâmpadas do salão** (X116-A, X115-A): duas fracas acesas, e uma delas falha de vez em quando. As outras ficam apagadas.
 - **Sombras de verdade** (X111-A): só a lua, as duas lâmpadas e a própria lanterna fazem sombra. Dá para desligar no menu de opções (RF-44); desligadas, cada zumbi fica com uma mancha escura no chão.
 - **Tempestade lá fora** (X114-A), só nas ondas com chuva e no menu (W67-A, W92-A): a cada 20 a 45 s (X121-A), um relâmpago clareia o salão pela varanda, com um clarão suave de menos de 1 s, no mesmo instante para todos (N98-A). A chuva aparece pelos furos da chapa da varanda (X122-A); na rua, ela cai em volta do jogador (W48-Ok, RF-57). O trovão vem de 1 a 3 s depois do relâmpago (N122-A), e a chuva se ouve perto da varanda (N121-A).
-- **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago e a lâmpada que falha (X114-A, X115-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
+- **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago, a lâmpada que falha e o clarão dos tiros (X114-A, X115-A, X287-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
 
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
 
-**Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. O resto continua com cores lisas.
+**Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. ~~O resto continua com cores lisas.~~ (revisto na D68-A) A madeira, o metal, o tecido e as paredes pintadas usam fotos do ambientCG (veja "Texturas", em "Regiões").
 
 - **Tijolinho** (X123-A, X124-A): como no escritório, com tijolos de cerca de 24 × 7 cm, fileiras desencontradas, rejunte claro bem visível e o tom variando um pouco de tijolo para tijolo. O rejunte tem relevo: a lanterna, de lado, marca as bordas.
 - **Piso** (X125-A): placas de 90 × 90 cm, cinza-claras, com manchas suaves de cimento e uma linha fina entre elas.
@@ -74,13 +74,15 @@ A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, q
 
 - ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
 - ~~**Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).~~ (decidido na PES-34) **Ferramenta: Meshy** (X16-Ok, X38-Ok). O zumbi da Meshy passou nos critérios do teste (X32-Ok), e a Tripo nem precisou entrar. O usuário usa o **plano pago** (revê a X33-A). Um zumbi de outra ferramenta (triverse.ai) ficou de fora: veio comprimido num formato que o Godot não lê, com 50 mil triângulos e sem esqueleto (X37-C).
-- **Como um modelo entra no jogo** (X17-A):
+- **Sem a Meshy** (X284-Ok, 2026-12-29): os créditos acabaram. O agente faz os modelos novos, com base em referências da internet, que servem só para olhar: nada delas é copiado para o jogo.
+- **Como um modelo entrava no jogo**, com a Meshy (X17-A):
   1. o agente escreve a descrição do modelo (o *prompt*);
   2. o usuário gera o modelo no site da ferramenta e baixa o `.glb`;
   3. o usuário salva o arquivo em `assets/`, com o nome combinado (ex.: `assets/zombie/zombie.glb`);
   4. o agente importa no Godot e liga no jogo.
 - Os `.glb` vão direto no git, com **até 5 MB cada** (X17-A). A citação pedida pela licença entra nas notas da release e no README. No plano pago da Meshy, citar deixa de ser obrigatório, mas a citação continua, como crédito (X57-A): uma seção "Créditos" no README e uma linha nas notas da release.
 - **Texturas reduzidas** (X40-A): a Meshy entrega texturas de 4096 px (cerca de 42 MB). O agente faz uma cópia com texturas de 1024 px em WebP, com o `gltf-transform` (via `npx`), sem mexer no original; o zumbi caiu para 1,6 MB.
+- **Texturas compactadas** (D65-A): as dos personagens, zumbis, armas e móveis usam a compactação da placa de vídeo (`compress/mode=2` no arquivo `.import`). Com 12 zumbis na tela, a memória de vídeo caiu de 159 para 84 MB. O editor do Godot faz a troca sozinho ao mostrar o modelo numa cena, mas também religa os mipmaps: a cor da régua (`knife_0`) fica de fora, porque não pode usá-los.
 - **Esqueleto e animações:** um modelo 3D de personagem ou zumbi precisa de um "esqueleto" e de animações (andar, atacar, cair). Gerar isso por IA costuma ser mais difícil do que gerar imagens (X9-A). O teste de arte (PES-34) confere se a ferramenta faz os dois. **Resultado:** a Meshy põe o esqueleto no padrão Unity Humanoid (X39-A), e os clipes vêm da biblioteca de animações dela, pedidos com prompts curtos em inglês (X48-Ok). Ela não respeitou os tempos pedidos (os clipes vieram com 2 a 3 s), então o jogo usa só um trecho de cada clipe (X45-B, X49). Ela também deixou o andar levando o corpo para frente, mesmo com o pedido de andar no lugar (X48-Ok); o código tira esse avanço (X59-A). Os detalhes ficam no 03, em "Zumbi em 3D".
 - **Até o M4**, o jogo usa blocos e formas simples, sem arte final (mapa cinza).
 
@@ -102,6 +104,10 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 - **Estagiário** (PES-41, X183-A, X184-A): o zumbi rápido, também gerado na Meshy, em `assets/zombie/intern.glb`: 3 mil triângulos, texturas de 1024 px, 0,8 MB. As animações são as do zumbi comum.
 - **Segurança** (PES-41, X185-A, X192-A): o tanque, também da Meshy, em `assets/zombie/guard.glb`: 3 mil triângulos, textura de 1024 px, 1,1 MB. O andar cambaleante é do arquivo dele; as outras animações são as do zumbi comum.
 - **Estufado** (PES-41, X189-A, X197-A): o zumbi que explode, também da Meshy, em `assets/zombie/bloated.glb`: 3 mil triângulos, textura de 1024 px, 0,9 MB. O andar é do arquivo dele; bater e cair são do zumbi comum. O brilho sai só da parte verde da textura.
+
+- **Lobisomem** (RF-78, X284-Ok, X286-A): um dos dois últimos modelos gerados na Meshy, em `assets/zombie/werewolf.glb`: 3 mil triângulos, textura de 1024 px, 0,6 MB. Na cópia reduzida, o nó raiz do esqueleto mudou de nome, para ficar igual ao dos outros. A corrida e o andar são do arquivo dele; as outras animações são feitas por código.
+
+- **Cachorro zumbi** (RF-78, D68-A, X299-A, X301-Ok): o primeiro zumbi feito todo por código, por IA, em `assets/zombie/hound.glb`: 4,5 mil triângulos, textura de 1024 px, 0,35 MB. Forma, esqueleto, textura e animações saem do mesmo gerador.
 
 - **Olhos** (X240-Ok): um brilho amarelo pequeno em cada olho, em todos os tipos, desenhado por código.
 
@@ -128,6 +134,17 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Paredes e piso de concreto | `assets/textures/plaster.webp` | [Concrete034](https://ambientcg.com/a/Concrete034) |
 | Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
 | Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
+| Tábuas das barricadas e cerca do mapa | `assets/textures/wood_rough.webp` | [Wood049](https://ambientcg.com/a/Wood049) |
+| Porta padrão (hoje, só no mapa de teste) | `assets/textures/planks.webp` | [Planks037A](https://ambientcg.com/a/Planks037A) |
+| Portas do escritório, móveis e outras madeiras lisas | `assets/textures/wood_smooth.webp` | [Wood094](https://ambientcg.com/a/Wood094) |
+| Máquinas, caixa misteriosa, prateleiras e bombas | `assets/textures/metal.webp` | [Metal046B](https://ambientcg.com/a/Metal046B) |
+| Fundo de tecido do estúdio | `assets/textures/fabric.webp` | [Fabric030](https://ambientcg.com/a/Fabric030) |
+| Paredes pintadas e teto do escritório | `assets/textures/paint.webp` | [PaintedPlaster017](https://ambientcg.com/a/PaintedPlaster017) |
+
+- **Tons neutros** (proposto): as seis últimas foram clareadas e quase perderam a cor, em 2026-12-29. A cor vem do material de cada peça, então a mesma imagem serve para peças de cores diferentes.
+- **Relevo:** só a madeira das tábuas e a da porta padrão têm a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
+- **As tábuas** das barricadas têm três tons, para não ficarem iguais (proposto).
+- **Peso:** no PC de desenvolvimento, o FPS não mudou, e a memória de vídeo subiu de 300 para 302 MB.
 
 ## Céu (RF-72)
 
@@ -163,12 +180,25 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Faca ("Régua" na tela, H24-A) | ~~Uma régua de metal com a ponta afiada~~ (revisto em 2026-12-15) Uma régua de madeira de 30 cm | X88-C, X99-A |
 | Deploy (PES-30) | Um megafone, com ondas laranja saindo da boca durante o grito (as ondas são feitas no próprio jogo) | X200-A, X207-A |
 | Deadline (PES-30) | Um leitor de código de barras cinza-escuro com bordas vermelhas. O vidro da frente acende com o laser, que é vermelho, fino e brilhante. Na explosão, voam folhas de papel (o laser, a barra e as folhas são feitos no próprio jogo) | X215-A, X216-A, X217-A, X221-A |
+| Trovão (RF-77) | Um revólver niquelado, com cabo de madeira e mira vermelha | G46-A (aparência proposta) |
+| Marimbondo (RF-77) | Uma submetralhadora preta, com listras amarelas | G46-A (aparência proposta) |
+| Sertão (RF-77) | Um fuzil de aço escuro, com coronha e guarda-mão de madeira | G46-A (aparência proposta) |
+| Coice (RF-77) | Uma escopeta curta, com dois canos lado a lado, dois cães e madeira | G46-A (aparência proposta) |
+| Gavião (RF-77) | Um rifle comprido de aço escuro, com coronha de madeira, ferrolho e luneta | G50-A (aparência proposta) |
+| Britadeira (RF-77) | Uma metralhadora grande e preta, com a caixa de munição verde-oliva | G50-A (aparência proposta) |
+| Ferrão (RF-77) | Uma besta de madeira e aço, com a flecha à mostra quando está carregada | G50-A (aparência proposta) |
+| Rojão (RF-77) | Um lança-granadas verde-oliva, com um tambor grande e o cano curto e largo | G50-A (aparência proposta) |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear (os do megafone e do leitor, na PES-30).
 - ~~**Até os modelos chegarem**, as armas continuam de caixas (X90-B).~~ (os modelos chegaram em 2026-12-15) **Tamanhos no jogo:** o grampeador tem 23 cm, a lixeira 80 cm e a régua 30 cm. Cada arquivo tem no máximo 0,4 MB.
 - **A textura de cor da régua não usa mipmaps** (as versões menores da imagem, para ver de longe): com elas, o fundo preto da imagem vazava para a emenda da régua e aparecia um risco. Os números da régua saíram errados da Meshy, mas no tamanho do jogo não dá para ler.
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
+- **As armas de bala** (RF-77, X284-Ok) são feitas por código pelo agente (veja o `04-arquitetura.md`), com 2,9 a 3,8 mil triângulos e 8 materiais divididos entre elas, em `assets/weapons/materials/`. Fotos de armas de verdade serviram só para olhar as proporções. O tiro tem um clarão em estrela, um risco brilhante e uma faísca onde a bala bate.
+- **O aparelho de cura** (RF-80, X291-A), também feito por código: uma pistola branca, com uma cruz verde em cada lado e atrás, um tanque verde em cima e três pontas em volta da boca. O feixe é verde-claro, para não se confundir com o azul das armas Turbo.
+- **A barreira da Infra** (RF-80, X292-A), feita por código: duas tábuas com faixas laranja e brancas gastas, em dois cavaletes de metal. As rachaduras são desenhadas por um shader e crescem com o dano, enquanto as tábuas entortam e um cavalete tomba. Ela usa os sons das tábuas das barricadas.
+- **A torreta do Dev** (RF-80, X293-A, X294-A), feita por código: um tripé de metal que se estica, uma arma pequena com escudo e caixa de munição, e uma luz verde em cima, vermelha nos últimos 3 s. O tiro é o do Marimbondo, mais baixo e mais agudo.
+- **O grito de guerra** (RF-80, X295-A, H72-A), feito por código: um anel e uma cortina baixa de luz dourada que crescem no chão, o brilho dourado das armas e o símbolo de duas setas para cima.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
 - **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
 - **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
@@ -196,7 +226,7 @@ O repositório é público, então:
   - os **monitores** brilham em azul-esverdeado e iluminam um pouco a mesa do salão;
   - a **luz vermelha de emergência** fica em cima da porta do banheiro, no salão;
   - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
-  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
+  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A). Em cima dela há um facho dourado no céu (W112-A), de 12 a 160 m de altura e 10 m de largura contando o halo (proposto);
   - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).
 - **Com a internet de volta** (N284-A), as luminárias do salão e o letreiro acendem, e o salão, as salas e a copa ganham uma luz clara e quente, que cresce em 1,5 s, sem piscar. A luz vermelha de emergência se apaga. O armário de rede é preto, com equipamentos, cabos coloridos e a placa "INTERNET", feito de blocos no próprio Godot. Os sons são os que já existiam: o da arma pronta, mais agudo a cada tecla certa, e o do erro dos puzzles (tudo (proposto)).
 
@@ -215,10 +245,9 @@ O repositório é público, então:
 ### A voz do Deploy (PES-30)
 
 - **A equipe grava a própria imitação do grito** (X204-A). O áudio original do meme não entra no jogo, porque não tem uma licença aberta.
-- **Três arquivos**, com efeito de megafone (X208-A): `deploy_word.ogg` ("Caralho...", 1 s), `deploy_word_light.ogg` ("Caraca...", 1 s) e `deploy_scream.ogg` ("...Craudeeeee", 2 s). A primeira palavra tem duas versões por causa da chave nas Opções (X210-A).
+- **Dois arquivos**, com efeito de megafone (X208-A), cortados de uma gravação só (X285-A, X290-2): `deploy_word.ogg` ("Caraca...", 1 s), que toca sempre na carga (X289-Ok), e `deploy_scream.ogg` ("...Craudeeeee", 2 s). Não há versão com palavrão.
 - **Quem grava precisa saber** que o repositório e o jogo são públicos: a voz fica disponível para qualquer pessoa.
-- **Crédito** (X213-A): "Voz do Deploy: equipe da Referência Digital", no README e nas notas da release, sem o nome de quem gravou.
-- **Ainda não gravada** (D42-A): até lá, o Deploy fica fora da caixa, e o crédito também espera.
+- **Crédito** (X213-A): "Voz do Megafone: equipe da Referência Digital", no README e nas notas da release, sem o nome de quem gravou.
 
 ### Sons em uso
 
@@ -227,6 +256,20 @@ O repositório é público, então:
 | Tiro do Grampeador | `stapler_shot.ogg` | [759397 · Stapler 12](https://freesound.org/s/759397/) (só a batida principal, de 0,65 a 0,86 s do original: o arquivo inteiro deixava o tiro ~0,6 s atrasado, X160-B) | Geoff-Bremner-Audio | CC BY-NC 4.0 |
 | Tiro da Daily | `daily_shot.ogg` | [585257 · swoosh-1.mp3](https://freesound.org/s/585257/) | lesaucisson | CC0 |
 | Tiro da Sprint | `sprint_shot.ogg` | [536764 · Toss.ogg](https://freesound.org/s/536764/) | egomassive | CC BY 4.0 |
+| Tiros do Trovão, do Marimbondo, do Sertão e do Coice | `revolver_shot.ogg`, `smg_shot.ogg`, `rifle_shot.ogg`, `double_shot.ogg` | Do OpenGameArt: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) (os do Trovão e do Coice, mais graves) | Ben Jaszczak e equipe (Still North Media) | CC0 |
+| Recarga do Trovão | `revolver_reload.ogg` | [177863 · Clean Revolver Reload](https://freesound.org/s/177863/) | Dredile | CC0 |
+| Recarga do Marimbondo | `smg_reload.ogg` | [677160 · Uzi submachine gun being reloaded while empty. Full sequence](https://freesound.org/s/677160/) | serøutōnin--deprivəd | CC0 |
+| Recarga do Sertão | `rifle_reload.ogg` | [674742 · AK-47 Assault Rifle being unloaded and reloaded](https://freesound.org/s/674742/) | serøutōnin--deprivəd | CC0 |
+| Recarga do Coice | `double_reload.ogg` | [722902 · Revolver Reload Break 2](https://freesound.org/s/722902/) | tkane0512 | CC0 |
+| Tiro do Gavião | `sniper_shot.ogg` | [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), do OpenGameArt, com o ferrolho de [267895 · Mosin Nagant Bolt (fast).wav](https://freesound.org/s/267895/) | Ben Jaszczak e equipe; rammbostein | CC0 |
+| Tiro da Britadeira | `heavy_shot.ogg` | Do OpenGameArt: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) (mais grave) | Ben Jaszczak e equipe (Still North Media) | CC0 |
+| Tiro do Ferrão | `crossbow_shot.ogg` | [384919 · Crossbow Firing and Hitting Target](https://freesound.org/s/384919/) (só o disparo) | Ali_6868 | CC0 |
+| Tiro do Rojão | `launcher_shot.ogg` | [163458 · Grenade Launcher](https://freesound.org/s/163458/) | LeMudCrab | CC0 |
+| Explosão do Rojão | `grenade_blast.ogg` | [516914 · Explosion, Medium Blast](https://freesound.org/s/516914/) | Kinoton | CC0 |
+| Recarga do Gavião | `sniper_reload.ogg` | [263459 · Mosin Nagant Bolt.wav](https://freesound.org/s/263459/) | rammbostein | CC0 |
+| Recarga da Britadeira | `heavy_reload.ogg` | [881369 · An M60 machine gun being fully reloaded with the chain being replaced and top clamped shut // one take](https://freesound.org/s/881369/) (acelerado) | serøutōnin--deprivəd | CC0 |
+| Recarga do Ferrão | `crossbow_reload.ogg` | [660765 · Loading a Ballista](https://freesound.org/s/660765/) | MadPanCake | CC0 |
+| Recarga do Rojão | `launcher_reload.ogg` | [882671 · A SPAS 12 shotgun being loaded with 3 shells and cocked](https://freesound.org/s/882671/) | serøutōnin--deprivəd | CC0 |
 | Régua no ar | `ruler_swing.ogg` | [422513 · Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/) | Nightflame | CC0 |
 | Régua no zumbi | `ruler_hit.ogg` | [131359 · Rolled paper,slapping 8](https://freesound.org/s/131359/) | nahmandub | CC0 |
 | Recarga | `reload.ogg` | [699821 · Stapler.wav](https://freesound.org/s/699821/) | 8bitmyketison | CC0 |
@@ -243,6 +286,7 @@ O repositório é público, então:
 | Pancada no jogador | `player_hit.ogg` | [276600 · body_hit.wav](https://freesound.org/s/276600/) | insanity54 | CC0 |
 | Jogador caindo | `player_fall.ogg` | [683472 · Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/) | Twigy233 | CC BY 4.0 |
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
+| Raio de cura | `heal_beam.ogg` | [560254 · Priest Healing Aura Loop](https://freesound.org/s/560254/) (os 7 primeiros segundos, mais alto) | EminYILDIRIM | CC BY 4.0 |
 | Coração | `heartbeat.ogg` | [506909 · Heartbeat loop](https://freesound.org/s/506909/) | StarNinjas37 | CC0 |
 | Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
 | Suspense antes da onda | `wave_suspense.ogg` | [506843 · Creepy Tension Rise Build Up 1](https://freesound.org/s/506843/) (cortado para o ápice cair nos 8 s, X242-Ok, X243) | miksmusic | CC BY-NC 3.0 |
@@ -261,6 +305,10 @@ O repositório é público, então:
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
+| Corneta do grito de guerra | `war_horn.ogg` | [392180 · Battle_horn_1.wav](https://freesound.org/s/392180/) (os 2,2 s do começo, com o volume nivelado; provisória, X296-A) | kirmm | CC0 |
+| Uivo do lobisomem | `werewolf_howl.ogg` | [784596 · werewolf_howl_01](https://freesound.org/s/784596/) (os 7,5 s do começo, com o volume nivelado; X297-A, X298-1) | superEGsonic | CC0 |
+| Latido do cachorro zumbi 1 | `hound_bark_1.ogg` | [260777 · ANGRY DOG BARK SNARL with Reverb.wav](https://freesound.org/s/260777/) (cortado, com o volume nivelado; X300-A, X301-Ok) | deleted_user_3424813 | CC BY 3.0 |
+| Latido do cachorro zumbi 2 | `hound_bark_2.ogg` | [625501 · Animal Dog Bark And Growl 01.wav](https://freesound.org/s/625501/) (cortado, com o volume nivelado; X300-A, X301-Ok) | abhisheky948 | CC0 |
 | Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266-A) | kyles | CC0 |
 | Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267-A) | plasterbrain | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |

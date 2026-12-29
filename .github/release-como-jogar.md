@@ -21,6 +21,14 @@ No menu, escolha o seu personagem. Cada um tem uma classe, com duas vantagens:
 | **João** | Infra | Prega tábuas 2 vezes mais rápido e começa com 150 de vida, em vez de 100 |
 | **Coronel** | Comercial | Ganha 20% a mais de dinheiro e paga 10% a menos em tudo |
 
+A Bia também tem uma **habilidade**, na tecla **Q**: o **raio de cura**. Aponte para um colega a até 10 m e dê um toque: o raio gruda nele e cura até 120 de vida em 6 s, sem precisar continuar mirando. Sem ninguém na mira, ela cura a si mesma, pela metade. Outro toque no Q para antes, e quem usa menos espera menos. Enquanto cura, ela não corre nem atira. Só ela vê a vida dos colegas feridos, embaixo do nome, e os cantinhos verdes em volta de quem o Q vai curar.
+
+O João tem a **barreira**, também no **Q**: o primeiro toque mostra onde ela vai ficar, verde se couber e vermelha se não, e o clique coloca. Outro toque no Q cancela. Ela segura os zumbis por 30 s ou até quebrar, e os tiros passam por cima. Os zumbis dão a volta quando há caminho, então ela rende mais fechando um corredor ou uma porta. Só uma por vez, e a espera é de 40 s.
+
+O Jobis tem a **torreta**, que se coloca do mesmo jeito que a barreira. Por 15 s, ela atira sozinha no zumbi mais perto, até 15 m, para todos os lados, mas não através de paredes. Os zumbis não a atacam, e cada morte dela paga R$ 50 a ele. A luz em cima fica vermelha quando faltam 3 s. Só uma por vez, e a espera é de 60 s.
+
+O Coronel tem o **grito de guerra**: um toque no **Q**, e ele e todos a até 10 m causam 25% mais dano por 8 s, para onde forem. Uma onda dourada mostra o alcance, e a arma de quem recebeu brilha em dourado. A espera é de 45 s.
+
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
 ### Sobreviver
@@ -36,6 +44,8 @@ O escritório é escuro: a lanterna acende e apaga com **F**. Com o tempo, chega
 | Estagiário | 4 | Alcança quem anda: corra ou atire |
 | Estufado | 5 | A barriga verde explode quando ele chega perto ou morre. Mate de longe |
 | Segurança | 7 | Lento, mas muito resistente. Dois golpes dele derrubam você |
+| Cachorro zumbi | 8, 11, 14... | Vem em matilha, de 4 ou mais, e corre mais que quem anda. É fraco: não deixe que cerquem você |
+| Lobisomem | 10, 13, 16... | Um uivo avisa que ele chegou. Quando se agachar e rosnar, saia para o lado: ele vai saltar. Vale R$ 200 e um power-up |
 | Vulto | Só na névoa | Uma sombra de olhos acesos, mais rápida que você. Ataca, some e volta por outro lado. Saia da névoa |
 
 ### Ondas e dinheiro
@@ -56,11 +66,24 @@ Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. O
 
 ### Caixa e power-ups
 
-Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai o **Leitor a Laser**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
+A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Além da Escopeta e da Metralhadora, estas armas só saem nela:
 
-Num dos escritórios de vidro, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
+| Arma | Como é |
+|---|---|
+| Trovão | Revólver: poucos tiros, muito dano. Um tiro por clique |
+| Marimbondo | Submetralhadora: dano baixo, mas atira muito rápido. Segure o botão |
+| Sertão | Fuzil: forte e certeiro. Segure o botão |
+| Coice | Escopeta de cano duplo: a mais forte de perto, com só 2 tiros antes de recarregar |
+| Gavião | Rifle de precisão: o botão direito aproxima muito a mira. Poucos tiros, muito dano |
+| Britadeira | Metralhadora pesada: 100 tiros sem parar, mas você anda mais devagar, e a recarga é demorada |
+| Ferrão | Besta: a flecha atravessa até 3 zumbis em fila. Recarrega sozinha a cada tiro |
+| Rojão | Lança-granadas: explode e machuca todos os zumbis em volta, sem ferir os jogadores. A granada cai no caminho: de longe, mire mais alto |
+| Megafone | Segure o botão esquerdo por 1 s, e sai um grito que machuca todos os zumbis à sua frente por 2 s |
+| Leitor a Laser | Segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta |
 
-A **máquina de café** melhora você. Há uma na copa e uma em cada parada do ônibus: na loja do posto, na Central de Dados e na lanchonete do centro comercial. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
+Na Central de Dados, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
+
+A **máquina de café** melhora você. Há uma na loja do posto, uma na Central de Dados e uma na lanchonete do centro comercial. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
 
 | Café | A cada nível |
 |---|---|
@@ -116,6 +139,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Despejar o galão no gerador | Segurar E perto do gerador |
 | Digitar a senha do cofre | E perto do cofre e depois 0 a 9 |
 | Usar o kit médico | H |
+| Habilidade da classe | Q |
 | Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
@@ -129,4 +153,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, JeffWojo, ahriik e lezaarth (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), deleted_user_3424813 (CC BY 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton, MadPanCake, kirmm, superEGsonic, abhisheky948, JeffWojo, ahriik e lezaarth (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

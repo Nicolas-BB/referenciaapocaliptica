@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/weapons/crossbow.res" id="1_mesh"]
+[ext_resource type="ArrayMesh" path="res://assets/weapons/arrow.res" id="2_arrow"]
+
+[node name="CrossbowModel" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="Arrow" type="MeshInstance3D" parent="."]
+editor_description = "A flecha no trilho: some da mão de quem atirou até a recarga."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.066, -0.342)
+mesh = ExtResource("2_arrow")
+
+[node name="Flash" type="Marker3D" parent="."]
+editor_description = "De onde a flecha sai. Não tem fogo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.066, -0.342)

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/weapons/launcher.res" id="1_mesh"]
+[ext_resource type="PackedScene" path="res://game/player/models/muzzle_flash.tscn" id="2_flash"]
+
+[node name="LauncherModel" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_mesh")
+
+[node name="Flash" parent="." instance=ExtResource("2_flash")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.074, -0.41)
+visible = false
