@@ -27,7 +27,9 @@ const LIGHTS: Array[Color] = [
 var _request_wait := 0.0
 var _shown_light := -1
 var _light := StandardMaterial3D.new()
+var _puzzle_light := StandardMaterial3D.new()
 
+@onready var _puzzle_lamp: MeshInstance3D = $PuzzleLamp
 @onready var _prompt: KeyPrompt = $Hud/Prompt
 @onready var _spawns: Node3D = $Spawns
 
@@ -42,6 +44,9 @@ func _ready() -> void:
 	_light.emission_enabled = true
 	_light.emission_energy_multiplier = 1.2
 	($Button as MeshInstance3D).material_override = _light
+	_puzzle_light.emission_enabled = true
+	_puzzle_light.emission_energy_multiplier = 1.5
+	_puzzle_lamp.material_override = _puzzle_light
 
 
 ## The names of the stops of the map of [param tree], in the order of the lap.
@@ -63,6 +68,7 @@ func _physics_process(delta: float) -> void:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	if bus != null:
 		_show_light(bus.trip.light(number))
+	_show_puzzle()
 	var player := Player.mine(get_tree())
 	if bus == null or player == null or not Player.controls_enabled or not _can_use(player):
 		_prompt.visible = false
@@ -87,6 +93,19 @@ func _show_light(light: BusTrip.Light) -> void:
 	_shown_light = light
 	_light.albedo_color = LIGHTS[light]
 	_light.emission = LIGHTS[light]
+
+
+## The lamp over the sign (H59-A): red while there is a puzzle to solve here, green when it is done,
+## none with no puzzle.
+func _show_puzzle() -> void:
+	var puzzle := RegionPuzzle.at_stop(get_tree(), number)
+	_puzzle_lamp.visible = puzzle != null
+	if puzzle == null:
+		return
+	var color := LIGHTS[BusTrip.Light.FREE] if puzzle.solved else LIGHTS[BusTrip.Light.AWAY]
+	if color != _puzzle_light.emission:
+		_puzzle_light.albedo_color = color
+		_puzzle_light.emission = color
 
 
 ## Sent by the PC of a player to the server: "bring the bus here" (N206-A).

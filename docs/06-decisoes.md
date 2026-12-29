@@ -1803,13 +1803,39 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X264-A | O motor é um diesel velho e pesado, como o ônibus da foto (X241-Ok) |
 | X265-A | Antes dos avisos, toca um "ding-dong" de terminal rodoviário |
 | D57-A | A v0.6.0 não espera a voz do GPS: sai com a placa e o sinal, e a voz entra depois, numa versão pequena, como no Megafone |
-| D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
+| D58-A | ~~O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto~~ (revisto em 2026-12-29, ver D73-A) |
 | X266-A | O motor é um ônibus escolar velho e chacoalhando |
 | X267-A | O sinal tem duas notas, a segunda mais grave |
 
+## Rodada 143 · Puzzles e internet (M7, 2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| Y14-A | ~~O grupo testa a v0.5.21; o que aparecer é corrigido, e só então sai a v0.6.0~~ (revisto em 2026-12-29, ver D73-A) |
+| E20-A | Cada região conserta uma parte da internet: a energia no posto, os cabos na Central de Dados e uma peça da antena no shopping |
+| E21-A | A internet é religada num armário de rede no escritório |
+| N275-A | Os puzzles se resolvem em qualquer ordem |
+| N276-A | As ondas continuam normais durante os puzzles |
+| N277-A | Posto: achar 3 galões espalhados e levá-los ao gerador. Quem carrega não atira |
+| N278-A | Central de Dados: as luzes dos armários piscam numa sequência, e o grupo a repete nos painéis, cada um com cor e símbolo |
+| N279-A | Shopping: um cofre com senha de 3 números, escondidos nas vitrines |
+| N280-A | Cada puzzle paga R$ 1.500 para cada jogador |
+| N281-A | O QTE da internet é de uma pessoa, e as outras protegem. Se ela cair, outra assume |
+| N282-A | O QTE tem 10 teclas, com 1,5 s para cada |
+| N283-A | Errar volta 2 teclas |
+| N284-A | Com a internet de volta, na v0.7.0, as luzes do escritório acendem e cada jogador ganha a arma da mão melhorada. Se ela já for melhorada, R$ 5.000 |
+| N285-A | O gato aparece em toda região com puzzle pendente: anda até a próxima pista, senta e mia |
+| N286-A | Ninguém acerta o gato: é uma alma |
+| X268-A | O gato é transparente e azulado, com um brilho fraco |
+| X269-A | O modelo do gato vem de um animado gratuito, com licença livre |
+| H59-A | O que falta aparece em 3 luzes no armário de rede e uma em cada parada, sem texto na tela |
+| D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, ~~o teste em grupo e~~ a v0.7.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
+
+As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. O puzzle do posto é feito numa branch separada e só entra na `main` depois da v0.6.0.
+
 ## Rodada 150 · Memória de vídeo (2026-12-29)
 
-As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
+As rodadas que faltam antes desta estão nas branches seguintes do M7, que esperam a v0.6.0.
 
 | Código | Decisão |
 |---|---|
@@ -1964,3 +1990,15 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | X299-A | Um cachorro grande e magro, de pelo escuro e falhado, costelas marcadas e olhos amarelos, sem sangue |
 | X300-A | Latidos e rosnados livres da internet: o agente procura três opções, e o usuário escolhe |
 | X301-Ok | Modelo aprovado, com dois dos latidos, sorteados a cada vez: "ANGRY DOG BARK SNARL with Reverb", de deleted_user_3424813 (CC BY 3.0), e "Animal Dog Bark And Growl 01", de abhisheky948 (CC0) |
+
+## Rodada 163 · Enquanto o teste em grupo não acontece (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D72-A | Enquanto o teste em grupo da v0.6.0 não acontece, o agente atualiza os rascunhos do M7 com o que entrou no jogo desde então. Nenhum deles entra na `main` antes da v0.6.0 |
+
+## Rodada 164 · A v0.6.0 e a entrada do M7 (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D73-A | O teste em grupo sai do plano, e nenhuma versão espera por ele. A v0.6.0 sai igual à v0.5.35, e os rascunhos do M7 entram em ordem, cada um com a sua versão pequena: posto, Central de Dados, centro comercial, internet, lugares de Ivaiporã e gato, que fecha a fase com a v0.7.0. Os modelos dos objetos saem na v0.7.1 |

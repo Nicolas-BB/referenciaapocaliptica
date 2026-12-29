@@ -99,6 +99,10 @@ Cada parada fora do escritório tem uma **armadilha**: um painel que você liga 
 | Central de Dados | Dentro do prédio, ao lado da porta da frente | Enche o prédio de gás: os zumbis andam e batem bem mais devagar, mas você também enxerga pouco |
 | Shopping | Dentro do prédio, ao lado da porta da frente | Toca uma música no palco: os zumbis da área largam você e se juntam lá. Fique a mais de 2 m deles |
 
+Cada região também tem um **puzzle** que ajuda a religar a internet e paga R$ 1.500 a cada jogador. A luz em cima da placa da parada fica **vermelha** enquanto há um puzzle a resolver ali, e **verde** quando ele está pronto.
+
+- **Posto de gasolina:** ache os 3 galões vermelhos e leve um de cada vez ao gerador, ao lado da loja. Quem carrega não corre nem atira: peça proteção. Um clique solta o galão no chão.
+
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
 | Power-up | O que faz |
@@ -128,6 +132,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Comprar arma, munição, porta ou kit médico; usar a caixa, a Oficina, a máquina de café e a armadilha; mandar o ônibus partir ou chamá-lo; pegar arma do chão | E (um toque) |
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
+| Despejar o galão no gerador | Segurar E perto do gerador |
 | Usar o kit médico | H |
 | Habilidade da classe | Q |
 | Ligar ou desligar a lanterna | F |
@@ -143,4 +148,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), deleted_user_3424813 (CC BY 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton, MadPanCake, kirmm, superEGsonic e abhisheky948 (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), deleted_user_3424813 (CC BY 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton, MadPanCake, kirmm, superEGsonic, abhisheky948, JeffWojo e ahriik (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

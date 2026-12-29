@@ -181,6 +181,13 @@ Fase criada na rodada 72 (E12-A).
 | RF-53 | Religar a internet, com um QTE (a sequência de "aperte o botão na hora certa"); a internet de volta libera o puzzle secreto do Fabiano | E11-Ok, E13-A |
 | RF-30 | Alma de um gato que guia o jogador e mostra a pista dos puzzles. Era do M5 (E17-B) | E1-A, E17-B |
 
+Decisões da rodada 143 (2026-12-28):
+
+- cada região conserta uma parte da internet, em qualquer ordem e com as ondas normais: a energia no posto, os cabos na Central de Dados e a peça da antena no shopping (E20-A, N275-A, N276-A);
+- a internet é religada num armário de rede no escritório, por uma pessoa de cada vez (E21-A, N281-A);
+- cada puzzle paga R$ 1.500 para cada jogador; a internet de volta melhora a arma da mão de cada um (N280-A, N284-A);
+- uma versão por peça: posto → Central de Dados → shopping → internet → gato, que fecha a fase com a v0.7.0 (D59-A, D73-A).
+
 ## M8 · Fabiano e fuga (v1.0.0)
 
 Era o M6 até a rodada 70 (E10-A) e o M7 até a rodada 72 (E12-A).

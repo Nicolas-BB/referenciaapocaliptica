@@ -78,13 +78,14 @@ func _process(delta: float) -> void:
 	_place_targets()
 	_waves.rotation.x = _player.flashlight.pitch  # the scream goes where she looks (N174-A)
 	var healing := _player.healer.is_healing()
+	var away := healing or _player.is_carrying()
 	# In the order of the enum, and then the knife and the healing device.
 	for index in _models.get_child_count():
 		var model := _models.get_child(index)
 		if model == _heal_gun:
 			model.visible = healing
 			continue
-		model.visible = index == WeaponRules.base(_player.hand.held) and not healing
+		model.visible = index == WeaponRules.base(_player.hand.held) and not away
 		if model.visible:
 			var upgraded := WeaponRules.is_upgraded(_player.hand.held)
 			UpgradeGlow.show_on(model, upgraded, _player.rally.is_boosted())

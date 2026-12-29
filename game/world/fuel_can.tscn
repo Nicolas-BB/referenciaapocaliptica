@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(0.8, 0.1, 0.07, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.8, 0.08, 0.05, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_label"]
+albedo_color = Color(0.95, 0.75, 0.15, 1)
+emission_enabled = true
+emission = Color(0.95, 0.7, 0.1, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("StandardMaterial3D_red")
+size = Vector3(0.36, 0.4, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_label"]
+material = SubResource("StandardMaterial3D_label")
+size = Vector3(0.2, 0.14, 0.19)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.03, 0.08, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.21, 0.03, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spout"]
+material = SubResource("StandardMaterial3D_dark")
+top_radius = 0.03
+bottom_radius = 0.04
+height = 0.12
+radial_segments = 10
+rings = 1
+
+[node name="FuelCan" type="Node3D"]
+editor_description = "O galão de combustível do puzzle do posto (N277-A). A origem fica no chão, embaixo dele. Não tem colisão: ninguém tropeça nele."
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_body")
+
+[node name="Label" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_label")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.44, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.44, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_post")
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0.6, 0, -0.6, 0.8, 0, 0, 0, 1, 0.16, 0.43, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_spout")
