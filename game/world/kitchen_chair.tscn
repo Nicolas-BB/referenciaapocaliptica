@@ -1,6 +1,7 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/prop.gd" id="1_prop"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="2_wood"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_feet"]
 friction = 0.3
@@ -9,7 +10,10 @@ friction = 0.3
 albedo_color = Color(0.08, 0.08, 0.09, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.7, 0.52, 0.34, 1)
+albedo_color = Color(0.84, 0.62, 0.41, 1)
+albedo_texture = ExtResource("2_wood")
+roughness = 0.6
+uv1_triplanar = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_seat"]
 material = SubResource("StandardMaterial3D_black")

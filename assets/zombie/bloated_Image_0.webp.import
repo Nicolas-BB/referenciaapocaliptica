@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://n5pbjmevkeiq"
-path="res://.godot/imported/bloated_Image_0.webp-03e3fbc50c7ffb188f994b90d5969263.ctex"
+path.s3tc="res://.godot/imported/bloated_Image_0.webp-03e3fbc50c7ffb188f994b90d5969263.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "15f01e4dd7347987573201a13f194033"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/zombie/bloated_Image_0.webp"
-dest_files=["res://.godot/imported/bloated_Image_0.webp-03e3fbc50c7ffb188f994b90d5969263.ctex"]
+dest_files=["res://.godot/imported/bloated_Image_0.webp-03e3fbc50c7ffb188f994b90d5969263.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

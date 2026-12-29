@@ -73,6 +73,12 @@ func burst() -> void:
 		var amount := _damage_to(other)
 		if amount > 0 and other != _zombie:
 			other.take_damage(amount)  # nobody earns for it (N150-A)
+	for barrier: Barrier in get_tree().get_nodes_in_group(Barrier.GROUP):
+		# A little before it, or it would be the wall in between.
+		var near := barrier.nearest(_zombie.global_position)
+		var amount := _damage_at(near.lerp(_zombie.global_position, 0.1)) if barrier.is_up() else 0
+		if amount > 0:
+			barrier.take_damage(amount)  # as much as to a player (N323-A)
 	_burst.rpc()
 
 
@@ -86,16 +92,18 @@ func _process(delta: float) -> void:
 	_belly.set_shader_parameter("middle", middle)
 
 
-## How much the blast takes from [param body]: nothing behind a wall (N158-A).
 func _damage_to(body: Node3D) -> int:
+	return _damage_at(body.global_position)
+
+
+## How much the blast takes at [param place], on the floor: nothing behind a wall (N158-A).
+func _damage_at(place: Vector3) -> int:
 	var feet := _zombie.global_position
-	var amount := BlastRules.damage(feet.distance_to(body.global_position))
+	var amount := BlastRules.damage(feet.distance_to(place))
 	if amount == 0:
 		return 0
 	var lift := Vector3.UP * BlastRules.HEIGHT
-	var query := PhysicsRayQueryParameters3D.create(
-		feet + lift, body.global_position + lift, WALL_MASK
-	)
+	var query := PhysicsRayQueryParameters3D.create(feet + lift, place + lift, WALL_MASK)
 	var blocked := not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	return 0 if blocked else amount
 

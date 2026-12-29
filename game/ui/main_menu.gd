@@ -38,6 +38,7 @@ func _ready() -> void:
 	_options_button.pressed.connect(_side.hide)
 	_options_button.pressed.connect(_options_menu.open)
 	_options_menu.closed.connect(_side.show)
+	_options_menu.closed.connect(func() -> void: _show_class(character()))  # the key may change
 	_quit_button.pressed.connect(get_tree().quit)
 	Network.join_failed.connect(_on_join_failed)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -49,10 +50,14 @@ func character() -> int:
 	return _character_field.selected
 
 
-## The class of [param picked], the character in the list, right below it (H58-A).
+## The class of [param picked], the character in the list, right below it (H58-A), with its skill in
+## a third line. The line is there even with no skill, or the buttons would jump.
 func _show_class(picked: int) -> void:
 	_class_name.text = "Classe: %s" % ClassRules.NAMES[picked]
-	_class_perks.text = ClassRules.PERKS[picked]
+	var skill := ClassRules.SKILLS[picked]
+	if not skill.is_empty():
+		skill = "%s: %s" % [Options.key_name("use_skill"), skill]
+	_class_perks.text = "%s\n%s" % [ClassRules.PERKS[picked], skill]
 
 
 func _on_host_pressed() -> void:

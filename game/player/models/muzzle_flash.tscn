@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/models/muzzle_flash.gd" id="1_flash"]
+[ext_resource type="Shader" path="res://game/player/models/muzzle_flash.gdshader" id="2_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_star"]
+shader = ExtResource("2_shader")
+
+[sub_resource type="QuadMesh" id="QuadMesh_star"]
+material = SubResource("ShaderMaterial_star")
+size = Vector2(0.17, 0.17)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
+shader = ExtResource("2_shader")
+shader_parameter/along = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_flame"]
+material = SubResource("ShaderMaterial_flame")
+size = Vector2(0.09, 0.22)
+
+[node name="MuzzleFlash" type="Node3D"]
+editor_description = "O clarão das armas de bala: a origem fica na boca do cano, e o fogo vai para -Z."
+script = ExtResource("1_flash")
+
+[node name="Star" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_star")
+
+[node name="Flat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.11)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_flame")
+
+[node name="Upright" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, -1, 0, 0, 0, -1, 0, 0, 0, -0.11)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_flame")

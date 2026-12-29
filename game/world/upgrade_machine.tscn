@@ -9,11 +9,23 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_work.ogg" id="7_work"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="8_ready"]
 [ext_resource type="PackedScene" path="res://assets/furniture/workshop.glb" id="9_model"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="9_metal"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="10_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="11_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="12_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="13_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/sniper_model.tscn" id="14_sniper"]
+[ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="15_heavy"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="16_crossbow"]
+[ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="17_launcher"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.17, 0.18, 0.2, 1)
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+albedo_texture = ExtResource("9_metal")
 metallic = 0.3
 roughness = 0.6
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
 albedo_color = Color(0.05, 0.15, 0.3, 1)
@@ -119,6 +131,38 @@ visible = false
 
 [node name="Deadline" parent="Guns" instance=ExtResource("6_deadline")]
 transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Revolver" parent="Guns" instance=ExtResource("10_revolver")]
+transform = Transform3D(0, 0, 1.3, 0, 1.3, 0, -1.3, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="Smg" parent="Guns" instance=ExtResource("11_smg")]
+transform = Transform3D(0, 0, 1.1, 0, 1.1, 0, -1.1, 0, 0, 0.07, 0.04, 0)
+visible = false
+
+[node name="Rifle" parent="Guns" instance=ExtResource("12_rifle")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="DoubleBarrel" parent="Guns" instance=ExtResource("13_double")]
+transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="Sniper" parent="Guns" instance=ExtResource("14_sniper")]
+transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 0.16, 0, 0)
+visible = false
+
+[node name="Heavy" parent="Guns" instance=ExtResource("15_heavy")]
+transform = Transform3D(0, 0, 0.95, 0, 0.95, 0, -0.95, 0, 0, 0.14, 0, 0)
+visible = false
+
+[node name="Crossbow" parent="Guns" instance=ExtResource("16_crossbow")]
+transform = Transform3D(0, 0, 0.75, 0, 0.75, 0, -0.75, 0, 0, 0.02, 0, 0)
+visible = false
+
+[node name="Launcher" parent="Guns" instance=ExtResource("17_launcher")]
+transform = Transform3D(0, 0, 1.05, 0, 1.05, 0, -1.05, 0, 0, 0.07, 0, 0)
 visible = false
 
 [node name="Front" type="Marker3D" parent="."]

@@ -26,7 +26,7 @@ var shadows := OptionsRules.DEFAULT_SHADOWS:
 	set(value):
 		shadows = value
 		changed.emit()
-## Off, there is no lightning, and no lamp fails (X114-A, X115-A).
+## Off, there is no lightning, no lamp fails and no gun shows its flash (X114-A, X115-A, X287-A).
 var flashing := OptionsRules.DEFAULT_FLASHING:
 	set(value):
 		flashing = value
@@ -36,7 +36,8 @@ var camera_sway := OptionsRules.DEFAULT_CAMERA_SWAY:
 	set(value):
 		camera_sway = value
 		changed.emit()
-## Off, this PC hears a light word in the charge of every Deploy (X210-A).
+## Whether this PC wants the strong word in the charge of the Deploy (X210-A). Hidden and with no
+## effect while only the light word is recorded (X289-Ok).
 var strong_word := OptionsRules.DEFAULT_STRONG_WORD:
 	set(value):
 		strong_word = value

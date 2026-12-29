@@ -6,16 +6,29 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor, do mapa-múndi, da caixa misteriosa, da Oficina, da máquina de café, do gerador, do cofre e do armário de rede foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor, do mapa-múndi, da caixa misteriosa, da Oficina, da máquina de café, do gerador, do cofre e do armário de rede foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do cachorro zumbi, do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão, do Rojão, do aparelho de cura, da barreira e da torreta foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
-Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
+Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org), e a voz do Megafone, gravada pela equipe da Referência Digital. Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
 - [Stapler 12](https://freesound.org/s/759397/), de Geoff-Bremner-Audio ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): o tiro do Grampeador
 - [swoosh-1.mp3](https://freesound.org/s/585257/), de lesaucisson (CC0): o tiro da Escopeta
 - [Toss.ogg](https://freesound.org/s/536764/), de egomassive ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o tiro da Metralhadora
+- [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe, da Still North Media (CC0): os tiros do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião e da Britadeira
+- [Clean Revolver Reload](https://freesound.org/s/177863/), de Dredile (CC0): a recarga do Trovão
+- [Uzi submachine gun being reloaded while empty. Full sequence](https://freesound.org/s/677160/), de serøutōnin--deprivəd (CC0): a recarga do Marimbondo
+- [AK-47 Assault Rifle being unloaded and reloaded](https://freesound.org/s/674742/), de serøutōnin--deprivəd (CC0): a recarga do Sertão
+- [Revolver Reload Break 2](https://freesound.org/s/722902/), de tkane0512 (CC0): a recarga do Coice
+- [Mosin Nagant Bolt (fast).wav](https://freesound.org/s/267895/), de rammbostein (CC0): o ferrolho no tiro do Gavião
+- [Mosin Nagant Bolt.wav](https://freesound.org/s/263459/), de rammbostein (CC0): a recarga do Gavião
+- [An M60 machine gun being fully reloaded with the chain being replaced and top clamped shut // one take](https://freesound.org/s/881369/), de serøutōnin--deprivəd (CC0): a recarga da Britadeira
+- [Crossbow Firing and Hitting Target](https://freesound.org/s/384919/), de Ali_6868 (CC0): o tiro do Ferrão
+- [Loading a Ballista](https://freesound.org/s/660765/), de MadPanCake (CC0): a recarga do Ferrão
+- [Grenade Launcher](https://freesound.org/s/163458/), de LeMudCrab (CC0): o tiro do Rojão
+- [Explosion, Medium Blast](https://freesound.org/s/516914/), de Kinoton (CC0): a explosão do Rojão
+- [A SPAS 12 shotgun being loaded with 3 shells and cocked](https://freesound.org/s/882671/), de serøutōnin--deprivəd (CC0): a recarga do Rojão
 - [Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/), de Nightflame (CC0): a régua no ar
 - [Rolled paper,slapping 8](https://freesound.org/s/131359/), de nahmandub (CC0): a régua no zumbi
-- [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga
+- [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga das outras armas
 - [Weapon, Dryfire](https://freesound.org/s/448989/), de LilMati (CC0): o clique sem munição
 - [Zombie_014.wav](https://freesound.org/s/541633/), de Dreadwolf910 ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): um gemido do zumbi
 - [zombie groans.mp3](https://freesound.org/s/557611/), de damnsatinist ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o outro gemido do zumbi
@@ -23,15 +36,18 @@ Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só 
 - [Zombie Roar](https://freesound.org/s/315846/), de gneube ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): um rosnado do zumbi
 - [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
 - [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
+- [ANGRY DOG BARK SNARL with Reverb.wav](https://freesound.org/s/260777/), de deleted_user_3424813 ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), cortado e com o volume nivelado: um latido do cachorro zumbi
+- [Animal Dog Bark And Growl 01.wav](https://freesound.org/s/625501/), de abhisheky948 (CC0): o outro latido do cachorro zumbi
 - [Messy Splat 3a](https://freesound.org/s/237928/), de FoolBoyMedia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), misturado com [Muffled Boom](https://freesound.org/s/191697/), de UnderlinedDesigns (CC0): a explosão do Estufado
 - [Barcode Scanner Beep](https://freesound.org/s/883510/), de Qvantor (CC0): o bipe do Leitor a Laser
 - [paper explosion.wav](https://freesound.org/s/264167/), de Reitanna (CC0), misturado com [paper_debris.wav](https://freesound.org/s/45825/), de themfish ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o estouro do Leitor a Laser
 - [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
 - [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
 - [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado e o kit médico
+- [Priest Healing Aura Loop](https://freesound.org/s/560254/), de EminYILDIRIM ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cortado: o raio de cura
 - [Heartbeat loop](https://freesound.org/s/506909/), de StarNinjas37 (CC0): o coração
 - [Sneakers wood (Footsteps SFX Free)](https://freesound.org/s/874028/), de heyheytheree ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): os passos
-- [Crowd Of Zombies Groaning](https://freesound.org/s/764032/), de ShangusBurger (CC0): a horda no começo da onda
+- [Creepy Tension Rise Build Up 1](https://freesound.org/s/506843/), de miksmusic ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)), cortado: o suspense antes da onda
 - [Horror Stinger 14_Cruel Fate.wav](https://freesound.org/s/638397/), de Ulrich_Wehner ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a música do fim da onda
 - [User Interface Elegant Wooden Confirmation Sound](https://freesound.org/s/822568/), de qubodup (CC0): o abate
 - [Cash Register Fake.wav](https://freesound.org/s/184438/), de CapsLok (CC0): a compra

@@ -31,17 +31,29 @@ func test_the_slack_of_the_server_widens_the_distance() -> void:
 	assert_true(BoxRules.can_use(box, player, 0.5))
 
 
-func test_the_draw_has_neither_the_pistol_nor_the_deploy_with_no_voice_yet() -> void:  # D42-A
-	assert_eq(BoxRules.PRIZES, [DAILY, SPRINT, DEADLINE] as Array[int])
+func test_the_draw_has_every_gun_but_the_pistol() -> void:
+	for weapon: int in WeaponRules.STATS:
+		var out := weapon == WeaponRules.Weapon.PISTOL
+		assert_eq(weapon in BoxRules.PRIZES, not out, WeaponRules.weapon_name(weapon))
 
 
-func test_the_deadline_comes_in_20_of_100_draws_and_the_others_in_40() -> void:  # D42-A
-	assert_eq(BoxRules.pick(0.0), DAILY)
-	assert_eq(BoxRules.pick(0.39), DAILY)
-	assert_eq(BoxRules.pick(0.41), SPRINT)
-	assert_eq(BoxRules.pick(0.79), SPRINT)
-	assert_eq(BoxRules.pick(0.81), DEADLINE)
-	assert_eq(BoxRules.pick(0.99), DEADLINE)
+func test_each_gun_comes_in_its_share_of_100_draws() -> void:  # G51-A
+	var draws := {}
+	for step in 100:
+		var gun := WeaponRules.weapon_name(BoxRules.pick((step + 0.5) / 100.0))
+		draws[gun] = draws.get(gun, 0) + 1
+	assert_eq(draws["Trovão"], 13)
+	assert_eq(draws["Marimbondo"], 13)
+	assert_eq(draws["Escopeta"], 11)
+	assert_eq(draws["Metralhadora"], 11)
+	assert_eq(draws["Sertão"], 10)
+	assert_eq(draws["Coice"], 9)
+	assert_eq(draws["Ferrão"], 8)
+	assert_eq(draws["Gavião"], 7)
+	assert_eq(draws["Britadeira"], 6)
+	assert_eq(draws["Leitor a Laser"], 5)
+	assert_eq(draws["Megafone"], 4)
+	assert_eq(draws["Rojão"], 3)
 
 
 func test_every_prize_has_a_chance_and_they_add_up_to_1() -> void:
@@ -54,7 +66,7 @@ func test_every_prize_has_a_chance_and_they_add_up_to_1() -> void:
 
 func test_a_roll_out_of_range_still_gives_a_gun() -> void:
 	assert_eq(BoxRules.pick(1.0), DEADLINE)
-	assert_eq(BoxRules.pick(-0.1), DAILY)
+	assert_eq(BoxRules.pick(-0.1), WeaponRules.Weapon.REVOLVER)
 
 
 func test_the_draw_stops_on_the_prize_a_little_before_the_end() -> void:

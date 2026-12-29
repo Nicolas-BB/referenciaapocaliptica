@@ -25,8 +25,21 @@ var _left := 0.0  # server only: s to the end of the work, or of the wait for th
 var _time := 0.0  # s since the state changed, on this PC
 
 ## The gun on the plate of each [enum WeaponRules.Weapon], in the order of the enum.
-@onready
-var _models: Array[Node3D] = [$Guns/Pistol, $Guns/Daily, $Guns/Sprint, $Guns/Deploy, $Guns/Deadline]
+@onready var _models: Array[Node3D] = [
+	$Guns/Pistol,
+	$Guns/Daily,
+	$Guns/Sprint,
+	$Guns/Deploy,
+	$Guns/Deadline,
+	$Guns/Revolver,
+	$Guns/Smg,
+	$Guns/Rifle,
+	$Guns/DoubleBarrel,
+	$Guns/Sniper,
+	$Guns/Heavy,
+	$Guns/Crossbow,
+	$Guns/Launcher,
+]
 @onready var _head: Node3D = $Head
 @onready var _light: OmniLight3D = $Light
 @onready var _work_sound: AudioStreamPlayer3D = $WorkSound
