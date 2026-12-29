@@ -666,7 +666,7 @@ As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
 
 Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, só o Suporte tem a sua. As outras estão na rodada 156 do [06-decisoes.md](06-decisoes.md).
 
-**O quadradinho** (H64-A): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde durante o uso, escurece e vai enchendo durante a espera. Some para quem está no chão. As 4 classes usam o mesmo.
+**O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
 
 #### Raio de cura, do Suporte (E25-A, H63-A)
 

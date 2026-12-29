@@ -1891,4 +1891,5 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | H67-A | A Bia vê a barrinha sempre, a qualquer distância e através das paredes. Com a vida cheia, ela some |
 | H68-A | Só a Bia vê a vida dos colegas |
 | H69-A | Um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que some 1 s depois da cura |
+| H70-Ok | Pedido do usuário no teste: o quadradinho fica verde enquanto a habilidade está disponível, e cinza enquanto recarrega |
 | D70-A | Os indicadores entram no mesmo PR do raio de cura, e a v0.5.30 sai completa |

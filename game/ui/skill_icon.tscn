@@ -4,7 +4,7 @@
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="2_theme"]
 
 [node name="SkillIcon" type="Control"]
-editor_description = "A habilidade da classe, à direita da barra de vida, com a tecla. Escurece depois do uso e enche durante a espera."
+editor_description = "A habilidade da classe, à direita da barra de vida, com a tecla. Verde quando dá para usar, cinza durante a espera, quando enche de novo."
 custom_minimum_size = Vector2(54, 54)
 anchors_preset = 2
 anchor_top = 1.0
