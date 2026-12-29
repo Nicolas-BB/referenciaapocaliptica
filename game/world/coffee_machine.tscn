@@ -1,17 +1,24 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/coffee_machine.gd" id="1_machine"]
 [ext_resource type="PackedScene" path="res://game/player/models/coffee_cup.tscn" id="2_cup"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="4_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.16, 0.14, 0.13, 1)
+albedo_color = Color(0.19, 0.16, 0.15, 1)
+albedo_texture = ExtResource("4_metal")
 metallic = 0.3
 roughness = 0.55
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
-albedo_color = Color(0.3, 0.06, 0.05, 1)
+albedo_color = Color(0.35, 0.07, 0.06, 1)
+albedo_texture = ExtResource("4_metal")
 roughness = 0.5
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
 albedo_color = Color(0.6, 0.6, 0.62, 1)

@@ -1,7 +1,8 @@
 class_name HeldGun
 extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
-## Hand node says, and the flash (N70-A) or the papers (N79-A, X94-A) of each shot.
+## Hand node says, and the flash (N70-A), the papers (N79-A, X94-A) or the bullets (G46-A) of each
+## shot.
 ## A reload shows nothing (N71-A). The Deploy sounds and shows its waves from her hand (L27-A),
 ## and the Deadline, its laser and its beeps (L28-A).
 ## Each shot also sounds from her body, in 3D, up to [member AudioStreamPlayer3D.max_distance]
@@ -35,6 +36,8 @@ var _flash_left := 0.0
 @onready var _waves: ScreamWaves = $Models/Deploy/Waves
 @onready var _beam: LaserBeam = $Models/Deadline/Beam
 @onready var _beep: AudioStreamPlayer3D = $Beep
+@onready var _heal_gun: Node3D = $Models/HealGun
+@onready var _heal_beam: HealBeam = $Models/HealGun/Beam
 
 
 func _ready() -> void:
@@ -62,7 +65,7 @@ func build(player: Player, skeleton: Skeleton3D, height: float) -> void:
 	# The bones only have the raised arm during this signal, after the clip and the arm.
 	skeleton.skeleton_updated.connect(_place_gun)
 	player.hand.shot_seen.connect(_flash)
-	player.hand.papers_seen.connect(_throw_papers)
+	player.hand.lines_seen.connect(_show_lines)
 	player.hand.voice_heard.connect(_speak)
 	_beep.stream = Scanner.BEEP
 	player.gun.scanner.beeped.connect(_beep.play)
@@ -74,15 +77,32 @@ func _process(delta: float) -> void:
 	_flash_left -= delta
 	_place_targets()
 	_waves.rotation.x = _player.flashlight.pitch  # the scream goes where she looks (N174-A)
-	for index in _models.get_child_count():  # in the order of the enum, and then the knife
+	var healing := _player.healer.is_healing()
+	var away := healing or _player.is_carrying()
+	# In the order of the enum, and then the knife and the healing device.
+	for index in _models.get_child_count():
 		var model := _models.get_child(index)
-		model.visible = index == WeaponRules.base(_player.hand.held) and not _player.is_carrying()
+		if model == _heal_gun:
+			model.visible = healing
+			continue
+		model.visible = index == WeaponRules.base(_player.hand.held) and not away
 		if model.visible:
-			UpgradeGlow.show_on(model, WeaponRules.is_upgraded(_player.hand.held))
+			var upgraded := WeaponRules.is_upgraded(_player.hand.held)
+			UpgradeGlow.show_on(model, upgraded, _player.rally.is_boosted())
 		var flash := model.get_node_or_null("Flash") as Node3D
 		if flash != null:
-			flash.visible = _flash_left > 0.0
+			flash.visible = _flash_left > 0.0 and Options.flashing  # X287-A
 	_show_laser()
+	_show_heal_beam()
+
+
+## The healing beam from the device in her hand to the colleague she heals (X291-A).
+func _show_heal_beam() -> void:
+	var healed := _player.healer.colleague()
+	if healed == null:
+		_heal_beam.turn_off()
+	else:
+		_heal_beam.reach(Healer.chest_of(healed), -_player.global_basis.z)
 
 
 ## The laser of the Deadline from the gun in her hand, to the zombie or where she looks (L28-A).
@@ -111,14 +131,6 @@ func _place_gun() -> void:
 	_models.position = to_local(hand.origin + along * PALM * _size)
 
 
-## The same sounds and volumes as her own shots (Gun); a new stream only on a new gun.
-func _play_shot(weapon: int) -> void:
-	if _shot_sound.stream != Gun.SHOT_SOUNDS[weapon]:
-		_shot_sound.stream = Gun.SHOT_SOUNDS[weapon]
-	_shot_sound.volume_db = Gun.SHOT_VOLUMES_DB[weapon]
-	_shot_sound.play()
-
-
 ## Where a bone is, in the frame of the player.
 func _bone_position(bone: int) -> Vector3:
 	return to_local(_skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin)
@@ -131,23 +143,22 @@ func _speak(voice: int) -> void:
 	_waves.stop()
 	if voice == DeployRules.Voice.NONE:
 		return
-	_voice.stream = Megaphone.sound_of(voice)
-	_voice.pitch_scale = Megaphone.pace_of(voice, get_tree())
-	_voice.play()
+	Megaphone.play_voice(_voice, voice)
 	if voice == DeployRules.Voice.SCREAM:
 		_waves.start(DeployRules.SCREAM_TIME)
 
 
-## Only the pistol shows a flash; the Daily and the Sprint throw papers.
+## The pistol only shows a flash.
 func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
-	_play_shot(WeaponRules.Weapon.PISTOL)
+	GunFeel.play_shot(_shot_sound, WeaponRules.Weapon.PISTOL)
 
 
-## The papers leave the gun in the hand (X94-A, X95-A).
-func _throw_papers(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
-	_play_shot(weapon)
-	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
-	if papers != null:
-		var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
-		papers.throw(weapon, mouth.global_position, origin, directions)
+## What leaves the gun in the hand, with its flash: the papers of the Daily and the Sprint, the
+## bullets of the real guns, an arrow or a grenade (X94-A, X95-A, G46-A, G50-A).
+func _show_lines(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
+	GunFeel.play_shot(_shot_sound, weapon)
+	if GunFeel.flashes(weapon):
+		_flash_left = Gun.FLASH_TIME
+	var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
+	GunFeel.show_shot(_player.gun, weapon, mouth.global_position, origin, directions)

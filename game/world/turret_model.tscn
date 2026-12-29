@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/turret_model.gd" id="1_model"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="2_metal"]
+[ext_resource type="PackedScene" path="res://game/player/models/muzzle_flash.tscn" id="4_flash"]
+
+[sub_resource type="StandardMaterial3D" id="Material_metal"]
+albedo_color = Color(0.4, 0.42, 0.45, 1)
+albedo_texture = ExtResource("2_metal")
+metallic = 0.4
+roughness = 0.5
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_dark"]
+albedo_color = Color(0.13, 0.14, 0.16, 1)
+albedo_texture = ExtResource("2_metal")
+metallic = 0.5
+roughness = 0.45
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_paint"]
+albedo_color = Color(0.2, 0.26, 0.3, 1)
+albedo_texture = ExtResource("2_metal")
+metallic = 0.25
+roughness = 0.55
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Material_brass"]
+albedo_color = Color(0.78, 0.58, 0.24, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Material_lamp"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.4, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_leg"]
+material = SubResource("Material_metal")
+top_radius = 0.026
+bottom_radius = 0.018
+height = 1.08
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_sleeve"]
+material = SubResource("Material_dark")
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.42
+radial_segments = 8
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_foot"]
+material = SubResource("Material_dark")
+top_radius = 0.035
+bottom_radius = 0.055
+height = 0.04
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_hub"]
+material = SubResource("Material_dark")
+top_radius = 0.06
+bottom_radius = 0.085
+height = 0.14
+radial_segments = 12
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_neck"]
+material = SubResource("Material_metal")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.14
+radial_segments = 10
+rings = 0
+
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+material = SubResource("Material_metal")
+size = Vector3(0.025, 0.2, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_yoke"]
+material = SubResource("Material_metal")
+size = Vector3(0.21, 0.03, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_body"]
+material = SubResource("Material_paint")
+size = Vector3(0.15, 0.16, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_cover"]
+material = SubResource("Material_dark")
+size = Vector3(0.1, 0.035, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh_shield"]
+material = SubResource("Material_paint")
+size = Vector3(0.3, 0.24, 0.018)
+
+[sub_resource type="BoxMesh" id="Mesh_ammo"]
+material = SubResource("Material_paint")
+size = Vector3(0.13, 0.19, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_lid"]
+material = SubResource("Material_dark")
+size = Vector3(0.14, 0.02, 0.25)
+
+[sub_resource type="CylinderMesh" id="Mesh_round"]
+material = SubResource("Material_brass")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.075
+radial_segments = 6
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_barrel"]
+material = SubResource("Material_dark")
+top_radius = 0.019
+bottom_radius = 0.022
+height = 0.46
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_brake"]
+material = SubResource("Material_metal")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.08
+radial_segments = 10
+rings = 0
+
+[sub_resource type="CylinderMesh" id="Mesh_lens"]
+material = SubResource("Material_dark")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.1
+radial_segments = 10
+rings = 0
+
+[sub_resource type="SphereMesh" id="Mesh_lamp"]
+radius = 0.032
+height = 0.064
+radial_segments = 12
+rings = 6
+
+[node name="Model" type="Node3D"]
+script = ExtResource("1_model")
+
+[node name="Leg1" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+
+[node name="Tilt" type="Node3D" parent="Leg1"]
+
+[node name="Tube" type="MeshInstance3D" parent="Leg1/Tilt"]
+position = Vector3(0, -0.54, 0)
+mesh = SubResource("Mesh_leg")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Leg1/Tilt"]
+position = Vector3(0, -0.24, 0)
+mesh = SubResource("Mesh_sleeve")
+
+[node name="Foot" type="MeshInstance3D" parent="Leg1/Tilt"]
+position = Vector3(0, -1.08, 0)
+rotation = Vector3(-0.44, 0, 0)
+mesh = SubResource("Mesh_foot")
+
+[node name="Leg2" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+rotation = Vector3(0, 2.0944, 0)
+
+[node name="Tilt" type="Node3D" parent="Leg2"]
+
+[node name="Tube" type="MeshInstance3D" parent="Leg2/Tilt"]
+position = Vector3(0, -0.54, 0)
+mesh = SubResource("Mesh_leg")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Leg2/Tilt"]
+position = Vector3(0, -0.24, 0)
+mesh = SubResource("Mesh_sleeve")
+
+[node name="Foot" type="MeshInstance3D" parent="Leg2/Tilt"]
+position = Vector3(0, -1.08, 0)
+rotation = Vector3(-0.44, 0, 0)
+mesh = SubResource("Mesh_foot")
+
+[node name="Leg3" type="Node3D" parent="."]
+position = Vector3(0, 1, 0)
+rotation = Vector3(0, -2.0944, 0)
+
+[node name="Tilt" type="Node3D" parent="Leg3"]
+
+[node name="Tube" type="MeshInstance3D" parent="Leg3/Tilt"]
+position = Vector3(0, -0.54, 0)
+mesh = SubResource("Mesh_leg")
+
+[node name="Sleeve" type="MeshInstance3D" parent="Leg3/Tilt"]
+position = Vector3(0, -0.24, 0)
+mesh = SubResource("Mesh_sleeve")
+
+[node name="Foot" type="MeshInstance3D" parent="Leg3/Tilt"]
+position = Vector3(0, -1.08, 0)
+rotation = Vector3(-0.44, 0, 0)
+mesh = SubResource("Mesh_foot")
+
+[node name="Hub" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.05, 0)
+mesh = SubResource("Mesh_hub")
+
+[node name="Head" type="Node3D" parent="."]
+position = Vector3(0, 1.32, 0)
+
+[node name="Neck" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, -0.18, 0)
+mesh = SubResource("Mesh_neck")
+
+[node name="Yoke" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, -0.12, 0)
+mesh = SubResource("Mesh_yoke")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Head"]
+position = Vector3(-0.092, -0.03, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Head"]
+position = Vector3(0.092, -0.03, 0)
+mesh = SubResource("Mesh_arm")
+
+[node name="Lamp" type="MeshInstance3D" parent="Head"]
+position = Vector3(0, 0.15, 0.1)
+material_override = SubResource("Material_lamp")
+cast_shadow = 0
+mesh = SubResource("Mesh_lamp")
+
+[node name="Gun" type="Node3D" parent="Head"]
+
+[node name="Body" type="MeshInstance3D" parent="Head/Gun"]
+mesh = SubResource("Mesh_body")
+
+[node name="Cover" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0, 0.095, 0.03)
+mesh = SubResource("Mesh_cover")
+
+[node name="Shield" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0, 0, -0.22)
+mesh = SubResource("Mesh_shield")
+
+[node name="Ammo" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0.19, -0.05, 0.02)
+mesh = SubResource("Mesh_ammo")
+
+[node name="Lid" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0.19, 0.055, 0.02)
+mesh = SubResource("Mesh_lid")
+
+[node name="Round1" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0.15, 0.075, -0.04)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_round")
+
+[node name="Round2" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0.122, 0.083, -0.04)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_round")
+
+[node name="Round3" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(0.094, 0.083, -0.04)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_round")
+
+[node name="Lens" type="MeshInstance3D" parent="Head/Gun"]
+position = Vector3(-0.1, 0.05, -0.25)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_lens")
+
+[node name="Barrel" type="Node3D" parent="Head/Gun"]
+
+[node name="Tube" type="MeshInstance3D" parent="Head/Gun/Barrel"]
+position = Vector3(0, 0, -0.42)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("Mesh_barrel")
+
+[node name="Brake" type="MeshInstance3D" parent="Head/Gun/Barrel"]
+position = Vector3(0, 0, -0.64)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("Mesh_brake")
+
+[node name="Flash" parent="Head/Gun/Barrel" instance=ExtResource("4_flash")]
+position = Vector3(0, 0, -0.69)

@@ -63,6 +63,12 @@ func spend(price: int) -> bool:
 	return true
 
 
+## Server only: [param amount] that she had paid comes back, as it was, with no bonus of her class
+## (N315-A).
+func give_back(amount: int) -> void:
+	money += amount
+
+
 ## Owner: the cash register, on the tap of E that asks to buy with enough money, without
 ## waiting for the server, as the hit marks do (N120-A, L10-A).
 func ring_up() -> void:

@@ -30,14 +30,29 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Arte do data center, com a armadilha de gás (RF-50, N258-A, D56-A, N267-A a N270-A, X258-A, X259-A, W96-A, v0.5.19)
 - [x] Arte do shopping, com a armadilha de som (RF-50, N258-A, D56-A, N271-A a N274-A, X261-A, X262-A, W97-A, v0.5.20)
 - [x] Sons definitivos do motor do ônibus e do sinal dos avisos (X264-A, X265-A, v0.5.21)
+- [x] Texturas compactadas, para gastar menos memória de vídeo nos PCs fracos (D65-A, v0.5.22)
+- [x] Zumbis sem colisão entre si, para os corredores não enroscarem nos lentos (N314-Ok, v0.5.23)
+- [x] Motor de física Jolt, para o jogo não travar com muitos zumbis (D66-A, v0.5.24)
+- [x] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A, v0.5.25)
+- [x] Texturas, parte 1: madeira das tábuas e portas, metal, tecido e paredes (RF-73, X283-A, D68-A, v0.5.26)
+- [x] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A, G47-A, G48-A, v0.5.27)
+- [x] Megafone na caixa misteriosa, e o clarão dos tiros na opção "Luz piscando" (X285-A, X287-A, X289-Ok, G49-A, v0.5.28)
+- [x] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A, G50-A, G51-A, v0.5.29)
+- [x] Habilidade do Suporte: o raio de cura, com a vida dos colegas e a marca em quem ele cura (RF-80, E25-A, H63-A a H69-A, D69-A, D70-A, N317-A a N320-A, v0.5.30)
+- [x] Habilidade da Infra: a barreira (RF-80, E25-A, K27-A, N321-A a N325-A, X292-A, H71-A, v0.5.31)
+- [x] Habilidade do Dev: a torreta (RF-80, E25-A, K28-A, N326-A a N330-A, X293-A, X294-A, v0.5.32)
+- [x] Habilidade do Comercial: o grito de guerra (RF-80, E25-A, K29-A, N331-A a N335-A, X295-A, X296-A, H72-A, v0.5.33)
+- [x] Lobisomem (RF-78, N316-A, D71-A, N336-A a N342-A, X297-A, v0.5.34)
+- [x] Cachorro zumbi, em matilha (RF-78, N316-A, D71-A, N343-A a N350-A, X299-A a X301-Ok, v0.5.35)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
+- [ ] Voz do grito de guerra: a equipe grava um grito de 1 a 2 s, que entra depois numa versão pequena, no lugar da corneta ou junto com ela (X296-A)
 
 ## Pendências do M5 · Variedade
 
 - [ ] Teste em grupo da v0.5.0 (PES-63)
 - [ ] Modelo 3D da impressora "Oficina" (PES-62)
-- [ ] Voz do Megafone: a equipe grava "Caralho...", "Caraca..." e "...Craudeeeee"; depois, a arma entra na caixa (PES-30, D42-A)
+- [x] Voz do Megafone (PES-30, X285-A, v0.5.28)
 
 ## Depois
 
@@ -52,13 +67,16 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 
 Outras:
 
+- [ ] Ambientação de cada região e da estrada, uma por versão, começando pelo posto, logo depois do M7 (RF-79, W111-A)
 - [ ] M8 · Fabiano e fuga (v1.0.0): puzzle secreto, Fabiano fantasma e chefe, final
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
-- [ ] Texturas em tudo (RF-73), sem data: o usuário pediu, mas não é para agora
+- [ ] Texturas, parte 2: o chão, a estrada e o que ainda estiver liso, junto com a ambientação de cada região (RF-73, D68-A)
+- [ ] Ponto de ônibus melhor, na ambientação (pedido do usuário em 2026-12-29). Pela foto de referência, que fica fora do repositório: pilares largos de metal preto, cobertura curva azul e translúcida com nervuras escuras, painéis de vidro fosco com moldura preta e um banco comprido
 
 ## Ideias sem data
 
 Nada daqui entra no jogo antes de ir para o [02-escopo.md](02-escopo.md).
 
 - Lista automática das partidas abertas na rede local (PES-15)
+- Um monstro diferente na névoa (pedido do usuário em 2026-12-29, para depois)

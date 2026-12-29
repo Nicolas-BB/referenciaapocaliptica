@@ -46,12 +46,13 @@ static func ticks_by(time: float) -> int:
 
 
 ## The point of a body standing on [param feet] the closest to the middle of the cone that
-## leaves [param origin] along [param forward].
-static func aimed_point(origin: Vector3, forward: Vector3, feet: Vector3) -> Vector3:
+## leaves [param origin] along [param forward]. [param tall] is how high it goes, times the one of
+## a standing zombie.
+static func aimed_point(origin: Vector3, forward: Vector3, feet: Vector3, tall := 1.0) -> Vector3:
 	var best := feet + Vector3.UP * BODY_LOW
 	var best_angle := INF
 	for step in BODY_STEPS:
-		var height := lerpf(BODY_LOW, BODY_HIGH, step / float(BODY_STEPS - 1))
+		var height := lerpf(BODY_LOW, BODY_HIGH * tall, step / float(BODY_STEPS - 1))
 		var point := feet + Vector3.UP * height
 		var angle := forward.angle_to(point - origin)
 		if angle < best_angle:

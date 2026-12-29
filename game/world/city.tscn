@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="1_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/gas_station.tscn" id="2_gas_station"]
@@ -17,12 +17,16 @@
 [ext_resource type="Script" path="res://game/world/rainfall.gd" id="15_rainfall"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain_open.ogg" id="16_rain_open"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="17_rain_roof"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="18_wood"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.36, 0.27, 0.19, 1)
+albedo_color = Color(0.45, 0.34, 0.24, 1)
+albedo_texture = ExtResource("18_wood")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asphalt"]
 albedo_color = Color(0.22, 0.22, 0.24, 1)
