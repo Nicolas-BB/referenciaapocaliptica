@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão e do Rojão foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão, do Rojão e do aparelho de cura foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
 Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org), e a voz do Megafone, gravada pela equipe da Referência Digital. Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
@@ -42,6 +42,7 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [body_hit.wav](https://freesound.org/s/276600/), de insanity54 (CC0): a pancada no jogador
 - [Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/), de Twigy233 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o jogador caindo
 - [Clothes_1.wav](https://freesound.org/s/682871/), de drewsimko (CC0): o jogador reanimado e o kit médico
+- [Priest Healing Aura Loop](https://freesound.org/s/560254/), de EminYILDIRIM ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), cortado: o raio de cura
 - [Heartbeat loop](https://freesound.org/s/506909/), de StarNinjas37 (CC0): o coração
 - [Sneakers wood (Footsteps SFX Free)](https://freesound.org/s/874028/), de heyheytheree ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): os passos
 - [Creepy Tension Rise Build Up 1](https://freesound.org/s/506843/), de miksmusic ([CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/)), cortado: o suspense antes da onda

@@ -19,6 +19,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="17_drink"]
 [ext_resource type="PackedScene" path="res://game/player/medkits.tscn" id="18_medkits"]
 [ext_resource type="PackedScene" path="res://game/player/models/medkit.tscn" id="19_medkit"]
+[ext_resource type="PackedScene" path="res://game/player/healer.tscn" id="20_healer"]
+[ext_resource type="PackedScene" path="res://game/player/models/heal_gun_model.tscn" id="21_heal_gun"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -89,10 +91,14 @@ visible = false
 [node name="Medkit" parent="Camera3D" instance=ExtResource("19_medkit")]
 visible = false
 
+[node name="HealGun" parent="Camera3D" instance=ExtResource("21_heal_gun")]
+visible = false
+
 [node name="Flashlight" parent="." instance=ExtResource("7_flashlight")]
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+ignore_occlusion_culling = true
 billboard = 1
 no_depth_test = true
 font = ExtResource("8_font")
@@ -111,6 +117,8 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Coffees" parent="." instance=ExtResource("15_coffees")]
 
 [node name="Medkits" parent="." instance=ExtResource("18_medkits")]
+
+[node name="Healer" parent="." instance=ExtResource("20_healer")]
 
 [node name="Sounds" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)

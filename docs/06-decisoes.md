@@ -1874,3 +1874,22 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | K25-A | A habilidade fica na tecla **Q**, que dá para trocar nas Opções |
 | H63-A | Com o Q, a Bia puxa um aparelho de cura, que se guarda sozinho no fim. Enquanto cura, ela não atira |
 | D69-A | As habilidades vêm depois das outras 4 armas e antes dos zumbis novos, uma classe por versão, começando pelo Suporte. Todas entram no teste em grupo da v0.6.0 |
+
+## Rodada 157 · Raio de cura (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N317-A | Sem colega na mira, a Bia cura a si mesma pela metade: 10 de vida por segundo, até 60 |
+| K26-A | Um toque no Q liga o raio, e outro toque desliga antes do fim |
+| N318-A | A espera é proporcional ao uso: 3 s de cura, 12,5 s de espera |
+| N319-A | O raio não funciona em colega caído: reanimar continua sendo de perto, com o E |
+| N320-A | Enquanto cura, ela anda e pula, mas não corre. A régua ou uma troca de arma interrompe a cura |
+| X291-A | Um feixe verde-claro e curvo, com um brilho verde em quem é curado. O aparelho é uma pistola branca com uma cruz verde, feita por código |
+| H64-A | Um quadradinho perto da vida, com o desenho da habilidade e a tecla, que escurece e enche durante a espera. As 4 classes usam o mesmo |
+| H65-A | Quatro cantinhos verdes em volta do peito do colega que o Q vai curar. Durante a cura, fecham e ficam presos nele |
+| H66-A | A vida de cada colega numa barrinha embaixo do nome, do verde ao amarelo e ao vermelho |
+| H67-A | A Bia vê a barrinha sempre, a qualquer distância e através das paredes. Com a vida cheia, ela some |
+| H68-A | Só a Bia vê a vida dos colegas |
+| H69-A | Um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que some 1 s depois da cura |
+| H70-Ok | Pedido do usuário no teste: o quadradinho fica verde enquanto a habilidade está disponível, e cinza enquanto recarrega |
+| D70-A | Os indicadores entram no mesmo PR do raio de cura, e a v0.5.30 sai completa |

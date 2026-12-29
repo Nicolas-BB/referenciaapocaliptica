@@ -21,6 +21,8 @@ No menu, escolha o seu personagem. Cada um tem uma classe, com duas vantagens:
 | **João** | Infra | Prega tábuas 2 vezes mais rápido e começa com 150 de vida, em vez de 100 |
 | **Coronel** | Comercial | Ganha 20% a mais de dinheiro e paga 10% a menos em tudo |
 
+A Bia também tem uma **habilidade**, na tecla **Q**: o **raio de cura**. Aponte para um colega a até 10 m e dê um toque: o raio gruda nele e cura até 120 de vida em 6 s, sem precisar continuar mirando. Sem ninguém na mira, ela cura a si mesma, pela metade. Outro toque no Q para antes, e quem usa menos espera menos. Enquanto cura, ela não corre nem atira. Só ela vê a vida dos colegas feridos, embaixo do nome, e os cantinhos verdes em volta de quem o Q vai curar. As habilidades das outras classes chegam nas próximas versões.
+
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
 ### Sobreviver
@@ -119,6 +121,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Usar o kit médico | H |
+| Habilidade da classe (por enquanto, só a Bia) | Q |
 | Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
@@ -132,4 +135,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton e MadPanCake (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton e MadPanCake (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

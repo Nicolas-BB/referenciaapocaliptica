@@ -36,6 +36,8 @@ var _flash_left := 0.0
 @onready var _waves: ScreamWaves = $Models/Deploy/Waves
 @onready var _beam: LaserBeam = $Models/Deadline/Beam
 @onready var _beep: AudioStreamPlayer3D = $Beep
+@onready var _heal_gun: Node3D = $Models/HealGun
+@onready var _heal_beam: HealBeam = $Models/HealGun/Beam
 
 
 func _ready() -> void:
@@ -75,15 +77,30 @@ func _process(delta: float) -> void:
 	_flash_left -= delta
 	_place_targets()
 	_waves.rotation.x = _player.flashlight.pitch  # the scream goes where she looks (N174-A)
-	for index in _models.get_child_count():  # in the order of the enum, and then the knife
+	var healing := _player.healer.is_healing()
+	# In the order of the enum, and then the knife and the healing device.
+	for index in _models.get_child_count():
 		var model := _models.get_child(index)
-		model.visible = index == WeaponRules.base(_player.hand.held)
+		if model == _heal_gun:
+			model.visible = healing
+			continue
+		model.visible = index == WeaponRules.base(_player.hand.held) and not healing
 		if model.visible:
 			UpgradeGlow.show_on(model, WeaponRules.is_upgraded(_player.hand.held))
 		var flash := model.get_node_or_null("Flash") as Node3D
 		if flash != null:
 			flash.visible = _flash_left > 0.0 and Options.flashing  # X287-A
 	_show_laser()
+	_show_heal_beam()
+
+
+## The healing beam from the device in her hand to the colleague she heals (X291-A).
+func _show_heal_beam() -> void:
+	var healed := _player.healer.colleague()
+	if healed == null:
+		_heal_beam.turn_off()
+	else:
+		_heal_beam.reach(Healer.chest_of(healed), -_player.global_basis.z)
 
 
 ## The laser of the Deadline from the gun in her hand, to the zombie or where she looks (L28-A).

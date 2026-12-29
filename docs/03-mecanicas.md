@@ -43,6 +43,7 @@ Ficam como estavam: Grampeador, PLR em Dobro, Fotografia, Café, Segurança, Est
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
 | Usar o kit médico (M6) | Um toque no **H** | N266-A |
+| Habilidade da classe (M6) | Um toque no **Q** liga; outro desliga | K25-A, K26-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
@@ -657,9 +658,39 @@ Cada personagem tem a sua classe, com duas vantagens (N233-A, N234-B, N244-A). D
 - **Dois reanimando a mesma pessoa:** vale a classe de quem está mais perto dela.
 - **Arma no chão:** a arma do Jobis cai com toda a munição. Quem é de outra classe pega só o que cabe na sua reserva.
 - **Arma melhorada:** a reserva maior do Jobis vale por cima da melhoria (Metralhadora Turbo: 270).
-- **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe e as duas vantagens.
+- **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe, as duas vantagens e a habilidade, se a classe já tiver a dela.
 
 As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
+
+### Habilidades das classes (M6, RF-80)
+
+Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, só o Suporte tem a sua. As outras estão na rodada 156 do [06-decisoes.md](06-decisoes.md).
+
+**O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
+
+#### Raio de cura, do Suporte (E25-A, H63-A)
+
+- **Curar um colega:** um toque no Q puxa o aparelho de cura, e o raio gruda no colega mais perto da mira, a até 15° dela (proposto). Depois disso, não é preciso continuar mirando.
+- **Curar a si mesma** (N317-A): sem nenhum colega na mira, ela vira o aparelho para si e se cura pela metade. Com a vida cheia, o Q não faz nada; ao encher, a cura para.
+- **Parar** (K26-A): outro toque no Q. O raio também solta se o colega cair, ou ficar longe demais ou atrás de uma parede por mais de 0,5 s (proposto).
+- **A espera é proporcional** (N318-A): quem usou 3 s espera 12,5 s.
+- **Colega caído não é curado** (N319-A): reanimar continua sendo de perto, com o E.
+- **Enquanto cura** (N320-A): dá para andar, agachar e pular, mas não para correr, atirar, mirar, recarregar, tomar café nem usar o kit médico. Um golpe de régua ou uma troca de arma interrompe a cura. Uma recarga em andamento é cancelada (proposto).
+- **Soma com a cura natural:** quem não leva golpes há 8 s recebe as duas.
+- **O que se vê** (X291-A): um feixe verde-claro que se curva do aparelho até o peito do colega, e pontos verdes que sobem em volta de quem é curado. A própria pessoa curada vê só o feixe, mais fraco perto dos olhos, e a vida subindo.
+- **Quem o Q vai curar** (H65-A): quatro cantinhos verdes em volta do peito do colega, quando o Q está pronto e ele está ao alcance e perto da mira. Durante a cura, eles fecham e ficam presos nele. Sem cantinhos, o Q cura a própria Bia.
+- **A vida dos colegas** (H66-A a H68-A): só a Bia vê, embaixo do nome de cada um, uma barrinha que vai do verde ao amarelo e ao vermelho, a qualquer distância e através das paredes. De longe, o nome e a barrinha param de encolher num tamanho mínimo, para dar para ler (proposto). Com a vida cheia ou no chão, a barrinha some.
+- **Quanto curou** (H69-A): um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que cresce durante a cura e some 1 s depois. Conta só o que o raio curou, sem a cura natural (proposto).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Alcance | 10 m | E25-A |
+| Cura no colega | 20 de vida por segundo, até 120 | E25-A |
+| Cura em si | 10 de vida por segundo, até 60 | N317-A |
+| Duração | Até 6 s | E25-A |
+| Espera | Até 25 s, proporcional ao uso | E25-A, N318-A |
+
+As contas ficam em `game/core/heal_rules.gd`, com testes no GUT.
 
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
@@ -827,6 +858,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
 | Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
 | Máquina de café | O som da compra e o mesmo gole do power-up Café; os colegas ouvem o gole até 15 m, como os passos | RF-70 |
+| Raio de cura | Enquanto a Bia cura; em 3D, até 25 m | RF-80 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
