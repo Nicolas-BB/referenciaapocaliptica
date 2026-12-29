@@ -1803,7 +1803,7 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X264-A | O motor é um diesel velho e pesado, como o ônibus da foto (X241-Ok) |
 | X265-A | Antes dos avisos, toca um "ding-dong" de terminal rodoviário |
 | D57-A | A v0.6.0 não espera a voz do GPS: sai com a placa e o sinal, e a voz entra depois, numa versão pequena, como no Megafone |
-| D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
+| D58-A | ~~O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto~~ (revisto em 2026-12-29, ver D73-A) |
 | X266-A | O motor é um ônibus escolar velho e chacoalhando |
 | X267-A | O sinal tem duas notas, a segunda mais grave |
 
@@ -1811,7 +1811,7 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 
 | Código | Decisão |
 |---|---|
-| Y14-A | O grupo testa a v0.5.21; o que aparecer é corrigido, e só então sai a v0.6.0 |
+| Y14-A | ~~O grupo testa a v0.5.21; o que aparecer é corrigido, e só então sai a v0.6.0~~ (revisto em 2026-12-29, ver D73-A) |
 | E20-A | Cada região conserta uma parte da internet: a energia no posto, os cabos na Central de Dados e uma peça da antena no shopping |
 | E21-A | A internet é religada num armário de rede no escritório |
 | N275-A | Os puzzles se resolvem em qualquer ordem |
@@ -1829,7 +1829,7 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X268-A | O gato é transparente e azulado, com um brilho fraco |
 | X269-A | O modelo do gato vem de um animado gratuito, com licença livre |
 | H59-A | O que falta aparece em 3 luzes no armário de rede e uma em cada parada, sem texto na tela |
-| D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, o teste em grupo e a v0.7.0 |
+| D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, ~~o teste em grupo e~~ a v0.7.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
 
 As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. O puzzle do posto é feito numa branch separada e só entra na `main` depois da v0.6.0.
 
@@ -1996,3 +1996,9 @@ As rodadas que faltam antes desta estão nas branches seguintes do M7, que esper
 | Código | Decisão |
 |---|---|
 | D72-A | Enquanto o teste em grupo da v0.6.0 não acontece, o agente atualiza os rascunhos do M7 com o que entrou no jogo desde então. Nenhum deles entra na `main` antes da v0.6.0 |
+
+## Rodada 164 · A v0.6.0 e a entrada do M7 (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D73-A | O teste em grupo sai do plano, e nenhuma versão espera por ele. A v0.6.0 sai igual à v0.5.35, e os rascunhos do M7 entram em ordem, cada um com a sua versão pequena: posto, Central de Dados, centro comercial, internet, lugares de Ivaiporã e gato, que fecha a fase com a v0.7.0. Os modelos dos objetos saem na v0.7.1 |
