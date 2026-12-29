@@ -44,13 +44,12 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Habilidade do Comercial: o grito de guerra (RF-80, E25-A, K29-A, N331-A a N335-A, X295-A, X296-A, H72-A, v0.5.33)
 - [x] Lobisomem (RF-78, N316-A, D71-A, N336-A a N342-A, X297-A, v0.5.34)
 - [x] Cachorro zumbi, em matilha (RF-78, N316-A, D71-A, N343-A a N350-A, X299-A a X301-Ok, v0.5.35)
-- [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
+- [x] Release v0.6.0, sem esperar a voz do GPS nem o teste em grupo (D57-A, D73-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
 - [ ] Voz do grito de guerra: a equipe grava um grito de 1 a 2 s, que entra depois numa versão pequena, no lugar da corneta ou junto com ela (X296-A)
 
 ## Pendências do M5 · Variedade
 
-- [ ] Teste em grupo da v0.5.0 (PES-63)
 - [ ] Modelo 3D da impressora "Oficina" (PES-62)
 - [x] Voz do Megafone (PES-30, X285-A, v0.5.28)
 
@@ -58,12 +57,12 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 
 M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 
-- [ ] Puzzle do posto: os galões e o gerador (RF-51, N277-A, N280-A, H59-A). Pronto numa branch, espera a v0.6.0
-- [ ] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A). Pronto numa branch, espera a v0.6.0
+- [x] Puzzle do posto: os galões e o gerador (RF-51, N277-A, N280-A, H59-A, v0.6.1)
+- [x] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A, v0.6.2)
 - [ ] Puzzle do shopping: o cofre e a peça da antena (RF-51, N279-A)
 - [ ] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A)
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)
-- [ ] Teste em grupo e release v0.7.0
+- [ ] Release v0.7.0, junto com o gato (D73-A)
 
 Outras:
 
