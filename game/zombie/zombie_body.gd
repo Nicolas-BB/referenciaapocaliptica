@@ -5,7 +5,8 @@ extends RefCounted
 ## common one has all the clips, and the others borrow them, so every kind hits and falls the
 ## same way. The tank and the one that bursts walk with the clip of their own file (X246, X197-A),
 ## and the common one borrows the walk of the one that bursts: its own drags the feet at
-## 0.4 m/s, too slow for N226-A.
+## 0.4 m/s, too slow for N226-A. The werewolf (X286-A) has another skeleton, so all of its clips
+## are its own: see game/dev/werewolf/build_clips.gd.
 
 const COMMON_SCENE := preload("res://assets/zombie/zombie.glb")
 
@@ -15,7 +16,9 @@ const COMMON_SCENE := preload("res://assets/zombie/zombie.glb")
 ## body (X56-A, N156-A) and the ball of the head (X52-A) that the shots hit; and its two eyes in
 ## the file, a little in front of the face (see [ZombieEyes]). All in m. "feet" is how fast the
 ## feet of its walk go, in m/s. "shadow" paints the whole body with one color; "eye_color" and
-## "eye_reach" change the eyes: the second is how many times farther they show in the fog.
+## "eye_reach" change the eyes: the second is how many times farther they show in the fog. "clips"
+## are its own ones, in place of the ones of the common one, and "run_feet" is as "feet", for its
+## run. "head_end" makes the bone at the end of the head, for the file that has none.
 const MODELS := {
 	ZombieKinds.Kind.COMMON:
 	{
@@ -88,6 +91,23 @@ const MODELS := {
 		"walk_of": ZombieKinds.Kind.BLOATED,
 		"feet": 1.35,
 	},
+	ZombieKinds.Kind.WEREWOLF:
+	{
+		"scene": preload("res://assets/zombie/werewolf.glb"),
+		"clips": preload("res://assets/zombie/werewolf_clips.res"),
+		"eyes": [Vector3(-0.039, 1.518, 0.162), Vector3(0.039, 1.518, 0.162)],
+		"head_end": Vector3(0.0, 1.43, 0.19),  # the snout: the ball of the head is half way to it
+		"height": 2.1,
+		"file_height": 1.68,
+		"hips": 1.0,
+		"body_radius": 0.42,
+		"body_height": 1.7,
+		"head_radius": 0.19,
+		"arm_area": 0.9,
+		"walk": "Walking",
+		"feet": 1.75,
+		"run_feet": 6.2,
+	},
 }
 ## The bone at the top of the head: Meshy does not always give it the same name.
 const HEAD_TOPS: Array[String] = ["head_end", "HeadEnd"]
@@ -110,13 +130,16 @@ static func build(kind: ZombieKinds.Kind) -> Node3D:
 	model.name = "Model"
 	model.scale = Vector3.ONE * data.height / data.file_height
 	model.rotation.y = PI  # the file faces +Z, and the front of a node is -Z
-	(model.get_node("Armature/Skeleton3D") as Skeleton3D).motion_scale = data.hips
+	var skeleton := model.get_node("Armature/Skeleton3D") as Skeleton3D
+	skeleton.motion_scale = data.hips
+	if data.has("head_end"):
+		_add_head_end(skeleton, data.head_end)
 	var player := model.get_node("AnimationPlayer") as AnimationPlayer
 	if has_own_walk(kind):
 		player.add_animation_library(&"own", _own_walk(data.get("walk_of", kind)))
 	if kind != ZombieKinds.Kind.COMMON:
 		player.remove_animation_library(&"")
-		player.add_animation_library(&"", _common_clips())
+		player.add_animation_library(&"", data.clips if data.has("clips") else _common_clips())
 	if data.has("shadow"):
 		if _shadow == null:
 			_shadow = StandardMaterial3D.new()
@@ -156,6 +179,11 @@ static func has_own_stand(kind: ZombieKinds.Kind) -> bool:
 	return MODELS[kind].has("stand")
 
 
+## How fast the feet of [param kind] go in its run, in m/s.
+static func run_feet(kind: ZombieKinds.Kind) -> float:
+	return MODELS[kind].get("run_feet", RUN_FEET)
+
+
 ## The bone at the top of the head of [param skeleton], or -1.
 static func head_top(skeleton: Skeleton3D) -> int:
 	for bone_name in HEAD_TOPS:
@@ -163,6 +191,17 @@ static func head_top(skeleton: Skeleton3D) -> int:
 		if bone != -1:
 			return bone
 	return -1
+
+
+## One more bone after the head, at [param point] of the file: it moves nothing, but the ball of the
+## head and the body gone limp need it.
+static func _add_head_end(skeleton: Skeleton3D, point: Vector3) -> void:
+	var head := skeleton.find_bone("Head")
+	var bone := skeleton.add_bone(HEAD_TOPS[1])
+	skeleton.set_bone_parent(bone, head)
+	var place := skeleton.get_bone_global_rest(head).affine_inverse() * point
+	skeleton.set_bone_rest(bone, Transform3D(Basis.IDENTITY, place))
+	skeleton.set_bone_pose_position(bone, place)
 
 
 static func _common_clips() -> AnimationLibrary:

@@ -15,6 +15,14 @@ func test_every_body_has_every_clip() -> void:
 			assert_true(player.has_animation(clip_name), "kind %d, %s" % [kind, clip_name])
 
 
+func test_the_werewolf_has_the_clips_of_its_leap() -> void:
+	var model: Node3D = autofree(ZombieBody.build(ZombieKinds.Kind.WEREWOLF))
+	var player := model.get_node("AnimationPlayer") as AnimationPlayer
+	for clip_name: String in Leaper.CLIP_NAMES.values():
+		assert_true(player.has_animation(clip_name), clip_name)
+	assert_almost_eq(player.get_animation("Crouch").length, LeapRules.TIMES[1], 0.01)
+
+
 func test_all_but_the_fast_one_walk_with_another_clip() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
 		var model: Node3D = autofree(ZombieBody.build(kind))
@@ -61,7 +69,9 @@ func test_a_shot_to_the_arms_hits_the_tank_but_not_its_head() -> void:
 
 func test_only_the_wide_ones_need_the_area_of_the_arms() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
-		var wide := kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED]
+		var wide := (
+			kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED, ZombieKinds.Kind.WEREWOLF]
+		)
 		assert_eq(ZombieBody.has_arm_area(kind), wide, "kind %d" % kind)
 
 

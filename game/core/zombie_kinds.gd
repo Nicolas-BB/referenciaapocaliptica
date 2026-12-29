@@ -4,9 +4,9 @@ extends RefCounted
 ## come in each wave. The values are proposed, to be tuned by playing.
 
 ## The common one, the "Estagiário", who runs, the "Segurança", the tank (X187-A), the
-## "Estufado", who bursts (E18, X190-A), and the "Vulto", who only exists in the fog (X257; it was
-## the "404", X238-A, and NOT_FOUND comes from there).
-enum Kind { COMMON, FAST, TANK, BLOATED, NOT_FOUND }
+## "Estufado", who bursts (E18, X190-A), the "Vulto", who only exists in the fog (X257; it was
+## the "404", X238-A, and NOT_FOUND comes from there), and the werewolf, rare, who leaps (RF-78).
+enum Kind { COMMON, FAST, TANK, BLOATED, NOT_FOUND, WEREWOLF }
 
 ## "speed" is in m/s, and the one of the common grows with the waves (see [method speed]); over
 ## "run_from" m/s, it runs instead of walking; "health" is times the health of the common one in
@@ -64,6 +64,16 @@ const STATS := {
 		"run_from": 1.0,
 		"pitch": 0.6,
 	},
+	Kind.WEREWOLF:
+	{
+		"speed": 7.5,  # N338-A: faster than who walks, slower than who runs
+		"health": 6.0,  # N337-A
+		"damage": 30,  # of the claws (N340-A); the one of the leap is in LeapRules
+		"tear": 0.75,  # N341-A
+		"flinch": 1.0 / 3.0,
+		"run_from": 1.0,
+		"pitch": 0.7,
+	},
 }
 
 ## The fast ones take the place of common ones from this wave on (N141-A).
@@ -77,6 +87,9 @@ const TANK_WAVE_STEP := 3
 ## The ones that burst too, always the same share of the wave (N153-A).
 const BLOATED_FIRST_WAVE := 5
 const BLOATED_PERCENT := 10
+## Only one werewolf, in this wave and in one of every WEREWOLF_WAVE_STEP after it (N336-A).
+const WEREWOLF_FIRST_WAVE := 10
+const WEREWOLF_WAVE_STEP := 3
 
 
 ## The m/s of [param kind] in [param wave]: only the common one gets faster (N226-A).
@@ -116,6 +129,12 @@ static func is_extra(kind: Kind) -> bool:
 	return kind == Kind.NOT_FOUND
 
 
+## True when [param kind] howls, leaps over the players, and is worth a lot dead: more money and
+## always a power-up (N339-A, N342-A).
+static func leaps(kind: Kind) -> bool:
+	return kind == Kind.WEREWOLF
+
+
 ## The health of a zombie of [param kind] in [param wave]: it grows with the common one.
 static func health(kind: Kind, wave: int) -> int:
 	return roundi(WaveRules.zombie_health(wave) * STATS[kind].health)
@@ -148,9 +167,17 @@ static func bloated_count(wave: int, total: int) -> int:
 	return total * BLOATED_PERCENT / 100
 
 
+## How many werewolves come in [param wave], the same for any group: 1 in the waves 10, 13, 16...
+## (N336-A).
+static func werewolf_count(wave: int) -> int:
+	if wave < WEREWOLF_FIRST_WAVE or (wave - WEREWOLF_FIRST_WAVE) % WEREWOLF_WAVE_STEP != 0:
+		return 0
+	return 1
+
+
 ## The kind of each zombie of [param wave] with [param players] players, in the order they
-## come: the fast ones and the ones that burst are drawn among the common ones, and the tanks
-## come only in the second half of the wave (N147-A, N153-A).
+## come: the fast ones, the ones that burst and the werewolf are drawn among the common ones, and
+## the tanks come only in the second half of the wave (N147-A, N153-A).
 static func lineup(wave: int, players: int) -> Array[Kind]:
 	var total := WaveRules.total(wave, players)
 	var tanks := tank_count(wave, players)
@@ -162,6 +189,8 @@ static func lineup(wave: int, players: int) -> Array[Kind]:
 		kinds[index] = Kind.FAST
 	for index in bloated_count(wave, total):
 		kinds[fast + index] = Kind.BLOATED
+	for index in werewolf_count(wave):
+		kinds[-1 - index] = Kind.WEREWOLF
 	kinds.shuffle()
 	var places := range(ceili(total / 2.0), total)
 	places.shuffle()

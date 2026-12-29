@@ -265,6 +265,32 @@ Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé sej
 | O que rende | Nada: não conta na onda, não dá dinheiro e não deixa power-up | N221-A |
 | Leitor a Laser | Enche a barra em 0,75 s, como no Estagiário | — |
 
+#### Lobisomem (M6, RF-78)
+
+Raro e forte. O uivo avisa o mapa todo de que ele chegou. De longe, ele salta sobre o jogador; de perto, usa as garras.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | Um lobo em pé, de calça rasgada, com 2,10 m | X286-A, altura (proposto) |
+| Velocidade | 7,5 m/s: alcança quem anda, mas não quem corre | N338-A |
+| Vida | 6 vezes a do comum da mesma onda: 960 na onda 10 | N337-A |
+| Quando vem | Um só, nas ondas 10, 13, 16..., no lugar de um comum, também em grupo. Sai do chão ou entra pelas barricadas, como os outros | N336-A |
+| Garras | 30 por golpe, no ritmo dos outros zumbis | N340-A |
+| Salto | De 4 a 9 m do alvo, no mesmo andar. Ele se agacha e rosna por 0,7 s, virado para o alvo, e salta para onde o alvo está nesse momento. Fica 0,6 s no ar, e andar para o lado já desvia | N339-A, tempo no ar (proposto) |
+| Dano do salto | 40 em todos a até 1,5 m de onde ele cai, sem atravessar paredes | N340-A, alcance (proposto) |
+| De novo | Só 6 s depois de cair | N339-A |
+| O que ele salta | A barreira do João e o que for baixo. Paredes, portas fechadas e tábuas o impedem: sem caminho livre, ele corre | N341-A |
+| Tábuas | Uma a cada 0,75 s | N341-A |
+| Reação ao tiro | 5° por tiro, até 10°, como no Segurança | (proposto) |
+| Corpo que leva tiro | 84 cm de largura, até 1,70 m; cabeça de 19 cm de raio; e uma área nos ombros e nos braços | (proposto) |
+| O que rende | R$ 200, com ou sem tiro na cabeça, e sempre um power-up, que não conta no limite de 2 por onda | N342-A, limite (proposto) |
+| Onde cai o power-up | No chão embaixo dele, se morrer no ar, ou do lado de dentro da barricada, se morrer do lado de fora | (proposto) |
+| Ônibus | Não sobe com ele em movimento e não salta em quem está dentro | (proposto) |
+| Leitor a Laser | Enche a barra em 9 s: pela vida, na mesma conta dos outros | (proposto) |
+| Voz | O uivo ao aparecer, ouvido no mapa todo e do lado de onde ele vem; de resto, os sons dos outros, 30% mais graves | X297-A |
+
+Como nos outros zumbis, só paga e deixa power-up quando é um jogador que o mata.
+
 ## Vida da Bia (M2)
 
 - **Vida de 100** (B3-A). Depois de ~~4 s~~ **8 s** sem levar dano, ela **recupera sozinha** ~~25~~ **10 por segundo**, até 100: 10 s para encher do zero (N263-B). O Café com Leite e a classe do João aumentam esse máximo, e aí demora mais. Para curar na hora, há o kit médico (veja abaixo).
@@ -443,7 +469,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança) | N165-A |
+| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança), 9 s (lobisomem, proposto) | N165-A |
 | Alcance | 20 m | N166-A |
 | Distância da mira | 3° para grudar, 10° para continuar grudado, contados da borda do corpo | (proposto) |
 | Barra sem laser | Espera 2 s e esvazia em 3 s, se estiver cheia | N167-A (os 3 s: proposto) |

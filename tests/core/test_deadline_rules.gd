@@ -27,6 +27,7 @@ func test_each_kind_has_its_time_to_fill() -> void:
 	assert_almost_eq(DeadlineRules.filled(FAST, 0.75), 1.0, 0.001)
 	assert_almost_eq(DeadlineRules.filled(TANK, 6.0), 1.0, 0.001)
 	assert_almost_eq(DeadlineRules.filled(BLOATED, 1.5), 1.0, 0.001)
+	assert_almost_eq(DeadlineRules.filled(ZombieKinds.Kind.WEREWOLF, 9.0), 1.0, 0.001)
 	assert_eq(DeadlineRules.FILL_TIMES.size(), ZombieKinds.STATS.size())
 
 

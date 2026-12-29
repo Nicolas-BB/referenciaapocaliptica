@@ -128,7 +128,7 @@ func fits(
 			return false
 	var middle := Vector3.UP * BarrierRules.HEIGHT / 2.0
 	var ray := PhysicsRayQueryParameters3D.create(feet + middle, place + middle, 1)
-	ray.exclude = _own_bodies()
+	ray.exclude = bodies()
 	if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 		return false
 	var in_wall := _touches(there, Vector3(free, size.y, size.z), WALL_MASK)
@@ -145,7 +145,7 @@ func _floor_under(point: Vector3) -> Variant:
 	var query := PhysicsRayQueryParameters3D.create(
 		point + Vector3.UP * 0.6, point + Vector3.DOWN * 0.6, 1
 	)
-	query.exclude = _own_bodies()
+	query.exclude = bodies()
 	return get_world_3d().direct_space_state.intersect_ray(query).get("position")
 
 
@@ -157,11 +157,12 @@ func _touches(there: Transform3D, size: Vector3, mask: int) -> bool:
 	query.shape = box
 	query.transform = there.translated_local(Vector3.UP * (size.y / 2.0 + 0.1))
 	query.collision_mask = mask
-	query.exclude = _own_bodies()
+	query.exclude = bodies()
 	return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
-func _own_bodies() -> Array[RID]:
+## What is solid in it, for who looks for something else.
+func bodies() -> Array[RID]:
 	return [_body.get_rid(), _blocker.get_rid()]
 
 

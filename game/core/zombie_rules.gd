@@ -5,8 +5,8 @@ extends RefCounted
 ## The values are proposed, to be tuned by playing. How many come is in [WaveRules], and what
 ## changes from one kind to another in [ZombieKinds].
 
-## What a zombie shows on each PC (N57-B, L21-Ok).
-enum Clip { IDLE, WALK, ATTACK, DEATH, RUN }
+## What a zombie shows on each PC (N57-B, L21-Ok). The last three are only of the [Leaper].
+enum Clip { IDLE, WALK, ATTACK, DEATH, RUN, HOWL, CROUCH, LEAP }
 
 const SPEED := 1.0  # m/s of the common one in wave 1 (N245; was 0.4 in every wave, X49)
 const TOP_SPEED := 4.5  # m/s from TOP_SPEED_WAVE on (N226-A)
