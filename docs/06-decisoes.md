@@ -197,7 +197,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 |---|---|
 | Z4-A | Mapa de caminhos (navmesh) calculado pelo servidor quando a partida abre; cada zumbi tem um guia de caminho. O zumbi não pula nem escala |
 | Z9-B | ~~Velocidade do zumbi: 4 m/s (proposto)~~ (revisto em 2026-12-14, ver X49) |
-| Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
+| Z11-A | O zumbi colide com paredes, com as Bias ~~e com outros zumbis~~ (revisto em 2026-12-29, ver N314-Ok) |
 | Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 (feito na rodada 17) |
 | Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
 | Z5-B | ~~6 zumbis vivos ao mesmo tempo (proposto)~~ (revisto em 2026-12-11, ver Z24-A) |
@@ -1882,3 +1882,167 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
 | X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |
 | X276-1 | O miado é o "cat meow", de tuberatanka |
+
+## Rodada 150 · Memória de vídeo (2026-12-29)
+
+As rodadas que faltam antes desta estão nas branches seguintes do M7, que esperam a v0.6.0.
+
+| Código | Decisão |
+|---|---|
+| D65-A | Compactar as texturas antigas (personagens, zumbis, armas e móveis), num PR só para isso |
+
+## Rodada 151 · Zumbis sem colisão entre si (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N314-Ok | Os zumbis não colidem mais uns com os outros: os corredores enroscavam nos lentos. Os que ficam em cima um do outro abrem para os lados, sem perder velocidade para a frente (a menos de 0,7 m, a até 1,5 m/s) |
+
+## Rodada 152 · Física, baú que muda de lugar, armas, zumbis e ambientação (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D66-A | Trocar o motor de física do Godot pelo Jolt, antes do teste em grupo: com 20 zumbis perto do jogador, o FPS no PC de desenvolvimento era 6 |
+| D67-A | Ordem: Jolt → caixa que muda de lugar → armas → zumbis novos → teste em grupo → M7 → ambientação |
+| W111-A | A ambientação vem uma região por versão, começando pelo posto, com marca inventada. Das fotos do usuário: posto com cobertura grande, faixa colorida e totem de preços; ruas com árvores fechando por cima, meio-fio e mato; estrada com morros e árvores nas margens; casas de telhado laranja ao longe |
+| N315-A | Os 3 primeiros sorteios da caixa sempre dão arma. Depois, há 20% de chance de vir vazia: o dinheiro volta, e ela muda de lugar |
+| W112-A | 5 lugares para a caixa: escritório, recepção, posto, Central e shopping. Ela começa num sorteado, e um facho de luz no céu mostra onde está |
+| W113-A | A Oficina vai para a Central de Dados, e a máquina de café sai do escritório (as das outras regiões ficam) |
+| G45-A | Mais 8 armas, em duas versões de 4: revólver, submetralhadora, fuzil e escopeta de cano duplo; depois, rifle de precisão, metralhadora pesada, besta e lança-granadas |
+| G46-A | São armas de verdade, com nomes inventados |
+| N316-A | Dois zumbis novos: o cachorro, rápido e fraco, em matilha; e o lobisomem, raro e forte, que salta sobre o jogador |
+| X282-A | ~~O usuário gera os modelos na Meshy, com os prompts do agente~~ (revisto na X284-Ok) |
+
+## Rodada 153 · Texturas e modelos sem a Meshy (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| X283-A | As texturas vêm do ambientCG (licença CC0), como as três que já existiam |
+| D68-A | As texturas entram em duas partes: agora, antes das armas, a madeira das tábuas e portas, o metal, o tecido e as paredes; o resto, com a ambientação de cada região |
+| X284-Ok | Acabaram os créditos da Meshy. Daqui para a frente, o agente faz os modelos 3D, com base em referências da internet. O chefe final e o lobisomem foram os últimos gerados lá |
+
+## Rodada 154 · As 4 primeiras armas (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| G47-A | Nomes e valores: **Trovão** (revólver), dano 90, 6 / 36, 2 tiros por segundo; **Marimbondo** (submetralhadora), 18, 32 / 160, 15; **Sertão** (fuzil), 40, 30 / 120, 8; **Coice** (escopeta de cano duplo), 30 por bolinha, 2 / 24, 2 |
+| G48-A | As armas novas só saem na caixa misteriosa: Trovão 20%, Marimbondo 20%, Escopeta 15%, Metralhadora 15%, Sertão 12%, Coice 10% e Leitor a Laser 8% |
+
+## Rodada 155 · Megafone, clarão dos tiros e as outras 4 armas (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| X285-A | A voz do Megafone foi gravada pela equipe, e quem gravou sabe que ela fica pública: pode entrar no jogo |
+| X286-A | O rosto do modelo do chefe final saiu só de texto, sem foto de ninguém: o modelo pode ser usado |
+| X287-A | Com "Luz piscando" desligada, o clarão dos tiros some; o risco e a faísca da bala ficam |
+| X288-A | ~~Com o palavrão desligado, toca só o grito~~ (revisto na X289-Ok) |
+| X289-Ok | A primeira parte da gravação, "Caraca...", toca sempre enquanto o megafone carrega (revê a X210-A). Sem palavrão gravado, a chave das Opções fica escondida |
+| X290-2 | O corte da voz: a palavra vai de 0,5 a 1,5 s da gravação, e o grito, de 1,5 a 3,5 s, sem cortes no meio |
+| G49-A | O Megafone entra na caixa: Trovão 18%, Marimbondo 18%, Escopeta 14%, Metralhadora 14%, Sertão 12%, Coice 10%, Leitor a Laser 7% e Megafone 7% |
+| G50-A | As outras 4 armas: **Gavião** (rifle de precisão), dano 250, 5 / 25, 0,8 tiro por segundo, com a mira que aproxima bem mais; **Britadeira** (metralhadora pesada), 35, 100 / 200, 10 por segundo, com o jogador 20% mais lento e recarga de 5 s; **Ferrão** (besta), 200, 1 / 20, recarga de 1,5 s, com a flecha que atravessa até 3 zumbis em linha; **Rojão** (lança-granadas), 250 no centro, caindo até 60 a 3,5 m, 4 / 12, 1 por segundo, sem machucar jogadores |
+| G51-A | A caixa com as 12 armas: Trovão 13%, Marimbondo 13%, Escopeta 11%, Metralhadora 11%, Sertão 10%, Coice 9%, Ferrão 8%, Gavião 7%, Britadeira 6%, Leitor a Laser 5%, Megafone 4% e Rojão 3% |
+
+## Rodada 156 · Classes com uma habilidade (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| E25-A | Cada classe ganha uma habilidade ativa (os valores são um ponto de partida). **Suporte (Bia), Raio de cura:** gruda num colega a até 10 m e cura 20 de vida por segundo, por até 6 s; solta com uma parede no meio; espera de 25 s. **Infra (João), Barreira:** 2 m de largura, segura os zumbis e aguenta 300 de dano ou 30 s; espera de 40 s. **Dev (Jobis), Torreta:** uma arma no chão que atira sozinha por 15 s; espera de 60 s. **Comercial (Coronel), Grito de guerra:** todos a até 10 m causam 25% mais dano por 8 s; espera de 45 s |
+| E26-A | As duas vantagens que cada classe já tem viram a passiva dela |
+| K25-A | A habilidade fica na tecla **Q**, que dá para trocar nas Opções |
+| H63-A | Com o Q, a Bia puxa um aparelho de cura, que se guarda sozinho no fim. Enquanto cura, ela não atira |
+| D69-A | As habilidades vêm depois das outras 4 armas e antes dos zumbis novos, uma classe por versão, começando pelo Suporte. Todas entram no teste em grupo da v0.6.0 |
+
+## Rodada 157 · Raio de cura (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N317-A | Sem colega na mira, a Bia cura a si mesma pela metade: 10 de vida por segundo, até 60 |
+| K26-A | Um toque no Q liga o raio, e outro toque desliga antes do fim |
+| N318-A | A espera é proporcional ao uso: 3 s de cura, 12,5 s de espera |
+| N319-A | O raio não funciona em colega caído: reanimar continua sendo de perto, com o E |
+| N320-A | Enquanto cura, ela anda e pula, mas não corre. A régua ou uma troca de arma interrompe a cura |
+| X291-A | Um feixe verde-claro e curvo, com um brilho verde em quem é curado. O aparelho é uma pistola branca com uma cruz verde, feita por código |
+| H64-A | Um quadradinho perto da vida, com o desenho da habilidade e a tecla, que escurece e enche durante a espera. As 4 classes usam o mesmo |
+| H65-A | Quatro cantinhos verdes em volta do peito do colega que o Q vai curar. Durante a cura, fecham e ficam presos nele |
+| H66-A | A vida de cada colega numa barrinha embaixo do nome, do verde ao amarelo e ao vermelho |
+| H67-A | A Bia vê a barrinha sempre, a qualquer distância e através das paredes. Com a vida cheia, ela some |
+| H68-A | Só a Bia vê a vida dos colegas |
+| H69-A | Um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que some 1 s depois da cura |
+| H70-Ok | Pedido do usuário no teste: o quadradinho fica verde enquanto a habilidade está disponível, e cinza enquanto recarrega |
+| D70-A | Os indicadores entram no mesmo PR do raio de cura, e a v0.5.30 sai completa |
+
+## Rodada 158 · Barreira (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K27-A | O primeiro toque no Q mostra a barreira transparente no chão, verde onde cabe e vermelha onde não cabe. O clique coloca, e outro Q cancela |
+| N321-A | 1,1 m de altura: os tiros passam por cima, mas ninguém pula por cima, nem zumbi nem jogador |
+| N322-A | Os zumbis dão a volta, se houver caminho livre. Sem caminho, batem nela até quebrar |
+| N323-A | A explosão do zumbi explosivo e os golpes do tanque tiram da barreira o mesmo dano que tirariam de um jogador |
+| N324-A | A espera começa ao colocar. Só existe uma barreira por João, e uma nova apaga a antiga |
+| N325-A | Não pode em cima de alguém ou de um zumbi, dentro do ônibus nem em portas pagas fechadas. O resto do mapa vale |
+| X292-A | Uma barreira de obra, com faixas laranja e brancas e pés de metal, feita por código, que entorta e racha conforme apanha |
+| H71-A | Quanto ela aguenta aparece só na aparência, e ela pisca nos últimos 5 s |
+
+## Rodada 159 · Torreta (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K28-A | Coloca-se como a barreira: o Q mostra a prévia, o clique coloca e outro Q cancela |
+| N326-A | 25 de dano por tiro, 4 tiros por segundo |
+| N327-A | Gira para todos os lados e atira no zumbi mais perto que enxerga, até 15 m, sem atravessar paredes |
+| N328-A | Os zumbis não a atacam: continuam atrás dos jogadores |
+| N329-A | R$ 50 por morte para o Jobis; o acerto não paga |
+| N330-A | A espera de 60 s começa ao colocar. Só existe uma torreta por Jobis |
+| X293-A | Um tripé de metal com uma arma pequena e uma luz verde em cima, feito por código. A luz fica vermelha nos últimos 3 s, e ela se dobra no fim |
+| X294-A | O som do tiro é o de uma arma que já está no jogo, mais baixo e mais agudo |
+
+## Rodada 160 · Grito de guerra (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K29-A | Um toque no Q e pronto: o Coronel grita sem parar o que está fazendo |
+| N331-A | Quem está a até 10 m na hora do grito, incluindo ele, fica com o bônus os 8 s inteiros, mesmo se afastando. Paredes não atrapalham |
+| N332-A | O bônus vale para todo dano da pessoa: tiros, régua, explosões, Megafone e a torreta do Jobis |
+| N333-A | Dois gritos não somam: o segundo recomeça os 8 s |
+| N334-A | A espera de 45 s começa no grito |
+| N335-A | Os colegas no chão também recebem |
+| X295-A | Uma onda dourada sai do Coronel pelo chão até os 10 m, e a arma de quem recebeu brilha em dourado |
+| H72-A | Um símbolo dourado pequeno perto da vida, que esvazia nos 8 s, sem texto |
+| X296-A | A equipe grava um grito curto, de 1 a 2 s. Até lá, toca uma corneta livre da internet, e a versão não espera |
+
+## Rodada 161 · Lobisomem (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D71-A | O lobisomem sai na v0.5.34, e o cachorro zumbi, na v0.5.35, com as perguntas dele depois |
+| N336-A | Um só, da onda 10 em diante, a cada 3 ondas (10, 13, 16...), no lugar de um zumbi comum |
+| N337-A | 6 vezes a vida do comum da onda: 960 na onda 10 |
+| N338-A | 7,5 m/s: alcança quem anda (6), mas não quem corre (9) |
+| N339-A | Salta quando está de 4 a 9 m do alvo: se agacha e rosna por 0,7 s e salta para onde o jogador estava, o que dá para desviar. Só salta de novo depois de 6 s |
+| N340-A | 40 de dano no salto e 30 em cada golpe de garra |
+| N341-A | Salta por cima da barreira do João. Arranca as tábuas como os outros, uma a cada 0,75 s |
+| N342-A | R$ 200 pela morte, e sempre deixa um power-up |
+| X297-A | Um uivo que se ouve no mapa todo quando ele aparece, sem texto. O agente procura três uivos livres, e o usuário escolhe |
+| X298-1 | O uivo escolhido é o "werewolf_howl_01", de superEGsonic (CC0) |
+
+## Rodada 162 · Cachorro zumbi (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N343-A | A matilha vem nas ondas 8, 11, 14..., nunca nas do lobisomem (10, 13, 16...) |
+| N344-A | 4 cachorros com um jogador, e mais 2 por jogador extra (10 em grupo de 4), no lugar de zumbis comuns |
+| N345-A | Aparecem todos juntos, perto do mesmo jogador |
+| N346-A | Um terço da vida do comum da onda: 47 na onda 8 |
+| N347-A | 8 m/s: alcança quem anda (6), mas não quem corre (9) |
+| N348-A | Mordida de 10, uma a cada 0,7 s |
+| N349-A | Arranca as tábuas como o comum, uma a cada 1,5 s |
+| N350-A | R$ 30 por morte |
+| X299-A | Um cachorro grande e magro, de pelo escuro e falhado, costelas marcadas e olhos amarelos, sem sangue |
+| X300-A | Latidos e rosnados livres da internet: o agente procura três opções, e o usuário escolhe |
+| X301-Ok | Modelo aprovado, com dois dos latidos, sorteados a cada vez: "ANGRY DOG BARK SNARL with Reverb", de deleted_user_3424813 (CC BY 3.0), e "Animal Dog Bark And Growl 01", de abhisheky948 (CC0) |
+
+## Rodada 163 · Enquanto o teste em grupo não acontece (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D72-A | Enquanto o teste em grupo da v0.6.0 não acontece, o agente atualiza os rascunhos do M7 com o que entrou no jogo desde então. Nenhum deles entra na `main` antes da v0.6.0 |

@@ -8,6 +8,8 @@ const DEPTH := 2.2  # m under the ground at the start: the tallest zombie does n
 const NEAR := 10.0  # m from every player, at least, when there is such a place (N210-A)
 const FAR := 15.0  # m from the player it comes for, at most (N210-A)
 const CLOSEST := 5.0  # m from every player, always, even with no place at NEAR
+const PACK_NEAR := 1.1  # m between two of a pack, at least, and at most (N345-A)
+const PACK_FAR := 3.5
 const TRIES := 24  # places tried for each zombie; with none good, the horde tries again later
 
 
@@ -16,6 +18,12 @@ const TRIES := 24  # places tried for each zombie; with none good, the horde tri
 static func candidate(player: Vector3, side: float, reach: float) -> Vector3:
 	var direction := Vector3.FORWARD.rotated(Vector3.UP, side * TAU)
 	return player + direction * lerpf(NEAR, FAR, reach)
+
+
+## As [method candidate], but beside [param den], where the first one of the pack came out (N345-A).
+static func beside(den: Vector3, side: float, reach: float) -> Vector3:
+	var direction := Vector3.FORWARD.rotated(Vector3.UP, side * TAU)
+	return den + direction * lerpf(PACK_NEAR, PACK_FAR, reach)
 
 
 ## True when [param local], in the space of an area of [param size], is inside it: over its

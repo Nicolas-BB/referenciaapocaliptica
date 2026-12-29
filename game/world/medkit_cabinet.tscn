@@ -3,10 +3,13 @@
 [ext_resource type="Script" path="res://game/world/medkit_cabinet.gd" id="1_cabinet"]
 [ext_resource type="PackedScene" path="res://game/player/models/medkit.tscn" id="2_medkit"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="4_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
-albedo_color = Color(0.8, 0.8, 0.77, 1)
+albedo_color = Color(0.93, 0.93, 0.9, 1)
+albedo_texture = ExtResource("4_metal")
 roughness = 0.5
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_inside"]
 albedo_color = Color(0.75, 0.85, 0.78, 1)
