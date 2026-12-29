@@ -74,6 +74,7 @@ func _physics_process(delta: float) -> void:
 		var pace := PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N192-A
 		for laser in _lasers:
 			var power := UpgradeRules.PACE if laser.gun.shows_upgraded() else 1.0  # N195-A
+			power *= RallyRules.POWER if laser.gun.is_boosted() else 1.0  # N332-A
 			var amount := DeadlineRules.filled(_zombie.kind, delta * pace * power)
 			_shares[laser] = _shares.get(laser, 0.0) + amount
 			fill = minf(1.0, fill + amount)

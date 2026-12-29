@@ -664,7 +664,7 @@ As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
 
 ### Habilidades das classes (M6, RF-80)
 
-Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, só falta a do Comercial, que está na rodada 156 do [06-decisoes.md](06-decisoes.md).
+Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegaram uma por versão (D69-A), da v0.5.30 à v0.5.33.
 
 **O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
 
@@ -730,6 +730,23 @@ As contas ficam em `game/core/barrier_rules.gd`, com testes no GUT.
 | Espera | 60 s, a partir da colocação | E25-A, N330-A |
 
 As contas ficam em `game/core/turret_rules.gd`, com testes no GUT.
+
+#### Grito de guerra, do Comercial (E25-A)
+
+- **Gritar** (K29-A): um toque no Q, mesmo correndo, atirando ou recarregando. No chão, ele não grita.
+- **Quem recebe** (N331-A, N335-A): ele e todos a até 10 m naquele instante, através de paredes e mesmo caídos. O bônus acompanha a pessoa pelos 8 s, para onde ela for. Quem só assiste à partida não recebe.
+- **O que fica mais forte** (N332-A): todo dano da pessoa nos zumbis. O Leitor a Laser enche a barra 25% mais rápido (proposto). A armadilha de fogo e o ônibus não são de ninguém, e não mudam.
+- **Dois gritos não somam** (N333-A): o segundo recomeça os 8 s. Com o power-up de dano, que mata com qualquer golpe, o grito não muda nada.
+- **O que se vê** (X295-A, H72-A): uma onda dourada que cresce no chão até os 10 m, em 0,7 s (proposto). A arma e a régua de quem recebeu brilham em dourado, no lugar do azul das melhoradas, e todos veem. Quem recebeu também vê um símbolo de duas setas à direita da habilidade, que esvazia nos 8 s.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Bônus | 25% mais dano | E25-A |
+| Alcance | 10 m | E25-A |
+| Duração | 8 s | E25-A |
+| Espera | 45 s, a partir do grito | E25-A, N334-A |
+
+As contas ficam em `game/core/rally_rules.gd`, com testes no GUT.
 
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
@@ -900,6 +917,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Raio de cura | Enquanto a Bia cura; em 3D, até 25 m | RF-80 |
 | Barreira | Ao ser colocada, a cada golpe e ao quebrar, com os sons das tábuas das barricadas (proposto); em 3D, até 25 m | RF-80 |
 | Torreta | O tiro do Marimbondo, mais baixo e mais agudo (X294-A), até 40 m; ao armar e ao dobrar, a trava de uma arma (proposto), até 25 m | RF-80 |
+| Grito de guerra | Uma corneta, até a equipe gravar o grito (X296-A); em 3D, até 40 m | RF-80 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 

@@ -531,11 +531,18 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 		hit(zombie, KnifeRules.DAMAGE, false)
 
 
+## On every PC: true with the bonus of the war cry (RF-80).
+func is_boosted() -> bool:
+	return _player.rally.is_boosted()
+
+
 ## Server only: [param zombie] takes [param amount], or dies with the one-shot kills (G32-Ok),
 ## and she earns the hit or the kill, doubled while the double money lasts (G10-A, G31-A). A
 ## kill may leave a power-up (N52-A), and plays the stamp on her PC (X161-A). When
 ## [param only_kill], a hit that does not kill pays nothing (G40-A). The 404 gives nothing (N221-A).
+## Everything she does to a zombie comes here, and so takes the bonus of the war cry (N332-A).
 func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> void:
+	amount = RallyRules.damage(amount, is_boosted())
 	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
 	var overclock := power_ups != null and power_ups.overclock()
 	var doubled := power_ups != null and power_ups.doubled()
@@ -787,7 +794,8 @@ func _update_view(delta: float) -> void:
 		_models[weapon].visible = in_hand
 		_models[weapon].get_node("Flash").visible = in_hand and flashes
 		if in_hand:
-			UpgradeGlow.show_on(_models[weapon], WeaponRules.is_upgraded(shown))
+			UpgradeGlow.show_on(_models[weapon], WeaponRules.is_upgraded(shown), is_boosted())
+	UpgradeGlow.show_on(_knife, false, is_boosted())
 	# In a quick strike, the knife comes up from below as the gun goes down.
 	var knife_drop := RELOAD_DROP * (1.0 - stab) if quick else drop
 	_knife.visible = _model.visible and (shown == KnifeRules.HELD or quick)

@@ -86,7 +86,8 @@ func _process(delta: float) -> void:
 			continue
 		model.visible = index == WeaponRules.base(_player.hand.held) and not healing
 		if model.visible:
-			UpgradeGlow.show_on(model, WeaponRules.is_upgraded(_player.hand.held))
+			var upgraded := WeaponRules.is_upgraded(_player.hand.held)
+			UpgradeGlow.show_on(model, upgraded, _player.rally.is_boosted())
 		var flash := model.get_node_or_null("Flash") as Node3D
 		if flash != null:
 			flash.visible = _flash_left > 0.0 and Options.flashing  # X287-A

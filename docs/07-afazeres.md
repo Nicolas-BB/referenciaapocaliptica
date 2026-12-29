@@ -41,10 +41,11 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Habilidade do Suporte: o raio de cura, com a vida dos colegas e a marca em quem ele cura (RF-80, E25-A, H63-A a H69-A, D69-A, D70-A, N317-A a N320-A, v0.5.30)
 - [x] Habilidade da Infra: a barreira (RF-80, E25-A, K27-A, N321-A a N325-A, X292-A, H71-A, v0.5.31)
 - [x] Habilidade do Dev: a torreta (RF-80, E25-A, K28-A, N326-A a N330-A, X293-A, X294-A, v0.5.32)
-- [ ] Habilidade do Comercial: o grito de guerra (RF-80, E25-A)
+- [x] Habilidade do Comercial: o grito de guerra (RF-80, E25-A, K29-A, N331-A a N335-A, X295-A, X296-A, H72-A, v0.5.33)
 - [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
+- [ ] Voz do grito de guerra: a equipe grava um grito de 1 a 2 s, que entra depois numa versão pequena, no lugar da corneta ou junto com ela (X296-A)
 
 ## Pendências do M5 · Variedade
 
