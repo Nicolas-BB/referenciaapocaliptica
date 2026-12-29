@@ -664,7 +664,7 @@ As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
 
 ### Habilidades das classes (M6, RF-80)
 
-Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, só o Suporte tem a sua. As outras estão na rodada 156 do [06-decisoes.md](06-decisoes.md).
+Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, o Suporte e a Infra têm a sua. As outras estão na rodada 156 do [06-decisoes.md](06-decisoes.md).
 
 **O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
 
@@ -691,6 +691,26 @@ Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habi
 | Espera | Até 25 s, proporcional ao uso | E25-A, N318-A |
 
 As contas ficam em `game/core/heal_rules.gd`, com testes no GUT.
+
+#### Barreira, da Infra (E25-A)
+
+- **Colocar** (K27-A): o primeiro toque no Q mostra a barreira transparente, 2 m à frente do João e de frente para ele: verde onde cabe, vermelha onde não cabe. O clique coloca, e outro Q cancela. Enquanto escolhe, ele anda e corre, mas não atira, mira nem recarrega (proposto).
+- **Onde não cabe** (N325-A): em cima de alguém ou de um zumbi, na abertura de uma barricada, dentro do ônibus, numa porta fechada, num chão com degrau ou do outro lado de uma parede. As pontas podem entrar em paredes e móveis, desde que o 1,2 m do meio esteja livre (proposto): sem isso, ela não fecharia uma passagem mais estreita que ela.
+- **O que ela segura** (N321-A): zumbis e jogadores, e ninguém pula por cima. Em pé, os tiros passam por cima; agachado, batem nela. Os tiros e as granadas dos jogadores não a machucam (proposto).
+- **O que os zumbis fazem** (N322-A): dão a volta, se houver caminho. Sem caminho, ou se a volta for mais de 40 m maior (proposto), batem nela até quebrar. Quem está atrás dela não leva o golpe.
+- **O dano** (N323-A): cada golpe tira dela o mesmo que tiraria de um jogador (o tanque, 50). O zumbi explosivo acende ao chegar nela, e a explosão tira de 20 a 80, pela distância.
+- **O ônibus** a quebra ao passar por cima (proposto).
+- **Uma por João** (N324-A): a nova apaga a antiga, e a espera começa ao colocar. Ela some quando ele sai da partida e no recomeço, mas continua de pé se ele cair.
+- **O que se vê** (X292-A, H71-A): uma barreira de obra, com faixas laranja e brancas e pés de metal, que entorta e racha conforme apanha. Nos últimos 5 s, ela pisca. Não há barrinha de vida.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Tamanho | 2 m de largura e 1,1 m de altura | E25-A, N321-A |
+| Resistência | 300 de dano | E25-A |
+| Duração | 30 s | E25-A |
+| Espera | 40 s, a partir da colocação | E25-A, N324-A |
+
+As contas ficam em `game/core/barrier_rules.gd`, com testes no GUT.
 
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
@@ -859,6 +879,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
 | Máquina de café | O som da compra e o mesmo gole do power-up Café; os colegas ouvem o gole até 15 m, como os passos | RF-70 |
 | Raio de cura | Enquanto a Bia cura; em 3D, até 25 m | RF-80 |
+| Barreira | Ao ser colocada, a cada golpe e ao quebrar, com os sons das tábuas das barricadas (proposto); em 3D, até 25 m | RF-80 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 

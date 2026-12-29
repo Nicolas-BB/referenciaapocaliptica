@@ -126,6 +126,9 @@ game/player/medkits.tscn    o kit médico que a Bia leva: valor do servidor, a c
 game/core/medkit_rules.gd   os números do kit médico: preço, tempo, distância e os textos
 game/player/healer.tscn     o raio de cura do Suporte: valor do servidor, o Q, o aparelho na frente da câmera, o som e o brilho
 game/core/heal_rules.gd     os números do raio de cura: alcance, cura, duração, espera e quem está na mira
+game/player/builder.tscn    a barreira da Infra: o Q, a prévia, o pedido ao servidor e a espera
+game/world/barrier.tscn     a barreira no chão: vida, tempo, colisão, caminho dos zumbis, som e aparência
+game/core/barrier_rules.gd  os números da barreira e a conta de quem passa por ela
 game/ui/skill_icon.tscn     o quadradinho da habilidade, igual para todas as classes
 game/ui/ally_marks.gd       o que só a Bia vê: a vida dos colegas, a marca em quem o Q cura e quanto curou
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
@@ -484,6 +487,13 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O quadradinho** (`game/ui/skill_icon.tscn`) recebe só quanto está escuro e se está em uso. As próximas classes colocam nele o seu desenho.
 - **As marcas sobre os colegas** (`game/ui/ally_marks.gd`, a classe `AllyMarks`) são desenhadas na tela, e não no mundo: por isso aparecem através das paredes e continuam legíveis de longe. A vida já chegava a todos os PCs; só o `points` do `Healer`, quanto o raio curou, é novo na rede.
 - **O nome sobre a cabeça** ignora o corte do que está escondido (`ignore_occlusion_culling`); sem isso, ele some atrás das paredes.
+
+#### Barreira (RF-80)
+
+- **O nó `Builder`** da `player.tscn` pertence ao servidor, como o `Healer`, e traz dentro dele a única `Barrier` daquele jogador, escondida até ser colocada. Por isso, não é preciso criar nem apagar nada pela rede, e qualquer mapa a recebe sem mudança.
+- **O caminho pela rede:** o PC do dono mostra a prévia e pede um lugar. O servidor confere de novo tudo (quem pediu, a classe, a espera, a distância e se cabe) e guarda o lugar, a vida e o aviso de fim, que o `Synchronizer` manda a todos. Quem entra depois já a vê, e rachada.
+- **O caminho dos zumbis:** o corpo dela entra no mapa de navegação, e só o pedaço (`WalkMap`) onde ela está é refeito, em segundo plano. Três ligações (`NavigationLink3D`) deixam um caminho caro através dela: a busca só o escolhe quando a volta é longa demais. O preço vai no `travel_cost`, por metro, porque o `enter_cost` não teve efeito no Godot 4.8.
+- **O golpe** (`Zombie._barrier_ahead`): o zumbi bate na barreira que estiver a até 1 m no caminho que ele segue agora. É uma conta de geometria (`BarrierRules.crosses`), sem consulta à física.
 
 #### Nomes no código (X257)
 

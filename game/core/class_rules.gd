@@ -18,7 +18,12 @@ const PERKS: Array[String] = [
 
 ## The skill of each class, for the menu, after its key (RF-80). The others come one per version
 ## (D69-A).
-const SKILLS: Array[String] = ["Cura um colega à distância, ou a si mesma", "", "", ""]
+const SKILLS: Array[String] = [
+	"Cura um colega à distância, ou a si mesma",
+	"",
+	"Levanta uma barreira que segura os zumbis",
+	"",
+]
 
 const REVIVE_PACE := 2.0  # times faster, the Support (N233-A)
 const REVIVE_HEALTH := 100  # of who the Support revives (N253-A)

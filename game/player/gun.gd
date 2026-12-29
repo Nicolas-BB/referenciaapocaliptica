@@ -243,7 +243,7 @@ func _physics_process(delta: float) -> void:
 	_hud.visible = not watching
 	var playing := Player.controls_enabled and not watching
 	var knife := hand == KnifeRules.HAND
-	var free := playing and not _player.has_hands_busy()
+	var free := playing and not _player.has_hands_busy() and not _player.builder.holds_fire()
 	# No aim with the knife, nor in a quick strike (G26-Ok).
 	aiming = free and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
 	if WeaponRules.has_scope(held()) and (_reload_left > 0.0 or _switch_left > 0.0):

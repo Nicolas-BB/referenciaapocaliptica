@@ -39,7 +39,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Megafone na caixa misteriosa, e o clarão dos tiros na opção "Luz piscando" (X285-A, X287-A, X289-Ok, G49-A, v0.5.28)
 - [x] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A, G50-A, G51-A, v0.5.29)
 - [x] Habilidade do Suporte: o raio de cura, com a vida dos colegas e a marca em quem ele cura (RF-80, E25-A, H63-A a H69-A, D69-A, D70-A, N317-A a N320-A, v0.5.30)
-- [ ] Habilidade da Infra: a barreira (RF-80, E25-A)
+- [x] Habilidade da Infra: a barreira (RF-80, E25-A, K27-A, N321-A a N325-A, X292-A, H71-A, v0.5.31)
 - [ ] Habilidade do Dev: a torreta (RF-80, E25-A)
 - [ ] Habilidade do Comercial: o grito de guerra (RF-80, E25-A)
 - [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://game/player/models/medkit.tscn" id="19_medkit"]
 [ext_resource type="PackedScene" path="res://game/player/healer.tscn" id="20_healer"]
 [ext_resource type="PackedScene" path="res://game/player/models/heal_gun_model.tscn" id="21_heal_gun"]
+[ext_resource type="PackedScene" path="res://game/player/builder.tscn" id="22_builder"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -119,6 +120,8 @@ replication_config = SubResource("SceneReplicationConfig_player")
 [node name="Medkits" parent="." instance=ExtResource("18_medkits")]
 
 [node name="Healer" parent="." instance=ExtResource("20_healer")]
+
+[node name="Builder" parent="." instance=ExtResource("22_builder")]
 
 [node name="Sounds" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
