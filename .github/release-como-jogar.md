@@ -56,11 +56,11 @@ Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. O
 
 ### Caixa e power-ups
 
-Na copa, a **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Só nela sai o **Leitor a Laser**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
+A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Só nela sai o **Leitor a Laser**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
 
-Num dos escritórios de vidro, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
+Na Central de Dados, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
 
-A **máquina de café** melhora você. Há uma na copa e uma dentro do prédio de cada parada do ônibus. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
+A **máquina de café** melhora você. Há uma no posto, uma na Central de Dados e uma no shopping. Olhe para um dos botões e aperte **E**; enquanto bebe, por 2 s, você só anda. Cada café tem 3 níveis, que custam R$ 2.000, 4.000 e 8.000. Quem é eliminado perde um nível de cada.
 
 | Café | A cada nível |
 |---|---|

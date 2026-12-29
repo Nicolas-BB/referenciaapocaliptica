@@ -33,7 +33,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Texturas compactadas, para gastar menos memória de vídeo nos PCs fracos (D65-A, v0.5.22)
 - [x] Zumbis sem colisão entre si, para os corredores não enroscarem nos lentos (N314-Ok, v0.5.23)
 - [x] Motor de física Jolt, para o jogo não travar com muitos zumbis (D66-A, v0.5.24)
-- [ ] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A)
+- [x] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A, v0.5.25)
 - [ ] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A)
 - [ ] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A)
 - [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)
@@ -53,7 +53,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [ ] M8 · Fabiano e fuga (v1.0.0): puzzle secreto, Fabiano fantasma e chefe, final
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
-- [ ] Texturas em tudo (RF-73), sem data: o usuário pediu, mas não é para agora
+- [ ] Texturas em tudo (RF-73): o usuário pediu de novo em 2026-12-29, com a tábua de madeira como exemplo; falta decidir o lugar na fila e a origem das texturas
 
 ## Ideias sem data
 

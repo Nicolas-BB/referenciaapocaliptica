@@ -197,7 +197,7 @@ O repositório é público, então:
   - os **monitores** brilham em azul-esverdeado e iluminam um pouco a mesa do salão;
   - a **luz vermelha de emergência** fica em cima da porta do banheiro, no salão;
   - o **verde do mapa-múndi** ilumina a passagem, bem fraco (X120-A);
-  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A);
+  - a **caixa misteriosa** tem uma fresta dourada acesa na tampa, com um brilho fraco em volta, para aparecer na copa escura (X120-A). Em cima dela há um facho dourado no céu (W112-A), de 12 a 160 m de altura e 10 m de largura contando o halo (proposto);
   - os spots da grade, as outras luminárias e o letreiro ficam apagados. Nos escritórios, na passagem e na copa não há lâmpada acesa, e ali a arma na mão quase some no escuro (X119-B).
 
 ## Sons e música (PES-60)
