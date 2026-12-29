@@ -1834,4 +1834,12 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | G45-A | Mais 8 armas, em duas versões de 4: revólver, submetralhadora, fuzil e escopeta de cano duplo; depois, rifle de precisão, metralhadora pesada, besta e lança-granadas |
 | G46-A | São armas de verdade, com nomes inventados |
 | N316-A | Dois zumbis novos: o cachorro, rápido e fraco, em matilha; e o lobisomem, raro e forte, que salta sobre o jogador |
-| X282-A | O usuário gera os modelos na Meshy, com os prompts do agente |
+| X282-A | ~~O usuário gera os modelos na Meshy, com os prompts do agente~~ (revisto na X284-Ok) |
+
+## Rodada 153 · Texturas e modelos sem a Meshy (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| X283-A | As texturas vêm do ambientCG (licença CC0), como as três que já existiam |
+| D68-A | As texturas entram em duas partes: agora, antes das armas, a madeira das tábuas e portas, o metal, o tecido e as paredes; o resto, com a ambientação de cada região |
+| X284-Ok | Acabaram os créditos da Meshy. Daqui para a frente, o agente faz os modelos 3D, com base em referências da internet. O chefe final e o lobisomem foram os últimos gerados lá |

@@ -1,7 +1,10 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/barricade.gd" id="1_barricade"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="3_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_rough_normal.webp" id="4_wood_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="5_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
 albedo_color = Color(0.3, 0.3, 0.3, 1)
@@ -22,7 +25,11 @@ resource_local_to_scene = true
 size = Vector3(1.6, 2.2, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
-albedo_color = Color(0.25, 0.25, 0.27, 1)
+albedo_color = Color(0.29, 0.29, 0.32, 1)
+albedo_texture = ExtResource("5_metal")
+roughness = 0.7
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_frame_top"]
 material = SubResource("StandardMaterial3D_frame")
@@ -33,7 +40,33 @@ material = SubResource("StandardMaterial3D_frame")
 size = Vector3(0.1, 2.2, 1.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.45, 0.3, 0.18, 1)
+albedo_color = Color(0.56, 0.38, 0.23, 1)
+albedo_texture = ExtResource("3_wood")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("4_wood_normal")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_dark"]
+albedo_color = Color(0.46, 0.31, 0.2, 1)
+albedo_texture = ExtResource("3_wood")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("4_wood_normal")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_offset = Vector3(0.4, 0.33, 0)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_light"]
+albedo_color = Color(0.62, 0.45, 0.29, 1)
+albedo_texture = ExtResource("3_wood")
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("4_wood_normal")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_offset = Vector3(0.75, 0.66, 0)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_board"]
 material = SubResource("StandardMaterial3D_wood")
@@ -83,10 +116,12 @@ mesh = SubResource("BoxMesh_board")
 [node name="Board2" type="MeshInstance3D" parent="Boards"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_dark")
 
 [node name="Board3" type="MeshInstance3D" parent="Boards"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_light")
 
 [node name="Board4" type="MeshInstance3D" parent="Boards"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -95,6 +130,7 @@ mesh = SubResource("BoxMesh_board")
 [node name="Board5" type="MeshInstance3D" parent="Boards"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
 mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_dark")
 
 [node name="Frame" type="Node3D" parent="."]
 

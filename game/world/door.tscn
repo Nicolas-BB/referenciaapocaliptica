@@ -1,11 +1,19 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/door.gd" id="1_door"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
 [ext_resource type="AudioStream" path="res://assets/sounds/door_open.ogg" id="3_sound"]
+[ext_resource type="Texture2D" path="res://assets/textures/planks.webp" id="4_planks"]
+[ext_resource type="Texture2D" path="res://assets/textures/planks_normal.webp" id="5_planks_normal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.45, 0.3, 0.18, 1)
+albedo_color = Color(0.58, 0.39, 0.23, 1)
+albedo_texture = ExtResource("4_planks")
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("5_planks_normal")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_door"]
 material = SubResource("StandardMaterial3D_wood")

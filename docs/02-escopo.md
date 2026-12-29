@@ -154,7 +154,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-70 | Melhorar o próprio jogador (vida, velocidade e recarga) numa máquina de café | N232-Ok, N236-A a N239-A, N251-A, N252-A, W94-A |
 | RF-71 | Metralhadora do teto do ônibus que funciona (tarefa futura, sem data) | X244-B |
 | RF-72 | Skybox (a imagem do céu) e efeitos atmosféricos | W85-Ok |
-| RF-73 | Texturas em tudo (tarefa futura, sem data) | X249-Ok |
+| RF-73 | Texturas em tudo, em duas partes: madeira, metal, tecido e paredes; depois, o resto, com a ambientação | X249-Ok, X283-A, D68-A |
 | RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
 | RF-76 | Caixa misteriosa que às vezes vem vazia e muda de lugar pelo mapa, e as máquinas espalhadas pelas regiões | N315-A, W112-A, W113-A |
 | RF-77 | Mais 8 armas, em duas versões de 4 | G45-A, G46-A |

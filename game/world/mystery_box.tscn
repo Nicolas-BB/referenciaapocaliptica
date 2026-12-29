@@ -8,9 +8,14 @@
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="6_deadline"]
 [ext_resource type="Script" path="res://game/world/box_beam.gd" id="7_beam"]
 [ext_resource type="Shader" path="res://game/world/box_beam.gdshader" id="8_beam"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="9_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
-albedo_color = Color(0.15, 0.15, 0.17, 1)
+albedo_color = Color(0.18, 0.18, 0.2, 1)
+albedo_texture = ExtResource("9_metal")
+roughness = 0.7
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_box"]
 material = SubResource("StandardMaterial3D_box")

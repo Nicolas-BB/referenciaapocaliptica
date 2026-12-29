@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/upgrade_machine.gd" id="1_machine"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -8,11 +8,15 @@
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="6_deadline"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_work.ogg" id="7_work"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="8_ready"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="9_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.17, 0.18, 0.2, 1)
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+albedo_texture = ExtResource("9_metal")
 metallic = 0.3
 roughness = 0.6
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
 albedo_color = Color(0.05, 0.15, 0.3, 1)
