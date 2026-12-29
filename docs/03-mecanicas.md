@@ -405,7 +405,7 @@ Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. As 4 p
 | Precisão sem mirar / mirando | 2° / exata | 3° / 1° | 3° / exata | 7° / 5° | (proposto) |
 
 - **Sem munição à venda:** nenhuma está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
-- **O tiro** (proposto): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. O dano é na hora: o risco é só visual.
+- **O tiro** (proposto): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. Com "Luz piscando" desligada nas Opções, o clarão some em todas as armas (X287-A), porque as automáticas piscam mais de 3 vezes por segundo. O dano é na hora: o risco é só visual.
 - **O coice** (proposto): o Trovão e o Coice levantam muito a arma, e as duas automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
 
 ### Leitor a Laser, o leitor de código de barras (PES-30, X214-A, X257)
@@ -440,7 +440,7 @@ As contas ficam em `game/core/deadline_rules.gd`, com testes.
 
 Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na primeira palavra e depois **grita** "...Craudeeeee", causando dano num cone à frente enquanto o grito dura (rodada 115). "Craudeeeee" é só o apelido; na tela, ela se chama "Megafone" (era "Deploy").
 
-**Ainda não sai no jogo** (D42-A): o código está pronto, mas ela só entra na caixa quando a equipe gravar a voz. Até lá, a chave do palavrão fica escondida nas Opções.
+~~**Ainda não sai no jogo** (D42-A)~~ (revisto em 2026-12-29) Sai na caixa desde a v0.5.28, com a voz gravada pela equipe (X285-A).
 
 - **Carregar** (N162-A): segurar o botão esquerdo por 1 s, e o grito sai sozinho. Soltar antes cancela, sem gastar munição. Um anel em volta da mira enche nesse tempo (H43-A). Para gritar de novo, é preciso soltar e apertar outra vez.
 - **O que cancela a carga** (N170-A): trocar de arma, usar a régua ou cair. O R também cancela, e recarrega. Abrir o menu cancela.
@@ -450,7 +450,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na pri
 - **Dinheiro** (G40-A, G37-A): R$ 10 por zumbi atingido, uma vez por grito, e R$ 50 por morte.
 - **O que se vê** (X207-A): ondas laranja saindo do megafone. Os colegas também as veem.
 - **O que se ouve** (L27-A, X209-A): só a voz, com efeito de megafone (X208-A). Todos por perto ouvem, até 40 m, e a voz para se a carga for cancelada ou o grito, cortado.
-- **A primeira palavra** (X210-A, X211-A): "Caralho..." de fábrica, ou "Caraca..." com a chave "Palavrão no grito do Megafone" desligada nas Opções. A chave vale para tudo o que aquele PC toca, inclusive o grito dos colegas.
+- **A primeira palavra** (X210-A, X211-A): ~~"Caralho..." de fábrica, com uma chave nas Opções para trocar~~ (revisto em 2026-12-29, X289-Ok) "Caraca...", que toca sempre enquanto o megafone carrega. A gravação não tem palavrão, então a chave fica escondida nas Opções.
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -545,7 +545,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
-- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto na G48-A) Trovão 20%, Marimbondo 20%, Escopeta 15%, Metralhadora 15%, Sertão 12%, Coice 10% e Leitor a Laser 8%, mesmo que você já tenha a arma. Quando o Megafone entrar, as chances serão divididas de novo. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto nas G48-A e G49-A) Trovão 18%, Marimbondo 18%, Escopeta 14%, Metralhadora 14%, Sertão 12%, Coice 10%, Megafone 7% e Leitor a Laser 7%, mesmo que você já tenha a arma. Quando as outras 4 armas de bala entrarem, valem as chances da G51-A. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas que podem sair se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
@@ -605,6 +605,7 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 | Marimbondo Turbo | 36 | 48 / 240 |
 | Sertão Turbo | 80 | 45 / 180 |
 | Coice Turbo | 60 por bolinha | 3 / 36 |
+| Megafone Turbo | 100 por golpe, 800 no grito inteiro | 6 / 30 |
 | Leitor a Laser Turbo | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
 
 - **Como funciona** (N197-A): a até 1,5 m, em pé, um toque no E paga e a arma entra na máquina. Ela trabalha por 3 s, e outro toque no E pega a arma de volta, com a munição cheia. Nesse tempo, a pessoa usa a outra arma; se só tinha aquela, fica com a régua (e, se cair, não atira).
@@ -799,7 +800,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Lanterna | Um clique ao ligar e ao desligar (N124-A) | PES-60, parte 4 |
 | Menus | Um clique em cada botão e chave das telas; passar o mouse não faz som (X175-A) | PES-60, parte 4 |
 | Música do menu | Em loop no menu principal, no volume "Música"; some em 1 s quando a partida começa e volta quando o jogador volta ao menu (N125-A) | PES-60, parte 4 |
-| Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A). Ainda sem a gravação (D42-A) | PES-30 |
+| Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A) | PES-30; v0.5.28 |
 | Bipe da Deadline | Enquanto o laser está grudado, cada vez mais rápido (X218-A, X222) | PES-30 |
 | Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
 | Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
@@ -903,9 +904,9 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
   | Efeitos | O volume dos sons do jogo, de 0% a 100%, de 5 em 5% | 100% | F29-B, F30-A |
   | Música | O volume da música, de 0% a 100%, de 5 em 5% | 50% | F29-B, F30-A |
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
-  | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
+  | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago nem clarão dos tiros, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A, X287-A |
   | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
-  | Palavrão no grito do Megafone | Ligado ou desligado. Desligado, a primeira palavra vira "Caraca...", só neste PC | Ligado | X210-A, X211-A, X212-A |
+  | ~~Palavrão no grito do Megafone~~ (escondida, X289-Ok) | Só volta se a equipe gravar a versão com palavrão | | X210-A, X211-A, X212-A |
   | Teclas | Abre a tela de teclas | | U13-A |
   | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).

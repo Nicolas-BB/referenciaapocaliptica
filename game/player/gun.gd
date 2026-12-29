@@ -759,10 +759,11 @@ func _update_view(delta: float) -> void:
 	drop = maxf(drop, RELOAD_DROP * maxf(_player.coffees.lift(), _player.medkits.lift()))
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(GunFeel.kick(slots[gun_hand]) if slots else 0.0) * _recoil
+	var flashes := _flash_left > 0.0 and Options.flashing  # X287-A
 	for weapon in _models.size():
 		var in_hand := weapon == WeaponRules.base(shown)
 		_models[weapon].visible = in_hand
-		_models[weapon].get_node("Flash").visible = in_hand and _flash_left > 0.0
+		_models[weapon].get_node("Flash").visible = in_hand and flashes
 		if in_hand:
 			UpgradeGlow.show_on(_models[weapon], WeaponRules.is_upgraded(shown))
 	# In a quick strike, the knife comes up from below as the gun goes down.

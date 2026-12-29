@@ -82,7 +82,7 @@ func _process(delta: float) -> void:
 			UpgradeGlow.show_on(model, WeaponRules.is_upgraded(_player.hand.held))
 		var flash := model.get_node_or_null("Flash") as Node3D
 		if flash != null:
-			flash.visible = _flash_left > 0.0
+			flash.visible = _flash_left > 0.0 and Options.flashing  # X287-A
 	_show_laser()
 
 
@@ -124,9 +124,7 @@ func _speak(voice: int) -> void:
 	_waves.stop()
 	if voice == DeployRules.Voice.NONE:
 		return
-	_voice.stream = Megaphone.sound_of(voice)
-	_voice.pitch_scale = Megaphone.pace_of(voice, get_tree())
-	_voice.play()
+	Megaphone.play_voice(_voice, voice)
 	if voice == DeployRules.Voice.SCREAM:
 		_waves.start(DeployRules.SCREAM_TIME)
 

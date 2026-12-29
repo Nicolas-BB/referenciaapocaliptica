@@ -8,7 +8,7 @@ A documentação fica em [`docs/`](docs/).
 
 Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do Trovão, do Marimbondo, do Sertão e do Coice foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
-Os sons vêm do [Freesound](https://freesound.org), menos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
+Os sons vêm do [Freesound](https://freesound.org), menos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org), e a voz do Megafone, gravada pela equipe da Referência Digital. Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
 - [Stapler 12](https://freesound.org/s/759397/), de Geoff-Bremner-Audio ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): o tiro do Grampeador
 - [swoosh-1.mp3](https://freesound.org/s/585257/), de lesaucisson (CC0): o tiro da Escopeta
