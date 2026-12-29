@@ -156,6 +156,10 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-72 | Skybox (a imagem do céu) e efeitos atmosféricos | W85-Ok |
 | RF-73 | Texturas em tudo (tarefa futura, sem data) | X249-Ok |
 | RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
+| RF-76 | Caixa misteriosa que às vezes vem vazia e muda de lugar pelo mapa, e as máquinas espalhadas pelas regiões | N315-A, W112-A, W113-A |
+| RF-77 | Mais 8 armas, em duas versões de 4 | G45-A, G46-A |
+| RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A |
+| RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
 
 Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 

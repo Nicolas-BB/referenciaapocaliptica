@@ -32,6 +32,11 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Sons definitivos do motor do ônibus e do sinal dos avisos (X264-A, X265-A, v0.5.21)
 - [x] Texturas compactadas, para gastar menos memória de vídeo nos PCs fracos (D65-A, v0.5.22)
 - [x] Zumbis sem colisão entre si, para os corredores não enroscarem nos lentos (N314-Ok, v0.5.23)
+- [x] Motor de física Jolt, para o jogo não travar com muitos zumbis (D66-A, v0.5.24)
+- [ ] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A)
+- [ ] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A)
+- [ ] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A)
+- [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
 
@@ -44,6 +49,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 ## Depois
 
 - [ ] M7 · Puzzles e internet (v0.7.0): puzzles em cada região, o gato guia (PES-64) e religar a internet
+- [ ] Ambientação de cada região e da estrada, uma por versão, começando pelo posto, logo depois do M7 (RF-79, W111-A)
 - [ ] M8 · Fabiano e fuga (v1.0.0): puzzle secreto, Fabiano fantasma e chefe, final
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
@@ -54,3 +60,4 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 Nada daqui entra no jogo antes de ir para o [02-escopo.md](02-escopo.md).
 
 - Lista automática das partidas abertas na rede local (PES-15)
+- Um monstro diferente na névoa (pedido do usuário em 2026-12-29, para depois)
