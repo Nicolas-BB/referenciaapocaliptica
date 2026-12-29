@@ -1,24 +1,40 @@
 extends GutTest
-## Tests for the guns with real bullets: their values in game/core/weapon_rules.gd (G47-A), and what
-## their shots show, in game/core/bullet_rules.gd (G46-A).
+## Tests for the guns that only come from the box: their values in game/core/weapon_rules.gd (G47-A,
+## G50-A), and what the shots of the ones with bullets show, in game/core/bullet_rules.gd (G46-A).
 
 const REVOLVER := WeaponRules.Weapon.REVOLVER
 const SMG := WeaponRules.Weapon.SMG
 const RIFLE := WeaponRules.Weapon.RIFLE
 const DOUBLE := WeaponRules.Weapon.DOUBLE_BARREL
-const ALL: Array[int] = [REVOLVER, SMG, RIFLE, DOUBLE]
+const SNIPER := WeaponRules.Weapon.SNIPER
+const HEAVY := WeaponRules.Weapon.HEAVY
+const CROSSBOW := WeaponRules.Weapon.CROSSBOW
+const LAUNCHER := WeaponRules.Weapon.LAUNCHER
+const ALL: Array[int] = [REVOLVER, SMG, RIFLE, DOUBLE, SNIPER, HEAVY, CROSSBOW, LAUNCHER]
+const BULLETS: Array[int] = [REVOLVER, SMG, RIFLE, DOUBLE, SNIPER, HEAVY]
 
 
-func test_the_damage_of_each_bullet() -> void:
-	assert_eq(
-		ALL.map(func(gun: int) -> int: return WeaponRules.damage(false, gun)), [90, 18, 40, 30]
-	)
+func test_the_damage_of_each_shot() -> void:
+	var damages := ALL.map(func(gun: int) -> int: return WeaponRules.damage(false, gun))
+	assert_eq(damages, [90, 18, 40, 30, 250, 35, 200, 250])
 
 
 func test_the_magazine_and_the_reserve() -> void:
-	assert_eq(ALL.map(func(gun: int) -> int: return WeaponRules.magazine(gun)), [6, 32, 30, 2])
+	var magazines := ALL.map(func(gun: int) -> int: return WeaponRules.magazine(gun))
+	assert_eq(magazines, [6, 32, 30, 2, 5, 100, 1, 4])
 	var reserves := ALL.map(func(gun: int) -> int: return WeaponRules.max_reserve(gun))
-	assert_eq(reserves, [36, 160, 120, 24])
+	assert_eq(reserves, [36, 160, 120, 24, 25, 200, 20, 12])
+
+
+func test_the_ammo_of_the_special_ones_upgraded() -> void:
+	var ammo := {}
+	for gun: int in [SNIPER, HEAVY, CROSSBOW, LAUNCHER]:
+		var better := WeaponRules.upgrade(gun)
+		ammo[gun] = [WeaponRules.magazine(better), WeaponRules.max_reserve(better)]
+	assert_eq(ammo[SNIPER], [8, 38])
+	assert_eq(ammo[HEAVY], [150, 300])
+	assert_eq(ammo[CROSSBOW], [2, 30])
+	assert_eq(ammo[LAUNCHER], [6, 18])
 
 
 func test_the_shots_in_a_second() -> void:
@@ -26,13 +42,20 @@ func test_the_shots_in_a_second() -> void:
 	assert_almost_eq(1.0 / WeaponRules.interval(SMG), 15.0, 0.001)
 	assert_almost_eq(1.0 / WeaponRules.interval(RIFLE), 8.0, 0.001)
 	assert_almost_eq(1.0 / WeaponRules.interval(DOUBLE), 2.0, 0.001)
+	assert_almost_eq(1.0 / WeaponRules.interval(SNIPER), 0.8, 0.001)
+	assert_almost_eq(1.0 / WeaponRules.interval(HEAVY), 10.0, 0.001)
+	assert_almost_eq(1.0 / WeaponRules.interval(LAUNCHER), 1.0, 0.001)
 
 
-func test_only_the_smg_and_the_rifle_fire_while_the_button_is_held() -> void:
-	assert_true(WeaponRules.is_automatic(SMG))
-	assert_true(WeaponRules.is_automatic(RIFLE))
-	assert_false(WeaponRules.is_automatic(REVOLVER))
-	assert_false(WeaponRules.is_automatic(DOUBLE))
+func test_the_reloads_of_the_heavy_and_of_the_crossbow() -> void:
+	assert_eq(WeaponRules.reload_time(HEAVY), 5.0)
+	assert_eq(WeaponRules.reload_time(CROSSBOW), 1.5)
+
+
+func test_which_ones_fire_while_the_button_is_held() -> void:
+	for gun in ALL:
+		var held := gun in [SMG, RIFLE, HEAVY]
+		assert_eq(WeaponRules.is_automatic(gun), held, WeaponRules.weapon_name(gun))
 
 
 func test_no_wall_sells_them() -> void:
@@ -40,11 +63,38 @@ func test_no_wall_sells_them() -> void:
 		assert_eq(WeaponRules.price(gun, []), 0)
 
 
-func test_only_they_fire_bullets_and_none_of_them_throws_papers() -> void:
+func test_only_the_crossbow_goes_through_3_zombies_and_reloads_alone() -> void:
 	for weapon: int in WeaponRules.STATS:
-		assert_eq(BulletRules.fires(weapon), weapon in ALL, WeaponRules.weapon_name(weapon))
+		var crossbow := weapon == CROSSBOW
+		assert_eq(WeaponRules.targets(weapon), 3 if crossbow else 1)
+		assert_eq(WeaponRules.reloads_alone(weapon), crossbow)
+	assert_eq(WeaponRules.targets(WeaponRules.upgrade(CROSSBOW)), 3)
+
+
+func test_only_the_heavy_slows_the_player_down() -> void:
+	for weapon: int in WeaponRules.STATS:
+		assert_eq(WeaponRules.pace(weapon), 0.8 if weapon == HEAVY else 1.0)
+	assert_eq(WeaponRules.pace(WeaponRules.upgrade(HEAVY)), 0.8)
+	assert_eq(WeaponRules.pace(KnifeRules.HELD), 1.0)
+
+
+func test_only_the_sniper_has_a_scope_that_brings_the_view_closer() -> void:
+	for weapon: int in WeaponRules.STATS:
+		assert_eq(WeaponRules.has_scope(weapon), weapon == SNIPER)
+	assert_lt(WeaponRules.aim_fov(75.0, SNIPER), WeaponRules.aim_fov(75.0) / 2.0)
+	assert_eq(WeaponRules.aim_fov(75.0, WeaponRules.upgrade(SNIPER)), 75.0 * 0.25)
+
+
+func test_only_the_guns_with_bullets_fire_them_and_none_of_these_throws_papers() -> void:
+	for weapon: int in WeaponRules.STATS:
+		assert_eq(BulletRules.fires(weapon), weapon in BULLETS, WeaponRules.weapon_name(weapon))
 	for gun in ALL:
 		assert_false(PaperRules.throws(gun))
+
+
+func test_the_crossbow_shows_no_fire() -> void:
+	for gun in ALL:
+		assert_eq(GunFeel.flashes(gun), gun != CROSSBOW, WeaponRules.weapon_name(gun))
 
 
 func test_each_gun_has_a_sound_but_the_ones_with_a_voice_or_a_laser() -> void:

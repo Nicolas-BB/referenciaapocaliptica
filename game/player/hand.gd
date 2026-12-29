@@ -10,8 +10,8 @@ extends Node
 
 ## On every PC but the owner's, at each shot of the pistol, which only shows a flash (N70-A).
 signal shot_seen
-## On every PC but the owner's, at each shot that throws papers or bullets: their lines (N79-A,
-## X94-A, G46-A).
+## On every PC but the owner's, at each shot that throws papers, bullets, an arrow or a grenade:
+## their lines (N79-A, X94-A, G46-A, G50-A).
 signal lines_seen(weapon: int, origin: Vector3, directions: PackedVector3Array)
 ## On every PC but the owner's: the Deploy charges, screams or was cut, as
 ## [enum DeployRules.Voice] (L27-A). A scream that ends by itself says nothing.
@@ -60,7 +60,7 @@ func reset() -> void:
 ## message only loses what one shot shows, so it does not wait for an answer (unreliable).
 func tell_shot(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
 	var owner_id := _player.get_multiplayer_authority()
-	var lines := PaperRules.throws(weapon) or BulletRules.fires(weapon)
+	var lines := weapon != WeaponRules.Weapon.PISTOL
 	for peer_id in multiplayer.get_peers():
 		if peer_id == owner_id:
 			continue

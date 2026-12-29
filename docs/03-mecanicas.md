@@ -390,9 +390,9 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
-### Armas de bala (RF-77, G46-A a G48-A)
+### Armas de bala (RF-77, G46-A a G51-A)
 
-Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. As 4 primeiras:
+Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. São 8, em duas partes. As 4 primeiras:
 
 | O quê | Trovão | Marimbondo | Sertão | Coice | Decisão |
 |---|---|---|---|---|---|
@@ -404,9 +404,26 @@ Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. As 4 p
 | Recarga | 2,4 s | 1,8 s | 2,2 s | 2,2 s | (proposto) |
 | Precisão sem mirar / mirando | 2° / exata | 3° / 1° | 3° / exata | 7° / 5° | (proposto) |
 
-- **Sem munição à venda:** nenhuma está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
-- **O tiro** (proposto): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. Com "Luz piscando" desligada nas Opções, o clarão some em todas as armas (X287-A), porque as automáticas piscam mais de 3 vezes por segundo. O dano é na hora: o risco é só visual.
-- **O coice** (proposto): o Trovão e o Coice levantam muito a arma, e as duas automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
+As outras 4:
+
+| O quê | Gavião | Britadeira | Ferrão | Rojão | Decisão |
+|---|---|---|---|---|---|
+| O que é | Rifle de precisão | Metralhadora pesada | Besta | Lança-granadas | G45-A |
+| Dano (na cabeça, o dobro, menos no Rojão) | 250 | 35 | 200 | 250 no centro, caindo até 60 a 3,5 m | G50-A |
+| Pente / reserva | 5 / 25 | 100 / 200 | 1 / 20 | 4 / 12 | G50-A |
+| Tiros por segundo | 0,8 | 10 | Um por recarga | 1 | G50-A |
+| Gatilho | Um por clique | Segurando | Um por clique | Um por clique | (proposto) |
+| Recarga | 2,8 s | 5 s | 1,5 s | 3 s | G50-A; Gavião e Rojão (proposto) |
+| Precisão sem mirar / mirando | 5° / exata | 4° / 1,5° | 2° / exata | 1° / exata | (proposto) |
+
+- **A luneta do Gavião** (G50-A): mirar aproxima 4 vezes (proposto), com a tela preta em volta da lente. A arma some da tela, e o mouse fica mais lento na mesma medida. Recarregar tira a luneta.
+- **O peso da Britadeira** (G50-A): com ela na mão, você anda e corre 20% mais devagar. O slide não muda (proposto).
+- **A flecha do Ferrão** (G50-A): atravessa até 3 zumbis em linha, com o dano inteiro em cada um, e a besta recarrega sozinha depois do tiro. A flecha fica presa na parede por 6 s (proposto) e não dá para pegá-la de volta.
+- **A granada do Rojão** (G50-A): voa num arco, a 30 m/s, e explode no primeiro toque, ou depois de 5 s no ar (proposto). Só machuca zumbis, sem bônus na cabeça. Paredes e portas fechadas protegem, e os objetos soltos são empurrados. Paga R$ 50 por morte; o acerto não paga, como no Leitor a Laser (proposto).
+- **A explosão do Rojão** (proposto): uma bola de fogo que vira fumaça, com faíscas. Com "Luz piscando" desligada, ficam só a fumaça e as faíscas.
+- **Sem munição à venda:** nenhuma das 8 está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
+- **O tiro** (proposto; menos no Ferrão e no Rojão, que não têm bala): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. Com "Luz piscando" desligada nas Opções, o clarão some em todas as armas (X287-A), porque as automáticas piscam mais de 3 vezes por segundo. O dano é na hora: o risco é só visual.
+- **O coice** (proposto): o Trovão, o Coice, o Gavião e o Rojão levantam muito a arma, e as automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
 
 ### Leitor a Laser, o leitor de código de barras (PES-30, X214-A, X257)
 
@@ -545,7 +562,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
-- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto nas G48-A e G49-A) Trovão 18%, Marimbondo 18%, Escopeta 14%, Metralhadora 14%, Sertão 12%, Coice 10%, Megafone 7% e Leitor a Laser 7%, mesmo que você já tenha a arma. Quando as outras 4 armas de bala entrarem, valem as chances da G51-A. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto nas G48-A, G49-A e G51-A) Trovão 13%, Marimbondo 13%, Escopeta 11%, Metralhadora 11%, Sertão 10%, Coice 9%, Ferrão 8%, Gavião 7%, Britadeira 6%, Leitor a Laser 5%, Megafone 4% e Rojão 3%, mesmo que você já tenha a arma. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas que podem sair se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
@@ -605,6 +622,10 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 | Marimbondo Turbo | 36 | 48 / 240 |
 | Sertão Turbo | 80 | 45 / 180 |
 | Coice Turbo | 60 por bolinha | 3 / 36 |
+| Gavião Turbo | 500 | 8 / 38 |
+| Britadeira Turbo | 70 | 150 / 300 |
+| Ferrão Turbo | 400 | 2 / 30 |
+| Rojão Turbo | 500 no centro, caindo até 120 a 3,5 m | 6 / 18 |
 | Megafone Turbo | 100 por golpe, 800 no grito inteiro | 6 / 30 |
 | Leitor a Laser Turbo | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
 
@@ -775,7 +796,8 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 |---|---|---|
 | Tiro do Grampeador, da Daily e da Sprint | Cada tiro. Os da Sprint se sobrepõem, 10 por segundo | PES-60, parte 1 |
 | Tiro dos colegas | O mesmo, em 3D, saindo do corpo deles, até 40 m (N101-A) | PES-60, parte 1 |
-| Tiro das armas de bala | Cada uma tem o seu, gravado de uma arma de verdade | RF-77 |
+| Tiro das armas de bala | Cada uma tem o seu, quase todos gravados de armas de verdade. O do Gavião já traz o ferrolho | RF-77 |
+| Explosão do Rojão | Quando a granada explode; em 3D, até 60 m | RF-77 |
 | Recarga | No começo de cada recarga, em qualquer arma. As armas de bala têm cada uma a sua, que para se a recarga for interrompida | PES-60, parte 1; RF-77 |
 | Clique sem munição | Um clique no gatilho com o pente e a reserva vazios | PES-60, parte 1 |
 | Régua no ar e no zumbi | Cada golpe; o do zumbi junto, quando o golpe acerta | PES-60, parte 1 |

@@ -65,6 +65,21 @@ func throw(muzzle: Vector3, origin: Vector3, directions: PackedVector3Array) -> 
 		_show(bullet)
 
 
+## Fires the arrow of a shot of the Crossbow (G50-A), through as many zombies as the damage does:
+## it sticks to a wall, and is gone in the last zombie it can go through.
+func throw_arrow(muzzle: Vector3, origin: Vector3, direction: Vector3, targets: int) -> void:
+	if Network.dedicated:
+		return  # nobody sees this screen
+	var space := get_world_3d().direct_space_state
+	var hits := ShotLine.trace(space, origin, direction, targets)
+	var wall: Node3D = null
+	if not hits.is_empty() and Zombie.hit_by(hits[-1].collider) == null:
+		wall = hits[-1].collider as Node3D
+	var arrow := Arrow.new()
+	add_child(arrow)
+	arrow.fly(muzzle, ShotLine.end(hits, origin, direction, targets), wall)
+
+
 func _process(delta: float) -> void:
 	for bullet: Bullet in _bullets.duplicate():
 		bullet.time += delta
@@ -107,11 +122,12 @@ static func _light() -> StandardMaterial3D:
 static func _spark_light() -> StandardMaterial3D:
 	var material := _light()
 	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	material.albedo_texture = _round_glow()
+	material.albedo_texture = round_glow()
 	return material
 
 
-static func _round_glow() -> GradientTexture2D:
+## A round spot, soft at the edge: the spark, and the puffs of an [Explosion].
+static func round_glow() -> GradientTexture2D:
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color.WHITE)
 	gradient.set_color(1, Color(1.0, 1.0, 1.0, 0.0))

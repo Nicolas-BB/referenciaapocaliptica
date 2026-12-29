@@ -32,6 +32,10 @@ var _left := DropRules.LIFETIME  # server only: s until it goes
 	$Spinner/Smg,
 	$Spinner/Rifle,
 	$Spinner/DoubleBarrel,
+	$Spinner/Sniper,
+	$Spinner/Heavy,
+	$Spinner/Crossbow,
+	$Spinner/Launcher,
 ]
 
 

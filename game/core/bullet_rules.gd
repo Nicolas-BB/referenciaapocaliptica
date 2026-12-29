@@ -17,6 +17,8 @@ static func fires(weapon: int) -> bool:
 			WeaponRules.Weapon.SMG,
 			WeaponRules.Weapon.RIFLE,
 			WeaponRules.Weapon.DOUBLE_BARREL,
+			WeaponRules.Weapon.SNIPER,
+			WeaponRules.Weapon.HEAVY,
 		]
 	)
 

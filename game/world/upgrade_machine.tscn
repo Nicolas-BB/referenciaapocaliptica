@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="11_smg"]
 [ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="12_rifle"]
 [ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="13_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/sniper_model.tscn" id="14_sniper"]
+[ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="15_heavy"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="16_crossbow"]
+[ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="17_launcher"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
 albedo_color = Color(0.2, 0.21, 0.23, 1)
@@ -175,6 +179,22 @@ visible = false
 
 [node name="DoubleBarrel" parent="Guns" instance=ExtResource("13_double")]
 transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="Sniper" parent="Guns" instance=ExtResource("14_sniper")]
+transform = Transform3D(0, 0, 0.9, 0, 0.9, 0, -0.9, 0, 0, 0.16, 0, 0)
+visible = false
+
+[node name="Heavy" parent="Guns" instance=ExtResource("15_heavy")]
+transform = Transform3D(0, 0, 0.95, 0, 0.95, 0, -0.95, 0, 0, 0.14, 0, 0)
+visible = false
+
+[node name="Crossbow" parent="Guns" instance=ExtResource("16_crossbow")]
+transform = Transform3D(0, 0, 0.75, 0, 0.75, 0, -0.75, 0, 0, 0.02, 0, 0)
+visible = false
+
+[node name="Launcher" parent="Guns" instance=ExtResource("17_launcher")]
+transform = Transform3D(0, 0, 1.05, 0, 1.05, 0, -1.05, 0, 0, 0.07, 0, 0)
 visible = false
 
 [node name="Front" type="Marker3D" parent="."]

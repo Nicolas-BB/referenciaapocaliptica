@@ -88,6 +88,22 @@ func pin(material: StringName, center: Vector2, radius: float, width: float, shi
 func strip(
 	material: StringName, path: String, thickness: float, width: float, shift := 0.0
 ) -> void:
+	_side(material, _along(path, thickness), width, thickness * 0.2, 1, shift, 0)
+
+
+## A strip lying flat, as the bow of a crossbow: the soft [param path] is drawn as "right forward",
+## and it goes from [param bottom] to [param top].
+func flat_strip(
+	material: StringName, path: String, thickness: float, bottom: float, top: float
+) -> void:
+	var middle := (bottom + top) / 2.0
+	var place := func(point: Vector2, depth: float) -> Vector3:
+		return Vector3(point.x, middle + depth, -point.y)
+	_prism(material, _along(path, thickness), top - bottom, thickness * 0.2, 1, 0, place)
+
+
+## The outline of a line [param thickness] thick that follows a soft [param path].
+func _along(path: String, thickness: float) -> PackedVector2Array:
 	var points := _soften(points_of(path), 2, true)
 	var outline := PackedVector2Array()
 	var lower := PackedVector2Array()
@@ -99,7 +115,7 @@ func strip(
 		lower.append(points[index] - across)
 	lower.reverse()
 	outline.append_array(lower)
-	_side(material, outline, width, thickness * 0.2, 1, shift, 0)
+	return outline
 
 
 ## "10 20, 30 40" as points.
