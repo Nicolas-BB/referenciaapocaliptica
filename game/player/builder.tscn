@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/builder.gd" id="1_builder"]
+[ext_resource type="PackedScene" path="res://game/world/barrier.tscn" id="2_barrier"]
+[ext_resource type="PackedScene" path="res://game/ui/skill_icon.tscn" id="3_icon"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="4_prompt"]
+[ext_resource type="Texture2D" path="res://assets/ui/skills/barrier.svg" id="5_picture"]
+
+[node name="Builder" type="Node"]
+script = ExtResource("1_builder")
+
+[node name="Barrier" parent="." instance=ExtResource("2_barrier")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Icon" parent="Hud" instance=ExtResource("3_icon")]
+
+[node name="Picture" parent="Hud/Icon" index="1"]
+texture = ExtResource("5_picture")
+
+[node name="Prompt" parent="Hud" instance=ExtResource("4_prompt")]
+
+[editable path="Hud/Icon"]

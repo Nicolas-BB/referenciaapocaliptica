@@ -122,6 +122,7 @@ func _prepare_effects() -> void:
 		Bullets.sample(),
 		Grenades.sample(),
 		HealBeam.sample(),
+		preload("res://game/world/barrier_model.tscn").instantiate() as Node3D,
 	]
 	for effect in effects:
 		effect.position = Vector3.FORWARD * EFFECT_DISTANCE

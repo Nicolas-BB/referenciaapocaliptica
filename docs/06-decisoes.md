@@ -1893,3 +1893,16 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | H69-A | Um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que some 1 s depois da cura |
 | H70-Ok | Pedido do usuário no teste: o quadradinho fica verde enquanto a habilidade está disponível, e cinza enquanto recarrega |
 | D70-A | Os indicadores entram no mesmo PR do raio de cura, e a v0.5.30 sai completa |
+
+## Rodada 158 · Barreira (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K27-A | O primeiro toque no Q mostra a barreira transparente no chão, verde onde cabe e vermelha onde não cabe. O clique coloca, e outro Q cancela |
+| N321-A | 1,1 m de altura: os tiros passam por cima, mas ninguém pula por cima, nem zumbi nem jogador |
+| N322-A | Os zumbis dão a volta, se houver caminho livre. Sem caminho, batem nela até quebrar |
+| N323-A | A explosão do zumbi explosivo e os golpes do tanque tiram da barreira o mesmo dano que tirariam de um jogador |
+| N324-A | A espera começa ao colocar. Só existe uma barreira por João, e uma nova apaga a antiga |
+| N325-A | Não pode em cima de alguém ou de um zumbi, dentro do ônibus nem em portas pagas fechadas. O resto do mapa vale |
+| X292-A | Uma barreira de obra, com faixas laranja e brancas e pés de metal, feita por código, que entorta e racha conforme apanha |
+| H71-A | Quanto ela aguenta aparece só na aparência, e ela pisca nos últimos 5 s |

@@ -122,6 +122,7 @@ var _speed := 0.0  # m/s seen by this PC, averaged (L21-Ok)
 var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one from its start
 var _head_bone := -1
 var _head_top_bone := -1
+var _barrier_wait := HealthRules.FIRST_ATTACK_DELAY  # server only: s until it hits the barrier
 var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
 var _ragdoll := Ragdoll.new()
@@ -394,6 +395,9 @@ func _physics_process(delta: float) -> void:
 		walk = _walk_towards(target.global_position)
 	elif lured:
 		walk = _walk_to_sound()
+	var barrier := _barrier_ahead(walk)
+	if barrier != null:
+		walk = Vector3.ZERO
 	if not _at_opening or entry == null:  # in the opening there is no room to the side
 		walk += _spread()
 	var pace := TrapRules.GAS_PACE if now - _slowed_at <= 1 else 1.0
@@ -405,7 +409,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
 	riding = _bus != null and BusRules.is_inside(_bus.to_local(global_position))
-	_attack(delta * pace)
+	if barrier != null:
+		_was_in_reach = false
+		_hit_barrier(barrier, delta * pace)
+	else:
+		_barrier_wait = HealthRules.FIRST_ATTACK_DELAY
+		_attack(delta * pace)
 
 
 func _show_place() -> void:
@@ -459,6 +468,7 @@ func _attack(delta: float) -> void:
 		target_health != null
 		and target_health.is_standing()
 		and HealthRules.can_reach(global_position, target.global_position)
+		and Barrier.between(get_tree(), global_position, target.global_position) == null
 	)
 	if not in_reach or (_stalker != null and not _stalker.is_charging()):
 		_was_in_reach = false
@@ -477,6 +487,29 @@ func _attack(delta: float) -> void:
 	attacks += 1
 	if _stalker != null:
 		_stalker.withdraw()
+
+
+## Server only: the barrier within reach in the way it goes now, or null. It only goes through one
+## when the way around is too long: see [Barrier] (N322-A).
+func _barrier_ahead(walk: Vector3) -> Barrier:
+	if walk.is_zero_approx() or riding:
+		return null
+	var ahead := global_position + walk.normalized() * BarrierRules.REACH
+	return Barrier.between(get_tree(), global_position, ahead)
+
+
+## Server only: hits [param barrier] as it would hit a player, with the same damage; the kind that
+## bursts lights its fuse (N323-A).
+func _hit_barrier(barrier: Barrier, delta: float) -> void:
+	if _burster != null:
+		_burster.light()
+		return
+	_barrier_wait -= delta
+	if _barrier_wait > 0.0:
+		return
+	_barrier_wait += HealthRules.ATTACK_INTERVAL
+	barrier.take_damage(damage)
+	attacks += 1
 
 
 ## The first sync of a new zombie may send the same value: that is not a hit.
@@ -637,7 +670,8 @@ func _follow_bones() -> void:
 func _walk_towards(goal: Vector3) -> Vector3:
 	var to_goal := goal - global_position
 	to_goal.y = 0.0
-	if to_goal.length() <= ZombieRules.STOP_DISTANCE:
+	var there := to_goal.length() <= ZombieRules.STOP_DISTANCE
+	if there and Barrier.between(get_tree(), global_position, goal) == null:
 		_face(to_goal)
 		return Vector3.ZERO
 	if riding and _bus.trip.is_moving():

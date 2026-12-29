@@ -58,6 +58,7 @@ func _restart() -> void:
 		player.coffees.reset()  # before the health, which fills up to what they allow
 		player.medkits.reset()
 		player.healer.reset()
+		player.builder.reset()
 		player.health.reset()
 		player.wallet.reset()  # N25-A
 		player.gun.reset()  # only the pistol (N31-A), before the respawn fills its ammo
