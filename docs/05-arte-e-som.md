@@ -303,7 +303,7 @@ O repositório é público, então:
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
 | Corneta do grito de guerra | `war_horn.ogg` | [392180 · Battle_horn_1.wav](https://freesound.org/s/392180/) (os 2,2 s do começo, com o volume nivelado; provisória, X296-A) | kirmm | CC0 |
-| Uivo do lobisomem | `werewolf_howl.ogg` | [784596 · werewolf_howl_01](https://freesound.org/s/784596/) (os 7,5 s do começo, com o volume nivelado; X297-A) | superEGsonic | CC0 |
+| Uivo do lobisomem | `werewolf_howl.ogg` | [784596 · werewolf_howl_01](https://freesound.org/s/784596/) (os 7,5 s do começo, com o volume nivelado; X297-A, X298-1) | superEGsonic | CC0 |
 | Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266-A) | kyles | CC0 |
 | Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267-A) | plasterbrain | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |

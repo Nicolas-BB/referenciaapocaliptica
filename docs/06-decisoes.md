@@ -1947,3 +1947,4 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | N341-A | Salta por cima da barreira do João. Arranca as tábuas como os outros, uma a cada 0,75 s |
 | N342-A | R$ 200 pela morte, e sempre deixa um power-up |
 | X297-A | Um uivo que se ouve no mapa todo quando ele aparece, sem texto. O agente procura três uivos livres, e o usuário escolhe |
+| X298-1 | O uivo escolhido é o "werewolf_howl_01", de superEGsonic (CC0) |
