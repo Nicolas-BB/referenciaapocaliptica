@@ -20,7 +20,7 @@ const PERKS: Array[String] = [
 ## (D69-A).
 const SKILLS: Array[String] = [
 	"Cura um colega à distância, ou a si mesma",
-	"",
+	"Arma uma torreta que atira sozinha",
 	"Levanta uma barreira que segura os zumbis",
 	"",
 ]

@@ -5,11 +5,14 @@
 [ext_resource type="PackedScene" path="res://game/ui/skill_icon.tscn" id="3_icon"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="4_prompt"]
 [ext_resource type="Texture2D" path="res://assets/ui/skills/barrier.svg" id="5_picture"]
+[ext_resource type="PackedScene" path="res://game/world/turret.tscn" id="6_turret"]
 
 [node name="Builder" type="Node"]
 script = ExtResource("1_builder")
 
 [node name="Barrier" parent="." instance=ExtResource("2_barrier")]
+
+[node name="Turret" parent="." instance=ExtResource("6_turret")]
 
 [node name="Hud" type="CanvasLayer" parent="."]
 layer = -1

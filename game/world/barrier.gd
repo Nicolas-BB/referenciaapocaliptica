@@ -108,14 +108,21 @@ func nearest(point: Vector3) -> Vector3:
 
 ## True when one fits at [param place], looking at [param new_turn]: on an even floor, on top of
 ## nobody, out of the bus and with no wall between it and [param feet] (N325-A). This one does not
-## count: it goes away.
-func fits(feet: Vector3, place: Vector3, new_turn: float) -> bool:
+## count: it goes away. The [Turret] asks it too, with its own [param size] and [param free], the
+## width in the middle with no walls or furniture.
+func fits(
+	feet: Vector3,
+	place: Vector3,
+	new_turn: float,
+	size := BarrierRules.SIZE,
+	free := BarrierRules.FREE_WIDTH
+) -> bool:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	if bus != null and BusRules.is_inside(bus.to_local(place)):
 		return false
 	var there := Transform3D(Basis(Vector3.UP, new_turn), place)
 	for side: float in [-0.45, 0.0, 0.45]:
-		var across := side * BarrierRules.FREE_WIDTH
+		var across := side * free
 		var floor_point: Variant = _floor_under(there * Vector3(across, 0, 0))
 		if floor_point == null or absf(floor_point.y - place.y) > BarrierRules.FLOOR_STEP:
 			return false
@@ -124,8 +131,8 @@ func fits(feet: Vector3, place: Vector3, new_turn: float) -> bool:
 	ray.exclude = _own_bodies()
 	if not get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 		return false
-	var in_wall := _touches(there, BarrierRules.FREE_WIDTH, WALL_MASK)
-	return not in_wall and not _touches(there, BarrierRules.WIDTH, TAKEN_MASK)
+	var in_wall := _touches(there, Vector3(free, size.y, size.z), WALL_MASK)
+	return not in_wall and not _touches(there, size, TAKEN_MASK)
 
 
 ## The floor under [param point], as the place of a barrier, or [param point] with none near.
@@ -142,13 +149,13 @@ func _floor_under(point: Vector3) -> Variant:
 	return get_world_3d().direct_space_state.intersect_ray(query).get("position")
 
 
-## True when something of [param mask] is in the middle [param width] m of one at [param there].
-func _touches(there: Transform3D, width: float, mask: int) -> bool:
+## True when something of [param mask] is in a box of [param size] on the floor at [param there].
+func _touches(there: Transform3D, size: Vector3, mask: int) -> bool:
 	var box := BoxShape3D.new()
-	box.size = Vector3(width, BarrierRules.HEIGHT - 0.2, BarrierRules.DEPTH)
+	box.size = size - Vector3(0, 0.2, 0)  # clear of the floor
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = box
-	query.transform = there.translated_local(Vector3.UP * (BarrierRules.HEIGHT / 2.0 + 0.1))
+	query.transform = there.translated_local(Vector3.UP * (size.y / 2.0 + 0.1))
 	query.collision_mask = mask
 	query.exclude = _own_bodies()
 	return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()

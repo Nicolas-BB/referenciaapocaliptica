@@ -43,7 +43,7 @@ Ficam como estavam: Grampeador, PLR em Dobro, Fotografia, Café, Segurança, Est
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
 | Usar o kit médico (M6) | Um toque no **H** | N266-A |
-| Habilidade da classe (M6) | Um toque no **Q** liga; outro desliga | K25-A, K26-A |
+| Habilidade da classe (M6) | Um toque no **Q** liga; outro desliga. Na barreira e na torreta, o Q mostra a prévia e o clique coloca | K25-A a K28-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
@@ -664,7 +664,7 @@ As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
 
 ### Habilidades das classes (M6, RF-80)
 
-Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, o Suporte e a Infra têm a sua. As outras estão na rodada 156 do [06-decisoes.md](06-decisoes.md).
+Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegam uma por versão (D69-A): por enquanto, só falta a do Comercial, que está na rodada 156 do [06-decisoes.md](06-decisoes.md).
 
 **O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
 
@@ -711,6 +711,25 @@ As contas ficam em `game/core/heal_rules.gd`, com testes no GUT.
 | Espera | 40 s, a partir da colocação | E25-A, N324-A |
 
 As contas ficam em `game/core/barrier_rules.gd`, com testes no GUT.
+
+#### Torreta, do Dev (E25-A)
+
+- **Colocar** (K28-A): como a barreira, com a mesma prévia, a mesma distância e as mesmas regras de lugar. Ela só precisa de 0,8 m livres (proposto).
+- **Atirar** (N327-A): leva 0,45 s para se armar (proposto, dentro dos 15 s). Depois, gira para o zumbi mais perto que a bala alcança e atira. Paredes, portas fechadas e móveis altos param os tiros; as tábuas das barricadas, não. Por cima da barreira do João, ela atira (proposto). Sem ninguém, balança de um lado para o outro, procurando.
+- **O dano** (N326-A): sem bônus na cabeça (proposto). Os power-ups de dano e de dinheiro em dobro valem para ela. Os tiros não machucam os jogadores.
+- **Os zumbis a ignoram** (N328-A), e ela não tem corpo: zumbis e jogadores passam por ela (proposto). Assim, ela não vira uma parede que ninguém quebra.
+- **O dinheiro** (N329-A): R$ 50 por morte para o Jobis; o acerto não paga.
+- **Uma por Jobis** (N330-A): a espera começa ao colocar. Se ele cair, ela continua atirando; some se ele sair da partida, no recomeço ou se o ônibus passar por cima (proposto).
+- **O que se vê** (X293-A): um tripé com uma arma pequena e uma luz verde em cima, vermelha nos últimos 3 s. No fim, ela se dobra e some. O clarão dos tiros obedece à opção "Luz piscando".
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Dano | 25 por tiro, 4 tiros por segundo | N326-A |
+| Alcance | 15 m, para todos os lados | N327-A |
+| Duração | 15 s | E25-A |
+| Espera | 60 s, a partir da colocação | E25-A, N330-A |
+
+As contas ficam em `game/core/turret_rules.gd`, com testes no GUT.
 
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
@@ -880,6 +899,7 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Máquina de café | O som da compra e o mesmo gole do power-up Café; os colegas ouvem o gole até 15 m, como os passos | RF-70 |
 | Raio de cura | Enquanto a Bia cura; em 3D, até 25 m | RF-80 |
 | Barreira | Ao ser colocada, a cada golpe e ao quebrar, com os sons das tábuas das barricadas (proposto); em 3D, até 25 m | RF-80 |
+| Torreta | O tiro do Marimbondo, mais baixo e mais agudo (X294-A), até 40 m; ao armar e ao dobrar, a trava de uma arma (proposto), até 25 m | RF-80 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
