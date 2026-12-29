@@ -86,12 +86,14 @@ func overclock() -> bool:
 
 ## Server only: a shot or the knife killed [param zombie]; it may leave a power-up where it
 ## fell, unless it was still in the yard or climbing into the bus (N52-A, W17-A, N54-Ok). In the
-## bus, the power-up goes along with it.
+## bus, the power-up goes along with it. The werewolf always leaves one, besides the limit of the
+## wave (N342-A).
 func on_kill(zombie: Zombie) -> void:
-	if not PowerUpRules.drops(_rng.randf(), _dropped, not zombie.is_outside()):
-		return
-	_dropped += 1
-	var where := Bus.landing(get_tree(), zombie.global_position)
+	if not ZombieKinds.leaps(zombie.kind):
+		if not PowerUpRules.drops(_rng.randf(), _dropped, not zombie.is_outside()):
+			return
+		_dropped += 1
+	var where := Bus.landing(get_tree(), zombie.prize_place())
 	spawner.spawn({"kind": PowerUpRules.pick(_rng.randf()), "where": where})
 
 

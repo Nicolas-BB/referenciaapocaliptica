@@ -113,7 +113,7 @@ Decisões do M4 na rodada 31:
 | ~~RF-30~~ | ~~Alma de um gato que guia o jogador~~ (passou para o M7, E17-B) | E1-A |
 | RF-31 | HUD final (vida, munição, dinheiro, onda) | Fases |
 | RF-32 | Sons e música | Fases |
-| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras, desligar a luz piscando, desligar o balanço da câmera e desligar o palavrão no grito do Deploy (escondida até o Deploy sair, D42-A). Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A, N114-A, X210-A |
+| RF-44 | Tela de opções: sensibilidade do mouse, campo de visão, volume, trocar teclas, desligar as sombras, desligar a luz piscando, desligar o balanço da câmera e desligar o palavrão no grito do Megafone (escondida, porque a gravação só tem a palavra leve, X289-Ok). Sai em partes (D21-A): primeiro os ajustes, depois trocar teclas; o volume vem com os sons (RF-32, F28-A) | K3-A, X111-A, X114-A, D21-A, F28-A, N114-A, X210-A |
 | RF-54 | Lanterna: cada jogador tem a sua, e o mapa fica muito escuro | X112-C |
 | RF-55 | Noite com tempestade, no estilo definido na direção artística: luz, sombras, efeitos e texturas (veja o [05-arte-e-som.md](05-arte-e-som.md)) | X108-A |
 | RF-56 | Contador de FPS: o F3 mostra e esconde, também no `.exe` | F27-A |
@@ -124,7 +124,7 @@ Decisões do M5 na rodada 87 (2026-12-21), depois da HUD:
 - uma issue por item (D24-A), nesta ordem (D25-A): sons e música (PES-60) → tipos de zumbi (PES-41) → armas novas (PES-30) → power-ups novos (PES-61) → máquina de melhorar a arma (PES-62) → teste em grupo e release v0.5.0 (PES-63, D26-A). Os sons vêm primeiro, para o que vem depois já nascer com som;
 - a progressão das armas (RF-29) é uma máquina no mapa que melhora a arma da mão, com mais dano e pente maior, por um preço (E14-A). Desde a PES-62, é a impressora 3D "Refatorar", uma peça que qualquer mapa pode receber (X229-A, W50-Ok);
 - ~~2 tipos de zumbi novos, o rápido e o tanque (RF-28, E15-A); o explosivo e o rastejante ficam para depois;~~ (revisto em 2026-12-22, E18) 3 tipos de zumbi novos, o rápido, o tanque e o gordo explosivo (RF-28); o rastejante fica para depois;
-- 2 armas novas, ~~o laser "Craudeeeee"~~ (revisto em 2026-12-22, rodada 115) o Deploy, um megafone que grita "Craudeeeee" num cone à frente, e a Deadline, um leitor de código de barras com o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A, X214-A). As duas saem só na caixa misteriosa (G38-A), ~~cada uma no seu PR (D38-A)~~ (revisto em 2026-12-22, D42-A) a Deadline primeiro, junto com os power-ups novos; o Deploy entra na caixa quando a equipe gravar a voz;
+- 2 armas novas, ~~o laser "Craudeeeee"~~ (revisto em 2026-12-22, rodada 115) o Deploy, um megafone que grita "Craudeeeee" num cone à frente, e a Deadline, um leitor de código de barras com o laser que gruda, juntado com a arma das tarefas (RF-29, E16-A, X214-A). As duas saem só na caixa misteriosa (G38-A), ~~cada uma no seu PR (D38-A)~~ (revisto em 2026-12-22, D42-A) a Deadline primeiro, junto com os power-ups novos; o Deploy entrou na caixa na v0.5.28, com a voz gravada pela equipe (X285-A, G49-A);
 - o gato guia (RF-30) passa para o M7, onde guiar tem um motivo: ele mostra a pista dos puzzles (E17-B, PES-64).
 
 Na rodada 95 (D30-A), entraram duas issues antes dos tipos de zumbi: sons e música (PES-60) → zumbi mais vivo (PES-65, RF-58) → câmera (PES-66, RF-59) → tipos de zumbi (PES-41) → o resto como acima.
@@ -154,8 +154,13 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-70 | Melhorar o próprio jogador (vida, velocidade e recarga) numa máquina de café | N232-Ok, N236-A a N239-A, N251-A, N252-A, W94-A |
 | RF-71 | Metralhadora do teto do ônibus que funciona (tarefa futura, sem data) | X244-B |
 | RF-72 | Skybox (a imagem do céu) e efeitos atmosféricos | W85-Ok |
-| RF-73 | Texturas em tudo (tarefa futura, sem data) | X249-Ok |
+| RF-73 | Texturas em tudo, em duas partes: madeira, metal, tecido e paredes; depois, o resto, com a ambientação | X249-Ok, X283-A, D68-A |
 | RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
+| RF-76 | Caixa misteriosa que às vezes vem vazia e muda de lugar pelo mapa, e as máquinas espalhadas pelas regiões | N315-A, W112-A, W113-A |
+| RF-77 | Mais 8 armas, em duas versões de 4, que só saem na caixa misteriosa. As 4 primeiras: Trovão, Marimbondo, Sertão e Coice. As outras: Gavião, Britadeira, Ferrão e Rojão | G45-A a G51-A |
+| RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A, D71-A, N336-A a N350-A, X297-A, X299-A a X301-Ok |
+| RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
+| RF-80 | Uma habilidade ativa para cada classe, na tecla Q: raio de cura, barreira, torreta e grito de guerra | E25-A, E26-A, K25-A a K29-A, H63-A a H69-A, H70-Ok, H71-A, H72-A, D69-A, D70-A, N317-A a N335-A, X291-A a X296-A |
 
 Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 

@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/player/healer.gd" id="1_healer"]
+[ext_resource type="PackedScene" path="res://game/ui/skill_icon.tscn" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/skills/heal.svg" id="3_picture"]
+[ext_resource type="AudioStream" path="res://assets/sounds/heal_beam.ogg" id="4_sound"]
+[ext_resource type="Script" path="res://game/ui/ally_marks.gd" id="5_marks"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="6_theme"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_healer"]
+properties/0/path = NodePath(".:target_id")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:points")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Material_spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.35, 1, 0.5, 1)
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="BoxMesh" id="Mesh_spark"]
+material = SubResource("Material_spark")
+size = Vector3(0.05, 0.05, 0.001)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[node name="Healer" type="Node"]
+script = ExtResource("1_healer")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_healer")
+
+[node name="Glow" type="CPUParticles3D" parent="."]
+editor_description = "O brilho verde que sobe em volta de quem está sendo curado. A própria pessoa não o vê."
+emitting = false
+amount = 40
+lifetime = 1.1
+mesh = SubResource("Mesh_spark")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.2
+emission_ring_radius = 0.5
+emission_ring_inner_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 5.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 0.9
+color_ramp = SubResource("Gradient_spark")
+
+[node name="OwnSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_sound")
+bus = &"Effects"
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_sound")
+max_distance = 25.0
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Marks" type="Control" parent="Hud"]
+editor_description = "A vida dos colegas feridos, os cantinhos em volta de quem o Q cura e quanto curou. Só a Bia vê."
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("6_theme")
+script = ExtResource("5_marks")
+
+[node name="OwnGain" type="Label" parent="Hud"]
+editor_description = "Quanto ela curou em si mesma, à direita da vida e em cima do quadradinho."
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -130.0
+offset_right = 460.0
+offset_bottom = -94.0
+grow_vertical = 0
+theme = ExtResource("6_theme")
+theme_type_variation = &"HudGain"
+text = "+45"
+vertical_alignment = 1
+
+[node name="Icon" parent="Hud" instance=ExtResource("2_icon")]
+
+[node name="Picture" parent="Hud/Icon" index="1"]
+texture = ExtResource("3_picture")
+
+[editable path="Hud/Icon"]

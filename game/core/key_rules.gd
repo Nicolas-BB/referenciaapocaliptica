@@ -24,6 +24,7 @@ const NAMES: Dictionary[String, String] = {
 	"interact": "Interagir",
 	"toggle_flashlight": "Lanterna",
 	"use_medkit": "Kit médico",
+	"use_skill": "Habilidade da classe",
 	"weapon_1": "Arma 1",
 	"weapon_2": "Arma 2",
 	"weapon_3": "Régua",

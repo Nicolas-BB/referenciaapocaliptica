@@ -4,7 +4,7 @@ extends Control
 ## the flashing lights, the sway of the camera (N114-A) and the word of the Deploy (X210-A). The
 ## main menu and the Esc menu open the same one (U12-A). Each change counts at once (Y13-A), and
 ## the file is written when the screen closes. The keys have a screen of their own (U13-A).
-## The switch of the word stays hidden until the Deploy has its voice (D42-A).
+## The switch of the word stays hidden: the Deploy only has the light one (X289-Ok).
 
 signal closed
 

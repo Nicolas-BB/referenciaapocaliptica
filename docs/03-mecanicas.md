@@ -43,6 +43,7 @@ Ficam como estavam: Grampeador, PLR em Dobro, Fotografia, Café, Segurança, Est
 | Reconstruir barricada (M3) | Segurar **E** | K5-A |
 | Ligar e desligar a lanterna (M5) | Um toque no **F** | N92-A |
 | Usar o kit médico (M6) | Um toque no **H** | N266-A |
+| Habilidade da classe (M6) | Um toque no **Q** liga; outro desliga. Na barreira e na torreta, o Q mostra a prévia e o clique coloca | K25-A a K28-A |
 | Menu (e soltar o mouse) | **Esc** | K1-Ok |
 | Tela cheia ↔ janela | **Alt+Enter** | U3-A |
 | Mostrar ou esconder os FPS (M5) | **F3** | F27-A |
@@ -147,7 +148,7 @@ As regras ficam em `game/core/flashlight_rules.gd`, com testes no GUT.
 - O zumbi persegue e ataca o jogador mais próximo (RF-16). Ele é controlado pelo servidor e visto por todos.
 - **Como ele anda** (Z4-A): segue um mapa de caminhos calculado pelo servidor, então contorna as paredes, o corredor e as caixas, e sobe a rampa e a ladeira. Nas curvas, segue o caminho de perto, sem cortar rente às quinas (Z20-A). Não pula nem escala: se você subir na caixa de 1,5 m, ele espera embaixo.
 - **Quem ele persegue** (Z10-A): o jogador mais perto em linha reta, no mapa inteiro. A escolha é refeita a cada 0,5 s. Enquanto ainda está lá fora, entrando, não persegue ninguém (Z30-A). Desde a PES-47, quem está em outro andar conta como 30 m mais longe.
-- **Em que ele esbarra** (Z11-A): nas paredes, nas Bias e nos outros zumbis. Vários zumbis podem te encurralar num canto.
+- **Em que ele esbarra** (Z11-A): nas paredes e nas Bias. ~~E nos outros zumbis.~~ (revisto em 2026-12-29, N314-Ok) Um zumbi atravessa o outro, então os corredores passam pelos lentos sem enroscar. Para não virarem um só, os que estão a menos de 0,7 m um do outro abrem para os lados, a até 1,5 m/s, sem perder velocidade para a frente. Vários zumbis podem te encurralar num canto.
 - **Para onde ele fica virado** (Z12-A, Z14-A): andando, para onde anda. Perto do alvo, para de frente para ele. Ele vira aos poucos, até 360° por segundo: meia volta leva 0,5 s (N110-A). Enquanto o corpo vira, os pés já vão na direção nova, e o ataque não espera (N127-A).
 - **Golpe** (Z16-A, Z17-A): o zumbi golpeia só o alvo que persegue, quando ele está ao alcance. O primeiro golpe sai um pouco depois de chegar, e os outros seguem num ritmo fixo enquanto o alvo continua ao alcance. Quem decide o golpe e o dano é o servidor (L10-A). Em cima da caixa de 1,5 m, a Bia fica fora do alcance.
 - **Quem está caído fica em paz** (Z18-A): o zumbi só persegue e golpeia quem está em pé.
@@ -263,6 +264,55 @@ Ele só existe na névoa, e é perigoso o bastante para que andar nela a pé sej
 | Quando desiste | Quando o jogador sai da névoa, entra no túnel, sobe no ônibus ou cai | N222-A, W88-A, W89-A |
 | O que rende | Nada: não conta na onda, não dá dinheiro e não deixa power-up | N221-A |
 | Leitor a Laser | Enche a barra em 0,75 s, como no Estagiário | — |
+
+#### Lobisomem (M6, RF-78)
+
+Raro e forte. O uivo avisa o mapa todo de que ele chegou. De longe, ele salta sobre o jogador; de perto, usa as garras.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | Um lobo em pé, de calça rasgada, com 2,10 m | X286-A, altura (proposto) |
+| Velocidade | 7,5 m/s: alcança quem anda, mas não quem corre | N338-A |
+| Vida | 6 vezes a do comum da mesma onda: 960 na onda 10 | N337-A |
+| Quando vem | Um só, nas ondas 10, 13, 16..., no lugar de um comum, também em grupo. Sai do chão ou entra pelas barricadas, como os outros | N336-A |
+| Garras | 30 por golpe, no ritmo dos outros zumbis | N340-A |
+| Salto | De 4 a 9 m do alvo, no mesmo andar. Ele se agacha e rosna por 0,7 s, virado para o alvo, e salta para onde o alvo está nesse momento. Fica 0,6 s no ar, e andar para o lado já desvia | N339-A, tempo no ar (proposto) |
+| Dano do salto | 40 em todos a até 1,5 m de onde ele cai, sem atravessar paredes | N340-A, alcance (proposto) |
+| De novo | Só 6 s depois de cair | N339-A |
+| O que ele salta | A barreira do João e o que for baixo. Paredes, portas fechadas e tábuas o impedem: sem caminho livre, ele corre | N341-A |
+| Tábuas | Uma a cada 0,75 s | N341-A |
+| Reação ao tiro | 5° por tiro, até 10°, como no Segurança | (proposto) |
+| Corpo que leva tiro | 84 cm de largura, até 1,70 m; cabeça de 19 cm de raio; e uma área nos ombros e nos braços | (proposto) |
+| O que rende | R$ 200, com ou sem tiro na cabeça, e sempre um power-up, que não conta no limite de 2 por onda | N342-A, limite (proposto) |
+| Onde cai o power-up | No chão embaixo dele, se morrer no ar, ou do lado de dentro da barricada, se morrer do lado de fora | (proposto) |
+| Ônibus | Não sobe com ele em movimento e não salta em quem está dentro | (proposto) |
+| Leitor a Laser | Enche a barra em 9 s: pela vida, na mesma conta dos outros | (proposto) |
+| Voz | O uivo ao aparecer, ouvido no mapa todo e do lado de onde ele vem; de resto, os sons dos outros, 30% mais graves | X297-A |
+
+Como nos outros zumbis, só paga e deixa power-up quando é um jogador que o mata.
+
+#### Cachorro zumbi (M6, RF-78)
+
+Fraco e muito rápido, sempre em matilha. Um só é fácil; o perigo é ser cercado por todos.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | Grande e magro, de pelo escuro e falhado, costelas marcadas e olhos amarelos, sem sangue | X299-A |
+| Velocidade | 8 m/s: alcança quem anda, mas não quem corre | N347-A |
+| Vida | Um terço da do comum da mesma onda: 47 na onda 8 | N346-A |
+| Quando vem | Nas ondas 8, 11, 14..., nunca nas do lobisomem, no lugar de comuns | N343-A |
+| Quantos | 4 com um jogador, e mais 2 por jogador extra: 10 em grupo de 4 | N344-A |
+| Em que parte da onda | No segundo quarto dela, um a cada 0,1 s. A matilha espera até caber inteira no limite de zumbis vivos | (proposto) |
+| Onde aparece | Todos juntos, perto do mesmo jogador. Na rua, saem do chão lado a lado; no escritório, podem se dividir entre as entradas próximas | N345-A |
+| Mordida | 10, uma a cada 0,7 s. Ele se ergue nas patas de trás para morder | N348-A |
+| Tábuas | Uma a cada 1,5 s, como o comum | N349-A |
+| Corpo que leva tiro | 50 cm de largura, até 80 cm de altura; cabeça de 14 cm de raio; e uma área no tronco, no pescoço e nas pernas | (proposto) |
+| O que rende | R$ 30 pela morte, com ou sem tiro na cabeça. Pode deixar um power-up, como os outros | N350-A |
+| Ônibus | Não sobe com ele em movimento | (proposto) |
+| Leitor a Laser | Enche a barra em 0,5 s, na mesma conta de vida dos outros | (proposto) |
+| Voz | Dois latidos com rosnado, sorteados a cada vez; não faz som ao morrer | X300-A, X301-Ok |
+
+Ele também só paga e deixa power-up quando é um jogador que o mata.
 
 ## Vida da Bia (M2)
 
@@ -390,6 +440,41 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
+### Armas de bala (RF-77, G46-A a G51-A)
+
+Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. São 8, em duas partes. As 4 primeiras:
+
+| O quê | Trovão | Marimbondo | Sertão | Coice | Decisão |
+|---|---|---|---|---|---|
+| O que é | Revólver | Submetralhadora | Fuzil | Escopeta de cano duplo | G45-A |
+| Dano (na cabeça, o dobro) | 90 | 18 | 40 | 8 bolinhas de 30 | G47-A; as 8 bolinhas (proposto) |
+| Pente / reserva | 6 / 36 | 32 / 160 | 30 / 120 | 2 / 24 | G47-A |
+| Tiros por segundo | 2 | 15 | 8 | 2 | G47-A |
+| Gatilho | Um por clique | Segurando | Segurando | Um por clique | (proposto) |
+| Recarga | 2,4 s | 1,8 s | 2,2 s | 2,2 s | (proposto) |
+| Precisão sem mirar / mirando | 2° / exata | 3° / 1° | 3° / exata | 7° / 5° | (proposto) |
+
+As outras 4:
+
+| O quê | Gavião | Britadeira | Ferrão | Rojão | Decisão |
+|---|---|---|---|---|---|
+| O que é | Rifle de precisão | Metralhadora pesada | Besta | Lança-granadas | G45-A |
+| Dano (na cabeça, o dobro, menos no Rojão) | 250 | 35 | 200 | 250 no centro, caindo até 60 a 3,5 m | G50-A |
+| Pente / reserva | 5 / 25 | 100 / 200 | 1 / 20 | 4 / 12 | G50-A |
+| Tiros por segundo | 0,8 | 10 | Um por recarga | 1 | G50-A |
+| Gatilho | Um por clique | Segurando | Um por clique | Um por clique | (proposto) |
+| Recarga | 2,8 s | 5 s | 1,5 s | 3 s | G50-A; Gavião e Rojão (proposto) |
+| Precisão sem mirar / mirando | 5° / exata | 4° / 1,5° | 2° / exata | 1° / exata | (proposto) |
+
+- **A luneta do Gavião** (G50-A): mirar aproxima 4 vezes (proposto), com a tela preta em volta da lente. A arma some da tela, e o mouse fica mais lento na mesma medida. Recarregar tira a luneta.
+- **O peso da Britadeira** (G50-A): com ela na mão, você anda e corre 20% mais devagar. O slide não muda (proposto).
+- **A flecha do Ferrão** (G50-A): atravessa até 3 zumbis em linha, com o dano inteiro em cada um, e a besta recarrega sozinha depois do tiro. A flecha fica presa na parede por 6 s (proposto) e não dá para pegá-la de volta.
+- **A granada do Rojão** (G50-A): voa num arco, a 30 m/s, e explode no primeiro toque, ou depois de 5 s no ar (proposto). Só machuca zumbis, sem bônus na cabeça. Paredes e portas fechadas protegem, e os objetos soltos são empurrados. Paga R$ 50 por morte; o acerto não paga, como no Leitor a Laser (proposto).
+- **A explosão do Rojão** (proposto): uma bola de fogo que vira fumaça, com faíscas. Com "Luz piscando" desligada, ficam só a fumaça e as faíscas.
+- **Sem munição à venda:** nenhuma das 8 está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
+- **O tiro** (proposto; menos no Ferrão e no Rojão, que não têm bala): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. Com "Luz piscando" desligada nas Opções, o clarão some em todas as armas (X287-A), porque as automáticas piscam mais de 3 vezes por segundo. O dano é na hora: o risco é só visual.
+- **O coice** (proposto): o Trovão, o Coice, o Gavião e o Rojão levantam muito a arma, e as automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
+
 ### Leitor a Laser, o leitor de código de barras (PES-30, X214-A, X257)
 
 Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras com um laser que **gruda** num zumbi e enche uma barra em cima dele. Com a barra cheia, o zumbi explode em papéis.
@@ -407,7 +492,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança) | N165-A |
+| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança), 9 s (lobisomem, proposto), 0,5 s (cachorro, proposto) | N165-A |
 | Alcance | 20 m | N166-A |
 | Distância da mira | 3° para grudar, 10° para continuar grudado, contados da borda do corpo | (proposto) |
 | Barra sem laser | Espera 2 s e esvazia em 3 s, se estiver cheia | N167-A (os 3 s: proposto) |
@@ -422,7 +507,7 @@ As contas ficam em `game/core/deadline_rules.gd`, com testes.
 
 Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na primeira palavra e depois **grita** "...Craudeeeee", causando dano num cone à frente enquanto o grito dura (rodada 115). "Craudeeeee" é só o apelido; na tela, ela se chama "Megafone" (era "Deploy").
 
-**Ainda não sai no jogo** (D42-A): o código está pronto, mas ela só entra na caixa quando a equipe gravar a voz. Até lá, a chave do palavrão fica escondida nas Opções.
+~~**Ainda não sai no jogo** (D42-A)~~ (revisto em 2026-12-29) Sai na caixa desde a v0.5.28, com a voz gravada pela equipe (X285-A).
 
 - **Carregar** (N162-A): segurar o botão esquerdo por 1 s, e o grito sai sozinho. Soltar antes cancela, sem gastar munição. Um anel em volta da mira enche nesse tempo (H43-A). Para gritar de novo, é preciso soltar e apertar outra vez.
 - **O que cancela a carga** (N170-A): trocar de arma, usar a régua ou cair. O R também cancela, e recarrega. Abrir o menu cancela.
@@ -432,7 +517,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um megafone que carrega na pri
 - **Dinheiro** (G40-A, G37-A): R$ 10 por zumbi atingido, uma vez por grito, e R$ 50 por morte.
 - **O que se vê** (X207-A): ondas laranja saindo do megafone. Os colegas também as veem.
 - **O que se ouve** (L27-A, X209-A): só a voz, com efeito de megafone (X208-A). Todos por perto ouvem, até 40 m, e a voz para se a carga for cancelada ou o grito, cortado.
-- **A primeira palavra** (X210-A, X211-A): "Caralho..." de fábrica, ou "Caraca..." com a chave "Palavrão no grito do Megafone" desligada nas Opções. A chave vale para tudo o que aquele PC toca, inclusive o grito dos colegas.
+- **A primeira palavra** (X210-A, X211-A): ~~"Caralho..." de fábrica, com uma chave nas Opções para trocar~~ (revisto em 2026-12-29, X289-Ok) "Caraca...", que toca sempre enquanto o megafone carrega. A gravação não tem palavrão, então a chave fica escondida nas Opções.
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -527,12 +612,15 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
-- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) a Daily (40%), a Sprint (40%) ou a Deadline (20%), mesmo que você já tenha a arma. Quando o Deploy entrar: Daily 35%, Sprint 35%, Deploy 15% e Deadline 15%. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto nas G48-A, G49-A e G51-A) Trovão 13%, Marimbondo 13%, Escopeta 11%, Metralhadora 11%, Sertão 10%, Coice 9%, Ferrão 8%, Gavião 7%, Britadeira 6%, Leitor a Laser 5%, Megafone 4% e Rojão 3%, mesmo que você já tenha a arma. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
-- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
+- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas que podem sair se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
-- **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
-- **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
+- **Às vezes vem vazia** (RF-76, N315-A): os 3 primeiros sorteios em cada lugar sempre dão arma. Depois, cada sorteio tem 20% de chance de não dar nada: o dinheiro volta inteiro para quem pagou, e a caixa muda de lugar.
+- **Como ela muda** (proposto): vazia, a caixa fica 3 s parada; no último segundo, afunda no chão, e sobe em 1 s no lugar novo, que nunca é o mesmo. A contagem dos 3 sorteios garantidos recomeça ali. Nesse tempo, quem pagou lê "Vazia! Seu dinheiro voltou", e os outros, "Caixa vazia".
+- **No mapa** (~~W12-A, W13-A~~, W112-A): 5 lugares, um sorteado no começo de cada partida: a copa do escritório, a recepção, a loja do posto, a Central de Dados e o centro comercial (antes, o shopping), ao ar livre, ao lado da loja de brinquedos (proposto). Os lugares são marcadores soltos: qualquer mapa pode ter os seus, e com um só (ou nenhum) a caixa nunca vem vazia nem se muda.
+- **O facho de luz** (W112-A): uma coluna dourada no céu em cima da caixa, vista do mapa inteiro. Ela começa acima dos telhados, a 12 m da caixa (proposto), então não aparece dentro dos prédios. Na névoa, fica mais fraca.
+- **Nova partida:** a caixa volta a ficar livre, num lugar sorteado, junto com as portas e as barricadas.
 
 As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 
@@ -580,6 +668,15 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 | Grampeador Turbo | 50 | 18 / ∞ |
 | Escopeta Turbo | 30 por bolinha | 9 / 45 |
 | Metralhadora Turbo | 60 | 45 / 180 |
+| Trovão Turbo | 180 | 9 / 54 |
+| Marimbondo Turbo | 36 | 48 / 240 |
+| Sertão Turbo | 80 | 45 / 180 |
+| Coice Turbo | 60 por bolinha | 3 / 36 |
+| Gavião Turbo | 500 | 8 / 38 |
+| Britadeira Turbo | 70 | 150 / 300 |
+| Ferrão Turbo | 400 | 2 / 30 |
+| Rojão Turbo | 500 no centro, caindo até 120 a 3,5 m | 6 / 18 |
+| Megafone Turbo | 100 por golpe, 800 no grito inteiro | 6 / 30 |
 | Leitor a Laser Turbo | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
 
 - **Como funciona** (N197-A): a até 1,5 m, em pé, um toque no E paga e a arma entra na máquina. Ela trabalha por 3 s, e outro toque no E pega a arma de volta, com a munição cheia. Nesse tempo, a pessoa usa a outra arma; se só tinha aquela, fica com a régua (e, se cair, não atira).
@@ -589,7 +686,7 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 - **Com o Café,** os efeitos somam: no Leitor a Laser Turbo, a barra enche 4 vezes mais rápido.
 - **Visual** (X230-A): o nome ganha "Turbo" (era "2.0"), e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
 - **Textos:** **[E]** "Melhorar Metralhadora · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi melhorada" e "Nenhuma arma para melhorar", sem tecla; para quem pagou, "Melhorando..." e depois **[E]** "Pegar Metralhadora Turbo"; para os outros, "Oficina ocupada".
-- **No mapa** (W49-A): no escritório 1, encostada no vidro da varanda, depois da P1. O mapa cinza também tem uma, na Sala 1.
+- **No mapa** (~~W49-A~~, W113-A): ~~no escritório 1, encostada no vidro da varanda, depois da P1~~ na Central de Dados, encostada na parede. O mapa cinza também tem uma, na Sala 1.
 - **Nova partida:** a máquina volta a ficar livre.
 
 As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, com testes no GUT.
@@ -610,9 +707,95 @@ Cada personagem tem a sua classe, com duas vantagens (N233-A, N234-B, N244-A). D
 - **Dois reanimando a mesma pessoa:** vale a classe de quem está mais perto dela.
 - **Arma no chão:** a arma do Jobis cai com toda a munição. Quem é de outra classe pega só o que cabe na sua reserva.
 - **Arma melhorada:** a reserva maior do Jobis vale por cima da melhoria (Metralhadora Turbo: 270).
-- **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe e as duas vantagens.
+- **Na tela** (H58-A): só no menu, embaixo do personagem, com o nome da classe, as duas vantagens e a habilidade, se a classe já tiver a dela.
 
 As contas ficam em `game/core/class_rules.gd`, com testes no GUT.
+
+### Habilidades das classes (M6, RF-80)
+
+Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habilidade na tecla **Q** (K25-A). Elas chegaram uma por versão (D69-A), da v0.5.30 à v0.5.33.
+
+**O quadradinho** (H64-A, H70-Ok): ao lado da barra de vida, com o desenho da habilidade e a tecla. Fica verde enquanto dá para usar e durante o uso, e cinza durante a espera, quando vai enchendo. Some para quem está no chão. As 4 classes usam o mesmo.
+
+#### Raio de cura, do Suporte (E25-A, H63-A)
+
+- **Curar um colega:** um toque no Q puxa o aparelho de cura, e o raio gruda no colega mais perto da mira, a até 15° dela (proposto). Depois disso, não é preciso continuar mirando.
+- **Curar a si mesma** (N317-A): sem nenhum colega na mira, ela vira o aparelho para si e se cura pela metade. Com a vida cheia, o Q não faz nada; ao encher, a cura para.
+- **Parar** (K26-A): outro toque no Q. O raio também solta se o colega cair, ou ficar longe demais ou atrás de uma parede por mais de 0,5 s (proposto).
+- **A espera é proporcional** (N318-A): quem usou 3 s espera 12,5 s.
+- **Colega caído não é curado** (N319-A): reanimar continua sendo de perto, com o E.
+- **Enquanto cura** (N320-A): dá para andar, agachar e pular, mas não para correr, atirar, mirar, recarregar, tomar café nem usar o kit médico. Um golpe de régua ou uma troca de arma interrompe a cura. Uma recarga em andamento é cancelada (proposto).
+- **Soma com a cura natural:** quem não leva golpes há 8 s recebe as duas.
+- **O que se vê** (X291-A): um feixe verde-claro que se curva do aparelho até o peito do colega, e pontos verdes que sobem em volta de quem é curado. A própria pessoa curada vê só o feixe, mais fraco perto dos olhos, e a vida subindo.
+- **Quem o Q vai curar** (H65-A): quatro cantinhos verdes em volta do peito do colega, quando o Q está pronto e ele está ao alcance e perto da mira. Durante a cura, eles fecham e ficam presos nele. Sem cantinhos, o Q cura a própria Bia.
+- **A vida dos colegas** (H66-A a H68-A): só a Bia vê, embaixo do nome de cada um, uma barrinha que vai do verde ao amarelo e ao vermelho, a qualquer distância e através das paredes. De longe, o nome e a barrinha param de encolher num tamanho mínimo, para dar para ler (proposto). Com a vida cheia ou no chão, a barrinha some.
+- **Quanto curou** (H69-A): um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que cresce durante a cura e some 1 s depois. Conta só o que o raio curou, sem a cura natural (proposto).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Alcance | 10 m | E25-A |
+| Cura no colega | 20 de vida por segundo, até 120 | E25-A |
+| Cura em si | 10 de vida por segundo, até 60 | N317-A |
+| Duração | Até 6 s | E25-A |
+| Espera | Até 25 s, proporcional ao uso | E25-A, N318-A |
+
+As contas ficam em `game/core/heal_rules.gd`, com testes no GUT.
+
+#### Barreira, da Infra (E25-A)
+
+- **Colocar** (K27-A): o primeiro toque no Q mostra a barreira transparente, 2 m à frente do João e de frente para ele: verde onde cabe, vermelha onde não cabe. O clique coloca, e outro Q cancela. Enquanto escolhe, ele anda e corre, mas não atira, mira nem recarrega (proposto).
+- **Onde não cabe** (N325-A): em cima de alguém ou de um zumbi, na abertura de uma barricada, dentro do ônibus, numa porta fechada, num chão com degrau ou do outro lado de uma parede. As pontas podem entrar em paredes e móveis, desde que o 1,2 m do meio esteja livre (proposto): sem isso, ela não fecharia uma passagem mais estreita que ela.
+- **O que ela segura** (N321-A): zumbis e jogadores, e ninguém pula por cima. Em pé, os tiros passam por cima; agachado, batem nela. Os tiros e as granadas dos jogadores não a machucam (proposto).
+- **O que os zumbis fazem** (N322-A): dão a volta, se houver caminho. Sem caminho, ou se a volta for mais de 40 m maior (proposto), batem nela até quebrar. Quem está atrás dela não leva o golpe.
+- **O dano** (N323-A): cada golpe tira dela o mesmo que tiraria de um jogador (o tanque, 50). O zumbi explosivo acende ao chegar nela, e a explosão tira de 20 a 80, pela distância.
+- **O ônibus** a quebra ao passar por cima (proposto).
+- **Uma por João** (N324-A): a nova apaga a antiga, e a espera começa ao colocar. Ela some quando ele sai da partida e no recomeço, mas continua de pé se ele cair.
+- **O que se vê** (X292-A, H71-A): uma barreira de obra, com faixas laranja e brancas e pés de metal, que entorta e racha conforme apanha. Nos últimos 5 s, ela pisca. Não há barrinha de vida.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Tamanho | 2 m de largura e 1,1 m de altura | E25-A, N321-A |
+| Resistência | 300 de dano | E25-A |
+| Duração | 30 s | E25-A |
+| Espera | 40 s, a partir da colocação | E25-A, N324-A |
+
+As contas ficam em `game/core/barrier_rules.gd`, com testes no GUT.
+
+#### Torreta, do Dev (E25-A)
+
+- **Colocar** (K28-A): como a barreira, com a mesma prévia, a mesma distância e as mesmas regras de lugar. Ela só precisa de 0,8 m livres (proposto).
+- **Atirar** (N327-A): leva 0,45 s para se armar (proposto, dentro dos 15 s). Depois, gira para o zumbi mais perto que a bala alcança e atira. Paredes, portas fechadas e móveis altos param os tiros; as tábuas das barricadas, não. Por cima da barreira do João, ela atira (proposto). Sem ninguém, balança de um lado para o outro, procurando.
+- **O dano** (N326-A): sem bônus na cabeça (proposto). Os power-ups de dano e de dinheiro em dobro valem para ela. Os tiros não machucam os jogadores.
+- **Os zumbis a ignoram** (N328-A), e ela não tem corpo: zumbis e jogadores passam por ela (proposto). Assim, ela não vira uma parede que ninguém quebra.
+- **O dinheiro** (N329-A): R$ 50 por morte para o Jobis; o acerto não paga.
+- **Uma por Jobis** (N330-A): a espera começa ao colocar. Se ele cair, ela continua atirando; some se ele sair da partida, no recomeço ou se o ônibus passar por cima (proposto).
+- **O que se vê** (X293-A): um tripé com uma arma pequena e uma luz verde em cima, vermelha nos últimos 3 s. No fim, ela se dobra e some. O clarão dos tiros obedece à opção "Luz piscando".
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Dano | 25 por tiro, 4 tiros por segundo | N326-A |
+| Alcance | 15 m, para todos os lados | N327-A |
+| Duração | 15 s | E25-A |
+| Espera | 60 s, a partir da colocação | E25-A, N330-A |
+
+As contas ficam em `game/core/turret_rules.gd`, com testes no GUT.
+
+#### Grito de guerra, do Comercial (E25-A)
+
+- **Gritar** (K29-A): um toque no Q, mesmo correndo, atirando ou recarregando. No chão, ele não grita.
+- **Quem recebe** (N331-A, N335-A): ele e todos a até 10 m naquele instante, através de paredes e mesmo caídos. O bônus acompanha a pessoa pelos 8 s, para onde ela for. Quem só assiste à partida não recebe.
+- **O que fica mais forte** (N332-A): todo dano da pessoa nos zumbis. O Leitor a Laser enche a barra 25% mais rápido (proposto). A armadilha de fogo e o ônibus não são de ninguém, e não mudam.
+- **Dois gritos não somam** (N333-A): o segundo recomeça os 8 s. Com o power-up de dano, que mata com qualquer golpe, o grito não muda nada.
+- **O que se vê** (X295-A, H72-A): uma onda dourada que cresce no chão até os 10 m, em 0,7 s (proposto). A arma e a régua de quem recebeu brilham em dourado, no lugar do azul das melhoradas, e todos veem. Quem recebeu também vê um símbolo de duas setas à direita da habilidade, que esvazia nos 8 s.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Bônus | 25% mais dano | E25-A |
+| Alcance | 10 m | E25-A |
+| Duração | 8 s | E25-A |
+| Espera | 45 s, a partir do grito | E25-A, N334-A |
+
+As contas ficam em `game/core/rally_rules.gd`, com testes no GUT.
 
 ### Máquina de café, para melhorar o próprio jogador (M6, RF-70)
 
@@ -633,7 +816,7 @@ Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peç
 - **Perder** (N239-A): quem é eliminado (vira espectador) perde um nível de cada. Quem cai e é reanimado não perde nada. Numa partida nova, todos começam do zero.
 - **Na tela** (H57-A): uma xícara pequena para cada bebida comprada, à direita do número da vida, com 1 a 3 pontinhos. Coração, raio e seta em volta são a vida, a velocidade e a recarga, com as mesmas cores dos botões.
 - **Textos:** **[E]** "Expresso nível 1 · +5% de velocidade · R$ 2.000" (vermelho sem dinheiro) e "Expresso já está no nível 3", sem tecla.
-- **No mapa** (W94-A): na copa do escritório, no andar de cima, encostada no vidro; dentro da loja do posto e do data center, na parede à esquerda de quem entra pela porta da frente; e na lanchonete do centro comercial.
+- **No mapa** (W94-A, W113-A): ~~na copa do escritório, no andar de cima, encostada no vidro;~~ dentro da loja do posto e do data center, na parede à esquerda de quem entra pela porta da frente; e na lanchonete do centro comercial.
 
 As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
 
@@ -749,7 +932,9 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 |---|---|---|
 | Tiro do Grampeador, da Daily e da Sprint | Cada tiro. Os da Sprint se sobrepõem, 10 por segundo | PES-60, parte 1 |
 | Tiro dos colegas | O mesmo, em 3D, saindo do corpo deles, até 40 m (N101-A) | PES-60, parte 1 |
-| Recarga | No começo de cada recarga, em qualquer arma | PES-60, parte 1 |
+| Tiro das armas de bala | Cada uma tem o seu, quase todos gravados de armas de verdade. O do Gavião já traz o ferrolho | RF-77 |
+| Explosão do Rojão | Quando a granada explode; em 3D, até 60 m | RF-77 |
+| Recarga | No começo de cada recarga, em qualquer arma. As armas de bala têm cada uma a sua, que para se a recarga for interrompida | PES-60, parte 1; RF-77 |
 | Clique sem munição | Um clique no gatilho com o pente e a reserva vazios | PES-60, parte 1 |
 | Régua no ar e no zumbi | Cada golpe; o do zumbi junto, quando o golpe acerta | PES-60, parte 1 |
 | Gemido do zumbi | De tempos em tempos, enquanto está vivo: cada zumbi sorteia uma espera de 4 a 10 s entre um gemido e outro, e um dos dois gemidos (N100-A, N102-A). No máximo 6 gemem ao mesmo tempo (N103-A) | PES-60, parte 2 |
@@ -773,11 +958,15 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 | Lanterna | Um clique ao ligar e ao desligar (N124-A) | PES-60, parte 4 |
 | Menus | Um clique em cada botão e chave das telas; passar o mouse não faz som (X175-A) | PES-60, parte 4 |
 | Música do menu | Em loop no menu principal, no volume "Música"; some em 1 s quando a partida começa e volta quando o jogador volta ao menu (N125-A) | PES-60, parte 4 |
-| Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A). Ainda sem a gravação (D42-A) | PES-30 |
+| Deploy | A primeira palavra durante a carga e o "...Craudeeeee" durante o grito; para se um dos dois for interrompido (L27-A, X209-A) | PES-30; v0.5.28 |
 | Bipe da Deadline | Enquanto o laser está grudado, cada vez mais rápido (X218-A, X222) | PES-30 |
 | Estouro da Deadline | Quando a barra enche e o zumbi explode; em 3D, até 40 m (X219-A, X223) | PES-30 |
 | Impressora "Refatorar" | O motor trabalhando durante os 3 s e um "plim" quando a arma fica pronta; em 3D, até 25 m | PES-62 |
 | Máquina de café | O som da compra e o mesmo gole do power-up Café; os colegas ouvem o gole até 15 m, como os passos | RF-70 |
+| Raio de cura | Enquanto a Bia cura; em 3D, até 25 m | RF-80 |
+| Barreira | Ao ser colocada, a cada golpe e ao quebrar, com os sons das tábuas das barricadas (proposto); em 3D, até 25 m | RF-80 |
+| Torreta | O tiro do Marimbondo, mais baixo e mais agudo (X294-A), até 40 m; ao armar e ao dobrar, a trava de uma arma (proposto), até 25 m | RF-80 |
+| Grito de guerra | Uma corneta, até a equipe gravar o grito (X296-A); em 3D, até 40 m | RF-80 |
 
 **Até onde se ouve** (3D): a chuva até 25 m da varanda (N121-A) e o trovão no mapa todo; a lanterna dos colegas até 10 m (N124-A); os tiros e a voz do Deploy dos colegas até 40 m (N101-A); os bipes da Deadline dos colegas até 25 m (L28-A); os zumbis até 25 m (N104-A); a pancada, o cair e o reanimado dos colegas até 40 m (N108-B); os passos dos colegas até 15 m (N107-A); a porta, a caixa e as tábuas até 25 m (N117-A). Os seus próprios sons tocam sem posição.
 
@@ -877,9 +1066,9 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
   | Efeitos | O volume dos sons do jogo, de 0% a 100%, de 5 em 5% | 100% | F29-B, F30-A |
   | Música | O volume da música, de 0% a 100%, de 5 em 5% | 50% | F29-B, F30-A |
   | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
-  | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A |
+  | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago nem clarão dos tiros, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A, X287-A |
   | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
-  | Palavrão no grito do Megafone | Ligado ou desligado. Desligado, a primeira palavra vira "Caraca...", só neste PC | Ligado | X210-A, X211-A, X212-A |
+  | ~~Palavrão no grito do Megafone~~ (escondida, X289-Ok) | Só volta se a equipe gravar a versão com palavrão | | X210-A, X211-A, X212-A |
   | Teclas | Abre a tela de teclas | | U13-A |
   | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).
@@ -914,7 +1103,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 ```
 
 - **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), entre a parede preta e a mesa, de frente para o salão.
-- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A impressora "Refatorar" (PES-62) fica no escritório 1, encostada no vidro da varanda (W49-A). ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
+- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, um dos 5 lugares da caixa misteriosa (W112-A). ~~A impressora "Refatorar" (PES-62) fica no escritório 1, encostada no vidro da varanda (W49-A).~~ (a Oficina foi para a Central de Dados, W113-A) ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
 - **Os dois escritórios** (W37-A) são caixas de vidro com molduras pretas, como no escritório de verdade. Elas têm 3,1 m de altura e são abertas em cima (W40-A): um tiro por cima do vidro passa, mas ninguém consegue pular para o outro lado. Entre eles há uma divisória de vidro inteira, sem passagem. Cada um tem uma saída só, para a passagem, então dá para ficar encurralado lá dentro. No escritório 2, os zumbis também entram pela varanda, por um vidro quebrado (W41-A). ~~Uma janela de vidro acima do balcão dele dá para a copa, e deixa ver a caixa misteriosa antes de pagar a P2.~~ (revisto na PES-46) Entre ele e a copa, a divisória é igual à dos escritórios: de vidro, baixa e aberta em cima (W42-A). Ela deixa ver a copa antes de pagar a P2.
 - **A P2** (W42-A) fica no fim da passagem, numa moldura preta da altura dos vidros. Acima dela não há parede, então a porta abre descendo pelo chão.
 - **A parede da varanda, no salão** (W47-A, X107-A), é quase toda de vidro, como no escritório de verdade: 3 portas de correr de 3,4 m de altura, com molduras pretas finas, puxador e pilares cinza-claros entre elas. Cada porta tem uma folha quebrada, por onde os zumbis entram, e uma folha inteira, mais estreita. O vidro fica do lado de fora da parede, e os jogadores param na linha dos pilares. No alto de cada porta há uma persiana preta enrolada, só visual.
@@ -1083,7 +1272,7 @@ O gerador, ao lado da loja, está sem combustível. Há **3 galões** vermelhos 
 | O quê | Valor | Decisão |
 |---|---|---|
 | Pegar | Um toque no E, a até 1,5 m, um galão por pessoa | N277-A; o resto é (proposto) |
-| Carregando | Só anda: não corre, não atira, não usa a régua, o kit nem o café. A arma some da mão | N277-A; não correr é (proposto) |
+| Carregando | Só anda: não corre, não atira, não usa a régua, o kit nem o café. A arma some da mão. Das habilidades, só o grito de guerra funciona | N277-A; não correr e as habilidades são (proposto) |
 | Soltar | Um clique; o galão fica no chão, onde a pessoa está | (proposto) |
 | Despejar | Segurar o E por 3 s a até 1,8 m do gerador, uma pessoa por vez. Soltar a tecla recomeça os 3 s | (proposto) |
 | Quem cai ou sai da partida | O galão fica no chão, onde a pessoa estava | (proposto) |
@@ -1133,7 +1322,7 @@ O armário de rede fica na copa, na parede de tijolinho, ao lado da porta (o lug
 | Teclas | 10, com 1,5 s para cada | N282-A |
 | Quais | Sorteadas entre Q, W, E, R, A, S, D e F, nunca a mesma duas vezes seguidas | (proposto) |
 | Errar ou demorar | Volta 2 teclas; a próxima vem 0,8 s depois | N283-A; demorar valer como erro e os 0,8 s são (proposto) |
-| Enquanto aperta | Só olha em volta: não anda, não atira, não usa o kit nem reanima | (proposto) |
+| Enquanto aperta | Só olha em volta: não anda, não atira, não usa o kit nem reanima. A tecla da habilidade (Q) vale só como resposta | (proposto) |
 | Sair | Atirar | (proposto) |
 | Cair, sair da partida ou desistir | As teclas já feitas ficam, e outra pessoa continua dali | N281-A; ficarem é (proposto) |
 | Ninguém no teclado | 3 teclas seguidas sem apertar nada liberam o armário | (proposto) |

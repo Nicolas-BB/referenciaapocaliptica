@@ -14,7 +14,6 @@
 [ext_resource type="Shader" path="res://game/world/brick.gdshader" id="12_brick"]
 [ext_resource type="Script" path="res://game/world/rain.gd" id="13_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="14_rain_sound"]
-[ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
 [ext_resource type="PackedScene" path="res://game/world/reception.tscn" id="16_reception"]
 [ext_resource type="PackedScene" path="res://game/world/office_street.tscn" id="17_street"]
 [ext_resource type="Script" path="res://game/world/walk_map.gd" id="18_walk_map"]
@@ -22,10 +21,11 @@
 [ext_resource type="Script" path="res://game/world/wall_cover.gd" id="20_wall_cover"]
 [ext_resource type="Shader" path="res://game/world/night_sky.gdshader" id="21_night_sky"]
 [ext_resource type="Texture2D" path="res://assets/sky/night.png" id="22_night"]
-[ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="23_coffee_machine"]
 [ext_resource type="PackedScene" path="res://game/world/medkit_cabinet.tscn" id="24_medkit_cabinet"]
 [ext_resource type="PackedScene" path="res://game/world/internet_rack.tscn" id="25_internet_rack"]
+[ext_resource type="Texture2D" path="res://assets/textures/paint.webp" id="25_paint"]
 [ext_resource type="Script" path="res://game/world/internet_lights.gd" id="26_internet_lights"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="26_wood"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lit"]
 albedo_color = Color(0.9, 0.9, 0.88, 1)
@@ -87,20 +87,36 @@ shader = ExtResource("11_cement")
 shader_parameter/stains = SubResource("NoiseTexture2D_stains")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
-albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("25_paint")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
-albedo_color = Color(0.72, 0.72, 0.7, 1)
+albedo_color = Color(0.81, 0.81, 0.79, 1)
+albedo_texture = ExtResource("25_paint")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceiling"]
-albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("25_paint")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_brick"]
 shader = ExtResource("12_brick")
 shader_parameter/stains = SubResource("NoiseTexture2D_stains")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_green"]
-albedo_color = Color(0.2, 0.5, 0.25, 1)
+albedo_color = Color(0.23, 0.56, 0.28, 1)
+albedo_texture = ExtResource("25_paint")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
 albedo_color = Color(0.08, 0.08, 0.09, 1)
@@ -119,7 +135,11 @@ albedo_color = Color(0.9, 0.97, 1, 0.7)
 roughness = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.45, 0.3, 0.18, 1)
+albedo_color = Color(0.47, 0.35, 0.25, 1)
+albedo_texture = ExtResource("26_wood")
+roughness = 0.6
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_mullion"]
 material = SubResource("StandardMaterial3D_black")
@@ -883,11 +903,9 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 4.2)
 [node name="MysteryBox" parent="." instance=ExtResource("4_mystery_box")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)
 
-[node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.05, -0.54, -1.95)
-
-[node name="CoffeeMachine" parent="." instance=ExtResource("23_coffee_machine")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.4, -0.54, -6.72)
+[node name="BoxSpot" type="Marker3D" parent="." groups=["box_spots"]]
+editor_description = "Um dos lugares da caixa misteriosa (W112-A), encostado na parede e virado para +Z. Qualquer peça do mapa pode ter o seu."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)
 
 [node name="InternetRack" parent="." instance=ExtResource("25_internet_rack")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, -0.54, -7.25)

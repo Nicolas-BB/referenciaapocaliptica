@@ -3,8 +3,9 @@ extends CharacterBody3D
 ## A zombie: chases its target along the navigation map of the server (Z4-A).
 ## Only the server moves it (L10-A); the Synchronizer node sends its position and rotation
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
-## It collides with the walls, the players and the other zombies (Z11-A), and it neither
-## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
+## It collides with the walls and the players (Z11-A), and goes through the other zombies, only
+## opening to the side (N314); it neither jumps nor climbs. It is on physics layer 3 (zombies), the
+## one the shots see (N8-A).
 ## Within reach of its target, it hits it (Z16-A, Z17-A).
 ## It appears outside, in the yard of an entry, and first walks in through it in a straight
 ## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
@@ -21,7 +22,8 @@ extends CharacterBody3D
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
 ## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
-## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker].
+## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker]; and one
+## leaps over the players: see [Leaper]. The dogs come in a pack: see [Horde].
 ## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 ## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
@@ -39,6 +41,12 @@ const GROWLS: Array[AudioStream] = [
 	preload("res://assets/sounds/zombie_growl_2.ogg"),
 	preload("res://assets/sounds/zombie_growl_3.ogg"),
 ]
+## The dog barks in the place of the moans and the growls (X300-A, X301).
+const BARKS: Array[AudioStream] = [
+	preload("res://assets/sounds/hound_bark_1.ogg"),
+	preload("res://assets/sounds/hound_bark_2.ogg"),
+]
+const BARK_PITCH := 0.08  # each dog is up to this much higher or lower than another
 const DEATH_SOUND := preload("res://assets/sounds/zombie_death.ogg")
 const SOUND_UNIT_SIZE := 5.0  # m: full volume up to here, then softer up to ZOMBIE_RANGE
 
@@ -121,6 +129,7 @@ var _speed := 0.0  # m/s seen by this PC, averaged (L21-Ok)
 var _shown := -1  # the ZombieRules.Clip on the screen; -1 plays the next one from its start
 var _head_bone := -1
 var _head_top_bone := -1
+var _barrier_wait := HealthRules.FIRST_ATTACK_DELAY  # server only: s until it hits the barrier
 var _moan_wait := 0.0  # s until it tries to moan again (N102-A)
 var _flinch := Flinch.new()
 var _ragdoll := Ragdoll.new()
@@ -134,6 +143,7 @@ var _skeleton: Skeleton3D
 var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
 var _burster: Burster = null  # only for the kind that bursts (N148-A)
 var _stalker: Stalker = null  # server only: of the kind of the fog (N220-A)
+var _leaper: Leaper = null  # only for the werewolf (N339-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -151,6 +161,8 @@ func _ready() -> void:
 		sound.max_distance = SoundRules.ZOMBIE_RANGE
 		sound.unit_size = SOUND_UNIT_SIZE
 		sound.pitch_scale = ZombieKinds.pitch(kind)  # X188-A
+	if ZombieKinds.hunts_in_pack(kind):
+		_moan.pitch_scale *= randf_range(1.0 - BARK_PITCH, 1.0 + BARK_PITCH)
 	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
 	var body: CapsuleShape3D = ZombieBody.body_shape(kind)
 	$Shape.shape = body
@@ -170,7 +182,8 @@ func _ready() -> void:
 	if ZombieBody.has_arm_area(kind):
 		_arms = ArmArea.new()
 		add_child(_arms)
-		_arms.build(_skeleton, ZombieBody.MODELS[kind].arm_area)
+		var data: Dictionary = ZombieBody.MODELS[kind]
+		_arms.build(_skeleton, data.arm_area, data.get("limbs", ArmArea.LIMBS))
 	if ZombieKinds.bursts(kind):
 		_burster = Burster.new()
 		_burster.name = "Burster"  # the same on every PC, for its messages
@@ -178,6 +191,11 @@ func _ready() -> void:
 		_burster.build(self, _skeleton)
 	if ZombieKinds.is_extra(kind) and multiplayer.is_server():
 		_stalker = Stalker.new(self, get_tree().get_first_node_in_group(Fog.GROUP) as Fog)
+	if ZombieKinds.leaps(kind):
+		_leaper = Leaper.new()
+		_leaper.name = "Leaper"  # the same on every PC, for its messages
+		add_child(_leaper)
+		_leaper.build(self)
 	_eyes.build(kind, _skeleton)  # after the belly, which paints the whole body
 	overload.name = "Overload"  # the same on every PC, for its message
 	overload.build(self, _head)
@@ -197,7 +215,8 @@ func _ready() -> void:
 	_was_riding = riding
 	if rise_left > 0.0:
 		_sink()
-		growl()
+		if _leaper == null:  # that one howls
+			growl()
 	if dead:
 		_lie_down()
 
@@ -221,6 +240,8 @@ func _process(delta: float) -> void:
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
 	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.run_from(kind))
+	if _leaper != null and _leaper.clip() != -1:
+		clip = _leaper.clip() as ZombieRules.Clip
 	if clip != _shown:
 		_play(clip)
 	_clips.speed_scale = _leg_speed(clip)
@@ -266,6 +287,20 @@ func lure(point: Vector3) -> void:
 ## or hanging on to the bus. A power-up left there would be lost (W17-A).
 func is_outside() -> bool:
 	return entry != null or is_climbing() or _fell_off
+
+
+## Server only: where what it leaves when it dies falls: on the floor under it or, still in the
+## yard, inside its entry, where the players get to it.
+func prize_place() -> Vector3:
+	if entry != null:
+		return entry.inside_position()
+	return _leaper.floor_place() if _leaper != null else global_position
+
+
+## Server only, once per physics frame: turns to [param point], little by little.
+func look_to(point: Vector3) -> void:
+	var way := point - global_position
+	_face(Vector3(way.x, 0.0, way.z))
 
 
 ## Server only: true from the moment it grabs the bus until it stands inside.
@@ -328,9 +363,13 @@ func flinch(parts: Array, direction: Vector3) -> void:
 		_flinch.hit(part, direction)
 
 
-## The sound of an attack, on this PC.
+## The sound of an attack, on this PC. The bites come faster than a bark ends: the dog finishes the
+## one it is in.
 func growl() -> void:
-	_say(GROWLS.pick_random())
+	if not ZombieKinds.hunts_in_pack(kind):
+		_say(GROWLS.pick_random())
+	elif not _moan.playing:
+		_moan_among(BARKS)
 
 
 ## It burst, on this PC: nothing of the body is left, and its voice stops. The sticky notes on
@@ -382,6 +421,9 @@ func _physics_process(delta: float) -> void:
 	var lured := now - _lured_at <= 1
 	if lured:
 		target = _player_too_close()
+	if _leaper != null and _leaper.work(delta):
+		_was_in_reach = false
+		return
 	if _burster != null and _burster.is_lit():
 		if _burster.burn(delta):
 			take_damage(health)  # nobody earns for it
@@ -393,6 +435,11 @@ func _physics_process(delta: float) -> void:
 		walk = _walk_towards(target.global_position)
 	elif lured:
 		walk = _walk_to_sound()
+	var barrier := _barrier_ahead(walk)
+	if barrier != null:
+		walk = Vector3.ZERO
+	if not _at_opening or entry == null:  # in the opening there is no room to the side
+		walk += _spread()
 	var pace := TrapRules.GAS_PACE if now - _slowed_at <= 1 else 1.0
 	velocity.x = walk.x * pace
 	velocity.z = walk.z * pace
@@ -402,7 +449,12 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= Movement.GRAVITY * delta
 	move_and_slide()
 	riding = _bus != null and BusRules.is_inside(_bus.to_local(global_position))
-	_attack(delta * pace)
+	if barrier != null:
+		_was_in_reach = false
+		_hit_barrier(barrier, delta * pace)
+	else:
+		_barrier_wait = HealthRules.FIRST_ATTACK_DELAY
+		_attack(delta * pace)
 
 
 func _show_place() -> void:
@@ -445,7 +497,7 @@ func _fall_off() -> void:
 
 ## Server only. Hits only its target: the first hit comes
 ## [constant HealthRules.FIRST_ATTACK_DELAY] after it gets within reach, then one every
-## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A). The kind that
+## [method ZombieKinds.attack_interval] while it stays there (Z16-A, Z17-A). The kind that
 ## bursts lights its fuse instead (N148-A).
 func _attack(delta: float) -> void:
 	var target_health: Health = null
@@ -456,6 +508,7 @@ func _attack(delta: float) -> void:
 		target_health != null
 		and target_health.is_standing()
 		and HealthRules.can_reach(global_position, target.global_position)
+		and Barrier.between(get_tree(), global_position, target.global_position) == null
 	)
 	if not in_reach or (_stalker != null and not _stalker.is_charging()):
 		_was_in_reach = false
@@ -469,11 +522,34 @@ func _attack(delta: float) -> void:
 	_attack_wait -= delta
 	if _attack_wait > 0.0:
 		return
-	_attack_wait += HealthRules.ATTACK_INTERVAL
+	_attack_wait += ZombieKinds.attack_interval(kind)
 	target_health.take_damage(damage)
 	attacks += 1
 	if _stalker != null:
 		_stalker.withdraw()
+
+
+## Server only: the barrier within reach in the way it goes now, or null. It only goes through one
+## when the way around is too long: see [Barrier] (N322-A).
+func _barrier_ahead(walk: Vector3) -> Barrier:
+	if walk.is_zero_approx() or riding:
+		return null
+	var ahead := global_position + walk.normalized() * BarrierRules.REACH
+	return Barrier.between(get_tree(), global_position, ahead)
+
+
+## Server only: hits [param barrier] as it would hit a player, with the same damage; the kind that
+## bursts lights its fuse (N323-A).
+func _hit_barrier(barrier: Barrier, delta: float) -> void:
+	if _burster != null:
+		_burster.light()
+		return
+	_barrier_wait -= delta
+	if _barrier_wait > 0.0:
+		return
+	_barrier_wait += ZombieKinds.attack_interval(kind)
+	barrier.take_damage(damage)
+	attacks += 1
 
 
 ## The first sync of a new zombie may send the same value: that is not a hit.
@@ -494,7 +570,8 @@ func _set_dead(value: bool) -> void:
 	if dead and is_node_ready():
 		_lie_down()
 		_moan.stop()
-		if $Model.visible:  # it did not burst
+		# Not the one that burst, nor the dog: the last moan is of a person.
+		if $Model.visible and not ZombieKinds.hunts_in_pack(kind):
 			_say(DEATH_SOUND, SoundRules.DEATH_DB)
 
 
@@ -504,12 +581,17 @@ func _moan_now_and_then(delta: float) -> void:
 	if _moan_wait > 0.0:
 		return
 	_moan_wait = SoundRules.moan_wait(randf())
+	_moan_among(BARKS if ZombieKinds.hunts_in_pack(kind) else MOANS)
+
+
+## One of [param sounds], if not too many are moaning or barking (N103-A).
+func _moan_among(sounds: Array[AudioStream]) -> void:
 	var moaning := 0
 	for zombie: Zombie in get_tree().get_nodes_in_group(GROUP):
 		if zombie._moan.playing:
 			moaning += 1
 	if SoundRules.can_moan(moaning):
-		_moan.stream = MOANS.pick_random()
+		_moan.stream = sounds.pick_random()
 		_moan.play()
 
 
@@ -566,7 +648,7 @@ func _play(clip: ZombieRules.Clip) -> void:
 		_clips.pause()  # limp from the pose it had
 		_shown = clip
 		return
-	var clip_name: String = CLIP_NAMES[clip]
+	var clip_name: String = CLIP_NAMES.get(clip, Leaper.CLIP_NAMES.get(clip, ""))
 	match clip:
 		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
 			_clips.play(ZombieBody.OWN_WALK, BLEND)
@@ -589,7 +671,7 @@ func _leg_speed(clip: ZombieRules.Clip) -> float:
 		ZombieRules.Clip.WALK:
 			return ZombieRules.play_speed(_speed, ZombieBody.MODELS[kind].feet)
 		ZombieRules.Clip.RUN:
-			return ZombieRules.play_speed(_speed, ZombieBody.RUN_FEET)
+			return ZombieRules.play_speed(_speed, ZombieBody.run_feet(kind))
 	return 1.0
 
 
@@ -598,6 +680,8 @@ func _leg_speed(clip: ZombieRules.Clip) -> float:
 ## place and only the server moves it. The clip is the same for every zombie: the first one
 ## fixes it, and the next ones find no drift left.
 func _walk_in_place() -> void:
+	if ZombieBody.has_own_walk(kind):
+		return  # it never shows this one
 	var walk := _clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK])
 	var track := walk.find_track(ZombieBody.HIPS_TRACK, Animation.TYPE_POSITION_3D)
 	if track == -1:
@@ -634,7 +718,8 @@ func _follow_bones() -> void:
 func _walk_towards(goal: Vector3) -> Vector3:
 	var to_goal := goal - global_position
 	to_goal.y = 0.0
-	if to_goal.length() <= ZombieRules.STOP_DISTANCE:
+	var there := to_goal.length() <= ZombieRules.STOP_DISTANCE
+	if there and Barrier.between(get_tree(), global_position, goal) == null:
 		_face(to_goal)
 		return Vector3.ZERO
 	if riding and _bus.trip.is_moving():
@@ -646,6 +731,22 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
 	return to_corner.normalized() * speed
+
+
+## Server only: to the side, away from the other zombies on top of it (N314). The one that is
+## bursting stays where it is.
+func _spread() -> Vector3:
+	if _burster != null and _burster.is_lit():
+		return Vector3.ZERO
+	var places: Array[Vector3] = []
+	var own := 0
+	for zombie: Zombie in get_tree().get_nodes_in_group(GROUP):
+		if zombie == self:
+			own = places.size()
+		elif zombie.dead or zombie.is_climbing():
+			continue
+		places.append(zombie.global_position)
+	return ZombieRules.spread(places, own, -global_basis.z)
 
 
 ## Up to its own distance from the sound that calls it, then it stands there, facing it.

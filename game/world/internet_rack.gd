@@ -24,6 +24,8 @@ const FRONT := 0.46  # m from the wall to the front of the cabinet
 const LOW_PITCH := 0.7  # of the tone of the first key; the last one is the highest
 const HIGH_PITCH := 1.5
 
+static var _taken_on := -1  # the physics frame of the last key it took, on this PC
+
 ## Set by the server only. The peer id of who is at it, or 0.
 var user := 0
 ## The keys done so far.
@@ -81,6 +83,11 @@ static func is_used_by(tree: SceneTree, peer_id: int) -> bool:
 		if puzzle is InternetRack and (puzzle as InternetRack).user == peer_id:
 			return true
 	return false
+
+
+## True when the key tapped in this frame was for a cabinet, on this PC, also the one that ends it.
+static func took_key() -> bool:
+	return _taken_on == Engine.get_physics_frames()
 
 
 func clear() -> void:
@@ -210,6 +217,7 @@ func _input(event: InputEvent) -> void:
 			_send(_request_leave)
 		return
 	get_viewport().set_input_as_handled()
+	_taken_on = Engine.get_physics_frames() + 1  # the engine counts a tap in the next one
 	if letter == 0 or _answered == turn:
 		return  # between two keys, nothing counts
 	_answered = turn
