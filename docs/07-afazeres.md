@@ -30,6 +30,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Arte do data center, com a armadilha de gás (RF-50, N258-A, D56-A, N267-A a N270-A, X258-A, X259-A, W96-A, v0.5.19)
 - [x] Arte do shopping, com a armadilha de som (RF-50, N258-A, D56-A, N271-A a N274-A, X261-A, X262-A, W97-A, v0.5.20)
 - [x] Sons definitivos do motor do ônibus e do sinal dos avisos (X264-A, X265-A, v0.5.21)
+- [x] Texturas compactadas, para gastar menos memória de vídeo nos PCs fracos (D65-A, v0.5.22)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
 

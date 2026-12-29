@@ -1806,3 +1806,11 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
 | X266-A | O motor é um ônibus escolar velho e chacoalhando |
 | X267-A | O sinal tem duas notas, a segunda mais grave |
+
+## Rodada 150 · Memória de vídeo (2026-12-29)
+
+As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
+
+| Código | Decisão |
+|---|---|
+| D65-A | Compactar as texturas antigas (personagens, zumbis, armas e móveis), num PR só para isso |
