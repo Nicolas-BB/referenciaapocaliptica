@@ -122,6 +122,7 @@ func _prepare_effects() -> void:
 		Bullets.sample(),
 		Grenades.sample(),
 		HealBeam.sample(),
+		RallyWave.sample(),
 		preload("res://game/world/barrier_model.tscn").instantiate() as Node3D,
 		preload("res://game/world/turret_model.tscn").instantiate() as Node3D,
 	]

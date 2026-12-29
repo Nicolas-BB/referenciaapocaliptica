@@ -27,7 +27,7 @@ O João tem a **barreira**, também no **Q**: o primeiro toque mostra onde ela v
 
 O Jobis tem a **torreta**, que se coloca do mesmo jeito que a barreira. Por 15 s, ela atira sozinha no zumbi mais perto, até 15 m, para todos os lados, mas não através de paredes. Os zumbis não a atacam, e cada morte dela paga R$ 50 a ele. A luz em cima fica vermelha quando faltam 3 s. Só uma por vez, e a espera é de 60 s.
 
-A habilidade do Coronel chega na próxima versão.
+O Coronel tem o **grito de guerra**: um toque no **Q**, e ele e todos a até 10 m causam 25% mais dano por 8 s, para onde forem. Uma onda dourada mostra o alcance, e a arma de quem recebeu brilha em dourado. A espera é de 45 s.
 
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
@@ -127,7 +127,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Usar o kit médico | H |
-| Habilidade da classe (menos o Coronel, por enquanto) | Q |
+| Habilidade da classe | Q |
 | Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |
@@ -141,4 +141,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton e MadPanCake (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), miksmusic (CC BY-NC 3.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish, KVV_Audio e EminYILDIRIM (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd, tkane0512, rammbostein, Ali_6868, LeMudCrab, Kinoton, MadPanCake e kirmm (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Voz do Megafone: equipe da Referência Digital. Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

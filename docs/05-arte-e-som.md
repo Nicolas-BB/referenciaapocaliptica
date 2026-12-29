@@ -194,6 +194,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **O aparelho de cura** (RF-80, X291-A), também feito por código: uma pistola branca, com uma cruz verde em cada lado e atrás, um tanque verde em cima e três pontas em volta da boca. O feixe é verde-claro, para não se confundir com o azul das armas Turbo.
 - **A barreira da Infra** (RF-80, X292-A), feita por código: duas tábuas com faixas laranja e brancas gastas, em dois cavaletes de metal. As rachaduras são desenhadas por um shader e crescem com o dano, enquanto as tábuas entortam e um cavalete tomba. Ela usa os sons das tábuas das barricadas.
 - **A torreta do Dev** (RF-80, X293-A, X294-A), feita por código: um tripé de metal que se estica, uma arma pequena com escudo e caixa de munição, e uma luz verde em cima, vermelha nos últimos 3 s. O tiro é o do Marimbondo, mais baixo e mais agudo.
+- **O grito de guerra** (RF-80, X295-A, H72-A), feito por código: um anel e uma cortina baixa de luz dourada que crescem no chão, o brilho dourado das armas e o símbolo de duas setas para cima.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
 - **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
 - **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
@@ -299,6 +300,7 @@ O repositório é público, então:
 | Última tábua | `board_break.ogg` | [723974 · Wooden Door breaks](https://freesound.org/s/723974/) | Saladsounds | CC0 |
 | Tábua pregada | `board_nail.ogg` | [707864 · Hammer on Wood](https://freesound.org/s/707864/) (sem os 0,24 s quase mudos do começo) | L.i.Z.e.L.l.E_+ | CC0 |
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
+| Corneta do grito de guerra | `war_horn.ogg` | [392180 · Battle_horn_1.wav](https://freesound.org/s/392180/) (os 2,2 s do começo, com o volume nivelado; provisória, X296-A) | kirmm | CC0 |
 | Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266-A) | kyles | CC0 |
 | Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267-A) | plasterbrain | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |

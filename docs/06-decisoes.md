@@ -1919,3 +1919,17 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | N330-A | A espera de 60 s começa ao colocar. Só existe uma torreta por Jobis |
 | X293-A | Um tripé de metal com uma arma pequena e uma luz verde em cima, feito por código. A luz fica vermelha nos últimos 3 s, e ela se dobra no fim |
 | X294-A | O som do tiro é o de uma arma que já está no jogo, mais baixo e mais agudo |
+
+## Rodada 160 · Grito de guerra (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K29-A | Um toque no Q e pronto: o Coronel grita sem parar o que está fazendo |
+| N331-A | Quem está a até 10 m na hora do grito, incluindo ele, fica com o bônus os 8 s inteiros, mesmo se afastando. Paredes não atrapalham |
+| N332-A | O bônus vale para todo dano da pessoa: tiros, régua, explosões, Megafone e a torreta do Jobis |
+| N333-A | Dois gritos não somam: o segundo recomeça os 8 s |
+| N334-A | A espera de 45 s começa no grito |
+| N335-A | Os colegas no chão também recebem |
+| X295-A | Uma onda dourada sai do Coronel pelo chão até os 10 m, e a arma de quem recebeu brilha em dourado |
+| H72-A | Um símbolo dourado pequeno perto da vida, que esvazia nos 8 s, sem texto |
+| X296-A | A equipe grava um grito curto, de 1 a 2 s. Até lá, toca uma corneta livre da internet, e a versão não espera |

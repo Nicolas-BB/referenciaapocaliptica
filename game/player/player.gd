@@ -101,8 +101,10 @@ var _sway := CameraSway.new()  # how the camera follows the body (RF-59)
 @onready var medkits: Medkits = $Medkits
 ## The healing beam, the skill of the Support. Belongs to the server too (RF-80).
 @onready var healer: Healer = $Healer
-## The barrier, the skill of the Infra. Belongs to the server too (RF-80).
+## The barrier of the Infra and the turret of the Dev. Belongs to the server too (RF-80).
 @onready var builder: Builder = $Builder
+## The war cry of the Sales, and its bonus, for anybody. Belongs to the server too (RF-80).
+@onready var rally: Rally = $Rally
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
 ## Her flashlight, turned on and off with F (N92-A).

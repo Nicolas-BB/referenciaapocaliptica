@@ -130,6 +130,8 @@ game/player/builder.tscn    a barreira da Infra e a torreta do Dev: o Q, a prév
 game/world/turret.tscn      a torreta no chão: alvo, tiros, tempo, som e aparência
 game/world/ghost_look.gd    a prévia transparente, verde ou vermelha
 game/core/turret_rules.gd   os números da torreta, a ordem dos alvos e a conta da mira
+game/player/rally.tscn      o grito de guerra do Comercial e o bônus de quem o recebe: o Q, a onda, o som e o símbolo
+game/core/rally_rules.gd    os números do grito de guerra e a conta do dano com o bônus
 game/world/barrier.tscn     a barreira no chão: vida, tempo, colisão, caminho dos zumbis, som e aparência
 game/core/barrier_rules.gd  os números da barreira e a conta de quem passa por ela
 game/ui/skill_icon.tscn     o quadradinho da habilidade, igual para todas as classes
@@ -504,6 +506,13 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O servidor escolhe o alvo e atira:** a cada 0,2 s, procura o zumbi mais perto que uma bala alcança, com a mesma linha dos tiros dos jogadores (`ShotLine`). O dano passa pelo `Gun.hit` do Jobis, que já cuida do dinheiro e dos power-ups.
 - **O que vai pela rede:** o `Synchronizer` manda o lugar, a mira (até 16 vezes por segundo), o aviso de fim e se ela está de pé. Cada tiro é uma mensagem que pode se perder sem problema: só mostra o clarão, a bala e o som.
 - **Ela não tem corpo:** ninguém esbarra nela, então ela não fecha passagens nem muda o caminho dos zumbis.
+
+#### Grito de guerra (RF-80)
+
+- **O nó `Rally`** da `player.tscn` pertence ao servidor e existe em todos os jogadores, porque qualquer um pode receber o bônus; só o do Comercial responde ao Q.
+- **O servidor decide quem recebe**, marca o `boosted` de cada um e o desliga no fim. O `Synchronizer` manda essa marca a todos, e uma mensagem recomeça a contagem dos 8 s em cada PC, que só serve para o símbolo.
+- **O dano:** tudo o que um jogador faz a um zumbi passa pelo `Gun.hit`, e o bônus entra só ali. A exceção é a barra do Leitor a Laser, que cada PC enche por conta própria (`Overload`) e consulta a mesma marca.
+- **O brilho dourado** é o mesmo shader do brilho azul das armas melhoradas (`UpgradeGlow`), com outra cor.
 
 #### Nomes no código (X257)
 
