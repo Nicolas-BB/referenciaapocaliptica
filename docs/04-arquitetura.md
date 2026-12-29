@@ -203,6 +203,7 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 
 ### Pistola e tiro (M2)
 
+- **Motor de física** (D66-A): o **Jolt**, que já vem no Godot, escolhido no `project.godot` (`physics/3d/physics_engine`). É a parte que calcula o que esbarra em quê. O padrão do Godot gastava, por zumbi, umas dez vezes mais para andar no cenário: com 20 zumbis perto do jogador, o PC de desenvolvimento fazia 6 FPS, e com o Jolt faz 69.
 - **Camadas de física** (F8-A): são "andares" que separam o que colide com o quê, com nomes no `project.godot`: **1 `world`** (o mapa), **2 `players`** (as Bias) e **3 `zombies`**. As Bias esbarram em tudo, e os zumbis, em tudo menos nos outros zumbis (N314-Ok; a conta que os abre para os lados é a `ZombieRules.spread`, só no servidor). Já o tiro só "vê" as camadas 1 e 3. Por isso ele atravessa os colegas (N8-A). Desde a PES-34, a cabeça do zumbi também fica na camada 3, como uma área (veja "Zumbi animado"). Desde a PES-28, a camada **4 `player_blockers`** guarda as barreiras das entradas: só as Bias (em pé ou caídas) esbarram nela, então os zumbis e os tiros passam (F16-A). E a camada **5 `barricades`** guarda as tábuas: só os zumbis esbarram nela, então as Bias e os tiros não a veem (N33-A). Desde a PES-37, a camada **6 `props`** guarda os objetos que se mexem, que não bloqueiam ninguém (veja "Os objetos que se mexem").
 - **Como sai um tiro** (L10-A, L12-A):
   1. O PC do dono confere munição, cadência e recarga (`WeaponRules`) e sorteia a direção dentro do cone da precisão.

@@ -1820,3 +1820,18 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | Código | Decisão |
 |---|---|
 | N314-Ok | Os zumbis não colidem mais uns com os outros: os corredores enroscavam nos lentos. Os que ficam em cima um do outro abrem para os lados, sem perder velocidade para a frente (a menos de 0,7 m, a até 1,5 m/s) |
+
+## Rodada 152 · Física, baú que muda de lugar, armas, zumbis e ambientação (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D66-A | Trocar o motor de física do Godot pelo Jolt, antes do teste em grupo: com 20 zumbis perto do jogador, o FPS no PC de desenvolvimento era 6 |
+| D67-A | Ordem: Jolt → caixa que muda de lugar → armas → zumbis novos → teste em grupo → M7 → ambientação |
+| W111-A | A ambientação vem uma região por versão, começando pelo posto, com marca inventada. Das fotos do usuário: posto com cobertura grande, faixa colorida e totem de preços; ruas com árvores fechando por cima, meio-fio e mato; estrada com morros e árvores nas margens; casas de telhado laranja ao longe |
+| N315-A | Os 3 primeiros sorteios da caixa sempre dão arma. Depois, há 20% de chance de vir vazia: o dinheiro volta, e ela muda de lugar |
+| W112-A | 5 lugares para a caixa: escritório, recepção, posto, Central e shopping. Ela começa num sorteado, e um facho de luz no céu mostra onde está |
+| W113-A | A Oficina vai para a Central de Dados, e a máquina de café sai do escritório (as das outras regiões ficam) |
+| G45-A | Mais 8 armas, em duas versões de 4: revólver, submetralhadora, fuzil e escopeta de cano duplo; depois, rifle de precisão, metralhadora pesada, besta e lança-granadas |
+| G46-A | São armas de verdade, com nomes inventados |
+| N316-A | Dois zumbis novos: o cachorro, rápido e fraco, em matilha; e o lobisomem, raro e forte, que salta sobre o jogador |
+| X282-A | O usuário gera os modelos na Meshy, com os prompts do agente |
