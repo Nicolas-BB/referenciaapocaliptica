@@ -678,6 +678,9 @@ Além das duas vantagens, que são a passiva (E26-A), cada classe ganha uma habi
 - **Enquanto cura** (N320-A): dá para andar, agachar e pular, mas não para correr, atirar, mirar, recarregar, tomar café nem usar o kit médico. Um golpe de régua ou uma troca de arma interrompe a cura. Uma recarga em andamento é cancelada (proposto).
 - **Soma com a cura natural:** quem não leva golpes há 8 s recebe as duas.
 - **O que se vê** (X291-A): um feixe verde-claro que se curva do aparelho até o peito do colega, e pontos verdes que sobem em volta de quem é curado. A própria pessoa curada vê só o feixe, mais fraco perto dos olhos, e a vida subindo.
+- **Quem o Q vai curar** (H65-A): quatro cantinhos verdes em volta do peito do colega, quando o Q está pronto e ele está ao alcance e perto da mira. Durante a cura, eles fecham e ficam presos nele. Sem cantinhos, o Q cura a própria Bia.
+- **A vida dos colegas** (H66-A a H68-A): só a Bia vê, embaixo do nome de cada um, uma barrinha que vai do verde ao amarelo e ao vermelho, a qualquer distância e através das paredes. De longe, o nome e a barrinha param de encolher num tamanho mínimo, para dar para ler (proposto). Com a vida cheia ou no chão, a barrinha some.
+- **Quanto curou** (H69-A): um "+45" verde ao lado da barrinha, ou da vida da Bia quando ela se cura, que cresce durante a cura e some 1 s depois. Conta só o que o raio curou, sem a cura natural (proposto).
 
 | O quê | Valor | Decisão |
 |---|---|---|

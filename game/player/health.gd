@@ -92,10 +92,14 @@ func heal() -> void:
 
 
 ## Server only: the healing beam gives her [param amount] (RF-80). It adds up with the regen.
-func mend(amount: float) -> void:
-	if is_standing() and not frozen:
-		_exact = minf(full(), _exact + amount)
-		health = int(_exact)
+## Returns how much of it she took: less than all when she is almost full.
+func mend(amount: float) -> float:
+	if not is_standing() or frozen:
+		return 0.0
+	var before := _exact
+	_exact = minf(full(), _exact + amount)
+	health = int(_exact)
+	return _exact - before
 
 
 func is_full() -> bool:

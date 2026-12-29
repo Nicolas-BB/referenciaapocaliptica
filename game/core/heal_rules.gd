@@ -15,6 +15,11 @@ const BLOCKED_TIME := 0.5  # s with a wall in between, or too far, before the be
 const LIFT_TIME := 0.2  # s for the device to come up, and the same to go down
 const CHEST := 1.2  # m over the feet, where the beam goes; crouched, a third less
 const CROUCHED_CHEST := 0.8
+const GAIN_TIME := 1.0  # s with the "+45" on the screen after the beam (H69-A)
+const GAIN_FADE := 0.3  # s, the last ones, when it fades
+const LIFE_FULL := Color(0.3, 0.9, 0.4)  # the bar of a colleague (H66-A)
+const LIFE_HALF := Color(1.0, 0.8, 0.2)
+const LIFE_LOW := Color(1.0, 0.2, 0.15)
 
 
 static func has_beam(character: int) -> bool:
@@ -57,3 +62,16 @@ static func pick(origin: Vector3, forward: Vector3, chests: Array[Vector3]) -> i
 ## while she heals (H64-A).
 static func shade(healing: bool, used: float, wait_left: float) -> float:
 	return clampf(used / TIME if healing else wait_left / WAIT, 0.0, 1.0)
+
+
+## The color of the bar of a colleague with [param share] of her health, from 0 to 1: green, then
+## yellow at half, then red (H66-A).
+static func life_color(share: float) -> Color:
+	if share >= 0.5:
+		return LIFE_HALF.lerp(LIFE_FULL, minf(share * 2.0 - 1.0, 1.0))
+	return LIFE_LOW.lerp(LIFE_HALF, maxf(share * 2.0, 0.0))
+
+
+## How visible the "+45" is, from 0 to 1, with [param left] s to go (H69-A).
+static func gain_alpha(left: float) -> float:
+	return clampf(left / GAIN_FADE, 0.0, 1.0)

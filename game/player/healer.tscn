@@ -4,11 +4,16 @@
 [ext_resource type="PackedScene" path="res://game/ui/skill_icon.tscn" id="2_icon"]
 [ext_resource type="Texture2D" path="res://assets/ui/skills/heal.svg" id="3_picture"]
 [ext_resource type="AudioStream" path="res://assets/sounds/heal_beam.ogg" id="4_sound"]
+[ext_resource type="Script" path="res://game/ui/ally_marks.gd" id="5_marks"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="6_theme"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_healer"]
 properties/0/path = NodePath(".:target_id")
 properties/0/spawn = true
 properties/0/replication_mode = 2
+properties/1/path = NodePath(".:points")
+properties/1/spawn = true
+properties/1/replication_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="Material_spark"]
 transparency = 1
@@ -63,6 +68,33 @@ bus = &"Effects"
 
 [node name="Hud" type="CanvasLayer" parent="."]
 layer = -1
+
+[node name="Marks" type="Control" parent="Hud"]
+editor_description = "A vida dos colegas feridos, os cantinhos em volta de quem o Q cura e quanto curou. Só a Bia vê."
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("6_theme")
+script = ExtResource("5_marks")
+
+[node name="OwnGain" type="Label" parent="Hud"]
+editor_description = "Quanto ela curou em si mesma, à direita da vida e em cima do quadradinho."
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -130.0
+offset_right = 460.0
+offset_bottom = -94.0
+grow_vertical = 0
+theme = ExtResource("6_theme")
+theme_type_variation = &"HudGain"
+text = "+45"
+vertical_alignment = 1
 
 [node name="Icon" parent="Hud" instance=ExtResource("2_icon")]
 

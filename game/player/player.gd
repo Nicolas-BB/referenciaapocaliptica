@@ -156,6 +156,11 @@ static func of_peer(tree: SceneTree, peer_id: int) -> Player:
 	return null
 
 
+## The middle of the name over her head, in the world.
+func tag_position() -> Vector3:
+	return _name_tag.global_position
+
+
 ## Server only: back to [param at], standing, with full ammo, at the start of a new match or
 ## back from spectator (N17-A, N22-A, N31-A). Each PC moves its own player (L1-A), so the
 ## server asks the owner.

@@ -1,6 +1,6 @@
 extends GutTest
 ## Tests for the healing beam of the Support, in game/core/heal_rules.gd (RF-80, E25-A, N317-A to
-## N319-A, H64-A).
+## N319-A, H64-A, H66-A, H69-A).
 
 const EYES := Vector3(0.0, 1.6, 0.0)
 
@@ -49,3 +49,15 @@ func test_the_icon_empties_while_healing_and_fills_during_the_wait() -> void:
 	assert_eq(HealRules.shade(true, 3.0, 0.0), 0.5)
 	assert_eq(HealRules.shade(false, 6.0, 25.0), 1.0)
 	assert_eq(HealRules.shade(false, 6.0, 5.0), 0.2)
+
+
+func test_the_bar_of_a_colleague_goes_from_green_to_yellow_to_red() -> void:
+	assert_eq(HealRules.life_color(1.0), HealRules.LIFE_FULL)
+	assert_eq(HealRules.life_color(0.5), HealRules.LIFE_HALF)
+	assert_eq(HealRules.life_color(0.0), HealRules.LIFE_LOW)
+
+
+func test_the_number_fades_at_the_end() -> void:
+	assert_eq(HealRules.gain_alpha(HealRules.GAIN_TIME), 1.0)
+	assert_almost_eq(HealRules.gain_alpha(HealRules.GAIN_FADE / 2.0), 0.5, 0.001)
+	assert_eq(HealRules.gain_alpha(0.0), 0.0)

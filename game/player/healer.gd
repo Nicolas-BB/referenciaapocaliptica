@@ -3,11 +3,12 @@ extends Node
 ## The skill of the Support, the healing beam (RF-80, E25-A): a tap on its key sticks it to the
 ## colleague by the crosshair, or to herself with none there (N317-A), and another tap lets go
 ## (K26-A). Like the Medkits, this node belongs to the server: it checks who is healed, heals, and
-## says when it is over. Its Synchronizer sends "target_id" to every PC.
+## says when it is over. Its Synchronizer sends "target_id" and "points" to every PC.
 ## While she heals, she only walks and jumps (N320-A). The knife and a switch of guns cut it, from
 ## the [Gun]. A colleague who is down is not healed: E still revives (N319-A).
-## On the PC of the owner: the key, the device in front of the camera and the icon. On the others,
-## the device and its beam are in the hand of her body ([HeldGun]).
+## On the PC of the owner: the key, the device in front of the camera, the icon and what she sees
+## over her colleagues ([AllyMarks]). On the others, the device and its beam are in the hand of her
+## body ([HeldGun]).
 
 const DEVICE_LOW := Vector3(0.22, -0.6, -0.4)  # of the camera: out of the screen
 const DEVICE_HIGH := Vector3(0.22, -0.2, -0.4)
@@ -17,7 +18,12 @@ const SELF_TURN := Vector3(0.35, 2.7, 0.0)  # rad
 ## Who she heals: the peer id of a player, her own too, or 0. Set by the server only.
 var target_id := 0:
 	set = _set_target_id
+## How much health the beam gave so far, or the last one gave (H69-A). Set by the server only.
+var points := 0
 
+var _exact_points := 0.0  # server only: each step adds a fraction
+var _last_id := 0  # who the beam healed last, for the number after it
+var _gain_left := 0.0  # owner: s with the number on the screen
 var _used := 0.0  # s of the beam going on. Each PC counts its own
 var _wait_left := 0.0  # s until she may heal again. Each PC counts its own
 var _blocked := 0.0  # server only: s with the beam out of reach
@@ -29,6 +35,8 @@ var _lift := 0.0  # owner: 0 with the device out of the screen, 1 with it up
 @onready var _device: Node3D = $"../Camera3D/HealGun"
 @onready var _beam: HealBeam = $"../Camera3D/HealGun/Beam"
 @onready var _icon: SkillIcon = $Hud/Icon
+@onready var _marks: AllyMarks = $Hud/Marks
+@onready var _own_gain: Label = $Hud/OwnGain
 @onready var _own_sound: AudioStreamPlayer = $OwnSound
 @onready var _sound: AudioStreamPlayer3D = $Sound
 @onready var _glow: CPUParticles3D = $Glow
@@ -43,6 +51,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	var healer := HealRules.has_beam(_player.character)
 	($Hud as CanvasLayer).visible = healer and _is_mine()
+	_marks.set_process(healer and _is_mine())
 	_device.hide()
 	set_physics_process(healer)
 	set_process(healer)
@@ -98,6 +107,22 @@ func _physics_process(delta: float) -> void:
 	_icon.show_state(HealRules.shade(is_healing(), _used, _wait_left), is_healing())
 	if Player.controls_enabled and Input.is_action_just_pressed("use_skill"):
 		_tap()
+	_show_marks(delta)
+
+
+## Owner: the corners around the one the key heals, or is healing (H65-A), and the number, by the
+## colleague or by her own health, until a moment after the beam (H69-A).
+func _show_marks(delta: float) -> void:
+	_gain_left = HealRules.GAIN_TIME if is_healing() else maxf(0.0, _gain_left - delta)
+	var alpha := HealRules.gain_alpha(_gain_left)
+	_marks.held = is_healing()
+	_marks.marked = colleague() if is_healing() else _aimed()
+	_marks.healed = Player.of_peer(get_tree(), _last_id)
+	_marks.gain = points
+	_marks.gain_alpha = alpha
+	_own_gain.visible = _last_id == _player.name.to_int() and points > 0 and alpha > 0.0
+	_own_gain.text = "+%d" % points
+	_own_gain.modulate.a = alpha
 
 
 ## On every PC, each frame: the device and the beam of the owner, the glow and the sound.
@@ -130,17 +155,25 @@ func _tap() -> void:
 	if is_healing():
 		cut()
 		return
-	if not _can_start() or _gun.megaphone.is_on():
+	if not _is_ready():
 		return
-	var id := _aimed_id()
+	var other := _aimed()
+	var id := (_player if other == null else other).name.to_int()
 	if multiplayer.is_server():
 		_start(id)
 	else:
 		_request_start.rpc_id(1, id)
 
 
-## Owner: the peer id of the colleague by the crosshair, or her own.
-func _aimed_id() -> int:
+## Owner: true when the key would start the beam.
+func _is_ready() -> bool:
+	return _can_start() and not _gun.megaphone.is_on()
+
+
+## Owner: the colleague by the crosshair the key would heal, or null.
+func _aimed() -> Player:
+	if not _is_ready():
+		return null
 	var others: Array[Player] = []
 	var chests: Array[Vector3] = []
 	for other: Player in get_tree().get_nodes_in_group(Player.GROUP):
@@ -148,7 +181,7 @@ func _aimed_id() -> int:
 			others.append(other)
 			chests.append(chest_of(other))
 	var index := HealRules.pick(_camera.global_position, -_camera.global_basis.z, chests)
-	return (others[index] if index >= 0 else _player).name.to_int()
+	return others[index] if index >= 0 else null
 
 
 func _can_start() -> bool:
@@ -181,7 +214,8 @@ func _heal(delta: float) -> void:
 			_stop()
 		return
 	_blocked = 0.0
-	healed.health.mend(HealRules.rate(myself) * delta)
+	_exact_points += healed.health.mend(HealRules.rate(myself) * delta)
+	points = int(_exact_points)  # whole points only, like the health
 	if myself and healed.health.is_full():
 		_stop()
 
@@ -202,6 +236,8 @@ func _start(id: int) -> void:
 	if healed.health.is_full() if myself else not _reaches(healed, HealRules.RANGE_SLACK):
 		return
 	_blocked = 0.0
+	_exact_points = 0.0
+	points = 0
 	target_id = id
 
 
@@ -244,6 +280,7 @@ func _set_target_id(value: int) -> void:
 	if not is_node_ready():
 		return
 	if value != 0:
+		_last_id = value
 		_used = 0.0
 		if _is_mine():
 			_gun.put_away()

@@ -127,6 +127,7 @@ game/core/medkit_rules.gd   os números do kit médico: preço, tempo, distânci
 game/player/healer.tscn     o raio de cura do Suporte: valor do servidor, o Q, o aparelho na frente da câmera, o som e o brilho
 game/core/heal_rules.gd     os números do raio de cura: alcance, cura, duração, espera e quem está na mira
 game/ui/skill_icon.tscn     o quadradinho da habilidade, igual para todas as classes
+game/ui/ally_marks.gd       o que só a Bia vê: a vida dos colegas, a marca em quem o Q cura e quanto curou
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
 game/core/class_rules.gd    as classes dos jogadores: nomes, vantagens e números
 game/core/coffee_rules.gd   os números da máquina de café: preços, efeitos, qual botão se olha e os textos
@@ -481,6 +482,8 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **Só o servidor dá vida** (`Health.mend`), a cada passo da física.
 - **O feixe** (`game/player/heal_beam.gd`, a classe `HealBeam`) é uma fita desenhada de novo a cada quadro, sempre virada para a câmera, que encurta a curva quando há uma parede na frente. Ele fica dentro do modelo do aparelho: um na frente da câmera do dono e outro na mão do corpo (`HeldGun`), para os colegas.
 - **O quadradinho** (`game/ui/skill_icon.tscn`) recebe só quanto está escuro e se está em uso. As próximas classes colocam nele o seu desenho.
+- **As marcas sobre os colegas** (`game/ui/ally_marks.gd`, a classe `AllyMarks`) são desenhadas na tela, e não no mundo: por isso aparecem através das paredes e continuam legíveis de longe. A vida já chegava a todos os PCs; só o `points` do `Healer`, quanto o raio curou, é novo na rede.
+- **O nome sobre a cabeça** ignora o corte do que está escondido (`ignore_occlusion_culling`); sem isso, ele some atrás das paredes.
 
 #### Nomes no código (X257)
 

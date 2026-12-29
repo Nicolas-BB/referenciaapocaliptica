@@ -21,7 +21,7 @@ No menu, escolha o seu personagem. Cada um tem uma classe, com duas vantagens:
 | **João** | Infra | Prega tábuas 2 vezes mais rápido e começa com 150 de vida, em vez de 100 |
 | **Coronel** | Comercial | Ganha 20% a mais de dinheiro e paga 10% a menos em tudo |
 
-A Bia também tem uma **habilidade**, na tecla **Q**: o **raio de cura**. Aponte para um colega a até 10 m e dê um toque: o raio gruda nele e cura até 120 de vida em 6 s, sem precisar continuar mirando. Sem ninguém na mira, ela cura a si mesma, pela metade. Outro toque no Q para antes, e quem usa menos espera menos. Enquanto cura, ela não corre nem atira. As habilidades das outras classes chegam nas próximas versões.
+A Bia também tem uma **habilidade**, na tecla **Q**: o **raio de cura**. Aponte para um colega a até 10 m e dê um toque: o raio gruda nele e cura até 120 de vida em 6 s, sem precisar continuar mirando. Sem ninguém na mira, ela cura a si mesma, pela metade. Outro toque no Q para antes, e quem usa menos espera menos. Enquanto cura, ela não corre nem atira. Só ela vê a vida dos colegas feridos, embaixo do nome, e os cantinhos verdes em volta de quem o Q vai curar. As habilidades das outras classes chegam nas próximas versões.
 
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
