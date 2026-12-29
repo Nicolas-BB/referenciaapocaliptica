@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/workstation.tscn" id="1_workstation"]
 [ext_resource type="PackedScene" path="res://game/world/spotlight.tscn" id="2_spotlight"]
@@ -11,9 +11,16 @@
 [ext_resource type="Texture2D" path="res://assets/logo/logo_white.svg" id="9_logo_white"]
 [ext_resource type="Texture2D" path="res://assets/logo/logo_green.svg" id="10_logo_green"]
 [ext_resource type="Script" path="res://game/world/relief_picture.gd" id="11_relief_picture"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="12_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="13_plaster"]
+[ext_resource type="Texture2D" path="res://assets/textures/fabric.webp" id="14_fabric"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
-albedo_color = Color(0.3, 0.3, 0.3, 1)
+albedo_color = Color(0.36, 0.36, 0.36, 1)
+albedo_texture = ExtResource("12_wood")
+roughness = 0.6
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
 albedo_color = Color(0.08, 0.08, 0.09, 1)
@@ -22,16 +29,29 @@ albedo_color = Color(0.08, 0.08, 0.09, 1)
 albedo_color = Color(0.9, 0.9, 0.9, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter"]
-albedo_color = Color(0.5, 0.46, 0.44, 1)
+albedo_color = Color(0.68, 0.62, 0.6, 1)
+albedo_texture = ExtResource("13_plaster")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_countertop"]
-albedo_color = Color(0.66, 0.62, 0.6, 1)
+albedo_color = Color(0.9, 0.84, 0.82, 1)
+albedo_texture = ExtResource("13_plaster")
+roughness = 0.5
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
-albedo_color = Color(0.7, 0.52, 0.34, 1)
+albedo_color = Color(0.84, 0.62, 0.41, 1)
+albedo_texture = ExtResource("12_wood")
+roughness = 0.6
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_backdrop"]
-albedo_color = Color(0.35, 0.75, 0.2, 1)
+albedo_color = Color(0.43, 0.92, 0.25, 1)
+albedo_texture = ExtResource("14_fabric")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
 transparency = 1

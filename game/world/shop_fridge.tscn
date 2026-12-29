@@ -1,10 +1,14 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/products.gd" id="1_products"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="2_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_case"]
-albedo_color = Color(0.13, 0.14, 0.16, 1)
+albedo_color = Color(0.15, 0.16, 0.19, 1)
+albedo_texture = ExtResource("2_metal")
 roughness = 0.5
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_inside"]
 albedo_color = Color(0.7, 0.8, 0.85, 1)

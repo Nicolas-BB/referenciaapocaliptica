@@ -26,7 +26,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
 
-**Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. O resto continua com cores lisas.
+**Texturas** (X109-A): simples e desenhadas por código, só no tijolinho, no porcelanato do piso e no cimento queimado. ~~O resto continua com cores lisas.~~ (revisto na D68-A) A madeira, o metal, o tecido e as paredes pintadas usam fotos do ambientCG (veja "Texturas", em "Regiões").
 
 - **Tijolinho** (X123-A, X124-A): como no escritório, com tijolos de cerca de 24 × 7 cm, fileiras desencontradas, rejunte claro bem visível e o tom variando um pouco de tijolo para tijolo. O rejunte tem relevo: a lanterna, de lado, marca as bordas.
 - **Piso** (X125-A): placas de 90 × 90 cm, cinza-claras, com manchas suaves de cimento e uma linha fina entre elas.
@@ -74,7 +74,8 @@ A regra do desafio é **tudo gerado por IA**. O código é gerado pelo Claude, q
 
 - ~~**Qual ferramenta, o formato dos modelos e como eles entram no projeto:** a decidir numa rodada antes do M4.~~ (decidido na rodada 28, veja abaixo)
 - ~~**Ferramenta** (X16, X16b-Ok): a decidir no começo do teste de arte (PES-34). O usuário gera o mesmo zumbi na **Meshy** e na **Tripo**, e o resultado é comparado no jogo. As duas têm plano grátis, com licenças diferentes: a da Meshy, por exemplo, pede para ser citada (CC BY 4.0).~~ (decidido na PES-34) **Ferramenta: Meshy** (X16-Ok, X38-Ok). O zumbi da Meshy passou nos critérios do teste (X32-Ok), e a Tripo nem precisou entrar. O usuário usa o **plano pago** (revê a X33-A). Um zumbi de outra ferramenta (triverse.ai) ficou de fora: veio comprimido num formato que o Godot não lê, com 50 mil triângulos e sem esqueleto (X37-C).
-- **Como um modelo entra no jogo** (X17-A):
+- **Sem a Meshy** (X284-Ok, 2026-12-29): os créditos acabaram. O agente faz os modelos novos, com base em referências da internet, que servem só para olhar: nada delas é copiado para o jogo.
+- **Como um modelo entrava no jogo**, com a Meshy (X17-A):
   1. o agente escreve a descrição do modelo (o *prompt*);
   2. o usuário gera o modelo no site da ferramenta e baixa o `.glb`;
   3. o usuário salva o arquivo em `assets/`, com o nome combinado (ex.: `assets/zombie/zombie.glb`);
@@ -129,6 +130,17 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Paredes e piso de concreto | `assets/textures/plaster.webp` | [Concrete034](https://ambientcg.com/a/Concrete034) |
 | Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
 | Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
+| Tábuas das barricadas e cerca do mapa | `assets/textures/wood_rough.webp` | [Wood049](https://ambientcg.com/a/Wood049) |
+| Portas de comprar | `assets/textures/planks.webp` | [Planks037A](https://ambientcg.com/a/Planks037A) |
+| Móveis e outras madeiras lisas | `assets/textures/wood_smooth.webp` | [Wood094](https://ambientcg.com/a/Wood094) |
+| Máquinas, caixa misteriosa, prateleiras e bombas | `assets/textures/metal.webp` | [Metal046B](https://ambientcg.com/a/Metal046B) |
+| Fundo de tecido do estúdio | `assets/textures/fabric.webp` | [Fabric030](https://ambientcg.com/a/Fabric030) |
+| Paredes pintadas e teto do escritório | `assets/textures/paint.webp` | [PaintedPlaster017](https://ambientcg.com/a/PaintedPlaster017) |
+
+- **Tons neutros** (proposto): as seis últimas foram clareadas e quase perderam a cor, em 2026-12-29. A cor vem do material de cada peça, então a mesma imagem serve para peças de cores diferentes.
+- **Relevo:** só a madeira das tábuas e das portas tem a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
+- **As tábuas** das barricadas têm três tons, para não ficarem iguais (proposto).
+- **Peso:** no PC de desenvolvimento, o FPS não mudou, e a memória de vídeo subiu de 300 para 302 MB.
 
 ## Céu (RF-72)
 
