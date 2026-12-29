@@ -91,6 +91,17 @@ func heal() -> void:
 		health = full()
 
 
+## Server only: the healing beam gives her [param amount] (RF-80). It adds up with the regen.
+func mend(amount: float) -> void:
+	if is_standing() and not frozen:
+		_exact = minf(full(), _exact + amount)
+		health = int(_exact)
+
+
+func is_full() -> bool:
+	return health >= full()
+
+
 ## Server only: the start of a new match, standing with full health (N17-A).
 func reset() -> void:
 	frozen = false

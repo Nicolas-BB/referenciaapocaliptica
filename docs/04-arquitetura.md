@@ -124,6 +124,9 @@ game/player/coffees.tscn    o que a Bia bebeu: os níveis, valores do servidor e
 game/world/medkit_cabinet.tscn o armário de primeiros socorros, para qualquer mapa: só o lugar e o desenho
 game/player/medkits.tscn    o kit médico que a Bia leva: valor do servidor, a compra, o uso com o H, a maleta na frente da câmera e o ícone
 game/core/medkit_rules.gd   os números do kit médico: preço, tempo, distância e os textos
+game/player/healer.tscn     o raio de cura do Suporte: valor do servidor, o Q, o aparelho na frente da câmera, o som e o brilho
+game/core/heal_rules.gd     os números do raio de cura: alcance, cura, duração, espera e quem está na mira
+game/ui/skill_icon.tscn     o quadradinho da habilidade, igual para todas as classes
 game/ui/coffee_cups.gd      as xícaras com pontinhos ao lado da vida
 game/core/class_rules.gd    as classes dos jogadores: nomes, vantagens e números
 game/core/coffee_rules.gd   os números da máquina de café: preços, efeitos, qual botão se olha e os textos
@@ -469,7 +472,15 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 - **O armário** (`MedkitCabinet`, no grupo `medkit_cabinets`) não guarda nada nem fala com a rede: qualquer mapa pode receber um (W50-Ok). Ele precisa ficar a uns 3,5 m das portas pagas e das entradas com tábuas, porque elas também leem o E, e um toque valeria para as duas coisas.
 - **O kit é do jogador** (nó `Medkits` da `player.tscn`), que pertence ao servidor, como o café: o PC do dono pede para comprar e para usar, e o servidor confere quem pediu, a distância, o dinheiro, a vida e se a pessoa está livre.
 - **O uso é um aviso** (`_start_use`) a todos os PCs, e cada um conta os 2 s. Só o servidor gasta o kit e enche a vida, no fim.
-- **As mãos ocupadas** (`Player.has_hands_busy`): beber café ou usar o kit impede correr, atirar e começar o outro. Uma coisa nova desse tipo entra ali.
+- **As mãos ocupadas** (`Player.has_hands_busy`): beber café, usar o kit ou curar com o raio impede correr, atirar e começar o outro. Uma coisa nova desse tipo entra ali.
+
+#### Raio de cura (RF-80)
+
+- **O nó `Healer`** da `player.tscn` pertence ao servidor, como o kit médico. Todo jogador tem um, mas ele só trabalha para o Suporte.
+- **O caminho pela rede:** o PC do dono escolhe quem está na mira e pede. O servidor confere quem pediu, a classe, a espera, a distância (com 1 m de folga) e a parede, e guarda em `target_id` o número do PC de quem é curado. O `Synchronizer` manda esse valor a todos, e quem entra no meio já vê o raio. No fim, o recado `_rest` diz quanto tempo falta esperar, e cada PC conta o seu.
+- **Só o servidor dá vida** (`Health.mend`), a cada passo da física.
+- **O feixe** (`game/player/heal_beam.gd`, a classe `HealBeam`) é uma fita desenhada de novo a cada quadro, sempre virada para a câmera, que encurta a curva quando há uma parede na frente. Ele fica dentro do modelo do aparelho: um na frente da câmera do dono e outro na mão do corpo (`HeldGun`), para os colegas.
+- **O quadradinho** (`game/ui/skill_icon.tscn`) recebe só quanto está escuro e se está em uso. As próximas classes colocam nele o seu desenho.
 
 #### Nomes no código (X257)
 

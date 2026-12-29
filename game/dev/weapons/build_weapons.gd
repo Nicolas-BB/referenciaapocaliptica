@@ -9,7 +9,18 @@ extends SceneTree
 const Builder := preload("res://game/dev/weapons/solid_builder.gd")
 const FOLDER := "res://assets/weapons/"
 const MATERIALS: Array[StringName] = [
-	&"steel", &"nickel", &"wood", &"grip", &"yellow", &"brass", &"red", &"hole", &"olive", &"lens"
+	&"steel",
+	&"nickel",
+	&"wood",
+	&"grip",
+	&"yellow",
+	&"brass",
+	&"red",
+	&"hole",
+	&"olive",
+	&"lens",
+	&"white",
+	&"green",
 ]
 const BOTH: Array[float] = [-1.0, 1.0]  # the left side and the right one
 
@@ -29,6 +40,7 @@ func _initialize() -> void:
 		"launcher": _launcher(),
 		"arrow": _arrow(),
 		"grenade": _grenade(),
+		"heal_gun": _heal_gun(),
 	}
 	for gun: String in guns:
 		var builder: Builder = guns[gun]
@@ -400,6 +412,43 @@ func _launcher() -> Builder:
 	b.strip(&"steel", "10 4, 12 -8, 6 -16, 10 -25", 5, 8)
 	b.turned(&"steel", Vector2(0, 56), "-262 0, -262 13, -66 13, -66 0", 16)
 	b.side(&"grip", "-236 76, -276 78, -276 -58, -254 -58, -236 20", 40, 7, 3)
+	return b
+
+
+## The healing device of the Support: a white pistol with a green cross and a round, green mouth.
+func _heal_gun() -> Builder:
+	var b := Builder.new()
+	b.side(
+		&"white", "-52 16, -58 50, -40 78, 96 78, 118 66, 118 22, 100 10, -30 10", 50, 9, 4, 0, 2
+	)
+	b.side(&"grip", "-30 6, -30 14, 96 14, 96 6", 40, 3, 2)
+	# The crosses, on both sides and on the back, for her to see.
+	for side in BOTH:
+		b.box(&"green", Vector3(25 * side, 45, 14), Vector3(3, 11, 34), 0.8)
+		b.box(&"green", Vector3(25 * side, 45, 14), Vector3(3.2, 34, 11), 0.8)
+	b.box(&"green", Vector3(0, 46, -56), Vector3(28, 9, 5), 1)
+	b.box(&"green", Vector3(0, 46, -56.2), Vector3(9, 28, 5), 1)
+	# The tank of green liquid on top, held by two rings.
+	var tank := Vector2(0, 88)
+	b.turned(&"green", tank, "-24 0, -24 10, -20 14, 62 14, 66 10, 66 0", 20)
+	for ring in 2:
+		var back := -10 + ring * 50
+		b.turned(
+			&"white", tank, "%d 13, %d 17, %d 17, %d 13" % [back, back, back + 9, back + 9], 20
+		)
+	# The mouth: three prongs around the glass where the beam leaves.
+	var bore := Vector2(0, 45)
+	b.turned(&"nickel", bore, "112 24, 134 24, 138 20, 138 12", 24)
+	b.turned(&"green", bore, "134 0, 134 13, 172 13, 184 8, 188 0", 18)
+	for prong in 3:
+		var angle := TAU * prong / 3.0 + PI / 2.0
+		var spot := bore + Vector2.from_angle(angle) * 23.0
+		b.turned(&"white", spot, "120 0, 120 6, 186 5, 200 2, 200 0", 10)
+	# The grip and the trigger with its guard.
+	b.side(&"white", "-34 16, -40 -14, -62 -80, -22 -88, -4 -24, 6 16", 36, 9, 4, 0, 2)
+	b.side(&"grip", "-44 -30, -60 -74, -26 -81, -12 -34", 38, 4, 2)
+	b.strip(&"white", "-8 -16, 4 -30, 30 -32, 42 -20, 44 10", 4, 13)
+	b.strip(&"green", "18 8, 20 -4, 14 -12, 18 -21", 5, 8)
 	return b
 
 

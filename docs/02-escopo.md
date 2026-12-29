@@ -160,7 +160,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-77 | Mais 8 armas, em duas versões de 4, que só saem na caixa misteriosa. As 4 primeiras: Trovão, Marimbondo, Sertão e Coice. As outras: Gavião, Britadeira, Ferrão e Rojão | G45-A a G51-A |
 | RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A |
 | RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
-| RF-80 | Uma habilidade ativa para cada classe, na tecla Q: raio de cura, barreira, torreta e grito de guerra | E25-A, E26-A, K25-A, H63-A, D69-A |
+| RF-80 | Uma habilidade ativa para cada classe, na tecla Q: raio de cura, barreira, torreta e grito de guerra | E25-A, E26-A, K25-A, K26-A, H63-A, H64-A, D69-A, N317-A a N320-A, X291-A |
 
 Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 

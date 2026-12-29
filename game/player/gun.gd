@@ -261,7 +261,9 @@ func _physics_process(delta: float) -> void:
 	if scanner.advance(delta, can_act and not knife and _scans()):
 		_ammo[hand] -= 1
 		_show_ammo()
-	if can_act and _player.health.is_standing() and _strikes(knife):
+	# The knife also strikes while she heals, and cuts the beam (N320-A).
+	var can_strike := can_act or (playing and _player.healer.is_healing() and _strike_left <= 0.0)
+	if can_strike and _player.health.is_standing() and _strikes(knife):
 		_strike(not knife)
 	elif can_act and not knife and megaphone.voice != DeployRules.Voice.SCREAM:
 		_use_gun()
@@ -357,6 +359,7 @@ func _switch_to(slot: int, again := false) -> void:
 	if not valid or (slot == hand and not again):
 		return
 	megaphone.stop()
+	_player.healer.cut()  # N320-A
 	_previous = held()
 	hand = slot
 	if slot != KnifeRules.HAND:
@@ -365,6 +368,13 @@ func _switch_to(slot: int, again := false) -> void:
 	_reload_sound.stop()
 	_switch_left = WeaponRules.SWITCH_TIME
 	_show_ammo()
+
+
+## Owner: the healing device takes the hands (H63-A): a reload stops, as in a switch.
+func put_away() -> void:
+	megaphone.stop()
+	_reload_left = 0.0
+	_reload_sound.stop()
 
 
 ## One shot less in the magazine, with the kick of the gun.
@@ -483,6 +493,7 @@ func _strike(quick: bool) -> void:
 	_reload_left = 0.0  # V stops a reload (G25-A)
 	_reload_sound.stop()
 	megaphone.stop()  # and the Deploy (N170-A, N177-A)
+	_player.healer.cut()  # and the healing beam (N320-A)
 	_show_ammo()
 	var origin := _player.global_position
 	var forward := -_camera.global_basis.z
@@ -761,8 +772,9 @@ func _update_view(delta: float) -> void:
 	elif _reload_left > 0.0:
 		var progress := 1.0 - _reload_left / WeaponRules.reload_time(slots[hand])
 		drop = RELOAD_DROP * sin(PI * progress)
-	# The cup or the medical kit is in front of her.
-	drop = maxf(drop, RELOAD_DROP * maxf(_player.coffees.lift(), _player.medkits.lift()))
+	# The cup, the medical kit or the healing device is in front of her.
+	var lift := maxf(_player.coffees.lift(), _player.medkits.lift())
+	drop = maxf(drop, RELOAD_DROP * maxf(lift, _player.healer.lift()))
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(GunFeel.kick(slots[gun_hand]) if slots else 0.0) * _recoil
 	var flashes := _flash_left > 0.0 and Options.flashing  # X287-A

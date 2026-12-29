@@ -99,6 +99,8 @@ var _sway := CameraSway.new()  # how the camera follows the body (RF-59)
 @onready var coffees: Coffees = $Coffees
 ## The medical kit she carries. Belongs to the server too (RF-74).
 @onready var medkits: Medkits = $Medkits
+## The healing beam, the skill of the Support. Belongs to the server too (RF-80).
+@onready var healer: Healer = $Healer
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
 ## Her flashlight, turned on and off with F (N92-A).
@@ -222,9 +224,10 @@ func _update_riding() -> void:
 	velocity += -bus_velocity if inside else bus_velocity
 
 
-## True while she drinks a coffee (N252-A) or uses a medical kit (N266-A): she only walks.
+## True while she drinks a coffee (N252-A), uses a medical kit (N266-A) or heals (N320-A): she only
+## walks.
 func has_hands_busy() -> bool:
-	return coffees.is_drinking() or medkits.is_using()
+	return coffees.is_drinking() or medkits.is_using() or healer.is_healing()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -255,7 +258,7 @@ func _physics_process(delta: float) -> void:
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	# No running while aiming, with the voice of the Deploy or the laser on (G8-A, N170-A, N179-A),
-	# nor while drinking (N252-A) or using a medical kit (N266-A).
+	# nor while drinking (N252-A), using a medical kit (N266-A) or healing (N320-A).
 	var gun_busy := gun.aiming or gun.megaphone.is_on() or gun.scanner.on
 	var walk_only := gun_busy or has_hands_busy()
 	var sprint_held := playing and Input.is_action_pressed("sprint") and not walk_only

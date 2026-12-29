@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="13_heavy"]
 [ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="14_crossbow"]
 [ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="15_launcher"]
+[ext_resource type="PackedScene" path="res://game/player/models/heal_gun_model.tscn" id="16_heal_gun"]
 
 [node name="HeldGun" type="Node3D"]
 script = ExtResource("1_held")
@@ -90,4 +91,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.03)
 visible = false
 
 [node name="Knife" parent="Models" instance=ExtResource("5_knife")]
+visible = false
+
+[node name="HealGun" parent="Models" instance=ExtResource("16_heal_gun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.03)
 visible = false

@@ -191,6 +191,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
 - **As armas de bala** (RF-77, X284-Ok) são feitas por código pelo agente (veja o `04-arquitetura.md`), com 2,9 a 3,8 mil triângulos e 8 materiais divididos entre elas, em `assets/weapons/materials/`. Fotos de armas de verdade serviram só para olhar as proporções. O tiro tem um clarão em estrela, um risco brilhante e uma faísca onde a bala bate.
+- **O aparelho de cura** (RF-80, X291-A), também feito por código: uma pistola branca, com uma cruz verde em cada lado e atrás, um tanque verde em cima e três pontas em volta da boca. O feixe é verde-claro, para não se confundir com o azul das armas Turbo.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
 - **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
 - **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
@@ -277,6 +278,7 @@ O repositório é público, então:
 | Pancada no jogador | `player_hit.ogg` | [276600 · body_hit.wav](https://freesound.org/s/276600/) | insanity54 | CC0 |
 | Jogador caindo | `player_fall.ogg` | [683472 · Light Limp Body Fall SFX.wav](https://freesound.org/s/683472/) | Twigy233 | CC BY 4.0 |
 | Jogador reanimado | `player_revive.ogg` | [682871 · Clothes_1.wav](https://freesound.org/s/682871/) | drewsimko | CC0 |
+| Raio de cura | `heal_beam.ogg` | [560254 · Priest Healing Aura Loop](https://freesound.org/s/560254/) (os 7 primeiros segundos, mais alto) | EminYILDIRIM | CC BY 4.0 |
 | Coração | `heartbeat.ogg` | [506909 · Heartbeat loop](https://freesound.org/s/506909/) | StarNinjas37 | CC0 |
 | Passo | `footstep.ogg` | [874028 · Sneakers wood](https://freesound.org/s/874028/) | heyheytheree | CC BY 4.0 |
 | Suspense antes da onda | `wave_suspense.ogg` | [506843 · Creepy Tension Rise Build Up 1](https://freesound.org/s/506843/) (cortado para o ápice cair nos 8 s, X242-Ok, X243) | miksmusic | CC BY-NC 3.0 |

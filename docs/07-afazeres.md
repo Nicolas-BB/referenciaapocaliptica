@@ -38,7 +38,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A, G47-A, G48-A, v0.5.27)
 - [x] Megafone na caixa misteriosa, e o clarão dos tiros na opção "Luz piscando" (X285-A, X287-A, X289-Ok, G49-A, v0.5.28)
 - [x] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A, G50-A, G51-A, v0.5.29)
-- [ ] Habilidade do Suporte: o raio de cura (RF-80, E25-A, H63-A, D69-A)
+- [x] Habilidade do Suporte: o raio de cura (RF-80, E25-A, H63-A, D69-A, N317-A a N320-A, v0.5.30)
 - [ ] Habilidade da Infra: a barreira (RF-80, E25-A)
 - [ ] Habilidade do Dev: a torreta (RF-80, E25-A)
 - [ ] Habilidade do Comercial: o grito de guerra (RF-80, E25-A)
