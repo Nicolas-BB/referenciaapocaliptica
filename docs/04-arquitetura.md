@@ -413,7 +413,10 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
   3. Com a arma esperando, um toque no E pede: "quero pegar; a arma da minha mão está nesta vaga" (`_request_box_take`). O servidor confere a mesma coisa, libera a caixa (`MysteryBox.clear`) e entrega a arma, ou enche a munição dela, pelo mesmo caminho da parede (`_give`, com `_take_from_server` ou `_fill_from_server`).
   4. No anfitrião, não há recado. Se dois jogadores pedem ao mesmo tempo, o primeiro pedido que chega ao servidor leva, e o outro não faz nada.
 - **O corpo da caixa** (`Body`) fica na camada 1, como o mapa: segura as Bias, os zumbis e os tiros. Ele está no grupo do mapa de caminhos (`navigation_mesh_source_group`), então os zumbis o contornam. As armas por cima ficam fora desse grupo.
-- **Nova partida:** o diretor (`Horde`) libera a caixa (`MysteryBox.clear`), junto com o fechar das portas e as tábuas de volta.
+- **Vazia e de mudança** (RF-76): um quarto estado, `EMPTY`. No começo do sorteio, o servidor já decide se vem vazia (`BoxRules.is_empty`, e `prize` vira `BoxRules.NOTHING`). No fim, devolve o valor pago (`Wallet.give_back`), espera e troca o `home`, o lugar da caixa, que o carteiro manda **antes** do estado. Cada PC anima sozinho o afundar e o subir (`_stand`).
+- **Os lugares** são os `Marker3D` do grupo `box_spots`, um em cada cena do mapa. Para dar um lugar novo à caixa, basta pôr um marcador, encostado na parede e virado para +Z. Quando ela se muda, o servidor refaz o mapa de caminhos só em volta do lugar antigo e do novo.
+- **O facho** (`BoxBeam` e `box_beam.gdshader`): uma tira que vira para a câmera, sem luz de verdade, então não pesa nos PCs fracos. De longe, usa o mesmo truque da torre de energia (`TowerRules.nearer`).
+- **Nova partida:** o diretor (`Horde`) chama `MysteryBox.restart`, que libera a caixa num lugar sorteado, junto com o fechar das portas e as tábuas de volta.
 
 #### Armas no chão (PES-39, F18-Ok, L17-Ok)
 

@@ -531,8 +531,11 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
 - **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
-- **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
-- **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
+- **Às vezes vem vazia** (RF-76, N315-A): os 3 primeiros sorteios em cada lugar sempre dão arma. Depois, cada sorteio tem 20% de chance de não dar nada: o dinheiro volta inteiro para quem pagou, e a caixa muda de lugar.
+- **Como ela muda** (proposto): vazia, a caixa fica 3 s parada; no último segundo, afunda no chão, e sobe em 1 s no lugar novo, que nunca é o mesmo. A contagem dos 3 sorteios garantidos recomeça ali. Nesse tempo, quem pagou lê "Vazia! Seu dinheiro voltou", e os outros, "Caixa vazia".
+- **No mapa** (~~W12-A, W13-A~~, W112-A): 5 lugares, um sorteado no começo de cada partida: a copa do escritório, a recepção, a loja do posto, a Central de Dados e o shopping. Os lugares são marcadores soltos: qualquer mapa pode ter os seus, e com um só (ou nenhum) a caixa nunca vem vazia nem se muda.
+- **O facho de luz** (W112-A): uma coluna dourada no céu em cima da caixa, vista do mapa inteiro. Ela começa acima dos telhados, a 12 m da caixa (proposto), então não aparece dentro dos prédios. Na névoa, fica mais fraca.
+- **Nova partida:** a caixa volta a ficar livre, num lugar sorteado, junto com as portas e as barricadas.
 
 As contas ficam em `game/core/box_rules.gd`, com testes no GUT (F17-Ok).
 
@@ -589,7 +592,7 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 - **Com o Café,** os efeitos somam: no Leitor a Laser Turbo, a barra enche 4 vezes mais rápido.
 - **Visual** (X230-A): o nome ganha "Turbo" (era "2.0"), e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
 - **Textos:** **[E]** "Melhorar Metralhadora · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi melhorada" e "Nenhuma arma para melhorar", sem tecla; para quem pagou, "Melhorando..." e depois **[E]** "Pegar Metralhadora Turbo"; para os outros, "Oficina ocupada".
-- **No mapa** (W49-A): no escritório 1, encostada no vidro da varanda, depois da P1. O mapa cinza também tem uma, na Sala 1.
+- **No mapa** (~~W49-A~~, W113-A): ~~no escritório 1, encostada no vidro da varanda, depois da P1~~ na Central de Dados, encostada na parede. O mapa cinza também tem uma, na Sala 1.
 - **Nova partida:** a máquina volta a ficar livre.
 
 As contas ficam em `game/core/upgrade_rules.gd` e `game/core/weapon_rules.gd`, com testes no GUT.
@@ -633,7 +636,7 @@ Uma máquina que melhora quem bebe, e não a arma (N236-A a N239-A). É uma peç
 - **Perder** (N239-A): quem é eliminado (vira espectador) perde um nível de cada. Quem cai e é reanimado não perde nada. Numa partida nova, todos começam do zero.
 - **Na tela** (H57-A): uma xícara pequena para cada bebida comprada, à direita do número da vida, com 1 a 3 pontinhos. Coração, raio e seta em volta são a vida, a velocidade e a recarga, com as mesmas cores dos botões.
 - **Textos:** **[E]** "Expresso nível 1 · +5% de velocidade · R$ 2.000" (vermelho sem dinheiro) e "Expresso já está no nível 3", sem tecla.
-- **No mapa** (W94-A): na copa do escritório, no andar de cima, encostada no vidro; e dentro da loja do posto, do data center e do shopping, na parede à esquerda de quem entra pela porta da frente.
+- **No mapa** (W94-A, W113-A): ~~na copa do escritório, no andar de cima, encostada no vidro; e~~ dentro da loja do posto, do data center e do shopping, na parede à esquerda de quem entra pela porta da frente.
 
 As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
 
@@ -914,7 +917,7 @@ Desde a PES-37, é o mapa do jogo (RF-25), inspirado no escritório da Referênc
 ```
 
 - **A partida começa no salão** (W19-A), com as 4 vagas lado a lado (N1 a N4), entre a parede preta e a mesa, de frente para o salão.
-- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, onde fica a caixa misteriosa. A impressora "Refatorar" (PES-62) fica no escritório 1, encostada no vidro da varanda (W49-A). ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
+- **Percurso:** a **P1** (R$ 750) leva do salão à passagem, com a Sprint e os dois escritórios de vidro. A **P2** (R$ 1.000) é o único caminho até a copa, um dos 5 lugares da caixa misteriosa (W112-A). ~~A impressora "Refatorar" (PES-62) fica no escritório 1, encostada no vidro da varanda (W49-A).~~ (a Oficina foi para a Central de Dados, W113-A) ~~A passagem e os dois escritórios formam uma volta, para ninguém ficar encurralado.~~ (revisto na PES-44)
 - **Os dois escritórios** (W37-A) são caixas de vidro com molduras pretas, como no escritório de verdade. Elas têm 3,1 m de altura e são abertas em cima (W40-A): um tiro por cima do vidro passa, mas ninguém consegue pular para o outro lado. Entre eles há uma divisória de vidro inteira, sem passagem. Cada um tem uma saída só, para a passagem, então dá para ficar encurralado lá dentro. No escritório 2, os zumbis também entram pela varanda, por um vidro quebrado (W41-A). ~~Uma janela de vidro acima do balcão dele dá para a copa, e deixa ver a caixa misteriosa antes de pagar a P2.~~ (revisto na PES-46) Entre ele e a copa, a divisória é igual à dos escritórios: de vidro, baixa e aberta em cima (W42-A). Ela deixa ver a copa antes de pagar a P2.
 - **A P2** (W42-A) fica no fim da passagem, numa moldura preta da altura dos vidros. Acima dela não há parede, então a porta abre descendo pelo chão.
 - **A parede da varanda, no salão** (W47-A, X107-A), é quase toda de vidro, como no escritório de verdade: 3 portas de correr de 3,4 m de altura, com molduras pretas finas, puxador e pilares cinza-claros entre elas. Cada porta tem uma folha quebrada, por onde os zumbis entram, e uma folha inteira, mais estreita. O vidro fica do lado de fora da parede, e os jogadores param na linha dos pilares. No alto de cada porta há uma persiana preta enrolada, só visual.

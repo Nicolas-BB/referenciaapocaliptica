@@ -469,4 +469,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, 0.8)
 [node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 0, -4.7)
 
+[node name="BoxSpot" type="Marker3D" parent="." groups=["box_spots"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, 0, -4.7)
+
 [editable path="FireTrap"]
