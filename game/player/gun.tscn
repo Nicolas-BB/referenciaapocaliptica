@@ -25,6 +25,14 @@
 [ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="23_smg"]
 [ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="24_rifle"]
 [ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="25_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/sniper_model.tscn" id="26_sniper"]
+[ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="27_heavy"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="28_crossbow"]
+[ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="29_launcher"]
+[ext_resource type="Shader" path="res://game/player/scope.gdshader" id="30_scope"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scope"]
+shader = ExtResource("30_scope")
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -66,6 +74,22 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.06)
 visible = false
 
+[node name="Sniper" parent="Model" instance=ExtResource("26_sniper")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, -0.03, -0.1)
+visible = false
+
+[node name="Heavy" parent="Model" instance=ExtResource("27_heavy")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.05, -0.1)
+visible = false
+
+[node name="Crossbow" parent="Model" instance=ExtResource("28_crossbow")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.03, -0.1)
+visible = false
+
+[node name="Launcher" parent="Model" instance=ExtResource("29_launcher")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.04, -0.06)
+visible = false
+
 [node name="Scanner" type="Node" parent="."]
 script = ExtResource("18_scanner")
 
@@ -90,6 +114,17 @@ visible = false
 
 [node name="Hud" type="CanvasLayer" parent="."]
 layer = -1
+
+[node name="Scope" type="ColorRect" parent="Hud"]
+editor_description = "A luneta do Gavião, na tela toda enquanto mira."
+visible = false
+material = SubResource("ShaderMaterial_scope")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Crosshair" type="Control" parent="Hud"]
 layout_mode = 3

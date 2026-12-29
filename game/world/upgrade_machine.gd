@@ -35,6 +35,10 @@ var _time := 0.0  # s since the state changed, on this PC
 	$Guns/Smg,
 	$Guns/Rifle,
 	$Guns/DoubleBarrel,
+	$Guns/Sniper,
+	$Guns/Heavy,
+	$Guns/Crossbow,
+	$Guns/Launcher,
 ]
 @onready var _head: Node3D = $Head
 @onready var _light: OmniLight3D = $Light

@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="8_smg"]
 [ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="9_rifle"]
 [ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="10_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/sniper_model.tscn" id="11_sniper"]
+[ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="12_heavy"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="13_crossbow"]
+[ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="14_launcher"]
 
 [node name="DroppedWeapon" type="Node3D" groups=["dropped_weapons"]]
 script = ExtResource("1_drop")
@@ -50,4 +54,20 @@ visible = false
 
 [node name="DoubleBarrel" parent="Spinner" instance=ExtResource("10_double")]
 transform = Transform3D(0, 1.1, 0, -1.1, 0, 0, 0, 0, 1.1, 0, 0.05, 0.11)
+visible = false
+
+[node name="Sniper" parent="Spinner" instance=ExtResource("11_sniper")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.06, 0.18)
+visible = false
+
+[node name="Heavy" parent="Spinner" instance=ExtResource("12_heavy")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.08, 0.15)
+visible = false
+
+[node name="Crossbow" parent="Spinner" instance=ExtResource("13_crossbow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.04)
+visible = false
+
+[node name="Launcher" parent="Spinner" instance=ExtResource("14_launcher")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.07, 0.07)
 visible = false

@@ -45,6 +45,10 @@ var _paid := 0  # server only
 	WeaponRules.Weapon.SMG: $Smg,
 	WeaponRules.Weapon.RIFLE: $Rifle,
 	WeaponRules.Weapon.DOUBLE_BARREL: $DoubleBarrel,
+	WeaponRules.Weapon.SNIPER: $Sniper,
+	WeaponRules.Weapon.HEAVY: $Heavy,
+	WeaponRules.Weapon.CROSSBOW: $Crossbow,
+	WeaponRules.Weapon.LAUNCHER: $Launcher,
 }
 @onready var _roll: AudioStreamPlayer3D = $Roll
 

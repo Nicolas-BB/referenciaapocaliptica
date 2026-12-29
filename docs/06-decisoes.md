@@ -1864,3 +1864,13 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | G49-A | O Megafone entra na caixa: Trovão 18%, Marimbondo 18%, Escopeta 14%, Metralhadora 14%, Sertão 12%, Coice 10%, Leitor a Laser 7% e Megafone 7% |
 | G50-A | As outras 4 armas: **Gavião** (rifle de precisão), dano 250, 5 / 25, 0,8 tiro por segundo, com a mira que aproxima bem mais; **Britadeira** (metralhadora pesada), 35, 100 / 200, 10 por segundo, com o jogador 20% mais lento e recarga de 5 s; **Ferrão** (besta), 200, 1 / 20, recarga de 1,5 s, com a flecha que atravessa até 3 zumbis em linha; **Rojão** (lança-granadas), 250 no centro, caindo até 60 a 3,5 m, 4 / 12, 1 por segundo, sem machucar jogadores |
 | G51-A | A caixa com as 12 armas: Trovão 13%, Marimbondo 13%, Escopeta 11%, Metralhadora 11%, Sertão 10%, Coice 9%, Ferrão 8%, Gavião 7%, Britadeira 6%, Leitor a Laser 5%, Megafone 4% e Rojão 3% |
+
+## Rodada 156 · Classes com uma habilidade (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| E25-A | Cada classe ganha uma habilidade ativa (os valores são um ponto de partida). **Suporte (Bia), Raio de cura:** gruda num colega a até 10 m e cura 20 de vida por segundo, por até 6 s; solta com uma parede no meio; espera de 25 s. **Infra (João), Barreira:** 2 m de largura, segura os zumbis e aguenta 300 de dano ou 30 s; espera de 40 s. **Dev (Jobis), Torreta:** uma arma no chão que atira sozinha por 15 s; espera de 60 s. **Comercial (Coronel), Grito de guerra:** todos a até 10 m causam 25% mais dano por 8 s; espera de 45 s |
+| E26-A | As duas vantagens que cada classe já tem viram a passiva dela |
+| K25-A | A habilidade fica na tecla **Q**, que dá para trocar nas Opções |
+| H63-A | Com o Q, a Bia puxa um aparelho de cura, que se guarda sozinho no fim. Enquanto cura, ela não atira |
+| D69-A | As habilidades vêm depois das outras 4 armas e antes dos zumbis novos, uma classe por versão, começando pelo Suporte. Todas entram no teste em grupo da v0.6.0 |

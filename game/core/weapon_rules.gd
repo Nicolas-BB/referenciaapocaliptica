@@ -5,11 +5,27 @@ extends RefCounted
 ## of the mystery box (G38-A): the megaphone, Deploy (N164-A), and the scanner, Deadline (N169-A).
 ## On the screen they have plain names, "Escopeta", "Metralhadora", "Megafone" and "Leitor a Laser"
 ## (X257); the code keeps the first ones. The four guns with real bullets, "Trovão", "Marimbondo",
-## "Sertão" and "Coice", also come only from the box (G46-A, G47-A, G48-A).
+## "Sertão" and "Coice", also come only from the box (G46-A, G47-A, G48-A), and so do the four after
+## them (G50-A): "Gavião", with a scope, "Britadeira", heavy to carry, "Ferrão", a crossbow whose
+## arrow goes through zombies, and "Rojão", whose grenades burst ([GrenadeRules]).
 ## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
-enum Weapon { PISTOL, DAILY, SPRINT, DEPLOY, DEADLINE, REVOLVER, SMG, RIFLE, DOUBLE_BARREL }
+enum Weapon {
+	PISTOL,
+	DAILY,
+	SPRINT,
+	DEPLOY,
+	DEADLINE,
+	REVOLVER,
+	SMG,
+	RIFLE,
+	DOUBLE_BARREL,
+	SNIPER,
+	HEAVY,
+	CROSSBOW,
+	LAUNCHER,
+}
 
 const ZOMBIE_HEALTH := 70  # in wave 1 (N228-A; was 100, G3-B)
 const DAMAGE := 25  # the pistol, per shot: 3 to the body, 2 to the head (G3-B, N228-A)
@@ -21,7 +37,9 @@ const HIP_SPREAD_DEG := 1.5  # degrees around the crosshair, the pistol not aimi
 const RANGE := 100.0  # m, more than the whole map
 const AIM_ZOOM := 0.8  # of the field of view, while aiming: 60 degrees of the 75 (G8-A)
 const AIM_TIME := 0.15  # s to go into the aim and out of it (G8-A, X10-A)
-const AIM_SENSITIVITY := 0.8  # the mouse turns slower while aiming, like the zoom (G8-A)
+const SCOPE_ZOOM := 0.25  # the same through the scope of the Sniper: 4 times closer (G50-A)
+const HEAVY_PACE := 0.8  # of the speed of the player, with the Heavy in the hand (G50-A)
+const ARROW_TARGETS := 3  # zombies in a line that an arrow of the Crossbow goes through (G50-A)
 const INFINITE := -1  # a reserve that never ends: the pistol (N28-A)
 const MAX_WEAPONS := 2  # the pistol and one more (G9-A)
 const SWITCH_TIME := 0.4  # s to put a gun down and bring the other up (N30-A)
@@ -176,6 +194,70 @@ const STATS := {
 		"price": 0,
 		"ammo_price": 0,
 	},
+	Weapon.SNIPER:
+	{
+		"name": "Gavião",
+		"article": "o",
+		"damage": 250,
+		"pellets": 1,
+		"interval": 1.25,
+		"automatic": false,
+		"magazine": 5,
+		"reserve": 25,
+		"reload": 2.8,
+		"hip_spread": 5.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.HEAVY:
+	{
+		"name": "Britadeira",
+		"article": "a",
+		"damage": 35,
+		"pellets": 1,
+		"interval": 0.1,
+		"automatic": true,
+		"magazine": 100,
+		"reserve": 200,
+		"reload": 5.0,
+		"hip_spread": 4.0,
+		"aim_spread": 1.5,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.CROSSBOW:
+	{
+		"name": "Ferrão",
+		"article": "o",
+		"damage": 200,
+		"pellets": 1,
+		"interval": 0.3,  # only between the two arrows of an upgraded one
+		"automatic": false,
+		"magazine": 1,
+		"reserve": 20,
+		"reload": 1.5,
+		"hip_spread": 2.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.LAUNCHER:
+	{
+		"name": "Rojão",
+		"article": "o",
+		"damage": 250,  # in the middle of the blast (GrenadeRules)
+		"pellets": 1,
+		"interval": 1.0,
+		"automatic": false,
+		"magazine": 4,
+		"reserve": 12,
+		"reload": 3.0,
+		"hip_spread": 1.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
 }
 
 
@@ -307,9 +389,35 @@ static func ammo_full(ammo: int, reserve: int, weapon: int, share := 1.0) -> boo
 	return ammo >= magazine(weapon) and full_reserve
 
 
+## True when an empty magazine reloads by itself, with no click: the Crossbow, arrow by arrow
+## (G50-A).
+static func reloads_alone(weapon: int) -> bool:
+	return base(weapon) == Weapon.CROSSBOW
+
+
+## How many zombies in a line one line of a shot goes through.
+static func targets(weapon: int) -> int:
+	return ARROW_TARGETS if base(weapon) == Weapon.CROSSBOW else 1
+
+
+## Times the speed of the player with [param weapon] in the hand.
+static func pace(weapon: int) -> float:
+	return HEAVY_PACE if base(weapon) == Weapon.HEAVY else 1.0
+
+
+## True when aiming [param weapon] fills the screen with a scope.
+static func has_scope(weapon: int) -> bool:
+	return base(weapon) == Weapon.SNIPER
+
+
+## Times the field of view while aiming; the mouse turns slower by the same (G8-A).
+static func aim_zoom(weapon: int) -> float:
+	return SCOPE_ZOOM if has_scope(weapon) else AIM_ZOOM
+
+
 ## The field of view while aiming, from the one the player picked in the options (K20-A).
-static func aim_fov(fov: float) -> float:
-	return fov * AIM_ZOOM
+static func aim_fov(fov: float, weapon: int = Weapon.PISTOL) -> float:
+	return fov * aim_zoom(weapon)
 
 
 ## The cone of the shot, in degrees (G7-A, G12-A, G13-A).

@@ -559,6 +559,11 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Quem dá o dano continua sendo o servidor**, na hora do tiro. O risco, a 220 m/s, é só visual.
 - **O jeito de cada arma** (o som do tiro e da recarga, o volume e o coice) fica em `game/player/gun_feel.gd` (`GunFeel`), usado na mão do dono e na dos colegas.
 - **O clarão** (`game/player/models/muzzle_flash.tscn`) não tem luz própria: cada peça do mapa aceita só 8 luzes. O menu desenha o clarão, o risco e a faísca uma vez, para o primeiro tiro da partida não travar.
+- **A linha do tiro** fica em `game/player/shot_line.gd` (`ShotLine`): o servidor segue a linha até a parede e devolve quem ela acertou. Quase toda arma para no primeiro zumbi; a flecha do Ferrão passa por até 3 (`WeaponRules.targets`).
+- **A flecha** (`game/world/arrow.gd`, a classe `Arrow`) é só visual, como o risco da bala, e sai do mesmo nó `Bullets`.
+- **A granada** é a única que não acerta na hora. O nó `Grenades` (`game/world/grenades.gd`, no grupo `grenades`) guarda as que estão no ar: o servidor segue a de verdade, passo a passo, e cada PC desenha a sua a partir do tiro. Quando ela bate, o servidor calcula o dano e avisa todos do lugar da explosão (`_explode`), que cada PC desenha (`game/world/explosion.gd`). As contas do arco e do dano ficam em `game/core/grenade_rules.gd`, com testes.
+- **A luneta** é um desenho por cima da tela (`game/player/scope.gdshader`), e a aproximação muda só o campo de visão da câmera.
+- **O aquecimento do menu** desenha também a granada e a explosão, sem som.
 - **Os modelos são feitos por código:** `game/dev/weapons/build_weapons.gd` tem o desenho de cada arma, em milímetros, e `solid_builder.gd` transforma os desenhos em malhas. O resultado vai para `assets/weapons/*.res`, e o gerador fica fora do `.exe`. Para refazer: `godot --headless --path . -s res://game/dev/weapons/build_weapons.gd`.
 
 ### Sons (M5, PES-60)

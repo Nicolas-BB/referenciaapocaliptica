@@ -83,6 +83,7 @@ var _slide_direction := Vector3.ZERO
 var _slide_speed := 0.0
 var _time_since_slide := Movement.SLIDE_COOLDOWN  # seconds since the last slide ended
 var _fast_view := false  # the wider field of view while running or sliding (Q11-Ok)
+var _aimed_fov := 0.0  # of the last aim, for the view to come back as fast as it went
 var _crouch_needs_new_press := false  # after a jump, a held crouch key only counts again pressed
 var _headroom := CylinderShape3D.new()
 var _camera_height := Movement.STAND_CAMERA_HEIGHT  # m, before the sway
@@ -232,7 +233,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
 		var motion := (event as InputEventMouseMotion).relative * Options.sensitivity
 		if gun.aiming:
-			motion *= WeaponRules.AIM_SENSITIVITY
+			motion *= WeaponRules.aim_zoom(gun.held())
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
 		rotation.y = look.x
 		_camera.rotation.x = look.y
@@ -336,10 +337,11 @@ func _update_crouch(crouch_held: bool, crouch_pressed: bool) -> void:
 
 func _walk(keys: Vector2, sprinting: bool, on_floor: bool, delta: float) -> void:
 	var wish := transform.basis * Vector3(keys.x, 0.0, keys.y)
+	var pace := CoffeeRules.speed(coffees.levels) * WeaponRules.pace(gun.held())  # G50-A
 	var horizontal := Movement.horizontal_velocity(
 		Vector2(velocity.x, velocity.z),
 		Vector2(wish.x, wish.z),
-		Movement.top_speed(sprinting, crouched) * CoffeeRules.speed(coffees.levels),
+		Movement.top_speed(sprinting, crouched) * pace,
 		on_floor,
 		delta
 	)
@@ -368,13 +370,14 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 			sprinting and Vector2(velocity.x, velocity.z).length() > Movement.WALK_SPEED
 		)
 		_fast_view = _sliding or running_fast
-	var aim_fov := WeaponRules.aim_fov(Options.fov)
+	var aim_fov := WeaponRules.aim_fov(Options.fov, gun.held())
 	var fov_rate := Movement.FAST_FOV_GAIN / Movement.FOV_CHANGE_TIME
 	var target_fov := Options.fov + (Movement.FAST_FOV_GAIN if _fast_view else 0.0)
-	if gun.aiming or _camera.fov < Options.fov:  # into the aim, or back from it
-		fov_rate = (Options.fov - aim_fov) / WeaponRules.AIM_TIME
 	if gun.aiming:
 		target_fov = aim_fov
+		_aimed_fov = aim_fov
+	if gun.aiming or _camera.fov < Options.fov:  # into the aim, or back from it
+		fov_rate = (Options.fov - _aimed_fov) / WeaponRules.AIM_TIME
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (
 		(Movement.STAND_CAMERA_HEIGHT - Movement.CROUCH_CAMERA_HEIGHT) / Movement.CROUCH_CAMERA_TIME

@@ -180,6 +180,10 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Marimbondo (RF-77) | Uma submetralhadora preta, com listras amarelas | G46-A (aparência proposta) |
 | Sertão (RF-77) | Um fuzil de aço escuro, com coronha e guarda-mão de madeira | G46-A (aparência proposta) |
 | Coice (RF-77) | Uma escopeta curta, com dois canos lado a lado, dois cães e madeira | G46-A (aparência proposta) |
+| Gavião (RF-77) | Um rifle comprido de aço escuro, com coronha de madeira, ferrolho e luneta | G50-A (aparência proposta) |
+| Britadeira (RF-77) | Uma metralhadora grande e preta, com a caixa de munição verde-oliva | G50-A (aparência proposta) |
+| Ferrão (RF-77) | Uma besta de madeira e aço, com a flecha à mostra quando está carregada | G50-A (aparência proposta) |
+| Rojão (RF-77) | Um lança-granadas verde-oliva, com um tambor grande e o cano curto e largo | G50-A (aparência proposta) |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear (os do megafone e do leitor, na PES-30).
 - ~~**Até os modelos chegarem**, as armas continuam de caixas (X90-B).~~ (os modelos chegaram em 2026-12-15) **Tamanhos no jogo:** o grampeador tem 23 cm, a lixeira 80 cm e a régua 30 cm. Cada arquivo tem no máximo 0,4 MB.
@@ -248,6 +252,15 @@ O repositório é público, então:
 | Recarga do Marimbondo | `smg_reload.ogg` | [677160 · Uzi submachine gun being reloaded while empty. Full sequence](https://freesound.org/s/677160/) | serøutōnin--deprivəd | CC0 |
 | Recarga do Sertão | `rifle_reload.ogg` | [674742 · AK-47 Assault Rifle being unloaded and reloaded](https://freesound.org/s/674742/) | serøutōnin--deprivəd | CC0 |
 | Recarga do Coice | `double_reload.ogg` | [722902 · Revolver Reload Break 2](https://freesound.org/s/722902/) | tkane0512 | CC0 |
+| Tiro do Gavião | `sniper_shot.ogg` | [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), do OpenGameArt, com o ferrolho de [267895 · Mosin Nagant Bolt (fast).wav](https://freesound.org/s/267895/) | Ben Jaszczak e equipe; rammbostein | CC0 |
+| Tiro da Britadeira | `heavy_shot.ogg` | Do OpenGameArt: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) (mais grave) | Ben Jaszczak e equipe (Still North Media) | CC0 |
+| Tiro do Ferrão | `crossbow_shot.ogg` | [384919 · Crossbow Firing and Hitting Target](https://freesound.org/s/384919/) (só o disparo) | Ali_6868 | CC0 |
+| Tiro do Rojão | `launcher_shot.ogg` | [163458 · Grenade Launcher](https://freesound.org/s/163458/) | LeMudCrab | CC0 |
+| Explosão do Rojão | `grenade_blast.ogg` | [516914 · Explosion, Medium Blast](https://freesound.org/s/516914/) | Kinoton | CC0 |
+| Recarga do Gavião | `sniper_reload.ogg` | [263459 · Mosin Nagant Bolt.wav](https://freesound.org/s/263459/) | rammbostein | CC0 |
+| Recarga da Britadeira | `heavy_reload.ogg` | [881369 · An M60 machine gun being fully reloaded with the chain being replaced and top clamped shut // one take](https://freesound.org/s/881369/) (acelerado) | serøutōnin--deprivəd | CC0 |
+| Recarga do Ferrão | `crossbow_reload.ogg` | [660765 · Loading a Ballista](https://freesound.org/s/660765/) | MadPanCake | CC0 |
+| Recarga do Rojão | `launcher_reload.ogg` | [882671 · A SPAS 12 shotgun being loaded with 3 shells and cocked](https://freesound.org/s/882671/) | serøutōnin--deprivəd | CC0 |
 | Régua no ar | `ruler_swing.ogg` | [422513 · Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/) | Nightflame | CC0 |
 | Régua no zumbi | `ruler_hit.ogg` | [131359 · Rolled paper,slapping 8](https://freesound.org/s/131359/) | nahmandub | CC0 |
 | Recarga | `reload.ogg` | [699821 · Stapler.wav](https://freesound.org/s/699821/) | 8bitmyketison | CC0 |

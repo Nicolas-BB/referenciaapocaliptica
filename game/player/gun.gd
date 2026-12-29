@@ -21,7 +21,8 @@ extends Node3D
 ## server and plays a stamp, for her alone (X161-A, X162-A, X166-A), and shows the hit mark
 ## bigger and gold (H29-A, H30-A).
 ## The Deploy does not shoot: it charges and screams, in the Megaphone node (N162-A, N173-A). Nor
-## does the Deadline: its laser sticks to a zombie, in the Scanner node (N166-A).
+## does the Deadline: its laser sticks to a zombie, in the Scanner node (N166-A). The Launcher
+## traces no line either: its grenades fly in the [Grenades] of the match (G50-A).
 ## A gun may go through the machine that upgrades it, in the Upgrader node (PES-62): meanwhile it
 ## is in no slot, and she may have none, only the knife. An upgraded gun has its own number
 ## ([method WeaponRules.upgrade]), in the slots as in the messages.
@@ -59,7 +60,7 @@ var _ammo: Array[int] = [WeaponRules.MAGAZINE]  # owner, by slot
 var _reserve: Array[int] = [WeaponRules.INFINITE]  # owner, by slot
 var _reload_left := 0.0  # s; more than 0 while reloading
 var _switch_left := 0.0  # s; more than 0 while one gun goes down and the other comes up
-var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch, as in _held
+var _previous: int = WeaponRules.Weapon.PISTOL  # what goes down in a switch, as in held
 var _strike_left := 0.0  # s; more than 0 while the knife strikes (G20-A)
 var _quick := false  # the strike going on came from V, with a gun in the hand (K15-A)
 var _knife_shape := SphereShape3D.new()
@@ -90,9 +91,16 @@ var _rng := RandomNumberGenerator.new()
 	$Model/Smg,
 	$Model/Rifle,
 	$Model/DoubleBarrel,
+	$Model/Sniper,
+	$Model/Heavy,
+	$Model/Crossbow,
+	$Model/Launcher,
 ]
+@onready var _loaded_arrow: Node3D = $Model/Crossbow/Arrow
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
+@onready var _scope: Control = $Hud/Scope
+@onready var _crosshair: Control = $Hud/Crosshair
 @onready var _hit_mark: Control = $Hud/HitMark
 @onready var _kill_mark: TextureRect = $Hud/KillMark
 @onready var _weapon_label: WeaponName = $Hud/Ammo/Name
@@ -200,7 +208,7 @@ func release(slot: int) -> int:
 func lose(slot: int) -> void:
 	if slot < 0 or slot >= slots.size():
 		return
-	var before := _held()
+	var before := held()
 	var next := KnifeRules.HAND if hand == KnifeRules.HAND or slots.size() == 1 else 0
 	megaphone.stop()
 	slots.remove_at(slot)
@@ -238,6 +246,8 @@ func _physics_process(delta: float) -> void:
 	var free := playing and not _player.has_hands_busy()
 	# No aim with the knife, nor in a quick strike (G26-Ok).
 	aiming = free and not knife and _strike_left <= 0.0 and Input.is_action_pressed("aim")
+	if WeaponRules.has_scope(held()) and (_reload_left > 0.0 or _switch_left > 0.0):
+		aiming = false  # the scope leaves the eye while the gun goes down
 	_time_since_shot += delta
 	_switch_left = maxf(0.0, _switch_left - delta)
 	_strike_left = maxf(0.0, _strike_left - delta)
@@ -256,15 +266,22 @@ func _physics_process(delta: float) -> void:
 	elif can_act and not knife and megaphone.voice != DeployRules.Voice.SCREAM:
 		_use_gun()
 	shop.update(playing, delta)
-	_player.hand.report(_held())  # the others see it in her hand (X21-A, L24-B)
+	_player.hand.report(held())  # the others see it in her hand (X21-A, L24-B)
 	_update_view(delta)
 
 
-## Owner, with a gun in the hand: R reloads, and the trigger shoots, or reloads an empty gun.
+## Owner, with a gun in the hand: R reloads, and the trigger shoots, or reloads an empty gun. The
+## Crossbow reloads by itself, after its kick (G50-A).
 func _use_gun() -> void:
 	var weapon := slots[hand]
 	var reloading := _reload_left > 0.0
-	if Input.is_action_just_pressed("reload"):
+	if (
+		WeaponRules.reloads_alone(weapon)
+		and _recoil <= 0.0
+		and WeaponRules.reloads_on_click(_ammo[hand], reloading, _reserve[hand])
+	):
+		_start_reload()
+	elif Input.is_action_just_pressed("reload"):
 		if WeaponRules.can_reload(_ammo[hand], reloading, _reserve[hand], weapon):
 			_start_reload()
 	elif _trigger(weapon):
@@ -340,7 +357,7 @@ func _switch_to(slot: int, again := false) -> void:
 	if not valid or (slot == hand and not again):
 		return
 	megaphone.stop()
-	_previous = _held()
+	_previous = held()
 	hand = slot
 	if slot != KnifeRules.HAND:
 		gun_hand = slot
@@ -370,36 +387,30 @@ func _shoot() -> void:
 	var directions := PackedVector3Array()
 	for pellet in WeaponRules.pellets(weapon):
 		directions.append(WeaponRules.spread_direction(forward, spread, _rng.randf(), _rng.randf()))
-	var hit_any := false
-	var head_any := false
-	for direction in directions:
-		var hit := _cast(origin, direction)
-		if Zombie.hit_by(hit.collider) != null:
-			hit_any = true
-			head_any = head_any or Zombie.is_head(hit.collider)
-	if hit_any:
-		show_hit_mark(head_any)
-	_show_shot(origin, directions, weapon)
+	if not GrenadeRules.throws(weapon):  # the server tells who a grenade got
+		_mark_hits(origin, directions, weapon)
+	if GunFeel.flashes(weapon):
+		_flash_left = FLASH_TIME
+	var mouth := _models[WeaponRules.base(weapon)].get_node("Flash") as Node3D
+	GunFeel.show_shot(self, weapon, mouth.global_position, origin, directions)
 	if multiplayer.is_server():
 		_apply_shot(origin, directions, weapon)
 	else:
 		_report_shot.rpc_id(1, origin, directions, weapon)
 
 
-## Owner: the flash of the gun, with the bullets of the real ones (G46-A), or the papers that leave
-## the Daily and the Sprint (N79-A, X94-A).
-func _show_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
-	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
-	var bullets := get_tree().get_first_node_in_group(Bullets.GROUP) as Bullets
-	var base := WeaponRules.base(weapon)
-	var mouth := _models[base].get_node("Flash") as Node3D
-	if PaperRules.throws(base):
-		if papers != null:
-			papers.throw(base, mouth.global_position, origin, directions)
-		return
-	_flash_left = FLASH_TIME
-	if BulletRules.fires(base) and bullets != null:
-		bullets.throw(mouth.global_position, origin, directions)
+## Owner: the "x" right away, when her own PC sees a line of the shot hit a zombie.
+func _mark_hits(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
+	var space := get_world_3d().direct_space_state
+	var hit_any := false
+	var head_any := false
+	for direction in directions:
+		for hit in ShotLine.trace(space, origin, direction, WeaponRules.targets(weapon)):
+			if Zombie.hit_by(hit.collider) != null:
+				hit_any = true
+				head_any = head_any or Zombie.is_head(hit.collider)
+	if hit_any:
+		show_hit_mark(head_any)
 
 
 ## Sent by the PC of the player to the server: "I shot from here, this way, with this gun"
@@ -430,27 +441,34 @@ func _report_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) 
 ## The others see the flash of the gun, or its papers (N70-A, N79-A, X94-A).
 ## The objects on the way, up to the wall or the zombie it hit, take a push (N86-B).
 ## Each part of a zombie that a pellet got swings once (N130-A).
+## An arrow of the Crossbow goes through some zombies, and a grenade leaves to burst later (G50-A).
 func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	_player.hand.tell_shot(WeaponRules.base(weapon), origin, directions)
+	if GrenadeRules.throws(weapon):
+		var grenades := get_tree().get_first_node_in_group(Grenades.GROUP) as Grenades
+		if grenades != null:
+			grenades.launch(self, weapon, origin, directions[0])
+		return
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
 	var parts := {}  # Zombie -> the parts its pellets got, each one once
 	var space := get_world_3d().direct_space_state
+	var targets := WeaponRules.targets(weapon)
 	for direction in directions:
-		var hit := _cast(origin, direction)
-		var end: Vector3 = hit.get("position", origin + direction * WeaponRules.RANGE)
+		var hits := ShotLine.trace(space, origin, direction, targets)
+		var end := ShotLine.end(hits, origin, direction, targets)
 		Prop.shove_line(space, origin, end, PropRules.pellet_push(weapon))
-		var zombie := Zombie.hit_by(hit.collider)
-		if zombie == null:
-			continue
-		if not zombie.is_alive():
-			continue  # already dead, lying on the floor: no money
-		var headshot := Zombie.is_head(hit.collider)
-		damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
-		head[zombie] = head.get(zombie, false) or headshot
-		var part := zombie.part_hit(hit.collider, origin, origin + direction * WeaponRules.RANGE)
-		if not part in parts.get_or_add(zombie, []):
-			parts[zombie].append(part)
+		for hit in hits:
+			var zombie := Zombie.hit_by(hit.collider)
+			if zombie == null or not zombie.is_alive():
+				continue  # a wall, or already dead, lying on the floor: no money
+			var headshot := Zombie.is_head(hit.collider)
+			damage[zombie] = damage.get(zombie, 0) + WeaponRules.damage(headshot, weapon)
+			head[zombie] = head.get(zombie, false) or headshot
+			var far := origin + direction * WeaponRules.RANGE
+			var part := zombie.part_hit(hit.collider, origin, far)
+			if not part in parts.get_or_add(zombie, []):
+				parts[zombie].append(part)
 	for zombie: Zombie in damage:
 		zombie.flinch.rpc(parts[zombie], directions[0])
 		hit(zombie, damage[zombie], head[zombie])
@@ -551,18 +569,6 @@ func _wall_between(feet: Vector3, zombie: Vector3) -> bool:
 	var lift := Vector3.UP * KnifeRules.REACH_HEIGHT
 	var query := PhysicsRayQueryParameters3D.create(feet + lift, zombie + lift, WALL_MASK)
 	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
-
-
-## The first wall, zombie body or zombie head on the line of the shot, or an empty answer. The
-## head is an area, so the line looks for areas too (X52-A).
-func _cast(origin: Vector3, direction: Vector3) -> Dictionary:
-	var target := origin + direction * WeaponRules.RANGE
-	var query := PhysicsRayQueryParameters3D.create(origin, target, SHOT_MASK)
-	query.collide_with_areas = true
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	if hit.is_empty():
-		hit.collider = null
-	return hit
 
 
 ## Server only: [param weapon] with a full magazine and reserve, from the wall, the box or the
@@ -727,14 +733,14 @@ func _show_ammo() -> void:
 
 
 ## What the hand holds: a gun of [enum WeaponRules.Weapon], or [constant KnifeRules.HELD].
-func _held() -> int:
+func held() -> int:
 	return KnifeRules.HELD if hand == KnifeRules.HAND else slots[hand]
 
 
 ## The 3D gun slides to the center while aiming, kicks up on a shot and goes down and back
 ## while reloading or switching; the flash and the hit mark show for a moment (X10-A, N30-A).
 ## The knife stabs forward and back; on V, the gun goes down while it comes up and stabs
-## (X25-Ok).
+## (X25-Ok). Aiming the Sniper, the scope takes the place of the gun and of the crosshair (G50-A).
 func _update_view(delta: float) -> void:
 	_aim_amount = move_toward(_aim_amount, 1.0 if aiming else 0.0, delta / WeaponRules.AIM_TIME)
 	_recoil = move_toward(_recoil, 0.0, delta / RECOIL_TIME)
@@ -742,7 +748,7 @@ func _update_view(delta: float) -> void:
 	_mark_left -= delta
 	_since_kill += delta
 	var drop := 0.0
-	var shown := _held()
+	var shown := held()
 	var stab := KnifeRules.stab(_strike_left) if _strike_left > 0.0 else 0.0
 	var quick := _quick and _strike_left > 0.0
 	if quick:
@@ -760,8 +766,12 @@ func _update_view(delta: float) -> void:
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(GunFeel.kick(slots[gun_hand]) if slots else 0.0) * _recoil
 	var flashes := _flash_left > 0.0 and Options.flashing  # X287-A
+	var scoped := aiming and _aim_amount >= 1.0 and WeaponRules.has_scope(shown)
+	_scope.visible = scoped
+	_crosshair.visible = not scoped
+	_loaded_arrow.visible = hand < slots.size() and _ammo[hand] > 0
 	for weapon in _models.size():
-		var in_hand := weapon == WeaponRules.base(shown)
+		var in_hand := weapon == WeaponRules.base(shown) and not scoped
 		_models[weapon].visible = in_hand
 		_models[weapon].get_node("Flash").visible = in_hand and flashes
 		if in_hand:

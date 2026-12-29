@@ -37,19 +37,23 @@ func test_the_draw_has_every_gun_but_the_pistol() -> void:
 		assert_eq(weapon in BoxRules.PRIZES, not out, WeaponRules.weapon_name(weapon))
 
 
-func test_each_gun_comes_in_its_share_of_100_draws() -> void:  # G49-A
+func test_each_gun_comes_in_its_share_of_100_draws() -> void:  # G51-A
 	var draws := {}
 	for step in 100:
 		var gun := WeaponRules.weapon_name(BoxRules.pick((step + 0.5) / 100.0))
 		draws[gun] = draws.get(gun, 0) + 1
-	assert_eq(draws["Trovão"], 18)
-	assert_eq(draws["Marimbondo"], 18)
-	assert_eq(draws["Escopeta"], 14)
-	assert_eq(draws["Metralhadora"], 14)
-	assert_eq(draws["Sertão"], 12)
-	assert_eq(draws["Coice"], 10)
-	assert_eq(draws["Megafone"], 7)
-	assert_eq(draws["Leitor a Laser"], 7)
+	assert_eq(draws["Trovão"], 13)
+	assert_eq(draws["Marimbondo"], 13)
+	assert_eq(draws["Escopeta"], 11)
+	assert_eq(draws["Metralhadora"], 11)
+	assert_eq(draws["Sertão"], 10)
+	assert_eq(draws["Coice"], 9)
+	assert_eq(draws["Ferrão"], 8)
+	assert_eq(draws["Gavião"], 7)
+	assert_eq(draws["Britadeira"], 6)
+	assert_eq(draws["Leitor a Laser"], 5)
+	assert_eq(draws["Megafone"], 4)
+	assert_eq(draws["Rojão"], 3)
 
 
 func test_every_prize_has_a_chance_and_they_add_up_to_1() -> void:

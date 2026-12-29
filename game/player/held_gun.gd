@@ -135,17 +135,11 @@ func _flash() -> void:
 	GunFeel.play_shot(_shot_sound, WeaponRules.Weapon.PISTOL)
 
 
-## The papers of the Daily and the Sprint, or the bullets of the real guns with their flash, leave
-## the gun in the hand (X94-A, X95-A, G46-A).
+## What leaves the gun in the hand, with its flash: the papers of the Daily and the Sprint, the
+## bullets of the real guns, an arrow or a grenade (X94-A, X95-A, G46-A, G50-A).
 func _show_lines(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
 	GunFeel.play_shot(_shot_sound, weapon)
-	var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
-	if BulletRules.fires(weapon):
+	if GunFeel.flashes(weapon):
 		_flash_left = Gun.FLASH_TIME
-		var bullets := get_tree().get_first_node_in_group(Bullets.GROUP) as Bullets
-		if bullets != null:
-			bullets.throw(mouth.global_position, origin, directions)
-		return
-	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
-	if papers != null:
-		papers.throw(weapon, mouth.global_position, origin, directions)
+	var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
+	GunFeel.show_shot(_player.gun, weapon, mouth.global_position, origin, directions)
