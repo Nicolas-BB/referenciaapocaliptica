@@ -1,7 +1,7 @@
 class_name BoxRules
 extends RefCounted
-## Pure rules for the mystery box (RF-26, F17-Ok): the price, the draw between the guns of the
-## wall and the Deadline, the times, the turns of the guns over the box and the texts. The server
+## Pure rules for the mystery box (RF-26, F17-Ok): the price, the draw between the guns, the times,
+## the turns of the guns over the box and the texts. The server
 ## draws and charges (L16-Ok); every PC animates on its own.
 ## Now and then the box is empty: the money comes back and the box goes to another spot of the map
 ## (N315-A), where a beam of light in the sky shows it (W112-A).
@@ -23,15 +23,20 @@ const TAKE_TIME := 8.0  # s the gun waits to be taken; then it goes, with the mo
 const BLINK_TIME := 2.0  # s: the waiting gun blinks at the end, to warn that it goes (H19-Ok)
 const BLINK_PERIOD := 0.25  # s it shows, then the same hidden
 const FLIPS := 12  # turns of the guns over the box in a draw, slower and slower (H17-Ok)
-## The guns the box draws from: the ones of the wall (N35-B) and the Deadline (G38-A). The Deploy
-## waits for the voice the team is going to record (D42-A); with it, the chances go back to 35%,
-## 35%, 15% and 15%.
+## The guns the box draws from: the ones of the wall (N35-B), the Deadline (G38-A) and the ones with
+## real bullets (G48-A). The Deploy waits for the voice the team is going to record (D42-A); with
+## it, the chances change again.
 const PRIZES: Array[int] = [
+	WeaponRules.Weapon.REVOLVER,
 	WeaponRules.Weapon.DAILY,
+	WeaponRules.Weapon.SMG,
 	WeaponRules.Weapon.SPRINT,
+	WeaponRules.Weapon.RIFLE,
+	WeaponRules.Weapon.DOUBLE_BARREL,
 	WeaponRules.Weapon.DEADLINE,
 ]
-const CHANCES: Array[float] = [0.4, 0.4, 0.2]  # of each prize, in order (D42-A)
+## Of each prize, in order (G48-A).
+const CHANCES: Array[float] = [0.2, 0.15, 0.2, 0.15, 0.12, 0.1, 0.08]
 
 
 ## True when the feet of the player are close enough to the box, as by a wall gun (K9-B).

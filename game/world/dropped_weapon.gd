@@ -23,7 +23,15 @@ var _left := DropRules.LIFETIME  # server only: s until it goes
 
 @onready var _spinner: Node3D = $Spinner
 @onready var _models: Array[Node3D] = [
-	$Spinner/Pistol, $Spinner/Daily, $Spinner/Sprint, $Spinner/Deploy, $Spinner/Deadline
+	$Spinner/Pistol,
+	$Spinner/Daily,
+	$Spinner/Sprint,
+	$Spinner/Deploy,
+	$Spinner/Deadline,
+	$Spinner/Revolver,
+	$Spinner/Smg,
+	$Spinner/Rifle,
+	$Spinner/DoubleBarrel,
 ]
 
 

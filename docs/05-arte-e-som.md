@@ -176,12 +176,17 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Faca ("Régua" na tela, H24-A) | ~~Uma régua de metal com a ponta afiada~~ (revisto em 2026-12-15) Uma régua de madeira de 30 cm | X88-C, X99-A |
 | Deploy (PES-30) | Um megafone, com ondas laranja saindo da boca durante o grito (as ondas são feitas no próprio jogo) | X200-A, X207-A |
 | Deadline (PES-30) | Um leitor de código de barras cinza-escuro com bordas vermelhas. O vidro da frente acende com o laser, que é vermelho, fino e brilhante. Na explosão, voam folhas de papel (o laser, a barra e as folhas são feitos no próprio jogo) | X215-A, X216-A, X217-A, X221-A |
+| Trovão (RF-77) | Um revólver niquelado, com cabo de madeira e mira vermelha | G46-A (aparência proposta) |
+| Marimbondo (RF-77) | Uma submetralhadora preta, com listras amarelas | G46-A (aparência proposta) |
+| Sertão (RF-77) | Um fuzil de aço escuro, com coronha e guarda-mão de madeira | G46-A (aparência proposta) |
+| Coice (RF-77) | Uma escopeta curta, com dois canos lado a lado, dois cães e madeira | G46-A (aparência proposta) |
 
 - **Os arquivos** (X83-A, X84-A, X91-B): até 3 mil triângulos (com o Remesh da Meshy) e texturas de 512 px, sem esqueleto. A cópia reduzida fica em `assets/weapons/`, no git, e o original em `assets/weapons/meshy/`, fora do git. Os prompts ficam na issue PES-36, no Linear (os do megafone e do leitor, na PES-30).
 - ~~**Até os modelos chegarem**, as armas continuam de caixas (X90-B).~~ (os modelos chegaram em 2026-12-15) **Tamanhos no jogo:** o grampeador tem 23 cm, a lixeira 80 cm e a régua 30 cm. Cada arquivo tem no máximo 0,4 MB.
 - **A textura de cor da régua não usa mipmaps** (as versões menores da imagem, para ver de longe): com elas, o fundo preto da imagem vazava para a emenda da régua e aparecia um risco. Os números da régua saíram errados da Meshy, mas no tamanho do jogo não dá para ler.
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
+- **As armas de bala** (RF-77, X284-Ok) são feitas por código pelo agente (veja o `04-arquitetura.md`), com 2,9 a 3,8 mil triângulos e 8 materiais divididos entre elas, em `assets/weapons/materials/`. Fotos de armas de verdade serviram só para olhar as proporções. O tiro tem um clarão em estrela, um risco brilhante e uma faísca onde a bala bate.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
 - **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
 - **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
@@ -239,6 +244,11 @@ O repositório é público, então:
 | Tiro do Grampeador | `stapler_shot.ogg` | [759397 · Stapler 12](https://freesound.org/s/759397/) (só a batida principal, de 0,65 a 0,86 s do original: o arquivo inteiro deixava o tiro ~0,6 s atrasado, X160-B) | Geoff-Bremner-Audio | CC BY-NC 4.0 |
 | Tiro da Daily | `daily_shot.ogg` | [585257 · swoosh-1.mp3](https://freesound.org/s/585257/) | lesaucisson | CC0 |
 | Tiro da Sprint | `sprint_shot.ogg` | [536764 · Toss.ogg](https://freesound.org/s/536764/) | egomassive | CC BY 4.0 |
+| Tiros do Trovão, do Marimbondo, do Sertão e do Coice | `revolver_shot.ogg`, `smg_shot.ogg`, `rifle_shot.ogg`, `double_shot.ogg` | Do OpenGameArt: [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library) (os do Trovão e do Coice, mais graves) | Ben Jaszczak e equipe (Still North Media) | CC0 |
+| Recarga do Trovão | `revolver_reload.ogg` | [177863 · Clean Revolver Reload](https://freesound.org/s/177863/) | Dredile | CC0 |
+| Recarga do Marimbondo | `smg_reload.ogg` | [677160 · Uzi submachine gun being reloaded while empty. Full sequence](https://freesound.org/s/677160/) | serøutōnin--deprivəd | CC0 |
+| Recarga do Sertão | `rifle_reload.ogg` | [674742 · AK-47 Assault Rifle being unloaded and reloaded](https://freesound.org/s/674742/) | serøutōnin--deprivəd | CC0 |
+| Recarga do Coice | `double_reload.ogg` | [722902 · Revolver Reload Break 2](https://freesound.org/s/722902/) | tkane0512 | CC0 |
 | Régua no ar | `ruler_swing.ogg` | [422513 · Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/) | Nightflame | CC0 |
 | Régua no zumbi | `ruler_hit.ogg` | [131359 · Rolled paper,slapping 8](https://freesound.org/s/131359/) | nahmandub | CC0 |
 | Recarga | `reload.ogg` | [699821 · Stapler.wav](https://freesound.org/s/699821/) | 8bitmyketison | CC0 |

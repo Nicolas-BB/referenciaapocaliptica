@@ -35,7 +35,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Motor de física Jolt, para o jogo não travar com muitos zumbis (D66-A, v0.5.24)
 - [x] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A, v0.5.25)
 - [x] Texturas, parte 1: madeira das tábuas e portas, metal, tecido e paredes (RF-73, X283-A, D68-A, v0.5.26)
-- [ ] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A)
+- [x] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A, G47-A, G48-A, v0.5.27)
 - [ ] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A)
 - [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
@@ -55,6 +55,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 
 - [ ] Metralhadora do teto do ônibus funcionando (RF-71, X244-B), sem data
 - [ ] Texturas, parte 2: o chão, a estrada e o que ainda estiver liso, junto com a ambientação de cada região (RF-73, D68-A)
+- [ ] Ponto de ônibus melhor, na ambientação (pedido do usuário em 2026-12-29). Pela foto de referência, que fica fora do repositório: pilares largos de metal preto, cobertura curva azul e translúcida com nervuras escuras, painéis de vidro fosco com moldura preta e um banco comprido
 
 ## Ideias sem data
 

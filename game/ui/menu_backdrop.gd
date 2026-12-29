@@ -118,6 +118,8 @@ func _prepare_effects() -> void:
 		FireTrap.sample(),
 		RackLights.sample(),
 		LureTrap.sample(),
+		MuzzleFlash.sample(),
+		Bullets.sample(),
 	]
 	for effect in effects:
 		effect.position = Vector3.FORWARD * EFFECT_DISTANCE

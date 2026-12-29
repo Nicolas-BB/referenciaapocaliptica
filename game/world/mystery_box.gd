@@ -1,8 +1,7 @@
 class_name MysteryBox
 extends Node3D
-## The mystery box (RF-26, F17-Ok): pay for a draw between the guns of the wall, the Deploy and
-## the Deadline, which only come from here (G38-A), then take the gun that waits over the box
-## (N35-B, K9-B).
+## The mystery box (RF-26, F17-Ok): pay for a draw between the guns of the wall and the ones that
+## only come from here (G38-A, G48-A), then take the gun that waits over the box (N35-B, K9-B).
 ## A dark box of blocks (H17-Ok). The origin of the node is on the floor, against the wall, and
 ## the box faces +Z.
 ## On the server: the state, the gun drawn, who paid and the clock; the Synchronizer node sends
@@ -42,6 +41,10 @@ var _paid := 0  # server only
 	WeaponRules.Weapon.SPRINT: $Sprint,
 	WeaponRules.Weapon.DEPLOY: $Deploy,
 	WeaponRules.Weapon.DEADLINE: $Deadline,
+	WeaponRules.Weapon.REVOLVER: $Revolver,
+	WeaponRules.Weapon.SMG: $Smg,
+	WeaponRules.Weapon.RIFLE: $Rifle,
+	WeaponRules.Weapon.DOUBLE_BARREL: $DoubleBarrel,
 }
 @onready var _roll: AudioStreamPlayer3D = $Roll
 

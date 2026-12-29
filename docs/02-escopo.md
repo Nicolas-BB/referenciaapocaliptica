@@ -157,7 +157,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-73 | Texturas em tudo, em duas partes: madeira, metal, tecido e paredes; depois, o resto, com a ambientação | X249-Ok, X283-A, D68-A |
 | RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
 | RF-76 | Caixa misteriosa que às vezes vem vazia e muda de lugar pelo mapa, e as máquinas espalhadas pelas regiões | N315-A, W112-A, W113-A |
-| RF-77 | Mais 8 armas, em duas versões de 4 | G45-A, G46-A |
+| RF-77 | Mais 8 armas, em duas versões de 4, que só saem na caixa misteriosa. As 4 primeiras: Trovão, Marimbondo, Sertão e Coice | G45-A a G48-A |
 | RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A |
 | RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
 

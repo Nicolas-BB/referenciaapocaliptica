@@ -1,7 +1,8 @@
 class_name HeldGun
 extends Node3D
 ## What the others see in the hand of a player (PES-36, X21-A): the gun or the knife that her
-## Hand node says, and the flash (N70-A) or the papers (N79-A, X94-A) of each shot.
+## Hand node says, and the flash (N70-A), the papers (N79-A, X94-A) or the bullets (G46-A) of each
+## shot.
 ## A reload shows nothing (N71-A). The Deploy sounds and shows its waves from her hand (L27-A),
 ## and the Deadline, its laser and its beeps (L28-A).
 ## Each shot also sounds from her body, in 3D, up to [member AudioStreamPlayer3D.max_distance]
@@ -62,7 +63,7 @@ func build(player: Player, skeleton: Skeleton3D, height: float) -> void:
 	# The bones only have the raised arm during this signal, after the clip and the arm.
 	skeleton.skeleton_updated.connect(_place_gun)
 	player.hand.shot_seen.connect(_flash)
-	player.hand.papers_seen.connect(_throw_papers)
+	player.hand.lines_seen.connect(_show_lines)
 	player.hand.voice_heard.connect(_speak)
 	_beep.stream = Scanner.BEEP
 	player.gun.scanner.beeped.connect(_beep.play)
@@ -111,14 +112,6 @@ func _place_gun() -> void:
 	_models.position = to_local(hand.origin + along * PALM * _size)
 
 
-## The same sounds and volumes as her own shots (Gun); a new stream only on a new gun.
-func _play_shot(weapon: int) -> void:
-	if _shot_sound.stream != Gun.SHOT_SOUNDS[weapon]:
-		_shot_sound.stream = Gun.SHOT_SOUNDS[weapon]
-	_shot_sound.volume_db = Gun.SHOT_VOLUMES_DB[weapon]
-	_shot_sound.play()
-
-
 ## Where a bone is, in the frame of the player.
 func _bone_position(bone: int) -> Vector3:
 	return to_local(_skeleton.global_transform * _skeleton.get_bone_global_pose(bone).origin)
@@ -138,16 +131,23 @@ func _speak(voice: int) -> void:
 		_waves.start(DeployRules.SCREAM_TIME)
 
 
-## Only the pistol shows a flash; the Daily and the Sprint throw papers.
+## The pistol only shows a flash.
 func _flash() -> void:
 	_flash_left = Gun.FLASH_TIME
-	_play_shot(WeaponRules.Weapon.PISTOL)
+	GunFeel.play_shot(_shot_sound, WeaponRules.Weapon.PISTOL)
 
 
-## The papers leave the gun in the hand (X94-A, X95-A).
-func _throw_papers(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
-	_play_shot(weapon)
+## The papers of the Daily and the Sprint, or the bullets of the real guns with their flash, leave
+## the gun in the hand (X94-A, X95-A, G46-A).
+func _show_lines(weapon: int, origin: Vector3, directions: PackedVector3Array) -> void:
+	GunFeel.play_shot(_shot_sound, weapon)
+	var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
+	if BulletRules.fires(weapon):
+		_flash_left = Gun.FLASH_TIME
+		var bullets := get_tree().get_first_node_in_group(Bullets.GROUP) as Bullets
+		if bullets != null:
+			bullets.throw(mouth.global_position, origin, directions)
+		return
 	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
 	if papers != null:
-		var mouth := _models.get_child(weapon).get_node("Flash") as Node3D
 		papers.throw(weapon, mouth.global_position, origin, directions)

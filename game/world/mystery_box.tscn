@@ -9,6 +9,10 @@
 [ext_resource type="Script" path="res://game/world/box_beam.gd" id="7_beam"]
 [ext_resource type="Shader" path="res://game/world/box_beam.gdshader" id="8_beam"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="9_metal"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="10_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="11_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="12_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="13_double"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
 albedo_color = Color(0.18, 0.18, 0.2, 1)
@@ -102,6 +106,22 @@ visible = false
 
 [node name="Deadline" parent="." instance=ExtResource("6_deadline")]
 transform = Transform3D(0, 0, 1.8, 0, 1.8, 0, -1.8, 0, 0, 0, 1.25, 0.3)
+visible = false
+
+[node name="Revolver" parent="." instance=ExtResource("10_revolver")]
+transform = Transform3D(0, 0, 1.7, 0, 1.7, 0, -1.7, 0, 0, 0.15, 1.2, 0.3)
+visible = false
+
+[node name="Smg" parent="." instance=ExtResource("11_smg")]
+transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, 0.09, 1.25, 0.3)
+visible = false
+
+[node name="Rifle" parent="." instance=ExtResource("12_rifle")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 0.13, 1.2, 0.3)
+visible = false
+
+[node name="DoubleBarrel" parent="." instance=ExtResource("13_double")]
+transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, 0.14, 1.2, 0.3)
 visible = false
 
 [node name="Roll" type="AudioStreamPlayer3D" parent="."]

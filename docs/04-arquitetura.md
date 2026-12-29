@@ -41,6 +41,7 @@ game/main.tscn              a partida, com o menu por cima
   ├─ Drops                  onde ficam as armas do chão: o arremesso e a limpeza, no servidor (game/world/drops.gd)
   ├─ DropSpawner            "fábrica" que cria cada arma do chão em todos os PCs
   ├─ Papers                 os papéis dos tiros (post-its da Sprint e bolinhas da Daily), que cada PC desenha sozinho (game/world/papers.gd)
+  ├─ Bullets                os riscos e as faíscas das armas de bala, que cada PC desenha sozinho (game/world/bullets.gd)
   ├─ Horde                  o "diretor" dos zumbis e das ondas, que decide no servidor (game/zombie/horde.gd)
   ├─ WaveHud                "ONDA 3" na tela, grande quando a onda começa (game/ui/wave_hud.tscn)
   ├─ GameOver               o fim de jogo: confere no servidor se todos caíram e mostra a tela (game/ui/game_over.tscn)
@@ -104,6 +105,8 @@ game/world/upgrade_machine.tscn a impressora "Oficina", para qualquer mapa: a ar
 game/player/gun_shop.gd     o que o jogador faz com o E perto das coisas do mapa (nó Shop da gun.tscn): acha a mais perto, mostra o texto e compra na parede, usa a caixa ou pega do chão
 game/player/upgrader.gd     o que o jogador faz na impressora (nó Upgrader da gun.tscn): o texto, o pedido de pagar e o de pegar
 game/player/upgrade_glow.gd o brilho azul das armas melhoradas
+game/player/gun_feel.gd     os sons, o volume e o coice de cada arma
+game/dev/weapons/           o gerador dos modelos das armas de bala, fora do .exe
 game/world/coffee_machine.tscn a máquina de café, para qualquer mapa: os três botões e a luz
 game/world/trap.gd          uma armadilha paga, para qualquer mapa: o painel, o estado e o relógio; cada tipo estende este arquivo
 game/world/fire_trap.tscn   a armadilha de fogo do posto, com as labaredas do flames.gdshader
@@ -440,7 +443,7 @@ Uma ferramenta para marcar lugares do mapa e escrever o que mudar neles. O usuá
 #### Máquina de melhorar armas (PES-62)
 
 - **Uma peça para qualquer mapa** (W50-Ok): `game/world/upgrade_machine.tscn`, a classe `UpgradeMachine`, no grupo `upgrade_machines`. A origem fica no chão, encostada na parede, e a frente é o +Z, como na caixa. Ela não conhece o mapa: para usar, basta pôr a cena nele, quantas vezes quiser. Quem procura a máquina (o jogador e o diretor) usa o grupo.
-- **Uma arma melhorada tem outro número:** o da arma comum mais 10 (`WeaponRules.UPGRADED`). Como tudo que guarda ou manda uma arma usa esse número (as vagas, a mão, o chão e os recados), a melhoria viaja junto sem nada novo na rede (N198-A). `WeaponRules.base` devolve a arma comum, para achar o modelo, o som e os papéis. O dano, o pente e a reserva maiores saem das mesmas funções de antes.
+- **Uma arma melhorada tem outro número:** o da arma comum mais 100 (`WeaponRules.UPGRADED`; era 10, até as armas passarem de 10). Como tudo que guarda ou manda uma arma usa esse número (as vagas, a mão, o chão e os recados), a melhoria viaja junto sem nada novo na rede (N198-A). `WeaponRules.base` devolve a arma comum, para achar o modelo, o som e os papéis. O dano, o pente e a reserva maiores saem das mesmas funções de antes.
 - **O estado** (`UpgradeRules.State`): livre (`IDLE`), trabalhando (`WORKING`) e pronta (`READY`). Só o servidor muda o estado e conta o tempo. O `Synchronizer` manda a arma, quem pagou e o estado, nessa ordem, só quando mudam. A cabeça que vai e volta e os sons são de cada PC.
 - **Pagar e pegar** (`Upgrader`, L15-A): o PC do dono pede (`_request_pay`, `_request_take`), e o servidor confere quem pediu, se está em pé, a distância (com 0,5 m de folga), o estado da máquina, a arma e o dinheiro. Ao pagar, ele tira a arma da lista da pessoa e avisa o PC dela (`_lose_from_server`). Ao pegar, a arma volta pelo caminho das compras (`Gun.give_full`).
 - **Ninguém prende a máquina:** se quem pagou não volta em 30 s, ou saiu da partida, o servidor solta a arma na frente dela pelo `Drops`.
@@ -546,16 +549,24 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 #### Papéis dos tiros (PES-36, N79-A, X94-A)
 
 - **Cada PC desenha os seus:** o nó `Papers` (`game/world/papers.gd`, no grupo `papers`) cria os post-its da Sprint (`game/world/post_it.gd`, a classe `PostIt`) e as bolinhas da Daily (`game/world/paper_ball.gd`, a classe `PaperBall`). Eles não são enviados pela rede um a um. As contas ficam em `game/core/`, com testes: `paper_rules.gd` (o que os dois dividem: voo, sumiço e limite), `post_it_rules.gd` (cor e giro) e `paper_ball_rules.gd` (os quiques). O servidor dedicado não cria nenhum.
-- **O caminho pela rede:** o dono solta os seus na hora do tiro. Ao receber o tiro, o servidor manda aos outros PCs a arma, a origem e as direções (`_see_papers`, no `Hand`), no lugar do recado do clarão e também sem reenvio. Com as mesmas linhas, cada PC chega aos mesmos pontos na parede. A cor e o ângulo do post-it e a direção do primeiro quique são calculados a partir da direção do tiro, então também saem iguais sem ir pela rede.
+- **O caminho pela rede:** o dono solta os seus na hora do tiro. Ao receber o tiro, o servidor manda aos outros PCs a arma, a origem e as direções (`_see_lines`, no `Hand`), no lugar do recado do clarão e também sem reenvio. Com as mesmas linhas, cada PC chega aos mesmos pontos na parede. A cor e o ângulo do post-it e a direção do primeiro quique são calculados a partir da direção do tiro, então também saem iguais sem ir pela rede.
 - **As bolinhas quicam sem a física do Godot** (N81-A): o código soma a gravidade e traça uma linha curta até o próximo passo; se ela bate no mapa, a bolinha quica mais devagar, até parar no chão. É mais leve que 200 corpos físicos. O lugar exato onde cada uma para pode variar um pouco entre os PCs. No zumbi, o ponto pode variar um pouco, porque cada PC vê o zumbi com um pequeno atraso.
 - **O post-it gruda sem virar filho:** ele guarda o lugar dele em relação ao que acertou e se reposiciona a cada quadro. Assim ele se move junto com uma porta que abre, sem entrar no mapa de caminhos. Se o que ele acertou some, ele some também.
 - **O post-it no zumbi** (N78-A): ele acompanha o osso mais próximo do ponto do tiro, a no máximo 15 cm dele. Seguindo só a posição do zumbi, ele ficaria flutuando quando o corpo cai. Ele lê o osso no sinal `skeleton_updated`, para acompanhar também o balanço de um tiro.
 
+#### Armas de bala (RF-77, G46-A)
+
+- **As balas seguem o caminho dos papéis:** o nó `Bullets` (`game/world/bullets.gd`, no grupo `bullets`) desenha o risco e a faísca em cada PC, com as linhas que o tiro já manda (`_see_lines`). Nada novo passa pela rede. As contas (que armas têm bala, onde o risco está, quanto dura) ficam em `game/core/bullet_rules.gd`, com testes.
+- **Quem dá o dano continua sendo o servidor**, na hora do tiro. O risco, a 220 m/s, é só visual.
+- **O jeito de cada arma** (o som do tiro e da recarga, o volume e o coice) fica em `game/player/gun_feel.gd` (`GunFeel`), usado na mão do dono e na dos colegas.
+- **O clarão** (`game/player/models/muzzle_flash.tscn`) não tem luz própria: cada peça do mapa aceita só 8 luzes. O menu desenha o clarão, o risco e a faísca uma vez, para o primeiro tiro da partida não travar.
+- **Os modelos são feitos por código:** `game/dev/weapons/build_weapons.gd` tem o desenho de cada arma, em milímetros, e `solid_builder.gd` transforma os desenhos em malhas. O resultado vai para `assets/weapons/*.res`, e o gerador fica fora do `.exe`. Para refazer: `godot --headless --path . -s res://game/dev/weapons/build_weapons.gd`.
+
 ### Sons (M5, PES-60)
 
 - **Os arquivos** ficam em `assets/sounds/`, em `.ogg` (X141-A). As prévias do Freesound baixadas para os testes ficam em `assets/sounds/test/`, fora do git (`.gitignore`) e fora do Godot (um arquivo `.gdignore` vazio na pasta).
-- **Os sons da própria arma** são nós `AudioStreamPlayer` (sem posição) dentro da `Gun` (`Gun/Sounds`): `Shot`, `Reload`, `DryFire`, `Swing` e `Hit`. Só o PC do dono os toca, junto com o tiro, a recarga e o golpe dele. O tiro troca de arquivo conforme a arma (`Gun.SHOT_SOUNDS`) e toca até 10 ao mesmo tempo, para a Sprint.
-- **Os tiros dos colegas** usam um `AudioStreamPlayer3D` dentro da `HeldGun` (`ShotSound`), com alcance de 40 m (N101-A). Ele toca nos mesmos recados que já mostram o clarão e os papéis (`shot_seen` e `papers_seen`, do `Hand`), então nada novo passa pela rede (L25-A).
+- **Os sons da própria arma** são nós `AudioStreamPlayer` (sem posição) dentro da `Gun` (`Gun/Sounds`): `Shot`, `Reload`, `DryFire`, `Swing` e `Hit`. Só o PC do dono os toca, junto com o tiro, a recarga e o golpe dele. O tiro troca de arquivo conforme a arma (`GunFeel.SHOTS`) e toca até 10 ao mesmo tempo, para a Sprint.
+- **Os tiros dos colegas** usam um `AudioStreamPlayer3D` dentro da `HeldGun` (`ShotSound`), com alcance de 40 m (N101-A). Ele toca nos mesmos recados que já mostram o clarão e os papéis (`shot_seen` e `lines_seen`, do `Hand`), então nada novo passa pela rede (L25-A).
 - **O clique sem munição** segue `WeaponRules.dry_fires`: pente e reserva vazios. Com reserva, o clique recarrega, como antes.
 - **As regras dos sons dos zumbis e dos jogadores** ficam em `game/core/sound_rules.gd` (`SoundRules`), com testes: a espera entre gemidos, o limite de gemidos, os alcances, o que é um dano, uma queda e uma reanimação, quando o coração bate e quando há passos.
 - **Os sons do zumbi** são dois `AudioStreamPlayer3D` na cabeça do zumbi: `Moan`, o gemido de tempos em tempos, e `Voice`, o rosnado e o gemido final (um corta o outro). Todo PC toca os seus: o gemido pelo relógio de cada zumbi, o rosnado quando `attacks` muda e o gemido final quando `dead` vira verdadeiro (L25-A). Para o limite de 6 gemidos (N103-A), os zumbis ficam no grupo `zombies`, e quem vai gemer conta quantos estão gemendo.

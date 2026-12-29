@@ -6,16 +6,21 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+Os modelos e as animações dos zumbis e dos personagens e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do Trovão, do Marimbondo, do Sertão e do Coice foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
-Os sons vêm do [Freesound](https://freesound.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
+Os sons vêm do [Freesound](https://freesound.org), menos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org). Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
 - [Stapler 12](https://freesound.org/s/759397/), de Geoff-Bremner-Audio ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): o tiro do Grampeador
 - [swoosh-1.mp3](https://freesound.org/s/585257/), de lesaucisson (CC0): o tiro da Escopeta
 - [Toss.ogg](https://freesound.org/s/536764/), de egomassive ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o tiro da Metralhadora
+- [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe, da Still North Media (CC0): os tiros do Trovão, do Marimbondo, do Sertão e do Coice
+- [Clean Revolver Reload](https://freesound.org/s/177863/), de Dredile (CC0): a recarga do Trovão
+- [Uzi submachine gun being reloaded while empty. Full sequence](https://freesound.org/s/677160/), de serøutōnin--deprivəd (CC0): a recarga do Marimbondo
+- [AK-47 Assault Rifle being unloaded and reloaded](https://freesound.org/s/674742/), de serøutōnin--deprivəd (CC0): a recarga do Sertão
+- [Revolver Reload Break 2](https://freesound.org/s/722902/), de tkane0512 (CC0): a recarga do Coice
 - [Swinging staff whoosh (strong) 04](https://freesound.org/s/422513/), de Nightflame (CC0): a régua no ar
 - [Rolled paper,slapping 8](https://freesound.org/s/131359/), de nahmandub (CC0): a régua no zumbi
-- [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga
+- [Stapler.wav](https://freesound.org/s/699821/), de 8bitmyketison (CC0): a recarga das outras armas
 - [Weapon, Dryfire](https://freesound.org/s/448989/), de LilMati (CC0): o clique sem munição
 - [Zombie_014.wav](https://freesound.org/s/541633/), de Dreadwolf910 ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): um gemido do zumbi
 - [zombie groans.mp3](https://freesound.org/s/557611/), de damnsatinist ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o outro gemido do zumbi

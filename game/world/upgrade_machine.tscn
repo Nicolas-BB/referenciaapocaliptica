@@ -9,6 +9,10 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_work.ogg" id="7_work"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="8_ready"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="9_metal"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="10_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="11_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="12_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="13_double"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
 albedo_color = Color(0.2, 0.21, 0.23, 1)
@@ -155,6 +159,22 @@ visible = false
 
 [node name="Deadline" parent="Guns" instance=ExtResource("6_deadline")]
 transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)
+visible = false
+
+[node name="Revolver" parent="Guns" instance=ExtResource("10_revolver")]
+transform = Transform3D(0, 0, 1.3, 0, 1.3, 0, -1.3, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="Smg" parent="Guns" instance=ExtResource("11_smg")]
+transform = Transform3D(0, 0, 1.1, 0, 1.1, 0, -1.1, 0, 0, 0.07, 0.04, 0)
+visible = false
+
+[node name="Rifle" parent="Guns" instance=ExtResource("12_rifle")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.12, 0, 0)
+visible = false
+
+[node name="DoubleBarrel" parent="Guns" instance=ExtResource("13_double")]
+transform = Transform3D(0, 0, 1.2, 0, 1.2, 0, -1.2, 0, 0, 0.12, 0, 0)
 visible = false
 
 [node name="Front" type="Marker3D" parent="."]

@@ -390,6 +390,24 @@ A troca de arma leva 0,4 s (N30-A), e a compra vale a até 1,5 m da placa (K6-A)
 
 As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
+### Armas de bala (RF-77, G46-A a G48-A)
+
+Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. As 4 primeiras:
+
+| O quê | Trovão | Marimbondo | Sertão | Coice | Decisão |
+|---|---|---|---|---|---|
+| O que é | Revólver | Submetralhadora | Fuzil | Escopeta de cano duplo | G45-A |
+| Dano (na cabeça, o dobro) | 90 | 18 | 40 | 8 bolinhas de 30 | G47-A; as 8 bolinhas (proposto) |
+| Pente / reserva | 6 / 36 | 32 / 160 | 30 / 120 | 2 / 24 | G47-A |
+| Tiros por segundo | 2 | 15 | 8 | 2 | G47-A |
+| Gatilho | Um por clique | Segurando | Segurando | Um por clique | (proposto) |
+| Recarga | 2,4 s | 1,8 s | 2,2 s | 2,2 s | (proposto) |
+| Precisão sem mirar / mirando | 2° / exata | 3° / 1° | 3° / exata | 7° / 5° | (proposto) |
+
+- **Sem munição à venda:** nenhuma está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
+- **O tiro** (proposto): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. O dano é na hora: o risco é só visual.
+- **O coice** (proposto): o Trovão e o Coice levantam muito a arma, e as duas automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
+
 ### Leitor a Laser, o leitor de código de barras (PES-30, X214-A, X257)
 
 Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras com um laser que **gruda** num zumbi e enche uma barra em cima dele. Com a barra cheia, o zumbi explode em papéis.
@@ -527,9 +545,9 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Tempos** (K10-A): o sorteio dura 3 s; depois, a arma fica 8 s esperando.
 - **Quem pega** (K11-B): qualquer jogador, não só quem pagou.
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
-- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) a Daily (40%), a Sprint (40%) ou a Deadline (20%), mesmo que você já tenha a arma. Quando o Deploy entrar: Daily 35%, Sprint 35%, Deploy 15% e Deadline 15%. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
+- **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) ~~a Daily (40%), a Sprint (40%) ou a Deadline (20%)~~ (revisto na G48-A) Trovão 20%, Marimbondo 20%, Escopeta 15%, Metralhadora 15%, Sertão 12%, Coice 10% e Leitor a Laser 8%, mesmo que você já tenha a arma. Quando o Megafone entrar, as chances serão divididas de novo. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
-- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
+- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas que podem sair se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
 - **Às vezes vem vazia** (RF-76, N315-A): os 3 primeiros sorteios em cada lugar sempre dão arma. Depois, cada sorteio tem 20% de chance de não dar nada: o dinheiro volta inteiro para quem pagou, e a caixa muda de lugar.
 - **Como ela muda** (proposto): vazia, a caixa fica 3 s parada; no último segundo, afunda no chão, e sobe em 1 s no lugar novo, que nunca é o mesmo. A contagem dos 3 sorteios garantidos recomeça ali. Nesse tempo, quem pagou lê "Vazia! Seu dinheiro voltou", e os outros, "Caixa vazia".
@@ -583,6 +601,10 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 | Grampeador Turbo | 50 | 18 / ∞ |
 | Escopeta Turbo | 30 por bolinha | 9 / 45 |
 | Metralhadora Turbo | 60 | 45 / 180 |
+| Trovão Turbo | 180 | 9 / 54 |
+| Marimbondo Turbo | 36 | 48 / 240 |
+| Sertão Turbo | 80 | 45 / 180 |
+| Coice Turbo | 60 por bolinha | 3 / 36 |
 | Leitor a Laser Turbo | A barra enche na metade do tempo, e a explosão causa o dobro: 400 no centro, caindo até 100 a 3 m | 15 s / 60 s |
 
 - **Como funciona** (N197-A): a até 1,5 m, em pé, um toque no E paga e a arma entra na máquina. Ela trabalha por 3 s, e outro toque no E pega a arma de volta, com a munição cheia. Nesse tempo, a pessoa usa a outra arma; se só tinha aquela, fica com a régua (e, se cair, não atira).
@@ -752,7 +774,8 @@ Os sons e as músicas vêm do Freesound, não de IA (X146-B). A origem, as licen
 |---|---|---|
 | Tiro do Grampeador, da Daily e da Sprint | Cada tiro. Os da Sprint se sobrepõem, 10 por segundo | PES-60, parte 1 |
 | Tiro dos colegas | O mesmo, em 3D, saindo do corpo deles, até 40 m (N101-A) | PES-60, parte 1 |
-| Recarga | No começo de cada recarga, em qualquer arma | PES-60, parte 1 |
+| Tiro das armas de bala | Cada uma tem o seu, gravado de uma arma de verdade | RF-77 |
+| Recarga | No começo de cada recarga, em qualquer arma. As armas de bala têm cada uma a sua, que para se a recarga for interrompida | PES-60, parte 1; RF-77 |
 | Clique sem munição | Um clique no gatilho com o pente e a reserva vazios | PES-60, parte 1 |
 | Régua no ar e no zumbi | Cada golpe; o do zumbi junto, quando o golpe acerta | PES-60, parte 1 |
 | Gemido do zumbi | De tempos em tempos, enquanto está vivo: cada zumbi sorteia uma espera de 4 a 10 s entre um gemido e outro, e um dos dois gemidos (N100-A, N102-A). No máximo 6 gemem ao mesmo tempo (N103-A) | PES-60, parte 2 |
