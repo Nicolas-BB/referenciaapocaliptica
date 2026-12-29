@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/player/held_gun.gd" id="1_held"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -7,6 +7,15 @@
 [ext_resource type="PackedScene" path="res://game/player/models/knife_model.tscn" id="5_knife"]
 [ext_resource type="PackedScene" path="res://game/player/models/deploy_model.tscn" id="6_deploy"]
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="7_deadline"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="8_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="9_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="10_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="11_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/sniper_model.tscn" id="12_sniper"]
+[ext_resource type="PackedScene" path="res://game/player/models/heavy_model.tscn" id="13_heavy"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="14_crossbow"]
+[ext_resource type="PackedScene" path="res://game/player/models/launcher_model.tscn" id="15_launcher"]
+[ext_resource type="PackedScene" path="res://game/player/models/heal_gun_model.tscn" id="16_heal_gun"]
 
 [node name="HeldGun" type="Node3D"]
 script = ExtResource("1_held")
@@ -49,5 +58,41 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -0.03)
 visible = false
 
+[node name="Revolver" parent="Models" instance=ExtResource("8_revolver")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.02)
+visible = false
+
+[node name="Smg" parent="Models" instance=ExtResource("9_smg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.02)
+visible = false
+
+[node name="Rifle" parent="Models" instance=ExtResource("10_rifle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.05)
+visible = false
+
+[node name="DoubleBarrel" parent="Models" instance=ExtResource("11_double")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.08)
+visible = false
+
+[node name="Sniper" parent="Models" instance=ExtResource("12_sniper")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.05)
+visible = false
+
+[node name="Heavy" parent="Models" instance=ExtResource("13_heavy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.05)
+visible = false
+
+[node name="Crossbow" parent="Models" instance=ExtResource("14_crossbow")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.05)
+visible = false
+
+[node name="Launcher" parent="Models" instance=ExtResource("15_launcher")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.03)
+visible = false
+
 [node name="Knife" parent="Models" instance=ExtResource("5_knife")]
+visible = false
+
+[node name="HealGun" parent="Models" instance=ExtResource("16_heal_gun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.03)
 visible = false

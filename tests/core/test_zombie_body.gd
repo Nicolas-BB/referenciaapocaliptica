@@ -15,6 +15,14 @@ func test_every_body_has_every_clip() -> void:
 			assert_true(player.has_animation(clip_name), "kind %d, %s" % [kind, clip_name])
 
 
+func test_the_werewolf_has_the_clips_of_its_leap() -> void:
+	var model: Node3D = autofree(ZombieBody.build(ZombieKinds.Kind.WEREWOLF))
+	var player := model.get_node("AnimationPlayer") as AnimationPlayer
+	for clip_name: String in Leaper.CLIP_NAMES.values():
+		assert_true(player.has_animation(clip_name), clip_name)
+	assert_almost_eq(player.get_animation("Crouch").length, LeapRules.TIMES[1], 0.01)
+
+
 func test_all_but_the_fast_one_walk_with_another_clip() -> void:
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
 		var model: Node3D = autofree(ZombieBody.build(kind))
@@ -59,10 +67,24 @@ func test_a_shot_to_the_arms_hits_the_tank_but_not_its_head() -> void:
 	tank.free()
 
 
-func test_only_the_wide_ones_need_the_area_of_the_arms() -> void:
+func test_only_the_wide_ones_and_the_dog_need_the_area_of_the_arms() -> void:
+	var wide := [
+		ZombieKinds.Kind.TANK,
+		ZombieKinds.Kind.BLOATED,
+		ZombieKinds.Kind.WEREWOLF,
+		ZombieKinds.Kind.HOUND,
+	]
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
-		var wide := kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED]
-		assert_eq(ZombieBody.has_arm_area(kind), wide, "kind %d" % kind)
+		assert_eq(ZombieBody.has_arm_area(kind), kind in wide, "kind %d" % kind)
+
+
+func test_each_limb_of_the_dog_goes_from_a_bone_to_one_that_hangs_from_it() -> void:
+	var model: Node3D = autofree(ZombieBody.build(ZombieKinds.Kind.HOUND))
+	var skeleton := model.get_node("Armature/Skeleton3D") as Skeleton3D
+	for limb: Array in ZombieBody.MODELS[ZombieKinds.Kind.HOUND].limbs:
+		var end := skeleton.find_bone(limb[1])
+		assert_ne(end, -1, limb[1])
+		assert_eq(skeleton.get_bone_parent(end), skeleton.find_bone(limb[0]), limb[1])
 
 
 func test_the_bloated_one_stands_in_a_pose_of_its_walk() -> void:

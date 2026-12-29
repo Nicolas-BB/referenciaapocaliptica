@@ -187,7 +187,8 @@ func _buy_box() -> void:
 	if box == null or box.state != BoxRules.State.IDLE or not _player.health.is_standing():
 		return
 	if _player.wallet.spend(BoxRules.PRICE):
-		box.start(get_multiplayer_authority(), BoxRules.pick(randf()))
+		var paid := _player.wallet.cost(BoxRules.PRICE)
+		box.start(get_multiplayer_authority(), BoxRules.pick(randf()), _player.wallet, paid)
 
 
 ## Sent by the PC of the player to the server: "I want to take the gun over this box; the gun

@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://game/world/control_desk.tscn" id="14_desk"]
 [ext_resource type="PackedScene" path="res://game/world/light_sequence.tscn" id="15_sequence"]
 [ext_resource type="PackedScene" path="res://game/world/sequence_panel.tscn" id="16_panel"]
+[ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="16_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
 albedo_color = Color(0.5, 0.56, 0.64, 1)
@@ -34,16 +36,25 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_machine"]
-albedo_color = Color(0.6, 0.63, 0.66, 1)
+albedo_color = Color(0.7, 0.74, 0.77, 1)
+albedo_texture = ExtResource("16_metal")
 roughness = 0.6
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yellow"]
-albedo_color = Color(0.72, 0.56, 0.14, 1)
+albedo_color = Color(0.84, 0.66, 0.16, 1)
+albedo_texture = ExtResource("16_metal")
 roughness = 0.6
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
-albedo_color = Color(0.09, 0.1, 0.12, 1)
+albedo_color = Color(0.11, 0.12, 0.14, 1)
+albedo_texture = ExtResource("16_metal")
 roughness = 0.6
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blue"]
 albedo_color = Color(0.05, 0.12, 0.26, 1)
@@ -426,5 +437,11 @@ symbol = 3
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24.3, 0, 4.6)
 panels = NodePath("../SequencePanels")
 stop = 2
+
+[node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -7.65)
+
+[node name="BoxSpot" type="Marker3D" parent="." groups=["box_spots"]]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 34, 0, 7.7)
 
 [editable path="GasTrap"]

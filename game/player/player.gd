@@ -83,6 +83,7 @@ var _slide_direction := Vector3.ZERO
 var _slide_speed := 0.0
 var _time_since_slide := Movement.SLIDE_COOLDOWN  # seconds since the last slide ended
 var _fast_view := false  # the wider field of view while running or sliding (Q11-Ok)
+var _aimed_fov := 0.0  # of the last aim, for the view to come back as fast as it went
 var _crouch_needs_new_press := false  # after a jump, a held crouch key only counts again pressed
 var _headroom := CylinderShape3D.new()
 var _camera_height := Movement.STAND_CAMERA_HEIGHT  # m, before the sway
@@ -98,6 +99,12 @@ var _sway := CameraSway.new()  # how the camera follows the body (RF-59)
 @onready var coffees: Coffees = $Coffees
 ## The medical kit she carries. Belongs to the server too (RF-74).
 @onready var medkits: Medkits = $Medkits
+## The healing beam, the skill of the Support. Belongs to the server too (RF-80).
+@onready var healer: Healer = $Healer
+## The barrier of the Infra and the turret of the Dev. Belongs to the server too (RF-80).
+@onready var builder: Builder = $Builder
+## The war cry of the Sales, and its bonus, for anybody. Belongs to the server too (RF-80).
+@onready var rally: Rally = $Rally
 ## Her guns, held by the camera (F14-A).
 @onready var gun: Gun = $Camera3D/Gun
 ## Her flashlight, turned on and off with F (N92-A).
@@ -151,6 +158,11 @@ static func of_peer(tree: SceneTree, peer_id: int) -> Player:
 		if player.name.to_int() == peer_id:
 			return player
 	return null
+
+
+## The middle of the name over her head, in the world.
+func tag_position() -> Vector3:
+	return _name_tag.global_position
 
 
 ## Server only: back to [param at], standing, with full ammo, at the start of a new match or
@@ -221,10 +233,11 @@ func _update_riding() -> void:
 	velocity += -bus_velocity if inside else bus_velocity
 
 
-## True while she drinks a coffee (N252-A), uses a medical kit (N266-A) or carries a fuel can
-## (N277-A): she only walks.
+## True while she drinks a coffee (N252-A), uses a medical kit (N266-A), heals (N320-A) or carries a
+## fuel can (N277-A): she only walks.
 func has_hands_busy() -> bool:
-	return coffees.is_drinking() or medkits.is_using() or is_carrying()
+	var using := coffees.is_drinking() or medkits.is_using()
+	return using or healer.is_healing() or is_carrying()
 
 
 ## True while she carries a fuel can, on every PC.
@@ -238,7 +251,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and controls_enabled and captured and not watching:
 		var motion := (event as InputEventMouseMotion).relative * Options.sensitivity
 		if gun.aiming:
-			motion *= WeaponRules.AIM_SENSITIVITY
+			motion *= WeaponRules.aim_zoom(gun.held())
 		var look := Movement.look_angles(Vector2(rotation.y, _camera.rotation.x), motion)
 		rotation.y = look.x
 		_camera.rotation.x = look.y
@@ -260,7 +273,7 @@ func _physics_process(delta: float) -> void:
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	# No running while aiming, with the voice of the Deploy or the laser on (G8-A, N170-A, N179-A),
-	# nor while drinking (N252-A) or using a medical kit (N266-A).
+	# nor while drinking (N252-A), using a medical kit (N266-A) or healing (N320-A).
 	var gun_busy := gun.aiming or gun.megaphone.is_on() or gun.scanner.on
 	var walk_only := gun_busy or has_hands_busy()
 	var sprint_held := playing and Input.is_action_pressed("sprint") and not walk_only
@@ -342,10 +355,11 @@ func _update_crouch(crouch_held: bool, crouch_pressed: bool) -> void:
 
 func _walk(keys: Vector2, sprinting: bool, on_floor: bool, delta: float) -> void:
 	var wish := transform.basis * Vector3(keys.x, 0.0, keys.y)
+	var pace := CoffeeRules.speed(coffees.levels) * WeaponRules.pace(gun.held())  # G50-A
 	var horizontal := Movement.horizontal_velocity(
 		Vector2(velocity.x, velocity.z),
 		Vector2(wish.x, wish.z),
-		Movement.top_speed(sprinting, crouched) * CoffeeRules.speed(coffees.levels),
+		Movement.top_speed(sprinting, crouched) * pace,
 		on_floor,
 		delta
 	)
@@ -374,13 +388,14 @@ func _update_view(on_floor: bool, sprinting: bool, delta: float) -> void:
 			sprinting and Vector2(velocity.x, velocity.z).length() > Movement.WALK_SPEED
 		)
 		_fast_view = _sliding or running_fast
-	var aim_fov := WeaponRules.aim_fov(Options.fov)
+	var aim_fov := WeaponRules.aim_fov(Options.fov, gun.held())
 	var fov_rate := Movement.FAST_FOV_GAIN / Movement.FOV_CHANGE_TIME
 	var target_fov := Options.fov + (Movement.FAST_FOV_GAIN if _fast_view else 0.0)
-	if gun.aiming or _camera.fov < Options.fov:  # into the aim, or back from it
-		fov_rate = (Options.fov - aim_fov) / WeaponRules.AIM_TIME
 	if gun.aiming:
 		target_fov = aim_fov
+		_aimed_fov = aim_fov
+	if gun.aiming or _camera.fov < Options.fov:  # into the aim, or back from it
+		fov_rate = (Options.fov - _aimed_fov) / WeaponRules.AIM_TIME
 	_camera.fov = move_toward(_camera.fov, target_fov, fov_rate * delta)
 	var height_rate := (
 		(Movement.STAND_CAMERA_HEIGHT - Movement.CROUCH_CAMERA_HEIGHT) / Movement.CROUCH_CAMERA_TIME

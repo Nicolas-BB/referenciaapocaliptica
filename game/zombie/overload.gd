@@ -56,7 +56,8 @@ func unstick(laser: Scanner) -> void:
 
 ## Where the lasers touch the body, in the world.
 func laser_point() -> Vector3:
-	return _zombie.global_position + Vector3.UP * LASER_HEIGHT
+	var height := LASER_HEIGHT * ZombieKinds.tall(_zombie.kind)
+	return _zombie.global_position + Vector3.UP * height
 
 
 ## Only from the first laser on, until the bar is empty again.
@@ -74,6 +75,7 @@ func _physics_process(delta: float) -> void:
 		var pace := PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N192-A
 		for laser in _lasers:
 			var power := UpgradeRules.PACE if laser.gun.shows_upgraded() else 1.0  # N195-A
+			power *= RallyRules.POWER if laser.gun.is_boosted() else 1.0  # N332-A
 			var amount := DeadlineRules.filled(_zombie.kind, delta * pace * power)
 			_shares[laser] = _shares.get(laser, 0.0) + amount
 			fill = minf(1.0, fill + amount)

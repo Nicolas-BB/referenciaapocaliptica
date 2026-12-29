@@ -7,11 +7,10 @@ extends Node
 ## the zombies, applies the damage and pays, as on a shot (L10-A, L12-A).
 ## The others hear her voice and see its waves from the gun in the hand of her body (HeldGun).
 
-## The first word, the strong one and the light one (X210-A), and the scream. Only the paths: the
-## team has not recorded them yet, so the Deploy stays out of the box (D42-A).
-const STRONG_WORD := "res://assets/sounds/deploy_word.ogg"
-const LIGHT_WORD := "res://assets/sounds/deploy_word_light.ogg"
-const SCREAM := "res://assets/sounds/deploy_scream.ogg"
+## The first word, the light one, and the scream, recorded by the team (X285-A). There is no
+## recording of the strong word, so its switch stays hidden in the options (X289-Ok).
+const WORD := preload("res://assets/sounds/deploy_word.ogg")
+const SCREAM := preload("res://assets/sounds/deploy_scream.ogg")
 
 var voice := DeployRules.Voice.NONE
 
@@ -28,13 +27,12 @@ var _paid := {}  # server only: the ids of the zombies this scream already paid 
 @onready var _sound: AudioStreamPlayer = $Voice
 
 
-## The sound of [param what], charge or scream, with the word this PC picked (X210-A); null
-## while there is no recording.
-static func sound_of(what: DeployRules.Voice) -> AudioStream:
-	var path := SCREAM
-	if what == DeployRules.Voice.CHARGE:
-		path = STRONG_WORD if Options.strong_word else LIGHT_WORD
-	return load(path) if ResourceLoader.exists(path) else null
+## Plays [param what], charge or scream, on [param player], an [AudioStreamPlayer] or its 3D
+## version. The word always plays while it charges (X289-Ok).
+static func play_voice(player: Node, what: DeployRules.Voice) -> void:
+	player.stream = SCREAM if what == DeployRules.Voice.SCREAM else WORD
+	player.pitch_scale = pace_of(what, player.get_tree())
+	player.play()
 
 
 ## How many times faster [param what] goes: the coffee speeds up the word of the charge, but not
@@ -90,9 +88,7 @@ func _say(what: DeployRules.Voice) -> void:
 	_ticks = 0
 	_ring.progress = 0.0
 	_pace = pace_of(what, get_tree())
-	_sound.stream = sound_of(what)
-	_sound.pitch_scale = _pace
-	_sound.play()
+	play_voice(_sound, what)
 	_player.hand.report_voice(what)
 
 
@@ -150,7 +146,8 @@ func _zombies_in_cone(origin: Vector3, forward: Vector3) -> Array[Zombie]:
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if zombie.dead:  # every PC knows it; the health, only the server
 			continue
-		var point := DeployRules.aimed_point(origin, forward, zombie.global_position)
+		var tall := ZombieKinds.tall(zombie.kind)
+		var point := DeployRules.aimed_point(origin, forward, zombie.global_position, tall)
 		if not DeployRules.reaches(origin, forward, point):
 			continue
 		var query := PhysicsRayQueryParameters3D.create(origin, point, Gun.WALL_MASK)
