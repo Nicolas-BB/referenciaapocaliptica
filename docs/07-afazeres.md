@@ -36,7 +36,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 ## Pendências do M5 · Variedade
 
 - [ ] Teste em grupo da v0.5.0 (PES-63)
-- [ ] Modelo 3D da impressora "Oficina" (PES-62)
+- [ ] Modelo 3D da impressora "Oficina" (PES-62). Pronto numa branch, com os outros objetos da X281-A
 - [ ] Voz do Megafone: a equipe grava "Caralho...", "Caraca..." e "...Craudeeeee"; depois, a arma entra na caixa (PES-30, D42-A)
 
 ## Depois
@@ -57,7 +57,7 @@ Jogo cinemático (RF-75), entre a v0.7.0 e o Fabiano, em versões pequenas (D64-
 
 - [ ] Armas: mãos, recarga visível, coice e peso de cada uma (X279-A, X280-A)
 - [ ] Câmera e imagem: coice, tremor, baque, cores e bordas, com as opções de desligar (H60-A, H61-A)
-- [ ] Modelos da Meshy: caixa misteriosa, Oficina (PES-62), máquina de café, gerador, cofre e armário de rede (X281-A)
+- [ ] Modelos da Meshy: caixa misteriosa, Oficina (PES-62), máquina de café, gerador, cofre e armário de rede (X281-A). Pronto numa branch, espera a v0.7.0
 - [ ] Texturas e acabamento do cenário (RF-73, X281-A)
 
 As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte do M8.

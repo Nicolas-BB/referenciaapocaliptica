@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/upgrade_machine.gd" id="1_machine"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="6_deadline"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_work.ogg" id="7_work"]
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="8_ready"]
+[ext_resource type="PackedScene" path="res://assets/furniture/workshop.glb" id="9_model"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
 albedo_color = Color(0.17, 0.18, 0.2, 1)
@@ -20,25 +21,9 @@ emission_enabled = true
 emission = Color(0.15, 0.5, 1, 1)
 emission_energy_multiplier = 1.5
 
-[sub_resource type="BoxMesh" id="BoxMesh_cabinet"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1.2, 0.75, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_back"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1.2, 0.75, 0.04)
-
-[sub_resource type="BoxMesh" id="BoxMesh_side"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(0.06, 0.65, 0.56)
-
-[sub_resource type="BoxMesh" id="BoxMesh_top"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1.2, 0.1, 0.56)
-
 [sub_resource type="BoxMesh" id="BoxMesh_strip"]
 material = SubResource("StandardMaterial3D_strip")
-size = Vector3(1.08, 0.02, 0.02)
+size = Vector3(0.92, 0.02, 0.02)
 
 [sub_resource type="BoxMesh" id="BoxMesh_head"]
 material = SubResource("StandardMaterial3D_metal")
@@ -72,40 +57,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.3)
 shape = SubResource("BoxShape3D_body")
 
 [node name="Frame" type="Node3D" parent="."]
-editor_description = "Blocos provisórios, até o modelo da Meshy (X229-A)."
+editor_description = "O modelo da Meshy (X281-A) e as faixas azuis acesas, que mostram onde ela está no escuro."
 
-[node name="Cabinet" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.3)
-mesh = SubResource("BoxMesh_cabinet")
-
-[node name="Back" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0.02)
-mesh = SubResource("BoxMesh_back")
-
-[node name="Left" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 1.075, 0.32)
-mesh = SubResource("BoxMesh_side")
-
-[node name="Right" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 1.075, 0.32)
-mesh = SubResource("BoxMesh_side")
-
-[node name="Top" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.32)
-mesh = SubResource("BoxMesh_top")
+[node name="Model" parent="Frame" instance=ExtResource("9_model")]
+transform = Transform3D(1.0262, 0, 0, 0, 0.7893, 0, 0, 0, 0.644, 0.006, 0.7502, 0.2978)
 
 [node name="StripTop" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.39, 0.58)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.415, 0.56)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_strip")
 
 [node name="StripBottom" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.58)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.57)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_strip")
 
 [node name="Head" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31, 0.47)
 
 [node name="Block" type="MeshInstance3D" parent="Head"]
 mesh = SubResource("BoxMesh_head")
@@ -131,7 +99,7 @@ light_energy = 0.25
 omni_range = 1.5
 
 [node name="Guns" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.4)
 
 [node name="Pistol" parent="Guns" instance=ExtResource("2_pistol")]
 transform = Transform3D(0, 0, 1.5, 0, 1.5, 0, -1.5, 0, 0, 0, 0, 0)

@@ -7,19 +7,11 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/generator_start.ogg" id="5_start"]
 [ext_resource type="AudioStream" path="res://assets/sounds/generator.ogg" id="6_engine"]
 [ext_resource type="AudioStream" path="res://assets/sounds/fuel_pour.ogg" id="7_pour"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yellow"]
-albedo_color = Color(0.85, 0.6, 0.1, 1)
-roughness = 0.5
+[ext_resource type="PackedScene" path="res://assets/furniture/generator.glb" id="8_model"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
 albedo_color = Color(0.13, 0.13, 0.14, 1)
 roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.45, 0.46, 0.48, 1)
-metallic = 0.5
-roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gauge"]
 albedo_color = Color(1, 0.75, 0.2, 1)
@@ -27,45 +19,9 @@ emission_enabled = true
 emission = Color(1, 0.7, 0.15, 1)
 emission_energy_multiplier = 1.5
 
-[sub_resource type="BoxMesh" id="BoxMesh_base"]
-material = SubResource("StandardMaterial3D_dark")
-size = Vector3(1.6, 0.14, 0.9)
-
-[sub_resource type="BoxMesh" id="BoxMesh_engine"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(0.65, 0.6, 0.7)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_coil"]
-material = SubResource("StandardMaterial3D_dark")
-top_radius = 0.28
-bottom_radius = 0.28
-height = 0.65
-radial_segments = 16
-rings = 1
-
-[sub_resource type="BoxMesh" id="BoxMesh_tank"]
-material = SubResource("StandardMaterial3D_yellow")
-size = Vector3(1.4, 0.32, 0.75)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
-material = SubResource("StandardMaterial3D_dark")
-top_radius = 0.08
-bottom_radius = 0.08
-height = 0.06
-radial_segments = 12
-rings = 1
-
 [sub_resource type="BoxMesh" id="BoxMesh_panel"]
 material = SubResource("StandardMaterial3D_dark")
 size = Vector3(0.55, 0.36, 0.06)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_pipe"]
-material = SubResource("StandardMaterial3D_metal")
-top_radius = 0.05
-bottom_radius = 0.05
-height = 0.6
-radial_segments = 10
-rings = 1
 
 [sub_resource type="SphereMesh" id="SphereMesh_lamp"]
 radius = 0.05
@@ -105,56 +61,31 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="Body"]
 shape = SubResource("BoxShape3D_body")
 
-[node name="Base" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_base")
-
-[node name="Block" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.44, 0)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_engine")
-
-[node name="Coil" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.3, 0.44, -0.05)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_coil")
-
-[node name="Tank" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
-mesh = SubResource("BoxMesh_tank")
-
-[node name="Cap" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.13, 0)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_cap")
-
-[node name="Pipe" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.3, -0.25)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_pipe")
+[node name="Model" parent="." instance=ExtResource("8_model")]
+transform = Transform3D(0.8365, 0, 0, 0, 0.8202, 0, 0, 0, 0.7566, -0.002, 0.6824, 0)
 
 [node name="Panel" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.5, 0.42)
+editor_description = "Preso na barra da direita: o painel do modelo fica na lateral."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.5, 0.42)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_panel")
 
 [node name="Name" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.385)
-pixel_size = 0.0035
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.985, 0.41)
+pixel_size = 0.0031
 text = "GERADOR"
 font_size = 48
 outline_size = 0
 modulate = Color(0.1, 0.1, 0.1, 1)
 
 [node name="Lamp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.6, 0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.6, 0.46)
 cast_shadow = 0
 mesh = SubResource("SphereMesh_lamp")
 
 [node name="Gauge" type="Node3D" parent="."]
 editor_description = "Uma luz por galão já despejado."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.42, 0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.42, 0.46)
 
 [node name="Light1" type="MeshInstance3D" parent="Gauge"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0, 0)

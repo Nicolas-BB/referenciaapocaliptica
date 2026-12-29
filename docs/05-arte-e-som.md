@@ -177,12 +177,14 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **Os post-its da Sprint** (N79-A, N76-B): papéis lisos de 12 cm, em amarelo, rosa, verde e azul, feitos no próprio jogo. O bloco tem 12 cm na mão e é 2,5 vezes maior na parede, na caixa misteriosa e no chão, para aparecer de longe (X97-A). A Sprint não mostra o clarão amarelo. O comportamento está em `03-mecanicas.md`.
 - **As bolinhas de papel da Daily** (X94-A, N82-Ok): brancas, de 7 cm, com faces dobradas, também feitas no próprio jogo e sem clarão.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
-- **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
-- **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
+- **A impressora "Oficina"** (PES-62, X229-A, X257, X281-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. O modelo é da Meshy; a cabeça e as luzes são do jogo.
+- **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. O modelo é da Meshy (X281-A); o letreiro, os botões, a xícara e os desenhos (`assets/ui/coffee/`) são do jogo.
+- **Os objetos vistos de perto** (X281-A): caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. Cada arquivo tem uns 3 mil triângulos e até 0,7 MB. Ficam em `assets/furniture/`, e os originais, em `assets/furniture/meshy/`, fora do git. A escala de cada um é ajustada na cena, para caber no tamanho da tabela abaixo.
+- **Texturas compactadas** (proposto): as desses modelos usam a compactação da placa de vídeo (`compress/mode=2`), que ocupa bem menos memória. O Godot faz isso sozinho quando a cena é aberta no editor.
 
-## Prompts dos modelos que faltam (X281-A, X277-A)
+## Prompts da Meshy (X281-A, X277-A)
 
-Para a Meshy, só com texto (X31-A). Peso (proposto): até 5 mil triângulos e textura de 1024 px por objeto; até 10 mil no Fabiano. Letreiros, telas, luzes e tudo o que muda durante o jogo ficam de fora do modelo: o jogo põe por cima. O que abre vem em dois arquivos.
+Os objetos ficaram prontos em 2026-12-29; falta o Fabiano. Para a Meshy, só com texto (X31-A). Peso (proposto): até 5 mil triângulos e textura de 1024 px por objeto; até 10 mil no Fabiano. Letreiros, telas, luzes e tudo o que muda durante o jogo ficam de fora do modelo: o jogo põe por cima. O que abre vem em dois arquivos.
 
 | Modelo | Tamanho (largura × fundo × altura) | Arquivo |
 |---|---|---|

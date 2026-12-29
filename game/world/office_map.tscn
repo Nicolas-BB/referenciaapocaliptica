@@ -881,7 +881,7 @@ weapon = 2
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0, 4.2)
 
 [node name="MysteryBox" parent="." instance=ExtResource("4_mystery_box")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, -0.54, -9.25)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.25, -0.54, -9.25)
 
 [node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.05, -0.54, -1.95)

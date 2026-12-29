@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/mystery_box.gd" id="1_box"]
 [ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
@@ -6,13 +6,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/box_roll.ogg" id="4_roll"]
 [ext_resource type="PackedScene" path="res://game/player/models/deploy_model.tscn" id="5_deploy"]
 [ext_resource type="PackedScene" path="res://game/player/models/deadline_model.tscn" id="6_deadline"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
-albedo_color = Color(0.15, 0.15, 0.17, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_box"]
-material = SubResource("StandardMaterial3D_box")
-size = Vector3(1.2, 0.8, 0.6)
+[ext_resource type="PackedScene" path="res://assets/furniture/box_body.glb" id="7_body"]
+[ext_resource type="PackedScene" path="res://assets/furniture/box_lid.glb" id="8_lid"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gap"]
 albedo_color = Color(0.3, 0.2, 0.08, 1)
@@ -22,7 +17,7 @@ emission_energy_multiplier = 1.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_gap"]
 material = SubResource("StandardMaterial3D_gap")
-size = Vector3(1.21, 0.025, 0.61)
+size = Vector3(1.1, 0.03, 0.55)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_box"]
 size = Vector3(1.2, 0.8, 0.6)
@@ -44,15 +39,22 @@ script = ExtResource("1_box")
 [node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.3)
 
-[node name="Mesh" type="MeshInstance3D" parent="Body"]
-mesh = SubResource("BoxMesh_box")
-
 [node name="Shape" type="CollisionShape3D" parent="Body"]
 shape = SubResource("BoxShape3D_box")
 
+[node name="Chest" parent="." instance=ExtResource("7_body")]
+transform = Transform3D(0.67, 0, 0, 0, 0.7534, 0, 0, 0, 0.351, 0, 0.3268, 0.3)
+
+[node name="Lid" type="Node3D" parent="."]
+editor_description = "A origem é a dobradiça, atrás. O código abre a tampa no sorteio."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.645, 0)
+
+[node name="Model" parent="Lid" instance=ExtResource("8_lid")]
+transform = Transform3D(0.6312, 0, 0, 0, 0.4249, 0, 0, 0, 0.5176, 0, 0.0808, 0.2974)
+
 [node name="Gap" type="MeshInstance3D" parent="."]
-editor_description = "A fresta da tampa, acesa (X120-A): mostra onde a caixa está no escuro."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0.3)
+editor_description = "A luz de dentro, que escapa pela fresta da tampa (X120-A): mostra onde a caixa está no escuro."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.655, 0.3)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_gap")
 

@@ -529,7 +529,7 @@ As contas ficam em `game/core/barricade_rules.gd`, com testes no GUT (F16-A).
 - **Ninguém pegou** (K12-A): depois dos 8 s, a arma some, o dinheiro não volta e a caixa fica livre de novo.
 - **O que sai** (N38-B, G38-A, D42-A): ~~a Daily ou a Sprint, com a mesma chance,~~ (revisto na PES-30) a Daily (40%), a Sprint (40%) ou a Deadline (20%), mesmo que você já tenha a arma. Quando o Deploy entrar: Daily 35%, Sprint 35%, Deploy 15% e Deadline 15%. Quem pega uma arma que já tem enche a munição dela. Com a munição cheia, o E não faz nada, como na parede (G14-A).
 - **A arma da mão** (N39, N40-A): com uma vaga livre, a arma nova entra nela; com as duas cheias, ela substitui a da mão, como na parede (G9-A). ~~Por enquanto, a arma da mão some; soltá-la no chão vem na PES-39.~~ (desde a PES-39) A arma da mão cai no chão (veja "Armas no chão").
-- **Visual provisório** (H17-Ok): uma caixa de blocos escuros de 1,2 × 0,8 × 0,6 m. No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
+- **Visual** (H17-Ok, X281-A): ~~uma caixa de blocos escuros~~ um baú antigo de madeira e ferro, de 1,2 × 0,8 × 0,6 m, com uma luz dourada na fresta. A tampa abre no sorteio e fecha quando a arma é pega ou some (proposto). No sorteio, as armas (Daily, Sprint e, desde a PES-30, Deadline) se alternam acima dela, cada vez mais devagar, e param na que saiu um pouco antes do fim. A arma que espera pisca nos últimos 2 s (H19-Ok).
 - **Textos** (H18-Ok, H19-Ok, H28-A): **[E]** "Caixa misteriosa · R$ 950" (vermelho sem dinheiro); no sorteio, "Sorteando..." para quem pagou e "Caixa ocupada" para os outros, sem tecla; depois, **[E]** "Pegar Metralhadora" (ou o nome da que saiu), **[E]** "Munição da Escopeta" (ou "do Megafone") para quem já tem a arma, ou "Munição cheia", sem tecla.
 - **No mapa** (W12-A, W13-A): na Sala 2, encostada no meio da parede sul. Não muda de lugar no M4.
 - **Nova partida:** a caixa volta a ficar livre, junto com as portas e as barricadas.
@@ -587,7 +587,7 @@ Uma impressora 3D que melhora a arma da mão (RF-29, E14-A, X229-A). É uma peç
 - **A arma continua melhorada** (N198-A): no chão e na mão de um colega que a pegar. Quem tem a Metralhadora comum não pega do chão a Turbo, como em qualquer arma repetida (N45-A).
 - **Munição:** na parede, custa o mesmo e enche o pente maior. Quem compra a mesma arma enquanto a sua está na máquina fica só com a melhorada ao pegá-la.
 - **Com o Café,** os efeitos somam: no Leitor a Laser Turbo, a barra enche 4 vezes mais rápido.
-- **Visual** (X230-A): o nome ganha "Turbo" (era "2.0"), e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro. Por enquanto, ela é feita de blocos, até o modelo da Meshy.
+- **Visual** (X230-A): o nome ganha "Turbo" (era "2.0"), e a arma, um brilho azul que não pisca: na mão, na mão dos colegas e no chão. A máquina tem luzes azuis, para ser achada no escuro.
 - **Textos:** **[E]** "Melhorar Metralhadora · R$ 2.500" (vermelho sem dinheiro), "Esta arma já foi melhorada" e "Nenhuma arma para melhorar", sem tecla; para quem pagou, "Melhorando..." e depois **[E]** "Pegar Metralhadora Turbo"; para os outros, "Oficina ocupada".
 - **No mapa** (W49-A): no escritório 1, encostada no vidro da varanda, depois da P1. O mapa cinza também tem uma, na Sala 1.
 - **Nova partida:** a máquina volta a ficar livre.

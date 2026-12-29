@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="3_right"]
 [ext_resource type="AudioStream" path="res://assets/sounds/puzzle_wrong.ogg" id="4_wrong"]
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="5_theme"]
+[ext_resource type="PackedScene" path="res://assets/furniture/network_rack.glb" id="6_model"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rack"]
 size = Vector3(0.84, 2, 0.46)
@@ -54,6 +55,9 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.23)
 shape = SubResource("BoxShape3D_rack")
 
+[node name="Model" parent="." instance=ExtResource("6_model")]
+transform = Transform3D(1.2886, 0, 0, 0, 1.0516, 0, 0, 0, 2.1975, 0, 1, 0.2312)
+
 [node name="Sign" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0.03)
 cast_shadow = 0
@@ -71,7 +75,7 @@ outline_size = 0
 editor_description = "Uma luz por puzzle, na ordem das paradas: vermelha enquanto falta, verde quando está pronto (H59-A)."
 
 [node name="Part1" type="MeshInstance3D" parent="Parts"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.82, 0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.82, 0.43)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_part")
 
@@ -83,7 +87,7 @@ outline_size = 0
 horizontal_alignment = 0
 
 [node name="Part2" type="MeshInstance3D" parent="Parts"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.66, 0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.66, 0.43)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_part")
 
@@ -95,7 +99,7 @@ outline_size = 0
 horizontal_alignment = 0
 
 [node name="Part3" type="MeshInstance3D" parent="Parts"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.5, 0.46)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.5, 0.43)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_part")
 
@@ -108,7 +112,7 @@ horizontal_alignment = 0
 
 [node name="Steps" type="Node3D" parent="."]
 editor_description = "Uma luz por tecla do QTE: quantas já foram (N282-A)."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.46)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 1.33, 0.43)
 
 [node name="Step1" type="MeshInstance3D" parent="Steps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.315, 0, 0)
