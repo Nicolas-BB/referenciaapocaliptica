@@ -7,6 +7,7 @@ A documentação fica em [`docs/`](docs/).
 ## Créditos
 
 Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor e do mapa-múndi foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do cachorro zumbi, do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão, do Rojão, do aparelho de cura, da barreira e da torreta foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+
 Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org), e a voz do Megafone, gravada pela equipe da Referência Digital. Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
 - [Stapler 12](https://freesound.org/s/759397/), de Geoff-Bremner-Audio ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): o tiro do Grampeador
