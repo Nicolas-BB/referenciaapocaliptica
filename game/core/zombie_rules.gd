@@ -25,6 +25,8 @@ const FLOOR_HEIGHT := 2.6  # m: a bigger difference of height is another floor (
 const STAIRS_DISTANCE := 30.0  # m added to a target on another floor, for the way by the stairs
 const ENTRY_RANGE := 30.0  # m: the entries farther than this from the player do not count (N204-A)
 const LEFT_BEHIND := 60.0  # m from every player: farther, it comes back near somebody (N211-A)
+const SPREAD_DISTANCE := 0.7  # m: closer than this to another one, it opens to the side (N314)
+const SPREAD_SPEED := 1.5  # m/s, at most, to the side
 
 
 ## True when two heights are on different floors of a building.
@@ -85,6 +87,24 @@ static func spawn_choices(points: Array[Vector3], players: Array[Vector3]) -> Ar
 	if choices.is_empty() and farthest != -1:
 		choices.append(farthest)
 	return choices
+
+
+## Zombies go through each other (N314): this is how fast the zombie [param own] of [param places]
+## opens to the side of [param front], the way it goes, so that they do not look like only one.
+## Never forwards nor backwards: nobody holds back the one that comes running behind.
+static func spread(places: Array[Vector3], own: int, front: Vector3) -> Vector3:
+	var side := Vector3(-front.z, 0.0, front.x).normalized()
+	var push := 0.0
+	for index in places.size():
+		var away := places[own] - places[index]
+		var distance := Vector2(away.x, away.z).length()
+		if index == own or distance >= SPREAD_DISTANCE or other_floor(away.y, 0.0):
+			continue
+		var sideways := away.dot(side)
+		if absf(sideways) < 0.01:  # one right behind the other: each one takes its own side
+			sideways = 1.0 if own < index else -1.0
+		push += signf(sideways) * (1.0 - distance / SPREAD_DISTANCE)
+	return side * clampf(push, -1.0, 1.0) * SPREAD_SPEED
 
 
 ## The turn of a zombie, in radians, that faces [param direction] on the floor. The front of a

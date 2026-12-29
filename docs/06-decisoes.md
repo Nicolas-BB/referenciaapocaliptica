@@ -197,7 +197,7 @@ Todas as decisões tomadas com o usuário, com o código de cada rodada. Os cód
 |---|---|
 | Z4-A | Mapa de caminhos (navmesh) calculado pelo servidor quando a partida abre; cada zumbi tem um guia de caminho. O zumbi não pula nem escala |
 | Z9-B | ~~Velocidade do zumbi: 4 m/s (proposto)~~ (revisto em 2026-12-14, ver X49) |
-| Z11-A | O zumbi colide com paredes, com as Bias e com outros zumbis |
+| Z11-A | O zumbi colide com paredes, com as Bias ~~e com outros zumbis~~ (revisto em 2026-12-29, ver N314-Ok) |
 | Z12-A | O zumbi para a ~1 m do alvo, de frente para ele; o ataque fica para a PES-19 (feito na rodada 17) |
 | Z10-A | Alvo: o jogador mais perto em linha reta, no mapa inteiro, reavaliado a cada 0,5 s |
 | Z5-B | ~~6 zumbis vivos ao mesmo tempo (proposto)~~ (revisto em 2026-12-11, ver Z24-A) |
@@ -1806,3 +1806,9 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | D58-A | O teste em grupo é depois dos sons do ônibus (v0.5.21), com tudo pronto |
 | X266-A | O motor é um ônibus escolar velho e chacoalhando |
 | X267-A | O sinal tem duas notas, a segunda mais grave |
+
+## Rodada 151 · Zumbis sem colisão entre si (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N314-Ok | Os zumbis não colidem mais uns com os outros: os corredores enroscavam nos lentos. Os que ficam em cima um do outro abrem para os lados, sem perder velocidade para a frente (proposto: a menos de 0,7 m, a até 1,5 m/s) |
