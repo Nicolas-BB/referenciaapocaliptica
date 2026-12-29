@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/player/gun.gd" id="1_gun"]
 [ext_resource type="PackedScene" path="res://game/player/models/pistol_model.tscn" id="2_pistol"]
@@ -21,6 +21,10 @@
 [ext_resource type="Script" path="res://game/player/upgrader.gd" id="19_upgrader"]
 [ext_resource type="Script" path="res://game/player/weapon_name.gd" id="20_name"]
 [ext_resource type="Script" path="res://game/player/gun_shop.gd" id="21_shop"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="22_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="23_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="24_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="25_double"]
 
 [node name="Gun" type="Node3D"]
 script = ExtResource("1_gun")
@@ -44,6 +48,22 @@ visible = false
 
 [node name="Deadline" parent="Model" instance=ExtResource("17_deadline")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.02)
+visible = false
+
+[node name="Revolver" parent="Model" instance=ExtResource("22_revolver")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.04)
+visible = false
+
+[node name="Smg" parent="Model" instance=ExtResource("23_smg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03, -0.06)
+visible = false
+
+[node name="Rifle" parent="Model" instance=ExtResource("24_rifle")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, -0.025, -0.1)
+visible = false
+
+[node name="DoubleBarrel" parent="Model" instance=ExtResource("25_double")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, -0.06)
 visible = false
 
 [node name="Scanner" type="Node" parent="."]

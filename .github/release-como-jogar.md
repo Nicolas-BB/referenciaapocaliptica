@@ -56,7 +56,15 @@ Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. O
 
 ### Caixa e power-ups
 
-A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Só nela sai o **Leitor a Laser**, um leitor de código de barras: segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta.
+A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Além da Escopeta e da Metralhadora, estas armas só saem nela:
+
+| Arma | Como é |
+|---|---|
+| Trovão | Revólver: poucos tiros, muito dano. Um tiro por clique |
+| Marimbondo | Submetralhadora: dano baixo, mas atira muito rápido. Segure o botão |
+| Sertão | Fuzil: forte e certeiro. Segure o botão |
+| Coice | Escopeta de cano duplo: a mais forte de perto, com só 2 tiros antes de recarregar |
+| Leitor a Laser | Segure o botão esquerdo com a mira num zumbi, e o laser gruda nele. Quando a barra em cima dele enche, ele explode e machuca os zumbis em volta |
 
 Na Central de Dados, a **Oficina**, uma impressora 3D, melhora a arma da sua mão por R$ 2.500: pague com **E**, espere 3 s e aperte **E** de novo para pegar. A arma volta com "Turbo" no nome, um brilho azul, o dobro do dano e 50% mais munição.
 
@@ -119,4 +127,4 @@ Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de vis
 
 ### Créditos
 
-Modelos 3D gerados com a [Meshy](https://www.meshy.ai). Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101 e plasterbrain (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).
+Modelos 3D gerados com a [Meshy](https://www.meshy.ai) ou feitos por código, por IA. Imagem do céu gerada com IA da [OpenAI](https://openai.com). Texturas do [ambientCG](https://ambientcg.com) (CC0). Sons do [Freesound](https://freesound.org), de Geoff-Bremner-Audio, Dreadwolf910 e PNMCarrieRailfan (CC BY-NC 4.0), egomassive, damnsatinist, gneube, Twigy233, heyheytheree, Ulrich_Wehner, FoolBoyMedia, themfish e KVV_Audio (CC BY 4.0), lesaucisson, Nightflame, nahmandub, 8bitmyketison, LilMati, Ezcah, tonsil5, insanity54, drewsimko, StarNinjas37, ShangusBurger, qubodup, CapsLok, TheBuilder15, Joao_Janz, GameAudio, utsuru, JappeHallunken, Saladsounds, L.i.Z.e.L.l.E_+, wlabarron, Rudmer_Rotteveel, Qvantor, burning-mir, UnderlinedDesigns, Reitanna, Werra, ssalo, reynoldsconor, samplecat, kyles, Link-Boy, zazz.sound.design, Fedor_Ogon, Nox_Sound, kkenny101, plasterbrain, Dredile, serøutōnin--deprivəd e tkane0512 (CC0). Tiros da [The Free Firearm Sound Library](https://opengameart.org/content/the-free-firearm-sound-library), de Ben Jaszczak e equipe (CC0). Ícone da caveira do [Font Awesome Free](https://fontawesome.com) (CC BY 4.0). A lista completa, com os links, fica na seção "Créditos" do [README](https://github.com/Nicolas-BB/referenciaapocaliptica#créditos).

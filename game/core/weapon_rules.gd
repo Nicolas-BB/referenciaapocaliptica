@@ -4,11 +4,12 @@ extends RefCounted
 ## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A), and the two
 ## of the mystery box (G38-A): the megaphone, Deploy (N164-A), and the scanner, Deadline (N169-A).
 ## On the screen they have plain names, "Escopeta", "Metralhadora", "Megafone" and "Leitor a Laser"
-## (X257); the code keeps the first ones.
+## (X257); the code keeps the first ones. The four guns with real bullets, "Trovão", "Marimbondo",
+## "Sertão" and "Coice", also come only from the box (G46-A, G47-A, G48-A).
 ## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
-enum Weapon { PISTOL, DAILY, SPRINT, DEPLOY, DEADLINE }
+enum Weapon { PISTOL, DAILY, SPRINT, DEPLOY, DEADLINE, REVOLVER, SMG, RIFLE, DOUBLE_BARREL }
 
 const ZOMBIE_HEALTH := 70  # in wave 1 (N228-A; was 100, G3-B)
 const DAMAGE := 25  # the pistol, per shot: 3 to the body, 2 to the head (G3-B, N228-A)
@@ -25,7 +26,7 @@ const INFINITE := -1  # a reserve that never ends: the pistol (N28-A)
 const MAX_WEAPONS := 2  # the pistol and one more (G9-A)
 const SWITCH_TIME := 0.4  # s to put a gun down and bring the other up (N30-A)
 const BUY_DISTANCE := 1.5  # m from the wall gun, measured from the feet (K6-A)
-const UPGRADED := 10  # added to the number of a gun that went through the machine (PES-62)
+const UPGRADED := 100  # added to the number of a gun that went through the machine (PES-62)
 
 ## The values of each gun. "pellets" is how many lines one shot traces (the Daily spreads 8);
 ## "damage" is per line. An automatic gun fires while the button is held. "article" goes before
@@ -108,6 +109,70 @@ const STATS := {
 		"reload": 3.0,  # N180-A
 		"hip_spread": 0.0,
 		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.REVOLVER:
+	{
+		"name": "Trovão",
+		"article": "o",
+		"damage": 90,
+		"pellets": 1,
+		"interval": 0.5,
+		"automatic": false,
+		"magazine": 6,
+		"reserve": 36,
+		"reload": 2.4,
+		"hip_spread": 2.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.SMG:
+	{
+		"name": "Marimbondo",
+		"article": "o",
+		"damage": 18,
+		"pellets": 1,
+		"interval": 1.0 / 15.0,
+		"automatic": true,
+		"magazine": 32,
+		"reserve": 160,
+		"reload": 1.8,
+		"hip_spread": 3.0,
+		"aim_spread": 1.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.RIFLE:
+	{
+		"name": "Sertão",
+		"article": "o",
+		"damage": 40,
+		"pellets": 1,
+		"interval": 0.125,
+		"automatic": true,
+		"magazine": 30,
+		"reserve": 120,
+		"reload": 2.2,
+		"hip_spread": 3.0,
+		"aim_spread": 0.0,
+		"price": 0,
+		"ammo_price": 0,
+	},
+	Weapon.DOUBLE_BARREL:
+	{
+		"name": "Coice",
+		"article": "o",
+		"damage": 30,
+		"pellets": 8,
+		"interval": 0.5,
+		"automatic": false,
+		"magazine": 2,
+		"reserve": 24,
+		"reload": 2.2,
+		"hip_spread": 7.0,
+		"aim_spread": 5.0,
 		"price": 0,
 		"ammo_price": 0,
 	},

@@ -1843,3 +1843,10 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | X283-A | As texturas vêm do ambientCG (licença CC0), como as três que já existiam |
 | D68-A | As texturas entram em duas partes: agora, antes das armas, a madeira das tábuas e portas, o metal, o tecido e as paredes; o resto, com a ambientação de cada região |
 | X284-Ok | Acabaram os créditos da Meshy. Daqui para a frente, o agente faz os modelos 3D, com base em referências da internet. O chefe final e o lobisomem foram os últimos gerados lá |
+
+## Rodada 154 · As 4 primeiras armas (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| G47-A | Nomes e valores: **Trovão** (revólver), dano 90, 6 / 36, 2 tiros por segundo; **Marimbondo** (submetralhadora), 18, 32 / 160, 15; **Sertão** (fuzil), 40, 30 / 120, 8; **Coice** (escopeta de cano duplo), 30 por bolinha, 2 / 24, 2 |
+| G48-A | As armas novas só saem na caixa misteriosa: Trovão 20%, Marimbondo 20%, Escopeta 15%, Metralhadora 15%, Sertão 12%, Coice 10% e Leitor a Laser 8% |

@@ -26,14 +26,6 @@ extends Node3D
 ## is in no slot, and she may have none, only the knife. An upgraded gun has its own number
 ## ([method WeaponRules.upgrade]), in the slots as in the messages.
 
-## The sound of a shot of each [enum WeaponRules.Weapon] but the two lasers, in that order, and
-## how loud it plays: the Sprint fires 10 a second, so a little lower.
-const SHOT_SOUNDS: Array[AudioStream] = [
-	preload("res://assets/sounds/stapler_shot.ogg"),
-	preload("res://assets/sounds/daily_shot.ogg"),
-	preload("res://assets/sounds/sprint_shot.ogg"),
-]
-const SHOT_VOLUMES_DB: Array[float] = [0.0, 0.0, -4.0]
 const SHOT_MASK := 1 | 4  # physics layers 1 (world) and 3 (zombies)
 const ZOMBIE_MASK := 4  # physics layer 3 (zombies): who the knife looks for
 const WALL_MASK := 1  # physics layer 1 (world): a wall of the map stops the knife (G24-A)
@@ -42,7 +34,6 @@ const STAB_DISTANCE := 0.25  # m the knife goes forward in a strike (X25-Ok)
 const HIP_POSITION := Vector3(0.22, -0.2, -0.45)  # bottom right of the screen
 const AIM_POSITION := Vector3(0.0, -0.12, -0.35)  # bottom center
 const RECOIL_TIME := 0.1  # s to kick up and come back (X10-A)
-const RECOIL_DEG := 12.0
 const FLASH_TIME := 0.05  # s
 const HIT_MARK_TIME := 0.2  # s (X10-A)
 const HIT_MARK_SIZE := 16.0  # px: the side of the "x", two lines crossing (H31-A)
@@ -90,7 +81,15 @@ var _rng := RandomNumberGenerator.new()
 @onready var _model: Node3D = $Model
 ## The 3D gun of each [enum WeaponRules.Weapon], in the order of the enum.
 @onready var _models: Array[Node3D] = [
-	$Model/Pistol, $Model/Daily, $Model/Sprint, $Model/Deploy, $Model/Deadline
+	$Model/Pistol,
+	$Model/Daily,
+	$Model/Sprint,
+	$Model/Deploy,
+	$Model/Deadline,
+	$Model/Revolver,
+	$Model/Smg,
+	$Model/Rifle,
+	$Model/DoubleBarrel,
 ]
 @onready var _knife: Node3D = $Knife
 @onready var _hud: CanvasLayer = $Hud
@@ -318,6 +317,7 @@ func _update_reload(delta: float) -> void:
 	var own := ClassRules.reload_pace(_player.character, _player.coffees.levels)  # N256-A
 	_reload_left -= delta * own * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))  # N189-A
 	if _reload_left <= 0.0:
+		_reload_sound.stop()  # it may be longer than a reload with the coffee
 		var after := WeaponRules.after_reload(_ammo[hand], _reserve[hand], slots[hand])
 		_ammo[hand] = after.x
 		_reserve[hand] = after.y
@@ -327,6 +327,7 @@ func _update_reload(delta: float) -> void:
 func _start_reload() -> void:
 	megaphone.stop()
 	_reload_left = WeaponRules.reload_time(slots[hand])
+	_reload_sound.stream = GunFeel.reload_sound(slots[hand])
 	_reload_sound.play()
 	_show_ammo()
 
@@ -344,6 +345,7 @@ func _switch_to(slot: int, again := false) -> void:
 	if slot != KnifeRules.HAND:
 		gun_hand = slot
 	_reload_left = 0.0
+	_reload_sound.stop()
 	_switch_left = WeaponRules.SWITCH_TIME
 	_show_ammo()
 
@@ -361,7 +363,7 @@ func _spend_shot() -> void:
 func _shoot() -> void:
 	var weapon := slots[hand]
 	_spend_shot()
-	_play_shot(weapon)
+	GunFeel.play_shot(_shot_sound, weapon)
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
 	var spread := WeaponRules.spread_degrees(aiming, weapon)
@@ -384,27 +386,20 @@ func _shoot() -> void:
 		_report_shot.rpc_id(1, origin, directions, weapon)
 
 
-## Owner: the sound of a shot of [param weapon]. The shots of the Sprint overlap, up to the
-## [member AudioStreamPlayer.max_polyphony] of the player; a new stream only on a new gun, since
-## setting it stops what plays.
-func _play_shot(weapon: int) -> void:
-	var sound := SHOT_SOUNDS[WeaponRules.base(weapon)]
-	if _shot_sound.stream != sound:
-		_shot_sound.stream = sound
-	_shot_sound.volume_db = SHOT_VOLUMES_DB[WeaponRules.base(weapon)]
-	_shot_sound.play()
-
-
-## Owner: the flash of the gun, or the papers that leave the Daily and the Sprint (N79-A,
-## X94-A).
+## Owner: the flash of the gun, with the bullets of the real ones (G46-A), or the papers that leave
+## the Daily and the Sprint (N79-A, X94-A).
 func _show_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -> void:
 	var papers := get_tree().get_first_node_in_group(Papers.GROUP) as Papers
+	var bullets := get_tree().get_first_node_in_group(Bullets.GROUP) as Bullets
 	var base := WeaponRules.base(weapon)
-	if not PaperRules.throws(base):
-		_flash_left = FLASH_TIME
-	elif papers != null:
-		var mouth := _models[base].get_node("Flash") as Node3D
-		papers.throw(base, mouth.global_position, origin, directions)
+	var mouth := _models[base].get_node("Flash") as Node3D
+	if PaperRules.throws(base):
+		if papers != null:
+			papers.throw(base, mouth.global_position, origin, directions)
+		return
+	_flash_left = FLASH_TIME
+	if BulletRules.fires(base) and bullets != null:
+		bullets.throw(mouth.global_position, origin, directions)
 
 
 ## Sent by the PC of the player to the server: "I shot from here, this way, with this gun"
@@ -468,6 +463,7 @@ func _strike(quick: bool) -> void:
 	_strike_left = KnifeRules.STRIKE_TIME
 	_quick = quick
 	_reload_left = 0.0  # V stops a reload (G25-A)
+	_reload_sound.stop()
 	megaphone.stop()  # and the Deploy (N170-A, N177-A)
 	_show_ammo()
 	var origin := _player.global_position
@@ -762,7 +758,7 @@ func _update_view(delta: float) -> void:
 	# The cup or the medical kit is in front of her.
 	drop = maxf(drop, RELOAD_DROP * maxf(_player.coffees.lift(), _player.medkits.lift()))
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
-	_model.rotation.x = deg_to_rad(RECOIL_DEG) * _recoil
+	_model.rotation.x = deg_to_rad(GunFeel.kick(slots[gun_hand]) if slots else 0.0) * _recoil
 	for weapon in _models.size():
 		var in_hand := weapon == WeaponRules.base(shown)
 		_models[weapon].visible = in_hand
