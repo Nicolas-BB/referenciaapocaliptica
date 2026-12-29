@@ -22,7 +22,8 @@ extends CharacterBody3D
 ## A hit swings the part it got, on every PC, when the server tells it (N111-A): see [Flinch].
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
 ## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
-## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker].
+## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker]; and one
+## leaps over the players: see [Leaper].
 ## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 ## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
@@ -136,6 +137,7 @@ var _skeleton: Skeleton3D
 var _arms: ArmArea = null  # only for the kinds that need it (N157-A)
 var _burster: Burster = null  # only for the kind that bursts (N148-A)
 var _stalker: Stalker = null  # server only: of the kind of the fog (N220-A)
+var _leaper: Leaper = null  # only for the werewolf (N339-A)
 
 @onready var _agent: NavigationAgent3D = $NavigationAgent3D
 @onready var _head: Area3D = $Head
@@ -180,6 +182,11 @@ func _ready() -> void:
 		_burster.build(self, _skeleton)
 	if ZombieKinds.is_extra(kind) and multiplayer.is_server():
 		_stalker = Stalker.new(self, get_tree().get_first_node_in_group(Fog.GROUP) as Fog)
+	if ZombieKinds.leaps(kind):
+		_leaper = Leaper.new()
+		_leaper.name = "Leaper"  # the same on every PC, for its messages
+		add_child(_leaper)
+		_leaper.build(self)
 	_eyes.build(kind, _skeleton)  # after the belly, which paints the whole body
 	overload.name = "Overload"  # the same on every PC, for its message
 	overload.build(self, _head)
@@ -199,7 +206,8 @@ func _ready() -> void:
 	_was_riding = riding
 	if rise_left > 0.0:
 		_sink()
-		growl()
+		if _leaper == null:  # that one howls
+			growl()
 	if dead:
 		_lie_down()
 
@@ -223,6 +231,8 @@ func _process(delta: float) -> void:
 	_speed = ZombieRules.average_speed(_speed, moved.length() / maxf(delta, 0.001), delta)
 	_attack_left = maxf(0.0, _attack_left - delta)
 	var clip := ZombieRules.clip(dead, _attack_left, _speed, ZombieKinds.run_from(kind))
+	if _leaper != null and _leaper.clip() != -1:
+		clip = _leaper.clip() as ZombieRules.Clip
 	if clip != _shown:
 		_play(clip)
 	_clips.speed_scale = _leg_speed(clip)
@@ -268,6 +278,20 @@ func lure(point: Vector3) -> void:
 ## or hanging on to the bus. A power-up left there would be lost (W17-A).
 func is_outside() -> bool:
 	return entry != null or is_climbing() or _fell_off
+
+
+## Server only: where what it leaves when it dies falls: on the floor under it or, still in the
+## yard, inside its entry, where the players get to it.
+func prize_place() -> Vector3:
+	if entry != null:
+		return entry.inside_position()
+	return _leaper.floor_place() if _leaper != null else global_position
+
+
+## Server only, once per physics frame: turns to [param point], little by little.
+func look_to(point: Vector3) -> void:
+	var way := point - global_position
+	_face(Vector3(way.x, 0.0, way.z))
 
 
 ## Server only: true from the moment it grabs the bus until it stands inside.
@@ -384,6 +408,9 @@ func _physics_process(delta: float) -> void:
 	var lured := now - _lured_at <= 1
 	if lured:
 		target = _player_too_close()
+	if _leaper != null and _leaper.work(delta):
+		_was_in_reach = false
+		return
 	if _burster != null and _burster.is_lit():
 		if _burster.burn(delta):
 			take_damage(health)  # nobody earns for it
@@ -602,7 +629,7 @@ func _play(clip: ZombieRules.Clip) -> void:
 		_clips.pause()  # limp from the pose it had
 		_shown = clip
 		return
-	var clip_name: String = CLIP_NAMES[clip]
+	var clip_name: String = CLIP_NAMES.get(clip, Leaper.CLIP_NAMES.get(clip, ""))
 	match clip:
 		ZombieRules.Clip.WALK when ZombieBody.has_own_walk(kind):
 			_clips.play(ZombieBody.OWN_WALK, BLEND)
@@ -625,7 +652,7 @@ func _leg_speed(clip: ZombieRules.Clip) -> float:
 		ZombieRules.Clip.WALK:
 			return ZombieRules.play_speed(_speed, ZombieBody.MODELS[kind].feet)
 		ZombieRules.Clip.RUN:
-			return ZombieRules.play_speed(_speed, ZombieBody.RUN_FEET)
+			return ZombieRules.play_speed(_speed, ZombieBody.run_feet(kind))
 	return 1.0
 
 
@@ -634,6 +661,8 @@ func _leg_speed(clip: ZombieRules.Clip) -> float:
 ## place and only the server moves it. The clip is the same for every zombie: the first one
 ## fixes it, and the next ones find no drift left.
 func _walk_in_place() -> void:
+	if ZombieBody.has_own_walk(kind):
+		return  # it never shows this one
 	var walk := _clips.get_animation(CLIP_NAMES[ZombieRules.Clip.WALK])
 	var track := walk.find_track(ZombieBody.HIPS_TRACK, Animation.TYPE_POSITION_3D)
 	if track == -1:

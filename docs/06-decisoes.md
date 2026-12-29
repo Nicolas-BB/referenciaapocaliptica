@@ -1933,3 +1933,17 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | X295-A | Uma onda dourada sai do Coronel pelo chão até os 10 m, e a arma de quem recebeu brilha em dourado |
 | H72-A | Um símbolo dourado pequeno perto da vida, que esvazia nos 8 s, sem texto |
 | X296-A | A equipe grava um grito curto, de 1 a 2 s. Até lá, toca uma corneta livre da internet, e a versão não espera |
+
+## Rodada 161 · Lobisomem (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D71-A | O lobisomem sai na v0.5.34, e o cachorro zumbi, na v0.5.35, com as perguntas dele depois |
+| N336-A | Um só, da onda 10 em diante, a cada 3 ondas (10, 13, 16...), no lugar de um zumbi comum |
+| N337-A | 6 vezes a vida do comum da onda: 960 na onda 10 |
+| N338-A | 7,5 m/s: alcança quem anda (6), mas não quem corre (9) |
+| N339-A | Salta quando está de 4 a 9 m do alvo: se agacha e rosna por 0,7 s e salta para onde o jogador estava, o que dá para desviar. Só salta de novo depois de 6 s |
+| N340-A | 40 de dano no salto e 30 em cada golpe de garra |
+| N341-A | Salta por cima da barreira do João. Arranca as tábuas como os outros, uma a cada 0,75 s |
+| N342-A | R$ 200 pela morte, e sempre deixa um power-up |
+| X297-A | Um uivo que se ouve no mapa todo quando ele aparece, sem texto. O agente procura três uivos livres, e o usuário escolhe |

@@ -549,7 +549,8 @@ func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> voi
 	var killed := zombie.take_damage(PowerUpRules.damage(amount, zombie.health, overclock))
 	var extra := ZombieKinds.is_extra(zombie.kind)
 	if (killed or not only_kill) and not extra:
-		_player.wallet.earn(PowerUpRules.money(MoneyRules.reward(killed, headshot), doubled))
+		var reward := MoneyRules.reward(killed, headshot, zombie.kind)
+		_player.wallet.earn(PowerUpRules.money(reward, doubled))
 	if not killed:
 		return
 	if power_ups != null and not extra:
