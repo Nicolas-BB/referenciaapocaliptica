@@ -8,6 +8,7 @@ const WIDTH := 2.0  # m (E25-A)
 const HEIGHT := 1.1  # m: the shots go over it (N321-A)
 const BLOCK_HEIGHT := 2.6  # m: no player jumps over it (N321-A)
 const DEPTH := 0.4  # m
+const SIZE := Vector3(WIDTH, HEIGHT, DEPTH)
 ## m, in the middle: only this much has to be free of walls and furniture. The ends may go into
 ## them, or it would never close a passage narrower than itself.
 const FREE_WIDTH := 1.2

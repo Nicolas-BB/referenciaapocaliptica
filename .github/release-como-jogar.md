@@ -25,7 +25,9 @@ A Bia também tem uma **habilidade**, na tecla **Q**: o **raio de cura**. Aponte
 
 O João tem a **barreira**, também no **Q**: o primeiro toque mostra onde ela vai ficar, verde se couber e vermelha se não, e o clique coloca. Outro toque no Q cancela. Ela segura os zumbis por 30 s ou até quebrar, e os tiros passam por cima. Os zumbis dão a volta quando há caminho, então ela rende mais fechando um corredor ou uma porta. Só uma por vez, e a espera é de 40 s.
 
-As habilidades das outras classes chegam nas próximas versões.
+O Jobis tem a **torreta**, que se coloca do mesmo jeito que a barreira. Por 15 s, ela atira sozinha no zumbi mais perto, até 15 m, para todos os lados, mas não através de paredes. Os zumbis não a atacam, e cada morte dela paga R$ 50 a ele. A luz em cima fica vermelha quando faltam 3 s. Só uma por vez, e a espera é de 60 s.
+
+A habilidade do Coronel chega na próxima versão.
 
 Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em **Permitir**. Se ninguém conseguir entrar, confira se a rede do Windows está como **"Privada"** ou permita o jogo também em redes públicas.
 
@@ -125,7 +127,7 @@ Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para
 | Reconstruir a barricada | Segurar E perto dela, por dentro |
 | Reanimar um colega | Segurar E perto dele |
 | Usar o kit médico | H |
-| Habilidade da classe (por enquanto, a Bia e o João) | Q |
+| Habilidade da classe (menos o Coronel, por enquanto) | Q |
 | Ligar ou desligar a lanterna | F |
 | Menu | Esc |
 | Tela cheia ou janela | Alt+Enter |

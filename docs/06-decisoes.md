@@ -1906,3 +1906,16 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | N325-A | Não pode em cima de alguém ou de um zumbi, dentro do ônibus nem em portas pagas fechadas. O resto do mapa vale |
 | X292-A | Uma barreira de obra, com faixas laranja e brancas e pés de metal, feita por código, que entorta e racha conforme apanha |
 | H71-A | Quanto ela aguenta aparece só na aparência, e ela pisca nos últimos 5 s |
+
+## Rodada 159 · Torreta (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| K28-A | Coloca-se como a barreira: o Q mostra a prévia, o clique coloca e outro Q cancela |
+| N326-A | 25 de dano por tiro, 4 tiros por segundo |
+| N327-A | Gira para todos os lados e atira no zumbi mais perto que enxerga, até 15 m, sem atravessar paredes |
+| N328-A | Os zumbis não a atacam: continuam atrás dos jogadores |
+| N329-A | R$ 50 por morte para o Jobis; o acerto não paga |
+| N330-A | A espera de 60 s começa ao colocar. Só existe uma torreta por Jobis |
+| X293-A | Um tripé de metal com uma arma pequena e uma luz verde em cima, feito por código. A luz fica vermelha nos últimos 3 s, e ela se dobra no fim |
+| X294-A | O som do tiro é o de uma arma que já está no jogo, mais baixo e mais agudo |
