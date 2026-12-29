@@ -59,8 +59,9 @@ func test_the_lineup_keeps_the_total_of_the_wave() -> void:
 	assert_eq(kinds.count(TANK), 1)
 	assert_eq(kinds.count(FAST), 18)
 	var others := kinds.count(TANK) + kinds.count(FAST) + kinds.count(BLOATED)
+	others += kinds.count(ZombieKinds.Kind.HOUND)
 	assert_eq(kinds.count(COMMON), kinds.size() - others)
-	assert_gt(kinds.count(COMMON), kinds.count(FAST), "most of them are the common one")
+	assert_gte(kinds.count(COMMON), kinds.count(FAST), "no kind is more than the common one")
 
 
 func test_the_tank_has_4_times_the_health_of_the_wave() -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/world/office_map.tscn" id="2_map"]
@@ -22,6 +22,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/photo.ogg" id="20_photo_sound"]
 [ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="21_coffee_sound"]
 [ext_resource type="Script" path="res://game/world/photo_look.gd" id="22_photo_look"]
+[ext_resource type="Script" path="res://game/world/bullets.gd" id="23_bullets"]
+[ext_resource type="Script" path="res://game/world/grenades.gd" id="24_grenades"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_power_ups"]
 properties/0/path = NodePath(".:double_seconds")
@@ -80,6 +82,12 @@ script = ExtResource("12_papers")
 [node name="Notes" type="Node3D" parent="Papers"]
 
 [node name="Balls" type="Node3D" parent="Papers"]
+
+[node name="Bullets" type="Node3D" parent="."]
+script = ExtResource("23_bullets")
+
+[node name="Grenades" type="Node3D" parent="."]
+script = ExtResource("24_grenades")
 
 [node name="PowerUps" type="Node3D" parent="." node_paths=PackedStringArray("spawner", "players", "zombies", "horde") groups=["power_ups"]]
 script = ExtResource("10_power_ups")

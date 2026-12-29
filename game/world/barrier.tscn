@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/barrier.gd" id="1_barrier"]
+[ext_resource type="PackedScene" path="res://game/world/barrier_model.tscn" id="2_model"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_barrier"]
+properties/0/path = NodePath(".:spot")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:turn")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:ending")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:life")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(2, 1.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="Shape_blocker"]
+size = Vector3(2, 2.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_piece"]
+vertex_color_use_as_albedo = true
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_piece"]
+material = SubResource("Material_piece")
+size = Vector3(0.3, 0.12, 0.04)
+
+[sub_resource type="Gradient" id="Gradient_piece"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.6)
+colors = PackedColorArray(0.85, 0.3, 0.05, 1, 0.75, 0.74, 0.7, 1)
+
+[sub_resource type="Curve" id="Curve_piece"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.8, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="Barrier" type="Node3D"]
+top_level = true
+script = ExtResource("1_barrier")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_barrier")
+
+[node name="Body" type="StaticBody3D" parent="."]
+editor_description = "Segura zumbis, jogadores e tiros baixos."
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("Shape_body")
+disabled = true
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Invisível e mais alto: nenhum jogador pula por cima. Os tiros passam."
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("Shape_blocker")
+disabled = true
+
+[node name="Links" type="Node3D" parent="."]
+editor_description = "O caminho caro através da barreira: os zumbis só vêm por ele quando a volta é longa demais."
+
+[node name="Left" type="NavigationLink3D" parent="Links"]
+enabled = false
+start_position = Vector3(-0.6, 0, 0.85)
+end_position = Vector3(-0.6, 0, -0.85)
+
+[node name="Middle" type="NavigationLink3D" parent="Links"]
+enabled = false
+start_position = Vector3(0, 0, 0.85)
+end_position = Vector3(0, 0, -0.85)
+
+[node name="Right" type="NavigationLink3D" parent="Links"]
+enabled = false
+start_position = Vector3(0.6, 0, 0.85)
+end_position = Vector3(0.6, 0, -0.85)
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+visible = false
+
+[node name="Pieces" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+emitting = false
+amount = 16
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("Mesh_piece")
+emission_shape = 3
+emission_box_extents = Vector3(0.9, 0.35, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 70.0
+gravity = Vector3(0, -12, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_curve = SubResource("Curve_piece")
+color_initial_ramp = SubResource("Gradient_piece")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+bus = &"Effects"
