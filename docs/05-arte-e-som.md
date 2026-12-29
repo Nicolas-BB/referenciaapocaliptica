@@ -22,7 +22,7 @@ O estilo que o jogo inteiro segue. Enquanto cada parte não é implementada (a o
 - **Lâmpadas do salão** (X116-A, X115-A): duas fracas acesas, e uma delas falha de vez em quando. As outras ficam apagadas.
 - **Sombras de verdade** (X111-A): só a lua, as duas lâmpadas e a própria lanterna fazem sombra. Dá para desligar no menu de opções (RF-44); desligadas, cada zumbi fica com uma mancha escura no chão.
 - **Tempestade lá fora** (X114-A), só nas ondas com chuva e no menu (W67-A, W92-A): a cada 20 a 45 s (X121-A), um relâmpago clareia o salão pela varanda, com um clarão suave de menos de 1 s, no mesmo instante para todos (N98-A). A chuva aparece pelos furos da chapa da varanda (X122-A); na rua, ela cai em volta do jogador (W48-Ok, RF-57). O trovão vem de 1 a 3 s depois do relâmpago (N122-A), e a chuva se ouve perto da varanda (N121-A).
-- **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago e a lâmpada que falha (X114-A, X115-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
+- **Luz piscando:** uma opção só, no menu de opções, desliga o relâmpago, a lâmpada que falha e o clarão dos tiros (X114-A, X115-A, X287-A). Luz piscando pode fazer mal a quem tem epilepsia fotossensível.
 
 **Efeitos na tela** (X113-B): bordas escuras, monitores mais fortes, um halo de luz em volta do que brilha e cores mais fortes.
 
@@ -232,10 +232,9 @@ O repositório é público, então:
 ### A voz do Deploy (PES-30)
 
 - **A equipe grava a própria imitação do grito** (X204-A). O áudio original do meme não entra no jogo, porque não tem uma licença aberta.
-- **Três arquivos**, com efeito de megafone (X208-A): `deploy_word.ogg` ("Caralho...", 1 s), `deploy_word_light.ogg` ("Caraca...", 1 s) e `deploy_scream.ogg` ("...Craudeeeee", 2 s). A primeira palavra tem duas versões por causa da chave nas Opções (X210-A).
+- **Dois arquivos**, com efeito de megafone (X208-A), cortados de uma gravação só (X285-A, X290-2): `deploy_word.ogg` ("Caraca...", 1 s), que toca sempre na carga (X289-Ok), e `deploy_scream.ogg` ("...Craudeeeee", 2 s). Não há versão com palavrão.
 - **Quem grava precisa saber** que o repositório e o jogo são públicos: a voz fica disponível para qualquer pessoa.
-- **Crédito** (X213-A): "Voz do Deploy: equipe da Referência Digital", no README e nas notas da release, sem o nome de quem gravou.
-- **Ainda não gravada** (D42-A): até lá, o Deploy fica fora da caixa, e o crédito também espera.
+- **Crédito** (X213-A): "Voz do Megafone: equipe da Referência Digital", no README e nas notas da release, sem o nome de quem gravou.
 
 ### Sons em uso
 

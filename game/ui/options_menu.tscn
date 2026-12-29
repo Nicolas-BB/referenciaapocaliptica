@@ -125,7 +125,7 @@ text = "Sombras (desligue se o jogo estiver lento)"
 [node name="FlashingSwitch" type="CheckButton" parent="Center/Panel/Items"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Luz piscando (relâmpago e lâmpada que falha)"
+text = "Luz piscando (relâmpago, lâmpadas e clarão dos tiros)"
 
 [node name="SwaySwitch" type="CheckButton" parent="Center/Panel/Items"]
 unique_name_in_owner = true

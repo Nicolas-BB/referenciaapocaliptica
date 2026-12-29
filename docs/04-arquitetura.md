@@ -264,14 +264,13 @@ game/core/                  regras puras com testes: movimento, balanço da câm
 
 #### Deploy (PES-30)
 
-- **Fora da caixa por enquanto** (D42-A): faltam os três arquivos da voz (veja o [05-arte-e-som.md](05-arte-e-som.md)). Para ligar: pôr os arquivos em `assets/sounds/`, devolver o Deploy às listas `PRIZES` e `CHANCES` do `game/core/box_rules.gd`, mostrar a chave `WordSwitch` na tela de opções e pôr o crédito da voz.
-
+- **Na caixa desde a v0.5.28** (G49-A), com a voz da equipe (veja o [05-arte-e-som.md](05-arte-e-som.md)).
 - **O grito é uma peça à parte**, o `Megaphone` (`game/player/megaphone.gd`), dentro da `Gun`. A `Gun` diz a cada quadro se o botão está apertado (`advance`) e o interrompe (`stop`) na troca, na recarga, na régua e na queda. As contas (tempos, cone, golpes) ficam em `game/core/deploy_rules.gd` (`DeployRules`), com testes.
 - **Como o grito causa dano:** ele é dividido em 8 golpes, um a cada 0,25 s.
   1. O PC do dono manda ao servidor, em cada golpe, de onde e para onde está gritando e o número do golpe (`_report_hurt`). É por isso que o cone segue a mira.
   2. O servidor confere se o recado veio do dono e se ela tem o Deploy, e procura os zumbis no cone. Para cada um, uma linha até o corpo procura paredes e portas fechadas no caminho.
   3. Cada zumbi alcançado leva 50 de dano, balança e paga pelo mesmo caminho do tiro (`Gun.hit`). O servidor guarda quem já pagou o acerto naquele grito (`_paid`), para pagar só uma vez.
-- **A voz vai pela rede num recado próprio** (L27-A), no `Hand`: "começou a carregar", "começou a gritar" ou "parou". O fim natural do grito não manda nada, porque o áudio acaba sozinho. Nos outros PCs, a `HeldGun` toca a voz em 3D e mostra as ondas. Cada PC escolhe a primeira palavra pela própria opção (`Options.strong_word`), então ela não vai pela rede.
+- **A voz vai pela rede num recado próprio** (L27-A), no `Hand`: "começou a carregar", "começou a gritar" ou "parou". O fim natural do grito não manda nada, porque o áudio acaba sozinho. Nos outros PCs, a `HeldGun` toca a voz em 3D e mostra as ondas. A mão do dono e a dos colegas tocam pelo mesmo caminho, o `Megaphone.play_voice`.
 - **As ondas** (`ScreamWaves`) são 5 anéis que crescem e somem, feitos no próprio jogo.
 
 #### Deadline (PES-30)

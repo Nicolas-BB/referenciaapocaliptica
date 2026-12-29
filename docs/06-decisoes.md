@@ -1850,3 +1850,17 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 |---|---|
 | G47-A | Nomes e valores: **Trovão** (revólver), dano 90, 6 / 36, 2 tiros por segundo; **Marimbondo** (submetralhadora), 18, 32 / 160, 15; **Sertão** (fuzil), 40, 30 / 120, 8; **Coice** (escopeta de cano duplo), 30 por bolinha, 2 / 24, 2 |
 | G48-A | As armas novas só saem na caixa misteriosa: Trovão 20%, Marimbondo 20%, Escopeta 15%, Metralhadora 15%, Sertão 12%, Coice 10% e Leitor a Laser 8% |
+
+## Rodada 155 · Megafone, clarão dos tiros e as outras 4 armas (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| X285-A | A voz do Megafone foi gravada pela equipe, e quem gravou sabe que ela fica pública: pode entrar no jogo |
+| X286-A | O rosto do modelo do chefe final saiu só de texto, sem foto de ninguém: o modelo pode ser usado |
+| X287-A | Com "Luz piscando" desligada, o clarão dos tiros some; o risco e a faísca da bala ficam |
+| X288-A | ~~Com o palavrão desligado, toca só o grito~~ (revisto na X289-Ok) |
+| X289-Ok | A primeira parte da gravação, "Caraca...", toca sempre enquanto o megafone carrega (revê a X210-A). Sem palavrão gravado, a chave das Opções fica escondida |
+| X290-2 | O corte da voz: a palavra vai de 0,5 a 1,5 s da gravação, e o grito, de 1,5 a 3,5 s, sem cortes no meio |
+| G49-A | O Megafone entra na caixa: Trovão 18%, Marimbondo 18%, Escopeta 14%, Metralhadora 14%, Sertão 12%, Coice 10%, Leitor a Laser 7% e Megafone 7% |
+| G50-A | As outras 4 armas: **Gavião** (rifle de precisão), dano 250, 5 / 25, 0,8 tiro por segundo, com a mira que aproxima bem mais; **Britadeira** (metralhadora pesada), 35, 100 / 200, 10 por segundo, com o jogador 20% mais lento e recarga de 5 s; **Ferrão** (besta), 200, 1 / 20, recarga de 1,5 s, com a flecha que atravessa até 3 zumbis em linha; **Rojão** (lança-granadas), 250 no centro, caindo até 60 a 3,5 m, 4 / 12, 1 por segundo, sem machucar jogadores |
+| G51-A | A caixa com as 12 armas: Trovão 13%, Marimbondo 13%, Escopeta 11%, Metralhadora 11%, Sertão 10%, Coice 9%, Ferrão 8%, Gavião 7%, Britadeira 6%, Leitor a Laser 5%, Megafone 4% e Rojão 3% |

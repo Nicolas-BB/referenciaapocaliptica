@@ -36,7 +36,8 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Caixa misteriosa que muda de lugar, e a Oficina na Central de Dados (RF-76, N315-A, W112-A, W113-A, v0.5.25)
 - [x] Texturas, parte 1: madeira das tábuas e portas, metal, tecido e paredes (RF-73, X283-A, D68-A, v0.5.26)
 - [x] Armas novas, parte 1: revólver, submetralhadora, fuzil e escopeta de cano duplo (RF-77, G45-A, G47-A, G48-A, v0.5.27)
-- [ ] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A)
+- [x] Megafone na caixa misteriosa, e o clarão dos tiros na opção "Luz piscando" (X285-A, X287-A, X289-Ok, G49-A, v0.5.28)
+- [ ] Armas novas, parte 2: rifle de precisão, metralhadora pesada, besta e lança-granadas (RF-77, G45-A, G50-A, G51-A)
 - [ ] Cachorro zumbi e lobisomem (RF-78, N316-A)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
@@ -45,7 +46,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 
 - [ ] Teste em grupo da v0.5.0 (PES-63)
 - [ ] Modelo 3D da impressora "Oficina" (PES-62)
-- [ ] Voz do Megafone: a equipe grava "Caralho...", "Caraca..." e "...Craudeeeee"; depois, a arma entra na caixa (PES-30, D42-A)
+- [x] Voz do Megafone (PES-30, X285-A, v0.5.28)
 
 ## Depois
 

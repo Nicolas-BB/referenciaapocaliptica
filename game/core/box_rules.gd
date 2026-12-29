@@ -24,8 +24,7 @@ const BLINK_TIME := 2.0  # s: the waiting gun blinks at the end, to warn that it
 const BLINK_PERIOD := 0.25  # s it shows, then the same hidden
 const FLIPS := 12  # turns of the guns over the box in a draw, slower and slower (H17-Ok)
 ## The guns the box draws from: the ones of the wall (N35-B), the Deadline (G38-A) and the ones with
-## real bullets (G48-A). The Deploy waits for the voice the team is going to record (D42-A); with
-## it, the chances change again.
+## real bullets (G48-A), and the Deploy, now that it has its voice (G49-A).
 const PRIZES: Array[int] = [
 	WeaponRules.Weapon.REVOLVER,
 	WeaponRules.Weapon.DAILY,
@@ -33,10 +32,11 @@ const PRIZES: Array[int] = [
 	WeaponRules.Weapon.SPRINT,
 	WeaponRules.Weapon.RIFLE,
 	WeaponRules.Weapon.DOUBLE_BARREL,
+	WeaponRules.Weapon.DEPLOY,
 	WeaponRules.Weapon.DEADLINE,
 ]
-## Of each prize, in order (G48-A).
-const CHANCES: Array[float] = [0.2, 0.15, 0.2, 0.15, 0.12, 0.1, 0.08]
+## Of each prize, in order (G49-A).
+const CHANCES: Array[float] = [0.18, 0.14, 0.18, 0.14, 0.12, 0.1, 0.07, 0.07]
 
 
 ## True when the feet of the player are close enough to the box, as by a wall gun (K9-B).
