@@ -115,16 +115,21 @@ func _pick() -> Zombie:
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if _reaches(zombie, origin, forward, DeadlineRules.STICK_DEG):
 			zombies.append(zombie)
-			points.append(DeployRules.aimed_point(origin, forward, zombie.global_position))
+			points.append(_aimed_point(zombie, origin, forward))
 	var index := DeadlineRules.pick(origin, forward, points)
 	return zombies[index] if index >= 0 else null
+
+
+func _aimed_point(zombie: Zombie, origin: Vector3, forward: Vector3) -> Vector3:
+	var tall := ZombieKinds.tall(zombie.kind)
+	return DeployRules.aimed_point(origin, forward, zombie.global_position, tall)
 
 
 ## True when the laser gets [param zombie], with no wall of the map in the way.
 func _reaches(zombie: Zombie, origin: Vector3, forward: Vector3, degrees: float) -> bool:
 	if not zombie.overload.is_open():
 		return false
-	var point := DeployRules.aimed_point(origin, forward, zombie.global_position)
+	var point := _aimed_point(zombie, origin, forward)
 	if not DeadlineRules.reaches(origin, forward, point, degrees):
 		return false
 	var query := PhysicsRayQueryParameters3D.create(origin, point, Gun.WALL_MASK)

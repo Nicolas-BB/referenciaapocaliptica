@@ -9,6 +9,7 @@ const HIT := 10  # a shot that hits and does not kill (G10-A)
 const KILL := 50  # the shot that kills, in place of the hit (G10-A)
 const HEAD_KILL := 80  # the shot that kills with a headshot (G10-A)
 const WEREWOLF_KILL := 200  # with a headshot or not (N342-A)
+const HOUND_KILL := 30  # with a headshot or not (N350-A)
 
 
 ## What one shot that hit a zombie of [param kind] pays: the kill, if it killed, in place of the
@@ -18,6 +19,8 @@ static func reward(killed: bool, headshot: bool, kind := ZombieKinds.Kind.COMMON
 		return HIT
 	if ZombieKinds.leaps(kind):
 		return WEREWOLF_KILL
+	if ZombieKinds.hunts_in_pack(kind):
+		return HOUND_KILL
 	return HEAD_KILL if headshot else KILL
 
 

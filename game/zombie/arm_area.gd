@@ -3,7 +3,8 @@ extends Area3D
 ## The shoulders and the arms of a wide zombie, for the shots to hit (N157-A): its capsule
 ## leaves them out. Capsules along the bones that follow the animation, as the ball of the head
 ## does (X52-A). Only the shots see them: they touch no wall, so the zombie still fits through
-## the entries. A shot here counts as one to the body.
+## the entries. A shot here counts as one to the body. The dog, long and low, has most of its body
+## here (RF-78).
 
 ## The two bones each capsule goes along, and its radius in m on the tank.
 const LIMBS := [
@@ -21,13 +22,14 @@ var _bones: Array[PackedInt32Array] = []  # the two bones of each shape
 
 
 ## Adds the shapes, for the bones of [param skeleton], [param thickness] times as thick as the
-## ones of the tank.
-func build(skeleton: Skeleton3D, thickness: float) -> void:
+## ones of the tank. [param limbs] are other bones, for a body of another shape: in each pair, the
+## second one hangs from the first.
+func build(skeleton: Skeleton3D, thickness: float, limbs: Array = LIMBS) -> void:
 	_skeleton = skeleton
 	collision_layer = 4  # the zombies, the layer the shots see (N8-A)
 	collision_mask = 0
 	monitoring = false
-	for limb: Array in LIMBS:
+	for limb: Array in limbs:
 		_bones.append(PackedInt32Array([skeleton.find_bone(limb[0]), skeleton.find_bone(limb[1])]))
 		var node := CollisionShape3D.new()
 		var capsule := CapsuleShape3D.new()

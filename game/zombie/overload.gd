@@ -56,7 +56,8 @@ func unstick(laser: Scanner) -> void:
 
 ## Where the lasers touch the body, in the world.
 func laser_point() -> Vector3:
-	return _zombie.global_position + Vector3.UP * LASER_HEIGHT
+	var height := LASER_HEIGHT * ZombieKinds.tall(_zombie.kind)
+	return _zombie.global_position + Vector3.UP * height
 
 
 ## Only from the first laser on, until the bar is empty again.

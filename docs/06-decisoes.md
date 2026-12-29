@@ -1948,3 +1948,19 @@ As rodadas 143 a 149 estão nas branches do M7, que esperam a v0.6.0.
 | N342-A | R$ 200 pela morte, e sempre deixa um power-up |
 | X297-A | Um uivo que se ouve no mapa todo quando ele aparece, sem texto. O agente procura três uivos livres, e o usuário escolhe |
 | X298-1 | O uivo escolhido é o "werewolf_howl_01", de superEGsonic (CC0) |
+
+## Rodada 162 · Cachorro zumbi (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| N343-A | A matilha vem nas ondas 8, 11, 14..., nunca nas do lobisomem (10, 13, 16...) |
+| N344-A | 4 cachorros com um jogador, e mais 2 por jogador extra (10 em grupo de 4), no lugar de zumbis comuns |
+| N345-A | Aparecem todos juntos, perto do mesmo jogador |
+| N346-A | Um terço da vida do comum da onda: 47 na onda 8 |
+| N347-A | 8 m/s: alcança quem anda (6), mas não quem corre (9) |
+| N348-A | Mordida de 10, uma a cada 0,7 s |
+| N349-A | Arranca as tábuas como o comum, uma a cada 1,5 s |
+| N350-A | R$ 30 por morte |
+| X299-A | Um cachorro grande e magro, de pelo escuro e falhado, costelas marcadas e olhos amarelos, sem sangue |
+| X300-A | Latidos e rosnados livres da internet: o agente procura três opções, e o usuário escolhe |
+| X301-Ok | Modelo aprovado, com dois dos latidos, sorteados a cada vez: "ANGRY DOG BARK SNARL with Reverb", de deleted_user_3424813 (CC BY 3.0), e "Animal Dog Bark And Growl 01", de abhisheky948 (CC0) |

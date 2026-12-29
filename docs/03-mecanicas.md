@@ -291,6 +291,29 @@ Raro e forte. O uivo avisa o mapa todo de que ele chegou. De longe, ele salta so
 
 Como nos outros zumbis, só paga e deixa power-up quando é um jogador que o mata.
 
+#### Cachorro zumbi (M6, RF-78)
+
+Fraco e muito rápido, sempre em matilha. Um só é fácil; o perigo é ser cercado por todos.
+
+| Item | Valor | Decisão |
+|---|---|---|
+| Corpo | Grande e magro, de pelo escuro e falhado, costelas marcadas e olhos amarelos, sem sangue | X299-A |
+| Velocidade | 8 m/s: alcança quem anda, mas não quem corre | N347-A |
+| Vida | Um terço da do comum da mesma onda: 47 na onda 8 | N346-A |
+| Quando vem | Nas ondas 8, 11, 14..., nunca nas do lobisomem, no lugar de comuns | N343-A |
+| Quantos | 4 com um jogador, e mais 2 por jogador extra: 10 em grupo de 4 | N344-A |
+| Em que parte da onda | No segundo quarto dela, um a cada 0,1 s. A matilha espera até caber inteira no limite de zumbis vivos | (proposto) |
+| Onde aparece | Todos juntos, perto do mesmo jogador. Na rua, saem do chão lado a lado; no escritório, podem se dividir entre as entradas próximas | N345-A |
+| Mordida | 10, uma a cada 0,7 s. Ele se ergue nas patas de trás para morder | N348-A |
+| Tábuas | Uma a cada 1,5 s, como o comum | N349-A |
+| Corpo que leva tiro | 50 cm de largura, até 80 cm de altura; cabeça de 14 cm de raio; e uma área no tronco, no pescoço e nas pernas | (proposto) |
+| O que rende | R$ 30 pela morte, com ou sem tiro na cabeça. Pode deixar um power-up, como os outros | N350-A |
+| Ônibus | Não sobe com ele em movimento | (proposto) |
+| Leitor a Laser | Enche a barra em 0,5 s, na mesma conta de vida dos outros | (proposto) |
+| Voz | Dois latidos com rosnado, sorteados a cada vez; não faz som ao morrer | X300-A, X301-Ok |
+
+Ele também só paga e deixa power-up quando é um jogador que o mata.
+
 ## Vida da Bia (M2)
 
 - **Vida de 100** (B3-A). Depois de ~~4 s~~ **8 s** sem levar dano, ela **recupera sozinha** ~~25~~ **10 por segundo**, até 100: 10 s para encher do zero (N263-B). O Café com Leite e a classe do João aumentam esse máximo, e aí demora mais. Para curar na hora, há o kit médico (veja abaixo).
@@ -469,7 +492,7 @@ Uma arma que só sai na caixa misteriosa (G38-A): um leitor de código de barras
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança), 9 s (lobisomem, proposto) | N165-A |
+| Tempo para encher | 1,5 s (comum e Estufado), 0,75 s (Estagiário), 6 s (Segurança), 9 s (lobisomem, proposto), 0,5 s (cachorro, proposto) | N165-A |
 | Alcance | 20 m | N166-A |
 | Distância da mira | 3° para grudar, 10° para continuar grudado, contados da borda do corpo | (proposto) |
 | Barra sem laser | Espera 2 s e esvazia em 3 s, se estiver cheia | N167-A (os 3 s: proposto) |

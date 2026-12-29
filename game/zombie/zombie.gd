@@ -23,7 +23,7 @@ extends CharacterBody3D
 ## Its [member kind] says its body, how fast it goes, how hard it hits, how fast it tears the
 ## boards, how much a hit swings it and how its voice sounds (PES-41). One of them bursts
 ## instead of hitting: see [Burster]; another one only exists in the fog: see [Stalker]; and one
-## leaps over the players: see [Leaper].
+## leaps over the players: see [Leaper]. The dogs come in a pack: see [Horde].
 ## During the photo it is a statue on every PC: it neither walks, turns, hits nor tears boards,
 ## and its clip and its fuse stop; then all of it goes on from there (PES-61, N184-A, N187-A).
 ## Inside the bus, it rides it like the players (N218-A): the others get its place inside the bus,
@@ -41,6 +41,12 @@ const GROWLS: Array[AudioStream] = [
 	preload("res://assets/sounds/zombie_growl_2.ogg"),
 	preload("res://assets/sounds/zombie_growl_3.ogg"),
 ]
+## The dog barks in the place of the moans and the growls (X300-A, X301).
+const BARKS: Array[AudioStream] = [
+	preload("res://assets/sounds/hound_bark_1.ogg"),
+	preload("res://assets/sounds/hound_bark_2.ogg"),
+]
+const BARK_PITCH := 0.08  # each dog is up to this much higher or lower than another
 const DEATH_SOUND := preload("res://assets/sounds/zombie_death.ogg")
 const SOUND_UNIT_SIZE := 5.0  # m: full volume up to here, then softer up to ZOMBIE_RANGE
 
@@ -155,6 +161,8 @@ func _ready() -> void:
 		sound.max_distance = SoundRules.ZOMBIE_RANGE
 		sound.unit_size = SOUND_UNIT_SIZE
 		sound.pitch_scale = ZombieKinds.pitch(kind)  # X188-A
+	if ZombieKinds.hunts_in_pack(kind):
+		_moan.pitch_scale *= randf_range(1.0 - BARK_PITCH, 1.0 + BARK_PITCH)
 	_moan_wait = SoundRules.moan_wait(randf())  # not all of a wave at the same time
 	var body: CapsuleShape3D = ZombieBody.body_shape(kind)
 	$Shape.shape = body
@@ -174,7 +182,8 @@ func _ready() -> void:
 	if ZombieBody.has_arm_area(kind):
 		_arms = ArmArea.new()
 		add_child(_arms)
-		_arms.build(_skeleton, ZombieBody.MODELS[kind].arm_area)
+		var data: Dictionary = ZombieBody.MODELS[kind]
+		_arms.build(_skeleton, data.arm_area, data.get("limbs", ArmArea.LIMBS))
 	if ZombieKinds.bursts(kind):
 		_burster = Burster.new()
 		_burster.name = "Burster"  # the same on every PC, for its messages
@@ -354,9 +363,13 @@ func flinch(parts: Array, direction: Vector3) -> void:
 		_flinch.hit(part, direction)
 
 
-## The sound of an attack, on this PC.
+## The sound of an attack, on this PC. The bites come faster than a bark ends: the dog finishes the
+## one it is in.
 func growl() -> void:
-	_say(GROWLS.pick_random())
+	if not ZombieKinds.hunts_in_pack(kind):
+		_say(GROWLS.pick_random())
+	elif not _moan.playing:
+		_moan_among(BARKS)
 
 
 ## It burst, on this PC: nothing of the body is left, and its voice stops. The sticky notes on
@@ -484,7 +497,7 @@ func _fall_off() -> void:
 
 ## Server only. Hits only its target: the first hit comes
 ## [constant HealthRules.FIRST_ATTACK_DELAY] after it gets within reach, then one every
-## [constant HealthRules.ATTACK_INTERVAL] while it stays there (Z16-A, Z17-A). The kind that
+## [method ZombieKinds.attack_interval] while it stays there (Z16-A, Z17-A). The kind that
 ## bursts lights its fuse instead (N148-A).
 func _attack(delta: float) -> void:
 	var target_health: Health = null
@@ -509,7 +522,7 @@ func _attack(delta: float) -> void:
 	_attack_wait -= delta
 	if _attack_wait > 0.0:
 		return
-	_attack_wait += HealthRules.ATTACK_INTERVAL
+	_attack_wait += ZombieKinds.attack_interval(kind)
 	target_health.take_damage(damage)
 	attacks += 1
 	if _stalker != null:
@@ -534,7 +547,7 @@ func _hit_barrier(barrier: Barrier, delta: float) -> void:
 	_barrier_wait -= delta
 	if _barrier_wait > 0.0:
 		return
-	_barrier_wait += HealthRules.ATTACK_INTERVAL
+	_barrier_wait += ZombieKinds.attack_interval(kind)
 	barrier.take_damage(damage)
 	attacks += 1
 
@@ -557,7 +570,8 @@ func _set_dead(value: bool) -> void:
 	if dead and is_node_ready():
 		_lie_down()
 		_moan.stop()
-		if $Model.visible:  # it did not burst
+		# Not the one that burst, nor the dog: the last moan is of a person.
+		if $Model.visible and not ZombieKinds.hunts_in_pack(kind):
 			_say(DEATH_SOUND, SoundRules.DEATH_DB)
 
 
@@ -567,12 +581,17 @@ func _moan_now_and_then(delta: float) -> void:
 	if _moan_wait > 0.0:
 		return
 	_moan_wait = SoundRules.moan_wait(randf())
+	_moan_among(BARKS if ZombieKinds.hunts_in_pack(kind) else MOANS)
+
+
+## One of [param sounds], if not too many are moaning or barking (N103-A).
+func _moan_among(sounds: Array[AudioStream]) -> void:
 	var moaning := 0
 	for zombie: Zombie in get_tree().get_nodes_in_group(GROUP):
 		if zombie._moan.playing:
 			moaning += 1
 	if SoundRules.can_moan(moaning):
-		_moan.stream = MOANS.pick_random()
+		_moan.stream = sounds.pick_random()
 		_moan.play()
 
 

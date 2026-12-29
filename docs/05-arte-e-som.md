@@ -107,6 +107,8 @@ Os triângulos são as "pecinhas" que formam a superfície do modelo: quanto men
 
 - **Lobisomem** (RF-78, X284-Ok, X286-A): um dos dois últimos modelos gerados na Meshy, em `assets/zombie/werewolf.glb`: 3 mil triângulos, textura de 1024 px, 0,6 MB. Na cópia reduzida, o nó raiz do esqueleto mudou de nome, para ficar igual ao dos outros. A corrida e o andar são do arquivo dele; as outras animações são feitas por código.
 
+- **Cachorro zumbi** (RF-78, D68-A, X299-A, X301-Ok): o primeiro zumbi feito todo por código, por IA, em `assets/zombie/hound.glb`: 4,5 mil triângulos, textura de 1024 px, 0,35 MB. Forma, esqueleto, textura e animações saem do mesmo gerador.
+
 - **Olhos** (X240-Ok): um brilho amarelo pequeno em cada olho, em todos os tipos, desenhado por código.
 
 ## Ônibus (X241-Ok)
@@ -304,6 +306,8 @@ O repositório é público, então:
 | Buzina do ônibus | `bus_horn.ogg` | [451697 · school bus truck int horn honk.flac](https://freesound.org/s/451697/) (os 2 primeiros toques, X245-Ok) | kyles | CC0 |
 | Corneta do grito de guerra | `war_horn.ogg` | [392180 · Battle_horn_1.wav](https://freesound.org/s/392180/) (os 2,2 s do começo, com o volume nivelado; provisória, X296-A) | kirmm | CC0 |
 | Uivo do lobisomem | `werewolf_howl.ogg` | [784596 · werewolf_howl_01](https://freesound.org/s/784596/) (os 7,5 s do começo, com o volume nivelado; X297-A, X298-1) | superEGsonic | CC0 |
+| Latido do cachorro zumbi 1 | `hound_bark_1.ogg` | [260777 · ANGRY DOG BARK SNARL with Reverb.wav](https://freesound.org/s/260777/) (cortado, com o volume nivelado; X300-A, X301-Ok) | deleted_user_3424813 | CC BY 3.0 |
+| Latido do cachorro zumbi 2 | `hound_bark_2.ogg` | [625501 · Animal Dog Bark And Growl 01.wav](https://freesound.org/s/625501/) (cortado, com o volume nivelado; X300-A, X301-Ok) | abhisheky948 | CC0 |
 | Motor do ônibus | `bus_engine.ogg` | [450808 · school bus old rattly idle various diesel truck semi dump.wav](https://freesound.org/s/450808/) (um trecho de 10 s, em loop; andando, toca mais alto e mais agudo, X264-A, X266-A) | kyles | CC0 |
 | Sinal dos avisos do ônibus | `bus_chime.ogg` | [419491 · Subway Station Chime](https://freesound.org/s/419491/) (X265-A, X267-A) | plasterbrain | CC0 |
 | Batida no ônibus | `bus_bang.ogg` | [414848 · metal bang.mp3](https://freesound.org/s/414848/) (X234) | Link-Boy | CC0 |

@@ -43,7 +43,7 @@ func test_the_fire_burns_any_zombie_down_in_five_seconds() -> void:
 			var health := ZombieKinds.health(kind, wave)
 			var hits := ceili(health / float(TrapRules.fire_damage(health)))
 			assert_lte(hits * TrapRules.FIRE_INTERVAL, 5.0)
-			assert_gt(hits * TrapRules.FIRE_INTERVAL, 4.0)
+			assert_gte(hits * TrapRules.FIRE_INTERVAL, 4.0)  # exactly, with as little as the dog has
 
 
 func test_the_gas_slows_down_and_does_not_stop() -> void:
