@@ -36,6 +36,8 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [Zombie Roar](https://freesound.org/s/315846/), de gneube ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): um rosnado do zumbi
 - [Zombie Growl 5.wav](https://freesound.org/s/555417/), de tonsil5 (CC0): um rosnado do zumbi
 - [Zombie Death 1.wav](https://freesound.org/s/555412/), de tonsil5 (CC0): a morte do zumbi
+- [ANGRY DOG BARK SNARL with Reverb.wav](https://freesound.org/s/260777/), de deleted_user_3424813 ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), cortado e com o volume nivelado: um latido do cachorro zumbi
+- [Animal Dog Bark And Growl 01.wav](https://freesound.org/s/625501/), de abhisheky948 (CC0): o outro latido do cachorro zumbi
 - [Messy Splat 3a](https://freesound.org/s/237928/), de FoolBoyMedia ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), misturado com [Muffled Boom](https://freesound.org/s/191697/), de UnderlinedDesigns (CC0): a explosão do Estufado
 - [Barcode Scanner Beep](https://freesound.org/s/883510/), de Qvantor (CC0): o bipe do Leitor a Laser
 - [paper explosion.wav](https://freesound.org/s/264167/), de Reitanna (CC0), misturado com [paper_debris.wav](https://freesound.org/s/45825/), de themfish ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o estouro do Leitor a Laser

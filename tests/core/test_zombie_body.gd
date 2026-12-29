@@ -67,12 +67,24 @@ func test_a_shot_to_the_arms_hits_the_tank_but_not_its_head() -> void:
 	tank.free()
 
 
-func test_only_the_wide_ones_need_the_area_of_the_arms() -> void:
+func test_only_the_wide_ones_and_the_dog_need_the_area_of_the_arms() -> void:
+	var wide := [
+		ZombieKinds.Kind.TANK,
+		ZombieKinds.Kind.BLOATED,
+		ZombieKinds.Kind.WEREWOLF,
+		ZombieKinds.Kind.HOUND,
+	]
 	for kind: ZombieKinds.Kind in ZombieKinds.Kind.values():
-		var wide := (
-			kind in [ZombieKinds.Kind.TANK, ZombieKinds.Kind.BLOATED, ZombieKinds.Kind.WEREWOLF]
-		)
-		assert_eq(ZombieBody.has_arm_area(kind), wide, "kind %d" % kind)
+		assert_eq(ZombieBody.has_arm_area(kind), kind in wide, "kind %d" % kind)
+
+
+func test_each_limb_of_the_dog_goes_from_a_bone_to_one_that_hangs_from_it() -> void:
+	var model: Node3D = autofree(ZombieBody.build(ZombieKinds.Kind.HOUND))
+	var skeleton := model.get_node("Armature/Skeleton3D") as Skeleton3D
+	for limb: Array in ZombieBody.MODELS[ZombieKinds.Kind.HOUND].limbs:
+		var end := skeleton.find_bone(limb[1])
+		assert_ne(end, -1, limb[1])
+		assert_eq(skeleton.get_bone_parent(end), skeleton.find_bone(limb[0]), limb[1])
 
 
 func test_the_bloated_one_stands_in_a_pose_of_its_walk() -> void:

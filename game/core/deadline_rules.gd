@@ -24,6 +24,7 @@ const FILL_TIMES := {
 	ZombieKinds.Kind.BLOATED: 1.5,
 	ZombieKinds.Kind.NOT_FOUND: 0.75,
 	ZombieKinds.Kind.WEREWOLF: 9.0,
+	ZombieKinds.Kind.HOUND: 0.5,
 }
 
 

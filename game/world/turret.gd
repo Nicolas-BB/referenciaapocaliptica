@@ -160,7 +160,7 @@ func _nearest() -> Zombie:
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if zombie.is_alive():
 			zombies.append(zombie)
-			points.append(zombie.global_position + Vector3.UP * TurretRules.AIM_POINTS[0])
+			points.append(_aim_point(zombie, TurretRules.AIM_POINTS[0]))
 	for index in TurretRules.nearest_first(_eye(), points):
 		if _seen_point(zombies[index]) != null:
 			return zombies[index]
@@ -177,12 +177,17 @@ func _has_target() -> bool:
 func _seen_point(zombie: Zombie) -> Variant:
 	var space := get_world_3d().direct_space_state
 	for height in TurretRules.AIM_POINTS:
-		var point := zombie.global_position + Vector3.UP * height
+		var point := _aim_point(zombie, height)
 		for hit in ShotLine.trace(space, _eye(), _eye().direction_to(point)):
 			var first := Zombie.hit_by(hit.collider)
 			if first != null and first.is_alive():
 				return point
 	return null
+
+
+## [param height] is the one of a standing zombie; a dog is lower.
+func _aim_point(zombie: Zombie, height: float) -> Vector3:
+	return zombie.global_position + Vector3.UP * height * ZombieKinds.tall(zombie.kind)
 
 
 func _eye() -> Vector3:

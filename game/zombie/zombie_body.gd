@@ -6,7 +6,8 @@ extends RefCounted
 ## same way. The tank and the one that bursts walk with the clip of their own file (X246, X197-A),
 ## and the common one borrows the walk of the one that bursts: its own drags the feet at
 ## 0.4 m/s, too slow for N226-A. The werewolf (X286-A) has another skeleton, so all of its clips
-## are its own: see game/dev/werewolf/build_clips.gd.
+## are its own: see game/dev/werewolf/build_clips.gd. The dog, with its clips, is all made by
+## game/dev/hound/build_hound.mjs (X284-Ok).
 
 const COMMON_SCENE := preload("res://assets/zombie/zombie.glb")
 
@@ -18,7 +19,9 @@ const COMMON_SCENE := preload("res://assets/zombie/zombie.glb")
 ## feet of its walk go, in m/s. "shadow" paints the whole body with one color; "eye_color" and
 ## "eye_reach" change the eyes: the second is how many times farther they show in the fog. "clips"
 ## are its own ones, in place of the ones of the common one, and "run_feet" is as "feet", for its
-## run. "head_end" makes the bone at the end of the head, for the file that has none.
+## run. "head_end" makes the bone at the end of the head, for the file that has none. With
+## "own_clips", all of them are in its own file. "limbs" are the ones of its [ArmArea], when they
+## are not the arms.
 const MODELS := {
 	ZombieKinds.Kind.COMMON:
 	{
@@ -108,6 +111,32 @@ const MODELS := {
 		"feet": 1.75,
 		"run_feet": 6.2,
 	},
+	ZombieKinds.Kind.HOUND:
+	{
+		"scene": preload("res://assets/zombie/hound.glb"),
+		"own_clips": true,
+		"eyes": [Vector3(-0.05, 0.932, 0.602), Vector3(0.05, 0.932, 0.602)],
+		"height": 1.06,
+		"file_height": 1.06,
+		"hips": 1.0,
+		"body_radius": 0.25,  # only the middle of it: the rest is in the limbs below
+		"body_height": 0.8,
+		"head_radius": 0.14,
+		"arm_area": 1.0,
+		"limbs":
+		[
+			["Hips", "Spine", 0.13],
+			["Chest", "UpperChest", 0.17],
+			["Neck", "Head", 0.1],
+			["LeftUpperLeg", "LeftLowerLeg", 0.09],
+			["RightUpperLeg", "RightLowerLeg", 0.09],
+			["LeftLowerArm", "LeftHand", 0.05],
+			["RightLowerArm", "RightHand", 0.05],
+		],
+		"walk": "Walking",
+		"feet": 1.35,
+		"run_feet": 6.8,
+	},
 }
 ## The bone at the top of the head: Meshy does not always give it the same name.
 const HEAD_TOPS: Array[String] = ["head_end", "HeadEnd"]
@@ -137,7 +166,7 @@ static func build(kind: ZombieKinds.Kind) -> Node3D:
 	var player := model.get_node("AnimationPlayer") as AnimationPlayer
 	if has_own_walk(kind):
 		player.add_animation_library(&"own", _own_walk(data.get("walk_of", kind)))
-	if kind != ZombieKinds.Kind.COMMON:
+	if kind != ZombieKinds.Kind.COMMON and not data.has("own_clips"):
 		player.remove_animation_library(&"")
 		player.add_animation_library(&"", data.clips if data.has("clips") else _common_clips())
 	if data.has("shadow"):

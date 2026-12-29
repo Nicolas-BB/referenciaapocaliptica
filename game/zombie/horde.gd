@@ -19,6 +19,7 @@ extends Node
 signal wave_changed(wave: int)
 
 const ZOMBIE_SCENE := preload("res://game/zombie/zombie.tscn")
+const PACK_INTERVAL := 0.1  # s between two of a pack: they come together, but not in one frame
 
 @export var players: Node3D
 @export var zombies: Node3D
@@ -38,6 +39,9 @@ var _fighting := false  # true during a wave, false during the pause
 var _pause_left := 0.0
 var _to_spawn: Array[ZombieKinds.Kind] = []  # the zombies of the wave still to appear
 var _spawn_wait := 0.0  # s until the next zombie may appear
+var _in_pack := false  # true from the first one of a pack to the last one (N345-A)
+var _prey: Player = null  # the player the whole pack comes for
+var _den := Vector3.INF  # where its first one came out of the ground
 var _boarded := 0  # how many climbed into the bus in this trip, or lost their turn (N215-A)
 var _board_wait := 0.0  # s until the next one may climb in
 var _time_to_retarget := 0.0
@@ -168,6 +172,7 @@ func _count_pause(delta: float) -> void:
 	pause_seconds = 0
 	_to_spawn = ZombieKinds.lineup(wave, players.get_child_count())
 	_spawn_wait = 0.0
+	_leave_pack()
 	_set_raining(StormRules.rains(wave, randf()))
 
 
@@ -184,12 +189,25 @@ func _fight(delta: float) -> void:
 	if PowerUps.photo_on(get_tree()):
 		return  # nobody comes in during the photo (N186-A)
 	_spawn_wait -= delta
-	var room := alive.size() < WaveRules.alive_limit(players.get_child_count())
-	if _to_spawn.is_empty() or not room or _spawn_wait > 0.0:
+	if _to_spawn.is_empty() or _spawn_wait > 0.0:
 		return
-	if _spawn_zombie(_to_spawn[0], alive):
-		_to_spawn.pop_front()
-		_spawn_wait = WaveRules.SPAWN_INTERVAL
+	var limit := WaveRules.alive_limit(players.get_child_count())
+	# A pack waits until all of it fits (N345-A).
+	var coming := 1 if _in_pack else mini(ZombieKinds.pack_size(_to_spawn), limit)
+	if alive.size() + coming > limit or not _spawn_zombie(_to_spawn[0], alive):
+		return
+	_in_pack = ZombieKinds.hunts_in_pack(_to_spawn.pop_front())
+	if _in_pack and not _to_spawn.is_empty() and ZombieKinds.hunts_in_pack(_to_spawn[0]):
+		_spawn_wait = PACK_INTERVAL
+		return
+	_leave_pack()
+	_spawn_wait = WaveRules.SPAWN_INTERVAL
+
+
+func _leave_pack() -> void:
+	_in_pack = false
+	_prey = null
+	_den = Vector3.INF
 
 
 ## With the bus on its way, some zombies of the wave climb into it (N203-A, N215-A). In the pause,
@@ -304,6 +322,7 @@ func _spawn_in_fog(place: Vector3) -> Zombie:
 ## Spawns a zombie of [param kind] for one of the players, drawn (N204-A): out of the ground near
 ## her, under the open sky (N208-A), or else through an entry near her. False when there is no
 ## free place, or everybody is in the bus on its way: the horde tries again in the next frame.
+## The ones of a pack come for the same player, side by side (N345-A).
 func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	var zombie_positions: Array[Vector3] = []
 	for zombie in alive:
@@ -311,13 +330,17 @@ func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	var drawn := _drawn_player()
 	if drawn == null:
 		return false
+	_prey = drawn if ZombieKinds.hunts_in_pack(kind) else null
 	var player := drawn.global_position
 	var data := _package(kind)
 	for area: OpenArea in get_tree().get_nodes_in_group(OpenArea.GROUP):
 		if area.has(player):
-			data.position = area.rise_point(player, _player_positions(), zombie_positions)
+			data.position = area.rise_point(player, _player_positions(), zombie_positions, _den)
 			if data.position == Vector3.INF:
+				_den = Vector3.INF  # no room left beside the first one: anywhere near the player
 				return false
+			if _prey != null and _den == Vector3.INF:
+				_den = data.position
 			spawner.spawn(data)
 			return true
 	var entry := _pick_entry(player, zombie_positions)
@@ -340,7 +363,8 @@ func _package(kind: ZombieKinds.Kind) -> Dictionary:
 
 
 ## The player the next zombie comes for: any one standing, but not in the bus on its way, which
-## would leave the zombie behind at once. Null when there is none.
+## would leave the zombie behind at once. Null when there is none. For the rest of a pack, the one
+## its first came for, while she may still be drawn.
 func _drawn_player() -> Player:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	var leaving := bus != null and bus.trip.is_moving()
@@ -349,6 +373,8 @@ func _drawn_player() -> Player:
 	)
 	var standing := on_foot.filter(func(player: Player) -> bool: return player.health.is_standing())
 	var drawn: Array[Node] = on_foot if standing.is_empty() else standing
+	if _in_pack and is_instance_valid(_prey) and _prey in drawn:
+		return _prey
 	return null if drawn.is_empty() else drawn.pick_random() as Player
 
 

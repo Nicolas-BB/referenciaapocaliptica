@@ -22,12 +22,19 @@ func has(point: Vector3) -> bool:
 
 ## Server only: a free place near [param player] for a zombie to come out, or [constant
 ## Vector3.INF] when none of the ones tried is good. The navigation map tells the free ground from
-## the cars and the walls. A place under a roof, or inside the bus, does not count (W59-A).
-func rise_point(player: Vector3, players: Array[Vector3], zombies: Array[Vector3]) -> Vector3:
+## the cars and the walls. A place under a roof, or inside the bus, does not count (W59-A). With a
+## [param den], the place is beside it, for the pack to come out together (N345-A).
+func rise_point(
+	player: Vector3, players: Array[Vector3], zombies: Array[Vector3], den := Vector3.INF
+) -> Vector3:
 	var map := get_world_3d().navigation_map
 	var points: Array[Vector3] = []
 	for attempt in RiseRules.TRIES:
-		var point := RiseRules.candidate(player, randf(), randf())
+		var point := (
+			RiseRules.candidate(player, randf(), randf())
+			if den == Vector3.INF
+			else RiseRules.beside(den, randf(), randf())
+		)
 		point.y = global_position.y
 		if not has(point):
 			continue

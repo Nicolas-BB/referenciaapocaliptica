@@ -146,7 +146,8 @@ func _zombies_in_cone(origin: Vector3, forward: Vector3) -> Array[Zombie]:
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if zombie.dead:  # every PC knows it; the health, only the server
 			continue
-		var point := DeployRules.aimed_point(origin, forward, zombie.global_position)
+		var tall := ZombieKinds.tall(zombie.kind)
+		var point := DeployRules.aimed_point(origin, forward, zombie.global_position, tall)
 		if not DeployRules.reaches(origin, forward, point):
 			continue
 		var query := PhysicsRayQueryParameters3D.create(origin, point, Gun.WALL_MASK)

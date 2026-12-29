@@ -43,7 +43,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 - [x] Habilidade do Dev: a torreta (RF-80, E25-A, K28-A, N326-A a N330-A, X293-A, X294-A, v0.5.32)
 - [x] Habilidade do Comercial: o grito de guerra (RF-80, E25-A, K29-A, N331-A a N335-A, X295-A, X296-A, H72-A, v0.5.33)
 - [x] Lobisomem (RF-78, N316-A, D71-A, N336-A a N342-A, X297-A, v0.5.34)
-- [ ] Cachorro zumbi, em matilha (RF-78, N316-A, D71-A)
+- [x] Cachorro zumbi, em matilha (RF-78, N316-A, D71-A, N343-A a N350-A, X299-A a X301-Ok, v0.5.35)
 - [ ] Teste em grupo e release v0.6.0, sem esperar a voz do GPS (D57-A, D58-A)
 - [ ] Voz do GPS do ônibus: a equipe grava, e ela entra depois numa versão pequena (X232-A, D57-A)
 - [ ] Voz do grito de guerra: a equipe grava um grito de 1 a 2 s, que entra depois numa versão pequena, no lugar da corneta ou junto com ela (X296-A)
