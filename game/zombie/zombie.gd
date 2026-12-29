@@ -3,8 +3,9 @@ extends CharacterBody3D
 ## A zombie: chases its target along the navigation map of the server (Z4-A).
 ## Only the server moves it (L10-A); the Synchronizer node sends its position and rotation
 ## to the others every frame, without smoothing (L11-A). The horde picks the target.
-## It collides with the walls, the players and the other zombies (Z11-A), and it neither
-## jumps nor climbs. It is on physics layer 3 (zombies), the one the shots see (N8-A).
+## It collides with the walls and the players (Z11-A), and goes through the other zombies, only
+## opening to the side (N314); it neither jumps nor climbs. It is on physics layer 3 (zombies), the
+## one the shots see (N8-A).
 ## Within reach of its target, it hits it (Z16-A, Z17-A).
 ## It appears outside, in the yard of an entry, and first walks in through it in a straight
 ## line, with no target (Z30-A); once inside, the horde gives it the nearest player. While
@@ -393,6 +394,8 @@ func _physics_process(delta: float) -> void:
 		walk = _walk_towards(target.global_position)
 	elif lured:
 		walk = _walk_to_sound()
+	if not _at_opening or entry == null:  # in the opening there is no room to the side
+		walk += _spread()
 	var pace := TrapRules.GAS_PACE if now - _slowed_at <= 1 else 1.0
 	velocity.x = walk.x * pace
 	velocity.z = walk.z * pace
@@ -646,6 +649,22 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if to_corner.is_zero_approx():
 		return Vector3.ZERO
 	return to_corner.normalized() * speed
+
+
+## Server only: to the side, away from the other zombies on top of it (N314). The one that is
+## bursting stays where it is.
+func _spread() -> Vector3:
+	if _burster != null and _burster.is_lit():
+		return Vector3.ZERO
+	var places: Array[Vector3] = []
+	var own := 0
+	for zombie: Zombie in get_tree().get_nodes_in_group(GROUP):
+		if zombie == self:
+			own = places.size()
+		elif zombie.dead or zombie.is_climbing():
+			continue
+		places.append(zombie.global_position)
+	return ZombieRules.spread(places, own, -global_basis.z)
 
 
 ## Up to its own distance from the sound that calls it, then it stands there, facing it.
