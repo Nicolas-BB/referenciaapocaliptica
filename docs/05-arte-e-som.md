@@ -131,14 +131,14 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
 | Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
 | Tábuas das barricadas e cerca do mapa | `assets/textures/wood_rough.webp` | [Wood049](https://ambientcg.com/a/Wood049) |
-| Portas de comprar | `assets/textures/planks.webp` | [Planks037A](https://ambientcg.com/a/Planks037A) |
-| Móveis e outras madeiras lisas | `assets/textures/wood_smooth.webp` | [Wood094](https://ambientcg.com/a/Wood094) |
+| Porta padrão (hoje, só no mapa de teste) | `assets/textures/planks.webp` | [Planks037A](https://ambientcg.com/a/Planks037A) |
+| Portas do escritório, móveis e outras madeiras lisas | `assets/textures/wood_smooth.webp` | [Wood094](https://ambientcg.com/a/Wood094) |
 | Máquinas, caixa misteriosa, prateleiras e bombas | `assets/textures/metal.webp` | [Metal046B](https://ambientcg.com/a/Metal046B) |
 | Fundo de tecido do estúdio | `assets/textures/fabric.webp` | [Fabric030](https://ambientcg.com/a/Fabric030) |
 | Paredes pintadas e teto do escritório | `assets/textures/paint.webp` | [PaintedPlaster017](https://ambientcg.com/a/PaintedPlaster017) |
 
 - **Tons neutros** (proposto): as seis últimas foram clareadas e quase perderam a cor, em 2026-12-29. A cor vem do material de cada peça, então a mesma imagem serve para peças de cores diferentes.
-- **Relevo:** só a madeira das tábuas e das portas tem a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
+- **Relevo:** só a madeira das tábuas e a da porta padrão têm a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
 - **As tábuas** das barricadas têm três tons, para não ficarem iguais (proposto).
 - **Peso:** no PC de desenvolvimento, o FPS não mudou, e a memória de vídeo subiu de 300 para 302 MB.
 
