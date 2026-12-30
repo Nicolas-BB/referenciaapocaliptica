@@ -3,11 +3,11 @@ extends RefCounted
 ## Pure rules for the waves of M3 (N19-A, F11-A). Only the server applies them (L15-A).
 ## The values are proposed, to be tuned by playing.
 
-const FIRST_TOTAL := 10  # zombies in wave 1 with one player (N227-A)
-const TOTAL_STEP := 5  # more zombies in each wave (N227-A)
+const FIRST_TOTAL := 6  # zombies in wave 1 with one player (N369-Ok)
+const TOTAL_STEP := 3  # more zombies in each wave (N369-Ok)
 const EXTRA_PLAYER_FACTOR := 0.5  # the total grows by half of it for each extra player (Z23-A)
-const FIRST_ALIVE_LIMIT := 14  # zombies alive at the same time with one player (N227-A)
-const ALIVE_PER_EXTRA_PLAYER := 2  # (Z24-A)
+const FIRST_ALIVE_LIMIT := 8  # zombies alive at the same time with one player (N370-Ok)
+const ALIVE_PER_EXTRA_PLAYER := 1  # (N370-Ok)
 const SPAWN_INTERVAL := 0.5  # s between two zombies (N227-A)
 const HEALTH_STEP := 10  # more zombie health in each wave (N228-A)
 const PAUSE_TIME := 10.0  # s between two waves, and before wave 1 (N20-A)
@@ -25,7 +25,7 @@ static func group_factor(players: int) -> float:
 	return 1.0 + EXTRA_PLAYER_FACTOR * (maxi(players, 1) - 1)
 
 
-## How many zombies may be alive at the same time with [param players] players (Z24-A).
+## How many zombies may be alive at the same time with [param players] players (N370-Ok).
 static func alive_limit(players: int) -> int:
 	return FIRST_ALIVE_LIMIT + ALIVE_PER_EXTRA_PLAYER * (maxi(players, 1) - 1)
 

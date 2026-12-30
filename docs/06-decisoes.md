@@ -2204,3 +2204,12 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | X314-1 | A derrota dele usa o "dyingBeast", do Freesound |
 | X315-1 | A tela de vitória toca "Light at the End of the Tunnel", do Freesound |
 | D84-A | A v1.0.0 sai logo depois da v0.7.12, com o mesmo jogo |
+
+## Rodada 173 · Menos zumbis (2026-12-30)
+
+O usuário pediu menos zumbis por onda, porque o jogo travava e estava difícil demais, já com a release. Os números foram escolhidos pelo agente.
+
+| Código | Decisão |
+|---|---|
+| N369-Ok | Menos zumbis por onda: com 1 jogador, 6 na onda 1, mais 3 por onda (proposto; eram 10, mais 5; revê a N227-A) |
+| N370-Ok | Menos zumbis vivos ao mesmo tempo: 8, mais 1 por jogador a mais (proposto; eram 14, mais 2; revê a N227-A) |

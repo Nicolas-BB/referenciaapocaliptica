@@ -355,13 +355,13 @@ As contas ficam em `game/core/medkit_rules.gd`, com testes no GUT.
 - **Na tela** (H8-A, H25-A): "ONDA" e o número grande, em vermelho, no canto superior direito, a partida inteira. Durante a pausa, o canto já mostra a onda que vem, e o som de suspense avisa que ela está chegando (H51-A; antes havia a contagem "Próxima onda em 10"). O painel do servidor dedicado ganha a linha "Onda 3".
 - **No fim de jogo** (N16-A, H9-A): a tela mostra a onda alcançada, e o recomeço volta à onda 1. Se todos caírem durante a pausa, conta a última onda enfrentada.
 
-### Valores das ondas (rodada 22, revistos na 125 para o ritmo de FPS frenético)
+### Valores das ondas (rodada 22, revistos na 125 para o ritmo de FPS frenético e na 173 para pesar menos)
 
 | O quê | Valor | Decisão |
 |---|---|---|
-| Zumbis por onda, com 1 jogador | 10 na onda 1, mais 5 a cada onda (onda 10: 55) | ~~Z22-A~~ N227-A |
+| Zumbis por onda, com 1 jogador | 6 na onda 1, mais 3 a cada onda (onda 10: 33) | ~~Z22-A, N227-A~~ N369-Ok |
 | Com mais jogadores | O total vezes 1,5 com 2 jogadores, 2 com 3 e 2,5 com 4, arredondado para baixo | Z23-A |
-| Zumbis vivos ao mesmo tempo | 14 com 1 jogador, mais 2 por jogador a mais (20 com 4) | ~~Z24-A~~ N227-A |
+| Zumbis vivos ao mesmo tempo | 8 com 1 jogador, mais 1 por jogador a mais (11 com 4) | ~~Z24-A, N227-A~~ N370-Ok |
 | Ritmo de surgimento | Dois por segundo | ~~Z25-A~~ N227-A |
 | Vida do zumbi | 70 na onda 1, mais 10 a cada onda (onda 10: 160) | ~~Z26-A~~ N228-A |
 | Velocidade do comum | 1 m/s na onda 1, mais 0,35 por onda, até 4,5 m/s na onda 11 | ~~Z27-A, X49~~ N226-A, N245 |

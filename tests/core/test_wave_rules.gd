@@ -1,38 +1,39 @@
 extends GutTest
-## Tests for the wave rules in game/core/wave_rules.gd (Z22-A to Z26-A, Z28-A, N227-A, N228-A).
+## Tests for the wave rules in game/core/wave_rules.gd (Z23-A, Z28-A, N227-A, N228-A, N369-Ok and
+## N370-Ok).
 
 
-func test_wave_1_has_10_zombies_with_one_player() -> void:
-	assert_eq(WaveRules.total(1, 1), 10)
+func test_wave_1_has_6_zombies_with_one_player() -> void:
+	assert_eq(WaveRules.total(1, 1), 6)
 
 
-func test_each_wave_adds_5_zombies() -> void:
-	assert_eq(WaveRules.total(2, 1), 15)
-	assert_eq(WaveRules.total(5, 1), 30)
-	assert_eq(WaveRules.total(10, 1), 55)
-	assert_eq(WaveRules.total(20, 1), 105)
+func test_each_wave_adds_3_zombies() -> void:
+	assert_eq(WaveRules.total(2, 1), 9)
+	assert_eq(WaveRules.total(5, 1), 18)
+	assert_eq(WaveRules.total(10, 1), 33)
+	assert_eq(WaveRules.total(20, 1), 63)
 
 
 func test_more_players_multiply_the_total() -> void:
-	assert_eq(WaveRules.total(1, 2), 15)  # x1.5
-	assert_eq(WaveRules.total(1, 3), 20)  # x2
-	assert_eq(WaveRules.total(1, 4), 25)  # x2.5
+	assert_eq(WaveRules.total(1, 2), 9)  # x1.5
+	assert_eq(WaveRules.total(1, 3), 12)  # x2
+	assert_eq(WaveRules.total(1, 4), 15)  # x2.5
 
 
 func test_the_total_rounds_down() -> void:
-	assert_eq(WaveRules.total(2, 4), 37)  # 15 x 2.5 = 37.5
-	assert_eq(WaveRules.total(10, 4), 137)  # 55 x 2.5 = 137.5
+	assert_eq(WaveRules.total(2, 4), 22)  # 9 x 2.5 = 22.5
+	assert_eq(WaveRules.total(10, 4), 82)  # 33 x 2.5 = 82.5
 
 
 func test_no_players_counts_as_one() -> void:
-	assert_eq(WaveRules.total(1, 0), 10)
-	assert_eq(WaveRules.alive_limit(0), 14)
+	assert_eq(WaveRules.total(1, 0), 6)
+	assert_eq(WaveRules.alive_limit(0), 8)
 
 
 func test_alive_limit_grows_with_the_players() -> void:
-	assert_eq(WaveRules.alive_limit(1), 14)
-	assert_eq(WaveRules.alive_limit(2), 16)
-	assert_eq(WaveRules.alive_limit(4), 20)
+	assert_eq(WaveRules.alive_limit(1), 8)
+	assert_eq(WaveRules.alive_limit(2), 9)
+	assert_eq(WaveRules.alive_limit(4), 11)
 
 
 func test_two_zombies_come_in_each_second() -> void:
