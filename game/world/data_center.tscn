@@ -19,6 +19,15 @@
 [ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="16_metal"]
 [ext_resource type="Material" path="res://game/world/materials/ground_concrete.tres" id="17_concrete"]
+[ext_resource type="PackedScene" path="res://game/world/yard_fence.tscn" id="18_fence"]
+[ext_resource type="PackedScene" path="res://game/world/guard_booth.tscn" id="19_booth"]
+[ext_resource type="PackedScene" path="res://game/world/gate_arm.tscn" id="20_arm"]
+[ext_resource type="PackedScene" path="res://game/world/big_cooler.tscn" id="21_cooler"]
+[ext_resource type="PackedScene" path="res://game/world/power_unit.tscn" id="22_power"]
+[ext_resource type="PackedScene" path="res://game/world/antenna.tscn" id="23_antenna"]
+[ext_resource type="PackedScene" path="res://game/world/camera_pole.tscn" id="24_camera"]
+[ext_resource type="Script" path="res://game/world/fence_sign.gd" id="25_sign"]
+[ext_resource type="PackedScene" path="res://game/world/kerb.tscn" id="26_kerb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
 albedo_color = Color(0.5, 0.56, 0.64, 1)
@@ -35,20 +44,6 @@ roughness = 0.8
 uv1_scale = Vector3(0.3, 0.3, 0.3)
 uv1_triplanar = true
 uv1_world_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_machine"]
-albedo_color = Color(0.7, 0.74, 0.77, 1)
-albedo_texture = ExtResource("16_metal")
-roughness = 0.6
-uv1_scale = Vector3(0.6, 0.6, 0.6)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yellow"]
-albedo_color = Color(0.84, 0.66, 0.16, 1)
-albedo_texture = ExtResource("16_metal")
-roughness = 0.6
-uv1_scale = Vector3(0.6, 0.6, 0.6)
-uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
 albedo_color = Color(0.11, 0.12, 0.14, 1)
@@ -110,30 +105,6 @@ size = Vector3(0.06, 0.1, 3.6)
 [sub_resource type="BoxMesh" id="BoxMesh_tube"]
 material = SubResource("StandardMaterial3D_lamp")
 size = Vector3(9, 0.05, 0.14)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_fan"]
-material = SubResource("StandardMaterial3D_dark")
-top_radius = 0.6
-bottom_radius = 0.6
-height = 0.06
-radial_segments = 20
-rings = 1
-
-[sub_resource type="BoxMesh" id="BoxMesh_blade"]
-material = SubResource("StandardMaterial3D_machine")
-size = Vector3(1.1, 0.16, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_grille"]
-material = SubResource("StandardMaterial3D_dark")
-size = Vector3(1.8, 0.08, 0.05)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_exhaust"]
-material = SubResource("StandardMaterial3D_dark")
-top_radius = 0.1
-bottom_radius = 0.1
-height = 0.8
-radial_segments = 10
-rings = 1
 
 [node name="DataCenter" type="Node3D"]
 script = ExtResource("4_floor_view")
@@ -315,79 +286,121 @@ area_size = Vector3(15.4, 3.6, 19.4)
 [node name="Area" parent="GasTrap" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, 9.7)
 
-[node name="Machines" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
-use_collision = true
+[node name="Site" type="Node3D" parent="."]
+editor_description = "O pátio vigiado (W118-A): a cerca com o portão aberto e dois buracos, a guarita, os aparelhos de ar, o gerador, a antena e as câmeras."
 
-[node name="Cooler" type="CSGBox3D" parent="Machines"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, -9)
-size = Vector3(3, 2.4, 2)
-material = SubResource("StandardMaterial3D_machine")
+[node name="Fence" parent="Site" instance=ExtResource("18_fence")]
+runs = PackedVector2Array(9.6, -19.75, 9.6, -3.5, 9.6, 3.5, 9.6, 19.75, 9.6, -19.75, 21, -19.75, 24, -19.75, 46.5, -19.75, 9.6, 19.75, 38, 19.75, 41, 19.75, 46.5, 19.75, 46.5, -19.75, 46.5, -6, 46.5, -3, 46.5, 19.75)
+fallen = PackedVector2Array(21, -19.75, 24, -19.75, 46.5, -6, 46.5, -3)
+leaf = PackedVector2Array(9.85, 3.7, 9.85, 10.4)
 
-[node name="Generator" type="CSGBox3D" parent="Machines"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, 11)
-size = Vector3(3, 2.4, 2)
-material = SubResource("StandardMaterial3D_yellow")
+[node name="Booth" parent="Site" instance=ExtResource("19_booth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9, 0, -5.7)
 
-[node name="MachinesArt" type="Node3D" parent="."]
+[node name="GateArm" parent="Site" instance=ExtResource("20_arm")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.4, 0, 3.4)
 
-[node name="FanLeft" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 13.3, 1.3, -7.98)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_fan")
+[node name="CoolerFront" parent="Site" instance=ExtResource("21_cooler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -9.4)
 
-[node name="FanRight" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 14.7, 1.3, -7.98)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_fan")
+[node name="Cooler1" parent="Site" instance=ExtResource("21_cooler")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27, 0, -13.5)
+pipe = 4.55
 
-[node name="BladeLeft1" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(0.8, -0.6, 0, 0.6, 0.8, 0, 0, 0, 1, 13.3, 1.3, -7.94)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_blade")
+[node name="Cooler2" parent="Site" instance=ExtResource("21_cooler")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32, 0, -13.5)
+pipe = 4.55
 
-[node name="BladeLeft2" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(-0.6, -0.8, 0, 0.8, -0.6, 0, 0, 0, 1, 13.3, 1.3, -7.94)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_blade")
+[node name="Cooler3" parent="Site" instance=ExtResource("21_cooler")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37, 0, -13.5)
+pipe = 4.55
 
-[node name="BladeRight1" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 1.3, -7.94)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_blade")
+[node name="PowerUnit" parent="Site" instance=ExtResource("22_power")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 0, 11)
 
-[node name="BladeRight2" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 14.7, 1.3, -7.94)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_blade")
+[node name="Antenna" parent="Site" instance=ExtResource("23_antenna")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.8, 0, -14.5)
 
-[node name="Grille1" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.7, 9.98)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_grille")
+[node name="CameraGate" parent="Site" instance=ExtResource("24_camera")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.1, 0, -4)
 
-[node name="Grille2" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.95, 9.98)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_grille")
+[node name="CameraNorth" parent="Site" instance=ExtResource("24_camera")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 10.2, 0, -19.1)
 
-[node name="Grille3" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, 9.98)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_grille")
+[node name="CameraSouth" parent="Site" instance=ExtResource("24_camera")]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, -0.7071, 45.8, 0, 19.1)
 
-[node name="Warning" type="Label3D" parent="MachinesArt"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14, 1.8, 9.98)
-pixel_size = 0.004
-modulate = Color(0.08, 0.08, 0.09, 1)
-text = "PERIGO
-ALTA TENSÃO"
-font_size = 48
-outline_size = 0
+[node name="SignNorth" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.55, 1.5, -7.4)
+script = ExtResource("25_sign")
+text = "ÁREA RESTRITA
+SÓ COM CRACHÁ"
 
-[node name="Exhaust" type="MeshInstance3D" parent="MachinesArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.8, 11.4)
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_exhaust")
+[node name="SignSouth" type="MeshInstance3D" parent="Site"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.55, 1.5, 14.3)
+script = ExtResource("25_sign")
+text = "SORRIA! VOCÊ ESTÁ
+SENDO FILMADO"
+band = Color(0.08, 0.2, 0.42, 0.3)
+
+[node name="Edges" type="Node3D" parent="."]
+editor_description = "O meio-fio da rua e o mato junto dele e da cerca (W118-A)."
+
+[node name="KerbWest" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.5, 0, 0)
+random_seed = 21
+
+[node name="KerbEast" parent="Edges" instance=ExtResource("26_kerb")]
+entrances = Array[Vector2]([Vector2(-4, 4)])
+bare = Array[Vector2]([Vector2(5, 13)])
+weeds = 60
+tall = 0.24
+random_seed = 22
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
+
+[node name="GrassWest" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 0)
+length = 46.0
+stones = false
+weeds = 420
+tall = 0.6
+spread = 1.1
+random_seed = 23
+
+[node name="FenceWest" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, 0)
+stones = false
+bare = Array[Vector2]([Vector2(-4, 4)])
+weeds = 150
+tall = 0.5
+spread = 0.3
+random_seed = 24
+
+[node name="FenceNorth" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 0, -19.75)
+length = 37.0
+stones = false
+weeds = 190
+tall = 0.6
+spread = 0.4
+random_seed = 25
+
+[node name="FenceSouth" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28, 0, 19.75)
+length = 37.0
+stones = false
+weeds = 190
+tall = 0.6
+spread = 0.4
+random_seed = 26
+
+[node name="FenceEast" parent="Edges" instance=ExtResource("26_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 0, 0)
+stones = false
+weeds = 190
+tall = 0.6
+spread = 0.4
+random_seed = 27
 
 [node name="LightFront" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3.2, 0)

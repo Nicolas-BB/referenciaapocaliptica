@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/site_things.gd" id="1_things"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="2_lit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(3.1, 2.4, 2)
+
+[node name="PowerUnit" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "O gerador grande da Central de Dados (W118-A), só de cenário. A origem fica no chão, e o painel fica na frente, +Z."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 1
+lit = ExtResource("2_lit")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Warning" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.75, 0.98)
+pixel_size = 0.002
+modulate = Color(0.08, 0.08, 0.09, 1)
+text = "PERIGO
+ALTA TENSÃO"
+font_size = 48
+outline_size = 0

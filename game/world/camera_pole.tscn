@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/site_things.gd" id="1_things"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="2_lit"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pole"]
+height = 4.2
+radius = 0.1
+
+[node name="CameraPole" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Um poste com duas câmeras de segurança (W118-A), só de cenário. A origem fica no chão, e as câmeras olham para os dois lados da frente, +Z."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 4
+lit = ExtResource("2_lit")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+shape = SubResource("CylinderShape3D_pole")

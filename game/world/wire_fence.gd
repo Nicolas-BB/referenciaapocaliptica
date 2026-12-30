@@ -28,12 +28,12 @@ func _ready() -> void:
 		var to := _post(index + 1)
 		_add_post(posts, from)
 		if index in FALLEN:
-			_add_panel(wires, from, to, from.normalized() * HEIGHT * 0.98 + Vector3.UP * 0.12)
+			add_panel(wires, from, to, from.normalized() * HEIGHT * 0.98 + Vector3.UP * 0.12)
 			continue
 		if is_open((index + 1) % PANELS):
 			_add_post(posts, to)
-		_add_panel(wires, from, to, Vector3.UP * HEIGHT)
-		_add_body(from, to)
+		add_panel(wires, from, to, Vector3.UP * HEIGHT)
+		add_child(make_body(from, to, HEIGHT))
 	_add_picture(posts, iron)
 	_add_picture(wires, wire)
 
@@ -69,13 +69,15 @@ func _add_post(tool: SurfaceTool, foot: Vector3) -> void:
 	tool.append_from(box, 0, Transform3D(Basis(), foot + Vector3.UP * HEIGHT / 2.0))
 
 
-## A sheet of wire from one post to the next, [param up] from its foot to its top.
-func _add_panel(tool: SurfaceTool, from: Vector3, to: Vector3, up: Vector3) -> void:
+## A sheet of wire from one post to the next, [param up] from its foot to its top. Also for the
+## other fences (see [YardFence]).
+static func add_panel(tool: SurfaceTool, from: Vector3, to: Vector3, up: Vector3) -> void:
 	var lift := Vector3.UP * 0.04
 	var corners: Array[Vector3] = [from + lift, to + lift, from + up, to + up]
 	var length := from.distance_to(to)
+	var height := up.length()
 	var places: Array[Vector2] = [
-		Vector2.ZERO, Vector2(length, 0), Vector2(0, HEIGHT), Vector2(length, HEIGHT)
+		Vector2.ZERO, Vector2(length, 0), Vector2(0, height), Vector2(length, height)
 	]
 	tool.set_normal((to - from).cross(up).normalized())
 	for corner: int in [0, 1, 2, 1, 3, 2]:
@@ -83,9 +85,10 @@ func _add_panel(tool: SurfaceTool, from: Vector3, to: Vector3, up: Vector3) -> v
 		tool.add_vertex(corners[corner])
 
 
-func _add_body(from: Vector3, to: Vector3) -> void:
+## What stops the players between two points of a fence.
+static func make_body(from: Vector3, to: Vector3, height: float) -> StaticBody3D:
 	var box := BoxShape3D.new()
-	box.size = Vector3(WIDTH, HEIGHT, from.distance_to(to))
+	box.size = Vector3(WIDTH, height, from.distance_to(to))
 	var shape := CollisionShape3D.new()
 	shape.shape = box
 	var body := StaticBody3D.new()
@@ -93,9 +96,9 @@ func _add_body(from: Vector3, to: Vector3) -> void:
 	body.collision_mask = 0
 	body.add_to_group(WalkMap.SOURCE_GROUP)
 	body.add_child(shape)
-	var middle := (from + to) / 2.0 + Vector3.UP * HEIGHT / 2.0
+	var middle := (from + to) / 2.0 + Vector3.UP * height / 2.0
 	body.transform = Transform3D(Basis.looking_at(from.direction_to(to)), middle)
-	add_child(body)
+	return body
 
 
 func _add_picture(tool: SurfaceTool, material: Material) -> void:
