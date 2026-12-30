@@ -62,6 +62,8 @@ O **milharal** é mais alto que você e esconde os zumbis, mas não segura tiros
 
 A **névoa** cobre a estrada e o milharal, e a pé você só enxerga uns 8 m. Quem demora nela é caçado pelo **Vulto**, que não dá dinheiro: prefira o ônibus. As paradas, a clareira da torre e o túnel são seguros contra ele, mas não contra os outros zumbis.
 
+No caminho entre as paradas, há um lugar de **Ivaiporã** em cada trecho: o torii, o lago dos pedalinhos, a araucária e a igreja. A névoa em volta deles é mais fina, mas o Vulto também caça ali.
+
 Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. Ouviu uma batida na lataria? Atire antes que eles entrem.
 
 ### Caixa e power-ups

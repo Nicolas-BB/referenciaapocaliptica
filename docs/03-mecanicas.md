@@ -1206,6 +1206,17 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 
 **O portal da cidade** (W106-A) fica sobre a estrada, na chegada ao escritório. De um lado se lê "Bem-vindos a Ivaiporã" e, do outro, "Volte sempre" (proposto).
 
+**Os lugares da beira da estrada** (W107-A), um em cada trecho da volta, só de cenário (a ordem e os detalhes são propostos):
+
+| Trecho | Lugar | Como é |
+|---|---|---|
+| Escritório → posto | Torii vermelho, à direita do ônibus | Dá para passar por baixo. Tem um caminho de pedras, duas lanternas de pedra e uma cerejeira |
+| Posto → Central de Dados | Lago com 3 pedalinhos de cisne, à esquerda | Tem um deque de madeira com guarda-corpo. Ninguém entra na água, nem jogador nem zumbi, mas os tiros passam por cima |
+| Central de Dados → centro comercial | Araucária de uns 12 m, à direita | Iluminada por um refletor no chão, com a placa "Ivaiporã · Centro" na estrada de terra |
+| Centro comercial → escritório | Igreja de tijolo, de 13,5 m, à direita | Fechada, com as luzes acesas nos vitrais |
+
+Cada um fica numa clareira sem milho. Em volta, a névoa é mais fina: vê-se a uns 17 m, em vez de 8, para dar para ver do ônibus. Ainda assim, é terreno do zumbi da névoa: seguras contra ele, só as paradas, a clareira da torre e o túnel (proposto).
+
 **As armadilhas** (RF-50, N257-A): cada região fora do escritório tem uma, para usar quando o grupo quiser. Um toque no **E** perto do painel paga e liga. Todos veem o painel mudar de cor: verde, livre; vermelho, ligada; amarelo, recarregando. Só dá para ligar com a luz verde.
 
 | Região | O que faz (N258-A) | Situação |

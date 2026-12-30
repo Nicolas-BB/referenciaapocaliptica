@@ -130,6 +130,12 @@ game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e ci
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
 game/world/fountain.tscn    o chafariz da praça; os canteiros são o flower_bed.tscn, e os postes, o globe_post.tscn
 game/world/city_gate.tscn   o portal "Bem-vindos a Ivaiporã", sobre a estrada
+game/world/roadside.gd      põe os lugares da beira da estrada onde a regra manda, cada um num gramado
+game/core/roadside_rules.gd em que ponto da estrada fica cada lugar, o tamanho da clareira e a névoa mais fina
+game/world/torii.tscn       o torii vermelho, com as lanternas de pedra e a cerejeira
+game/world/lake.tscn        o lago com o deque; os pedalinhos de cisne são o swan_boat.gd
+game/world/araucaria.tscn   a araucária e a placa da cidade
+game/world/church.tscn      a igreja de tijolo, com o telhado em curva
 game/world/stage.tscn       o palco da pracinha do centro comercial, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
 game/world/rack.gdshader    a frente dos armários do data center, com as luzinhas; o rack_lights.gd obedece à opção "Luz piscando"
@@ -685,6 +691,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **A luz e o som da torre não passam pela rede.** A luz pisca uma vez a cada 2 s e, com "Luz piscando" desligada nas opções, fica acesa direto.
 - **A estrada de terra e o túnel** (W80-A, W81-A) têm o lugar na `RoadRules`, em metros ao longo da rota. A `Road` usa essas contas para trocar o asfalto por terra e pular os postes, e a `CornRules`, para não plantar milho no túnel. Um teste confere que o túnel da cidade está no lugar que a regra diz.
 - **Os zumbis não nascem sob um teto** (N250-A): a `OpenArea` olha de baixo para cima e de cima para baixo. Só de baixo não basta, porque de dentro de um bloco maciço, como o morro do túnel, o raio não enxerga a face de fora.
+- **Os lugares da beira da estrada** (W107-A) têm o ponto na `RoadsideRules`, e a `Roadside` os coloca lá ao abrir o mapa. A `CornRules` e a `FogRules` usam a mesma conta para tirar o milho e afinar a névoa. São só cenário: nada passa pela rede, e o balanço dos pedalinhos é de cada PC.
+- **Nenhum zumbi nasce na água nem dentro da igreja:** o mapa de caminhos continua tendo chão embaixo de um bloco maciço. No lago, um `NavigationObstacle3D` tira esse chão. Na igreja, a parte maciça fica abaixo de `OpenArea.ROOF_HEIGHT`, para contar como teto.
 - **A sujeira** (W83-A) cai nos mesmos lugares em todos os PCs, porque o sorteio usa sempre a mesma semente. O que é só visual vira uma malha por trecho de 30 m, desenhada de uma vez. As 24 latas são `Prop`, como as cadeiras: só o servidor as move, e os outros PCs recebem o lugar.
 - **As lâmpadas que falham não passam pela rede** (W84-A): cada PC sorteia as suas. Elas seguem o mesmo limite de segurança da lâmpada do salão, ficam a mais de 60 m umas das outras e, com "Luz piscando" desligada nas opções, ficam acesas direto.
 - **A névoa** (W66-A) é a peça `Fog`, achada pelo grupo; um mapa sem ela não tem névoa nem 404. A `FogRules` diz quantos metros se enxerga em cada ponto. Cada PC mostra a sua, pelo lugar da câmera, sem usar a rede. O servidor faz a mesma conta para saber onde o 404 pode caçar.

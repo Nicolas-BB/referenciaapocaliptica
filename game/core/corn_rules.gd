@@ -53,6 +53,9 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 				var point := points[index].lerp(points[index + 1], part)
 				_clear_circle(cells, bounds, point, TowerRules.TRAIL_WIDTH / 2.0)
 	_clear_circle(cells, bounds, TowerRules.PLACE, TowerRules.CLEARING)
+	for place: RoadsideRules.Place in RoadsideRules.Place.values():
+		var middle := RoadsideRules.middle(place)
+		_clear_circle(cells, bounds, middle, RoadsideRules.REACHES[place])
 	return cells
 
 

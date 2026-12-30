@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/church.gd" id="1_church"]
+[ext_resource type="Shader" path="res://game/world/brick.gdshader" id="2_brick"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_stains"]
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_stains"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("FastNoiseLite_stains")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_brick"]
+shader = ExtResource("2_brick")
+shader_parameter/brick_color = Color(0.56, 0.24, 0.17, 1)
+shader_parameter/joint_color = Color(0.45, 0.3, 0.24, 1)
+shader_parameter/stains = SubResource("NoiseTexture2D_stains")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
+albedo_color = Color(0.2, 0.13, 0.11, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cross"]
+size = Vector3(0.5, 3.7, 0.5)
+
+[node name="Church" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "A igreja de tijolo da beira da estrada, como a de Ivaiporã (W107-A), com o telhado que sobe em curva até a frente. Fica fechada. A origem fica no chão, no meio do lugar, com a frente para +Z. O lugar dela vem da RoadsideRules."
+collision_mask = 0
+script = ExtResource("1_church")
+brick = SubResource("ShaderMaterial_brick")
+roof = SubResource("StandardMaterial3D_roof")
+glass = SubResource("StandardMaterial3D_glass")
+
+[node name="YardCross" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 1.85, 8.6)
+shape = SubResource("BoxShape3D_cross")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 9.6)
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 4.5
+omni_range = 13.0

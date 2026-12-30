@@ -63,7 +63,7 @@ M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 - [x] Centro comercial no lugar do shopping: a rua e a busca (W98-A a W100-A, N287-A a N290-A, X274-A, v0.6.3)
 - [x] Centro comercial: a arte de cada loja, os nomes inventados, a praça com a Torre Eiffel e o portal da cidade (X273-A, W101-A, W103-A a W106-A, W108-A, D61-A, v0.6.3)
 - [x] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A, v0.6.4)
-- [ ] Mais lugares de Ivaiporã na beira da estrada: o lago com pedalinhos, o torii, a igreja e a araucária (W107-A)
+- [x] Mais lugares de Ivaiporã na beira da estrada: o lago com pedalinhos, o torii, a igreja e a araucária (W107-A, v0.6.5)
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)
 - [ ] Release v0.7.0, junto com o gato (D73-A)
 

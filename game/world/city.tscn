@@ -19,6 +19,11 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="17_rain_roof"]
 [ext_resource type="PackedScene" path="res://game/world/city_gate.tscn" id="18_gate"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="18_wood"]
+[ext_resource type="Script" path="res://game/world/roadside.gd" id="19_roadside"]
+[ext_resource type="PackedScene" path="res://game/world/torii.tscn" id="20_torii"]
+[ext_resource type="PackedScene" path="res://game/world/lake.tscn" id="21_lake"]
+[ext_resource type="PackedScene" path="res://game/world/araucaria.tscn" id="22_araucaria"]
+[ext_resource type="PackedScene" path="res://game/world/church.tscn" id="23_church"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.27, 0.25, 0.21, 1)
@@ -40,6 +45,9 @@ albedo_color = Color(0.4, 0.33, 0.25, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rut"]
 albedo_color = Color(0.25, 0.2, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.2, 0.26, 0.13, 1)
 
 [node name="City" type="Node3D"]
 editor_description = "A volta do ônibus (PES-48): o descampado (W63-A) com o milharal e a cerca (W64-A, W65-A), a estrada em laço irregular (W72-A), as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui. O lugar e o giro de cada região vêm da BusRoute (game/core/bus_route.gd), e um teste confere."
@@ -74,6 +82,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 72)
 
 [node name="CityGate" parent="Land" instance=ExtResource("18_gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 22.5)
+
+[node name="Roadside" type="Node3D" parent="Land"]
+editor_description = "Os lugares de Ivaiporã na beira da estrada, um em cada trecho (W107-A). O script põe cada um no lugar, pela ordem da lista da RoadsideRules (game/core/roadside_rules.gd)."
+script = ExtResource("19_roadside")
+grass = SubResource("StandardMaterial3D_grass")
+
+[node name="Torii" parent="Land/Roadside" instance=ExtResource("20_torii")]
+
+[node name="Lake" parent="Land/Roadside" instance=ExtResource("21_lake")]
+
+[node name="Araucaria" parent="Land/Roadside" instance=ExtResource("22_araucaria")]
+
+[node name="Church" parent="Land/Roadside" instance=ExtResource("23_church")]
 
 [node name="Litter" type="Node3D" parent="Land"]
 script = ExtResource("11_litter")
