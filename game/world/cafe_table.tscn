@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/street_things.gd" id="1_things"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_body"]
+height = 0.8
+radius = 0.8
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_blocker"]
+height = 6.0
+radius = 0.8
+
+[node name="CafeTable" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Uma mesa de lanchonete com guarda-sol e três cadeiras, uma caída (W121-A). A origem fica no chão, no meio."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 8
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_body")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Ninguém sobe nela, onde os zumbis não alcançam. Só os jogadores batem nele; os tiros passam."
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("CylinderShape3D_blocker")

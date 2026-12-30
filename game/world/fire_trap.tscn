@@ -3,10 +3,13 @@
 [ext_resource type="Script" path="res://game/world/fire_trap.gd" id="1_trap"]
 [ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
 [ext_resource type="AudioStream" path="res://assets/sounds/fire.ogg" id="3_fire"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="4_metal"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_box"]
 albedo_color = Color(0.7, 0.12, 0.1, 1)
+albedo_texture = ExtResource("4_metal")
 roughness = 0.5
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
 albedo_color = Color(0.1, 0.1, 0.11, 1)

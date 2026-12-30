@@ -4,8 +4,8 @@ extends Node3D
 ## and insulators on top and a door that hangs open when it breaks. The origin is on the ground,
 ## and the door is on +Z. The lamp is not here, because each box has its own light.
 
-const PAINT := Color(0.33, 0.42, 0.38, 0.45)  # the alpha is how much it rusts
-const DOOR := Color(0.37, 0.47, 0.42, 0.45)
+const PAINT := Color(0.46, 0.57, 0.52, 0.45)  # the alpha is how much it rusts
+const DOOR := Color(0.52, 0.64, 0.58, 0.45)
 const IRON := Color(0.16, 0.17, 0.18, 0.5)
 const CONCRETE := Color(0.42, 0.41, 0.39, 0.0)
 const CHINA := Color(0.72, 0.66, 0.58, 0.0)

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/street_things.gd" id="1_things"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.35, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(1.35, 6, 0.8)
+
+[node name="PopcornCart" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "O carrinho de pipoca, ainda com pipoca dentro (W121-A). A origem fica no chão e a frente é +Z."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 9
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Ninguém sobe nele, onde os zumbis não alcançam. Só os jogadores batem nele; os tiros passam."
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_blocker")
