@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/site_things.gd" id="1_things"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="2_lit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.44, 1.2, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(0.44, 6, 0.42)
+
+[node name="GateArm" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "A cancela dos carros, levantada (W118-A), só de cenário. A origem fica no chão, no meio da caixa, e o braço, quando desce, vai para +X."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 3
+lit = ExtResource("2_lit")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_body")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Ninguém sobe na caixa, onde os zumbis não alcançam. Só os jogadores batem nele; os tiros passam."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+shape = SubResource("BoxShape3D_blocker")

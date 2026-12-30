@@ -12,7 +12,7 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 - [x] Ponto de ônibus melhor, nas quatro paradas (W116-A, v0.7.2)
 - [x] Posto e a volta dele: árvores por cima da rua, meio-fio com mato, morros e casas ao longe, cobertura e totem melhores e objetos no pátio (W114-A, W115-A, v0.7.3)
 - [x] Beira da estrada: árvores, postes com fios, placas, mato e morros em mais dois lados, com árvores mais leves de longe (W117-A, X304-A, v0.7.4)
-- [ ] Central de Dados com cara de lugar vigiado: cerca com portão aberto, antena, aparelhos de ar grandes, gerador e guarita (W118-A, v0.7.5)
+- [x] Central de Dados com cara de lugar vigiado: cerca com portão aberto, antena, aparelhos de ar grandes, gerador e guarita (W118-A, v0.7.5)
 - [ ] Centro comercial e rua do escritório (RF-79, D75-A, v0.7.6; faltam as perguntas)
 - [ ] Texturas, parte 2: o que ainda estiver liso, junto com a ambientação de cada região (RF-73, D68-A)
 

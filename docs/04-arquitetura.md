@@ -77,6 +77,9 @@ game/world/corn.gdshader    o desenho do milho: o vento e as plantas que dobram 
 game/core/corn_rules.gd     onde o milho cresce, o quanto ele balança e o volume do farfalhar
 game/world/power_tower.tscn a torre de energia (power_tower.gd): os ferros, a luz vermelha e o zumbido
 game/world/wire_fence.gd    a cerca de arame quebrada em volta da torre; o desenho do arame fica em wire.gdshader
+game/world/yard_fence.gd    a cerca de tela com arame farpado, para qualquer pátio: os trechos ficam no Inspetor
+game/world/site_things.gd   a guarita, os aparelhos de ar, o gerador, a cancela e as câmeras da Central de Dados
+game/world/antenna.gd       a antena alta, com a luz vermelha que pisca devagar
 game/world/trails.gd        a terra batida das trilhas e da clareira da torre
 game/core/tower_rules.gd    onde ficam a torre, a clareira e as trilhas, e o ritmo da luz
 game/world/road.gd          a estrada entre as paradas, de asfalto e de terra, com os postes, desenhada ao longo da rota do ônibus

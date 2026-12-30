@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/site_things.gd" id="1_things"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="2_lit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(3, 2.4, 2)
+
+[node name="BigCooler" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Um aparelho de ar-condicionado grande (W118-A), só de cenário. A origem fica no chão, e os canos saem de trás, -Z: em pipe, quantos metros vão até a parede, por cima da cabeça de quem passa."
+collision_mask = 0
+script = ExtResource("1_things")
+lit = ExtResource("2_lit")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_body")
