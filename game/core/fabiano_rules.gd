@@ -39,7 +39,6 @@ const THROW_GAP := 0.6  # s from one to the next
 const THROW_SPEED := 15.0  # m/s (N362-A)
 const THROW_DAMAGE := 25  # (N310-A)
 const THROW_RADIUS := 2.0  # m from where it falls
-const THROW_FROM := 2.3  # m from the ground
 const THROW_LEAST := 0.5  # s in the air, at least, to be seen
 const THROW_ARC := 0.12  # m up, for each m to the target
 

@@ -144,7 +144,7 @@ game/world/siege.tscn       o cerco na torre: a parede da cerca, o tempo na tela
 game/world/electric_ring.gd a eletricidade na cerca, com o sombreador (electric_ring.gdshader)
 game/core/siege_rules.gd    as regras do cerco: quem precisa estar dentro, os tempos, os raios e onde os eliminados voltam
 game/world/boss_fight.tscn  a luta contra o Fabiano: a vida, as fases, o escudo, as 3 caixas (power_box.tscn), o prêmio e a barra na tela
-game/world/fabiano.gd       o Fabiano em forma física: por onde anda, os golpes e quem eles ferem; o boneco cinza é o fabiano_blocks.gd
+game/world/fabiano.gd       o Fabiano em forma física: por onde anda, os golpes e quem eles ferem; o corpo, com o modelo e as animações, é o fabiano_flesh.gd
 game/world/danger_spot.gd   o círculo no chão que avisa onde um golpe vai ferir, com o sombreador (danger_spot.gdshader)
 game/world/shot_target.gd   o que as armas ferem e não é zumbi: o Fabiano e as caixas de energia
 game/core/fabiano_rules.gd  as regras da luta: vida, golpes, tempos, danos e lugares das caixas

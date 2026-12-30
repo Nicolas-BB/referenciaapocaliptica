@@ -1405,9 +1405,9 @@ As contas ficam em `game/core/haunt_rules.gd`, com testes no GUT.
 
 O fantasma não aparece em outro lugar durante o cerco nem durante a luta.
 
-### A luta contra o Fabiano (RF-35, v0.7.10)
+### A luta contra o Fabiano (RF-35, v0.7.10; com o modelo, v0.7.11)
 
-Começa logo depois do cerco, com a cerca ainda fechada. Por enquanto, ele é um boneco de blocos cinza de 2,5 m, com sons que o jogo já tinha. O modelo, os sons e as cenas vêm na versão seguinte (D79-A).
+Começa logo depois do cerco, com a cerca ainda fechada. Ele tem 2,5 m e faíscas da torre em volta (X277-A), e o corpo avisa o que vem: abaixa antes de correr, levanta uma pedra antes de arremessar e bate as mãos no chão no choque. Os sons ainda são os que o jogo já tinha; os dele e as cenas curtas vêm depois.
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -1441,7 +1441,7 @@ Detalhes (proposto):
 - A corrida destrói a barreira do Coronel. Andando, ele para e bate nela até quebrar.
 - O limite de power-ups por onda recomeça na luta e a cada fase, para eles continuarem caindo (N302-A).
 
-Os power-ups na luta (N311-A): a Fúria só dobra o dano, a Fotografia o para por 3 s, e o Limpa Tudo só mata os zumbis.
+Os power-ups na luta (N311-A): a Fúria só dobra o dano, a Fotografia o para por 3 s (mas não o que ele já arremessou), e o Limpa Tudo só mata os zumbis.
 
 **Luz piscando:** os avisos no chão só crescem, sem piscar. Com a opção desligada, o choque não mostra os raios em volta do círculo. (proposto)
 

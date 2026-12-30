@@ -24,6 +24,8 @@ var slaps := 0:
 var state := FabianoRules.State.OFF:
 	set = _set_state
 
+var _photo_left := 0.0  # s the photo still holds him, on every PC
+var _had_photo := false
 var _left := 0.0  # server only, like all below: s left of the state, or to the next move
 var _last_move := -1
 var _slap_wait := 0.0
@@ -31,13 +33,12 @@ var _to_throw := 0
 var _way := Vector3.ZERO  # of the charge, on the map
 var _run_over: Array[Player] = []  # each one is hurt once in a charge
 var _coming: Array[Dictionary] = []  # what is about to hurt: where, in how long, how much
-var _photo_left := 0.0
-var _had_photo := false
 
 @onready var target: ShotTarget = $Target
 @onready var _fight: BossFight = get_parent()
 @onready var _agent: NavigationAgent3D = $Agent
-@onready var _blocks: FabianoBlocks = $Blocks
+@onready var _flesh: FabianoFlesh = $Flesh
+@onready var _head: Area3D = $Target/Head
 @onready var _shield: ElectricRing = $Shield
 @onready var _voice: AudioStreamPlayer3D = $Voice
 
@@ -56,8 +57,6 @@ func begin() -> void:
 	place = Vector3.ZERO
 	turn = 0.0
 	_last_move = -1
-	_photo_left = 0.0
-	_had_photo = false
 	rise()
 
 
@@ -90,11 +89,12 @@ func is_fighting() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	_follow_photo(delta)
 	if not multiplayer.is_server() or not is_fighting():
 		return
-	if _is_held_by_photo(delta):
+	_hurt_with_what_comes(delta)  # the photo does not hold what already left him
+	if _photo_left > 0.0:
 		return
-	_hurt_with_what_comes(delta)
 	_left -= delta
 	match state:
 		FabianoRules.State.WALK:
@@ -113,13 +113,12 @@ func _physics_process(delta: float) -> void:
 
 
 ## The photo stops him for less than the zombies (N311-A).
-func _is_held_by_photo(delta: float) -> bool:
+func _follow_photo(delta: float) -> void:
+	_photo_left = maxf(0.0, _photo_left - delta)
 	var photo := PowerUps.photo_on(get_tree())
 	if photo and not _had_photo:
 		_photo_left = FabianoRules.PHOTO_TIME
 	_had_photo = photo
-	_photo_left = maxf(0.0, _photo_left - delta)
-	return _photo_left > 0.0
 
 
 func _start_walking() -> void:
@@ -284,9 +283,9 @@ func _warn(at: Vector3, seconds: float, radius: float, thrown: bool) -> void:
 		return
 	var spot := DangerSpot.new()
 	_fight.add_child(spot)
-	var hands := global_position + Vector3.UP * FabianoRules.THROW_FROM
-	spot.start(at, seconds, radius, hands if thrown else Vector3.INF)
+	spot.start(at, seconds, radius, _flesh.hands() if thrown else Vector3.INF)
 	if thrown:
+		_flesh.throw_it(FabianoRules.throws(_fight.phase))
 		_say(SWING, 0.6)
 
 
@@ -329,15 +328,15 @@ func _process(delta: float) -> void:
 		var share := 1.0 - exp(-FOLLOW * delta)
 		position = position.lerp(place, share)
 		rotation.y = lerp_angle(rotation.y, turn, share)
-	if not Network.dedicated:
-		_blocks.work(delta, global_position)
+	_flesh.work(delta, global_position, _photo_left > 0.0)
+	_head.global_position = _flesh.head()
 
 
 func _set_slaps(value: int) -> void:
 	var hit := value > slaps
 	slaps = value
 	if hit and is_node_ready():
-		_blocks.slap()
+		_flesh.slap()
 		_say(SWING, 0.8)
 
 
@@ -357,7 +356,7 @@ func _set_state(value: FabianoRules.State) -> void:
 func _show_state() -> void:
 	visible = state != FabianoRules.State.OFF
 	target.set_solid(is_fighting())
-	_blocks.state = state
+	_flesh.state = state
 	_fight.show_targets()
 	match state:
 		FabianoRules.State.RISE:
