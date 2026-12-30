@@ -2162,3 +2162,10 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | D78-A | Duas versões: os objetos e as telas na v0.7.8, o cerco na v0.7.9 |
 | N357-A | Enquanto a luta não existe, o cerco acaba com raios na torre: o fantasma aparece no meio, some, a cerca abre e as ondas voltam |
 | X308-A | Modelos feitos por código e sons do Freesound, que o usuário escolhe no teste |
+
+## Rodada 170 · Sons do puzzle secreto (M8, 2026-12-30)
+
+| Código | Decisão |
+|---|---|
+| X309-1 | Quando alguém pega um objeto do Fabiano, toca o "Spooky Ring", do Freesound |
+| X310-1 | Quando o objeto é guardado na caixa, toca o "Short Circuit", do Freesound |

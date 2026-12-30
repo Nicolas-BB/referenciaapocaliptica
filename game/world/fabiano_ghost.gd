@@ -23,6 +23,7 @@ var here := false:
 var _waited := 0.0  # s since it left; server only, like the ones below
 var _try_wait := 0.0
 var _stayed := 0.0
+var _staged := 0.0  # s left of the time it was called to a place
 
 var _alpha := 0.0
 
@@ -45,10 +46,28 @@ func clear() -> void:
 	here = false
 	_waited = 0.0
 	_try_wait = 0.0
+	_staged = 0.0
+
+
+## Server only: it shows up at [param at], on the map, for [param seconds], however close the
+## players are (N357-A).
+func appear(at: Vector3, seconds: float) -> void:
+	here = false
+	place = at
+	_staged = seconds
+	here = true
 
 
 func _physics_process(delta: float) -> void:
 	if not multiplayer.is_server():
+		return
+	if _staged > 0.0:
+		_staged -= delta
+		here = _staged > 0.0
+		_waited = 0.0
+		return
+	if Siege.running(get_tree()) != null:  # only who calls it sees it now
+		here = false
 		return
 	var watchers := _watchers()
 	if watchers.is_empty():  # no match, or everybody fell

@@ -74,6 +74,13 @@ func set_raining(value: bool) -> void:
 	_wait = StormRules.wait(raining, randf())
 
 
+## Server only: a lightning now, in the rain or not, with its thunder [param thunder_delay] s later
+## (N357-A). The next one of the weather waits its whole time again, not to come together with it.
+func strike(thunder_delay: float) -> void:
+	_wait = StormRules.wait(raining, randf())
+	_strike.rpc(thunder_delay, randi_range(0, THUNDERS.size() - 1))
+
+
 func _process(delta: float) -> void:
 	if multiplayer.is_server():
 		_wait -= delta

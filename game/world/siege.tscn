@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/siege.gd" id="1_siege"]
+[ext_resource type="Script" path="res://game/world/electric_ring.gd" id="2_ring"]
+[ext_resource type="Script" path="res://game/world/tower_bolt.gd" id="3_bolt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/siege_start.ogg" id="4_start"]
+[ext_resource type="AudioStream" path="res://assets/sounds/electric_fence.ogg" id="5_hum"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="6_prompt"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="7_theme"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_siege"]
+properties/0/path = NodePath(".:seconds")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:phase")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="Siege" type="Node3D"]
+editor_description = "O cerco que chama o Fabiano (RF-34, N298-A). A origem fica no chão, no meio da cerca. Uma peça para qualquer mapa que tenha a caixa do puzzle secreto: aponte a caixa em Box e o raio da cerca em Radius."
+script = ExtResource("1_siege")
+
+[node name="Wall" type="StaticBody3D" parent="."]
+editor_description = "Segura os jogadores e os zumbis e deixa os tiros passarem. Só existe com a cerca ligada."
+collision_layer = 0
+collision_mask = 0
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+script = ExtResource("2_ring")
+
+[node name="Bolt" type="MeshInstance3D" parent="."]
+script = ExtResource("3_bolt")
+
+[node name="Start" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+stream = ExtResource("4_start")
+bus = &"Effects"
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_hum")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("6_prompt")]
+visible = false
+
+[node name="Clock" type="VBoxContainer" parent="Hud"]
+editor_description = "O tempo que falta, no alto da tela de todos."
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 20.0
+offset_bottom = 150.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("7_theme")
+theme_override_constants/separation = -14
+
+[node name="Title" type="Label" parent="Hud/Clock"]
+layout_mode = 2
+text = "RESISTA"
+horizontal_alignment = 1
+
+[node name="Seconds" type="Label" parent="Hud/Clock"]
+layout_mode = 2
+theme_type_variation = &"HudWaveNumber"
+text = "60"
+horizontal_alignment = 1
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_siege")

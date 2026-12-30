@@ -440,8 +440,10 @@ O repositório é público, então:
 | Cofre abrindo | `safe_open.ogg` | [445100 · vault](https://freesound.org/s/445100/) (um trecho de 0,9 s; X272-Ok). As teclas usam o clique dos menus | lezaarth | CC0 |
 | Miado do gato guia | `cat_meow.ogg` | [110011 · cat meow](https://freesound.org/s/110011/) (X276-1) | tuberatanka | CC0 |
 | Fantasma do Fabiano aparecendo | `ghost.ogg` | [670841 · Horror Sting (Eyes in the dark) 2](https://freesound.org/s/670841/) (os 6,2 s do começo, sumindo no fim; X307-1) | SilverIllusionist | CC BY 4.0 |
-| Objeto do Fabiano achado | `keepsake_pick.ogg` | [630035 · Spooky Ring](https://freesound.org/s/630035/) (provisório, X309) | el_boss | CC0 |
-| Objeto guardado na caixa | `keepsake_put.ogg` | [881277 · Short Circuit](https://freesound.org/s/881277/) (provisório, X310) | Qvantor | CC0 |
+| Objeto do Fabiano achado | `keepsake_pick.ogg` | [630035 · Spooky Ring](https://freesound.org/s/630035/) (X309-1) | el_boss | CC0 |
+| Objeto guardado na caixa | `keepsake_put.ogg` | [881277 · Short Circuit](https://freesound.org/s/881277/) (X310-1) | Qvantor | CC0 |
+| Começo do cerco na torre | `siege_start.ogg` | [522069 · Broken Siren](https://freesound.org/s/522069/) (provisório, X311) | DRFX | CC0 |
+| Cerca elétrica do cerco | `electric_fence.ogg` | [883854 · Force Field Hum Loop](https://freesound.org/s/883854/) (em loop; provisório, X312) | Qvantor | CC0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |
