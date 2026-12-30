@@ -30,6 +30,7 @@
 [ext_resource type="Material" path="res://game/world/materials/ground_rut.tres" id="27_rut"]
 [ext_resource type="Material" path="res://game/world/materials/ground_grass.tres" id="28_grass"]
 [ext_resource type="PackedScene" path="res://game/world/hill_town.tscn" id="29_hills"]
+[ext_resource type="Script" path="res://game/world/road_edges.gd" id="30_edges"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.34, 0.24, 1)
@@ -67,6 +68,25 @@ earth = ExtResource("26_dirt")
 
 [node name="HillsNorth" parent="Land" instance=ExtResource("29_hills")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -224)
+
+[node name="HillsWest" parent="Land" instance=ExtResource("29_hills")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -216, 0, 20)
+length = 250.0
+houses = 60
+trees = 190
+random_seed = 117
+
+[node name="HillsSouth" parent="Land" instance=ExtResource("29_hills")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -36, 0, 220)
+length = 250.0
+houses = 70
+trees = 190
+random_seed = 118
+
+[node name="RoadEdges" type="Node3D" parent="Land"]
+editor_description = "A beira da estrada entre as paradas (W117-A): árvores soltas, postes de madeira com fios, placas de trânsito e mato. Os lugares vêm da RoadEdgeRules (game/core/road_edge_rules.gd)."
+script = ExtResource("30_edges")
+wood = SubResource("StandardMaterial3D_wood")
 
 [node name="PowerTower" parent="Land" instance=ExtResource("8_tower")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)

@@ -2118,3 +2118,12 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | X303-A | Os modelos da ambientação são feitos por código, pelo agente |
 | W116-A | O ponto de ônibus da foto entra já, nas quatro paradas, com a mesma peça |
 | D74-A | Duas versões: o chão e o ponto de ônibus na v0.7.2; o posto e a volta dele na v0.7.3 |
+
+## Rodada 166 · Ambientação da estrada e da Central de Dados (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| D75-A | A estrada na v0.7.4 e a Central de Dados na v0.7.5; o centro comercial e a rua do escritório ficam para a v0.7.6 |
+| W117-A | Na estrada: árvores soltas nas margens, morros atrás da cerca nos outros lados do mapa, postes de madeira com fios, placas de trânsito e mato na beira |
+| W118-A | Na Central de Dados: cerca de tela com portão aberto, antena alta com luz vermelha, aparelhos de ar-condicionado grandes, gerador e uma guarita, com cara de lugar vigiado |
+| X304-A | De longe, o jogo troca cada árvore por uma versão bem mais simples, também no posto |

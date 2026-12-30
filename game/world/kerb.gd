@@ -53,17 +53,23 @@ func _add_weeds(random: RandomNumberGenerator) -> void:
 		var side := random.randf_range(0.6, 1.0) * spread * (1.0 if random.randf() < 0.5 else -1.0)
 		var height := tall * random.randf_range(0.35, 1.0)
 		var color := GREEN.lerp(DRY, random.randf())
-		_add_weed(tool, random, Vector3(side, 0, along), height, color)
+		add_weed(tool, random, Vector3(side, 0, along), height, color)
 	_show(tool.commit(StreetTree.paint()))
 
 
-func _add_weed(
-	tool: SolidTool, random: RandomNumberGenerator, foot: Vector3, height: float, color: Color
+## One weed with its foot at [param foot], also for the road (see [RoadEdges]).
+static func add_weed(
+	tool: SolidTool,
+	random: RandomNumberGenerator,
+	foot: Vector3,
+	height: float,
+	color: Color,
+	wide := 0.07,  # of each blade, for each m of height
 ) -> void:
 	var dark := Color(color.darkened(0.45), 0.0)
 	for index in BLADES:
 		var out := Vector3.RIGHT.rotated(Vector3.UP, index * 2.4 + random.randf())
-		var across := out.cross(Vector3.UP) * height * 0.07
+		var across := out.cross(Vector3.UP) * height * wide
 		var top := height * random.randf_range(0.6, 1.0)
 		var bend := foot + out * top * 0.25 + Vector3.UP * top * 0.65
 		var tip := foot + out * top * random.randf_range(0.5, 0.9) + Vector3.UP * top

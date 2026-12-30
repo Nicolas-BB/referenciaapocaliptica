@@ -39,7 +39,7 @@ func _ready() -> void:
 		var start := BusRoute.stop_way(stop) + STOP_HALF
 		var length := BusRoute.between(stop, 1) - 2.0 * STOP_HALF
 		_build_leg(start, length)
-		_add_lamps(start, length)
+		_add_lamps(stop)
 
 
 ## The point of the road [param side] m to the right of its middle, [param along] m after the first
@@ -144,12 +144,21 @@ func _add_strip(
 	tool.commit(mesh)
 
 
-func _add_lamps(start: float, length: float) -> void:
+## Where the lamps after the stop [param stop] are, in m after the first stop.
+static func lamp_places(stop: int) -> PackedFloat32Array:
+	var start := BusRoute.stop_way(stop) + STOP_HALF
+	var length := BusRoute.between(stop, 1) - 2.0 * STOP_HALF
 	var count := roundi(length / LAMP_SPACE)
+	var places := PackedFloat32Array()
 	for index in count:
 		var along := start + length * (index + 0.5) / count
-		if not RoadRules.has_lamp(along):
-			continue
+		if RoadRules.has_lamp(along):
+			places.append(along)
+	return places
+
+
+func _add_lamps(stop: int) -> void:
+	for along in lamp_places(stop):
 		var lamp := LAMP.instantiate() as Node3D
 		(lamp.get_node("Failure") as LampFailure).state = RoadRules.lamp_state(_lamps)
 		_lamps += 1
