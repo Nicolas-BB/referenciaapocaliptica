@@ -96,6 +96,17 @@ func clear() -> void:
 	done = 0
 
 
+## Itself, once it works (N295-A).
+func clues() -> Array[Vector3]:
+	if solved or not is_ready():
+		return []
+	return [front()]
+
+
+func steps() -> int:
+	return done
+
+
 ## True when every other puzzle of the map is solved, in any order (N275-A).
 func is_ready() -> bool:
 	return _others().all(func(puzzle: RegionPuzzle) -> bool: return puzzle.solved)

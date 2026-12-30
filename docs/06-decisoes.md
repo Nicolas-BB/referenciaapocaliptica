@@ -1871,6 +1871,18 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | D61-A | A torre, a pracinha e o portal entram agora, com a arte das lojas; o resto, depois do puzzle da internet |
 | X272-Ok | O som do cofre abrindo |
 
+## Rodada 146 · Gato guia (M7, 2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| N291-A | No centro comercial, o gato senta na frente da loja certa, e achar a etiqueta continua com o grupo. No posto, leva ao galão mais próximo e depois ao gerador; na Central, só à mesa. Ele nunca mostra a ordem das luzes |
+| N292-A | Aparece depois de 60 s na região sem avançar no puzzle |
+| N293-A | Anda a 6 m/s, a velocidade de quem anda, e espera se todos ficarem a mais de 10 m |
+| N294-A | Um só, igual para todos, na região onde o grupo está |
+| N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
+| X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |
+| X276-1 | O miado é o "cat meow", de tuberatanka |
+
 ## Rodada 150 · Memória de vídeo (2026-12-29)
 
 As rodadas que faltam antes desta estão nas branches seguintes do M7, que esperam a v0.6.0.
