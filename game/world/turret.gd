@@ -214,7 +214,7 @@ func _eye() -> Vector3:
 ## Server only: the bus goes through it.
 func _is_run_over() -> bool:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
-	if bus == null or not bus.trip.is_moving():
+	if bus == null or not bus.is_moving():
 		return false
 	return BusRules.runs_over(bus.to_local(spot), BusRules.SPEED)
 

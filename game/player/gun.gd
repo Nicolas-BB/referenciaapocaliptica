@@ -568,6 +568,7 @@ func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> voi
 		_player.wallet.earn(PowerUpRules.money(reward, doubled))
 	if not killed:
 		return
+	_player.tally.add_kill(headshot)
 	if power_ups != null and not extra:
 		power_ups.on_kill(zombie)
 	if is_multiplayer_authority():

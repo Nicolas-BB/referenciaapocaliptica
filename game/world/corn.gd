@@ -25,6 +25,8 @@ const JUMP := 3.0  # m in one frame: it was put somewhere else, and did not walk
 
 var _bounds: Rect2
 var _cells: PackedByteArray
+var _whole: PackedByteArray  # with none of it laid down
+var _picture_of_cells: ImageTexture  # what the shader reads
 var _close: ShaderMaterial  # of the whole plants, the only ones that bend around the bodies
 var _places := {}  # body -> where it was in the last frame
 var _speeds := {}  # body -> m/s seen by this PC
@@ -36,6 +38,32 @@ var _far := Node3D.new()  # the plants seen from afar
 func grow(bounds: Rect2) -> void:
 	_bounds = bounds
 	_cells = CornRules.grid(bounds)
+	_whole = _cells
+
+
+## The corn within [param reach] m of each of the [param points], in the space of the city, goes
+## down for good: the bus went over it (RF-36).
+func lay_down(points: PackedVector2Array, reach: float) -> void:
+	for point in points:
+		CornRules.clear_circle(_cells, _bounds, point, reach)
+	_show_cells()
+
+
+## All of it is back, at a new match.
+func stand_up() -> void:
+	if _cells != _whole:
+		_cells = _whole
+		_show_cells()
+
+
+func _show_cells() -> void:
+	if _picture_of_cells != null:
+		_picture_of_cells.update(_image_of_cells())
+
+
+func _image_of_cells() -> Image:
+	var size := CornRules.grid_size(_bounds)
+	return Image.create_from_data(size.x, size.y, false, Image.FORMAT_L8, _cells)
 
 
 func _enter_tree() -> void:
@@ -116,8 +144,8 @@ static func material(cells: Texture2D, area: Vector4) -> ShaderMaterial:
 
 func _plant() -> void:
 	var size := CornRules.grid_size(_bounds)
-	var image := Image.create_from_data(size.x, size.y, false, Image.FORMAT_L8, _cells)
-	var cells := ImageTexture.create_from_image(image)
+	_picture_of_cells = ImageTexture.create_from_image(_image_of_cells())
+	var cells := _picture_of_cells
 	var corner := global_transform * Vector3(_bounds.position.x, 0.0, _bounds.position.y)
 	var area := Vector4(corner.x, corner.z, size.x * CornRules.CELL, size.y * CornRules.CELL)
 	_close = material(cells, area)

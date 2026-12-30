@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/escape.gd" id="1_escape"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="2_theme"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_escape"]
+properties/0/path = NodePath(".:server_state")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Escape" type="Node3D"]
+editor_description = "A fuga no ônibus depois da luta (RF-36). Aponte a luta em Fight e o ônibus em Bus. Os caminhos ficam em game/core/escape_rules.gd."
+process_physics_priority = -2
+script = ExtResource("1_escape")
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_interval = 0.25
+replication_config = SubResource("SceneReplicationConfig_escape")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Line" type="Label" parent="Hud"]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"HudSmall"
+horizontal_alignment = 1
+
+[node name="Black" type="ColorRect" parent="Hud"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

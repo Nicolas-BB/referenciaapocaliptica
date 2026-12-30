@@ -71,6 +71,8 @@ var turn: float:
 var revive_target: Player = null
 ## Owner only, as a spectator: the name of the colleague the camera follows (N15-A).
 var followed_name := ""
+## Server only: what she did in this match (RF-36).
+var tally := Tally.new()
 
 var _is_mine := false
 var _bus: Bus = null  # the one of the map, or null

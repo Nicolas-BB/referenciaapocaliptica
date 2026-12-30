@@ -128,6 +128,7 @@ func _go_down() -> void:
 	bleed_seconds = ceili(_bleed_left)
 	revive_progress = 0.0
 	reviver_id = 0
+	_player.tally.falls += 1
 	state = DownRules.State.DOWN
 
 
@@ -141,6 +142,7 @@ func _update_down(delta: float) -> void:
 	_bleed_left = DownRules.bleed_left(_bleed_left, reviver != null, delta)
 	bleed_seconds = ceili(_bleed_left)
 	if revive_progress >= DownRules.REVIVE_TIME:
+		reviver.tally.revives += 1
 		_stand_up(ClassRules.revive_health(reviver.character))  # B4-B
 	elif _bleed_left <= 0.0:
 		reviver_id = 0

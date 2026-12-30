@@ -103,6 +103,14 @@ light_color = Color(0.95, 1, 0.92, 1)
 light_energy = 1.6
 omni_range = 7.0
 
+[node name="Doors" type="StaticBody3D" parent="."]
+editor_description = "As duas portas, que só existem na fuga (RF-36). Seguram só os jogadores: os tiros passam. A forma e o desenho são feitos por código."
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Picture" type="MeshInstance3D" parent="Doors"]
+
 [node name="Horn" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -4.6)
 stream = ExtResource("4_horn")

@@ -53,11 +53,11 @@ static func grid(bounds: Rect2) -> PackedByteArray:
 		for index in points.size() - 1:
 			for part: float in [0.0, 1.0 / 3.0, 2.0 / 3.0]:
 				var point := points[index].lerp(points[index + 1], part)
-				_clear_circle(cells, bounds, point, TowerRules.TRAIL_WIDTH / 2.0)
-	_clear_circle(cells, bounds, TowerRules.PLACE, TowerRules.CLEARING)
+				clear_circle(cells, bounds, point, TowerRules.TRAIL_WIDTH / 2.0)
+	clear_circle(cells, bounds, TowerRules.PLACE, TowerRules.CLEARING)
 	for place: RoadsideRules.Place in RoadsideRules.Place.values():
 		var middle := RoadsideRules.middle(place)
-		_clear_circle(cells, bounds, middle, RoadsideRules.REACHES[place])
+		clear_circle(cells, bounds, middle, RoadsideRules.REACHES[place])
 	return cells
 
 
@@ -108,7 +108,7 @@ static func _clear(cells: PackedByteArray, bounds: Rect2, place: Transform3D, pa
 
 
 ## No corn in the cells with the middle within [param reach] m of [param point].
-static func _clear_circle(
+static func clear_circle(
 	cells: PackedByteArray, bounds: Rect2, point: Vector2, reach: float
 ) -> void:
 	var count := ceili(reach / CELL)
