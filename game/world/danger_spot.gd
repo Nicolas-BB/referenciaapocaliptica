@@ -12,8 +12,11 @@ const SHOCK_COLOR := Color(0.35, 0.65, 1.0)
 const THROWN_COLOR := Color(1.0, 0.5, 0.15)
 const LIFT := 0.06  # m over the ground
 const AFTER := 0.9  # s it stays after the end, going away
-const ROCK := Vector3(0.6, 0.45, 0.5)
+const CONCRETE := preload("res://assets/textures/concrete.webp")
+const ROCK := Vector3(0.75, 0.55, 0.6)
 const RING_TIME := 0.25  # s of the shock before it goes away
+
+static var _chunk: ArrayMesh = null  # shared by all of them
 
 var _time := 0.0
 var _seconds := 1.0
@@ -93,12 +96,40 @@ func _arrive() -> void:
 
 
 func _add_rock() -> void:
-	var box := BoxMesh.new()
-	box.size = ROCK
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.4, 0.4, 0.42)
-	box.material = material
-	_rock = MeshInstance3D.new()
-	_rock.mesh = box
+	_rock = make_rock()
 	add_child(_rock)
 	_rock.global_position = _from
+
+
+## A chunk of the concrete of the tower, which he also has in his hands before he throws it.
+static func make_rock() -> MeshInstance3D:
+	if _chunk == null:
+		_chunk = _make_chunk()
+	var rock := MeshInstance3D.new()
+	rock.mesh = _chunk
+	return rock
+
+
+## A ball of few sides, with its corners in and out at random, always the same.
+static func _make_chunk() -> ArrayMesh:
+	var ball := SphereMesh.new()
+	ball.radius = 0.5
+	ball.height = 1.0
+	ball.radial_segments = 7
+	ball.rings = 3
+	var arrays := ball.get_mesh_arrays()
+	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	for index: int in arrays[Mesh.ARRAY_INDEX]:
+		var point := points[index]
+		var dent := sin(point.x * 23.0 + point.y * 31.0) * cos(point.z * 27.0)  # same corner, same
+		tool.add_vertex(point * ROCK * (1.1 + 0.2 * dent))
+	tool.generate_normals()
+	var material := StandardMaterial3D.new()
+	material.albedo_texture = CONCRETE
+	material.uv1_triplanar = true
+	material.roughness = 1.0
+	tool.set_material(material)
+	return tool.commit()

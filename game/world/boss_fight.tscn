@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://game/world/boss_fight.gd" id="1_fight"]
 [ext_resource type="Script" path="res://game/world/fabiano.gd" id="2_fabiano"]
 [ext_resource type="Script" path="res://game/world/shot_target.gd" id="3_target"]
-[ext_resource type="Script" path="res://game/world/fabiano_blocks.gd" id="4_blocks"]
+[ext_resource type="Script" path="res://game/world/fabiano_flesh.gd" id="4_flesh"]
 [ext_resource type="Script" path="res://game/world/electric_ring.gd" id="5_ring"]
 [ext_resource type="PackedScene" path="res://game/world/power_box.tscn" id="6_box"]
 [ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="7_theme"]
@@ -17,7 +17,7 @@ radius = 0.45
 height = 2.05
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_head"]
-radius = 0.32
+radius = 0.24
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_fight"]
 properties/0/path = NodePath(".:full")
@@ -86,16 +86,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="Head" type="Area3D" parent="Fabiano/Target"]
+editor_description = "Acompanha a cabeça do modelo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 
 [node name="Shape" type="CollisionShape3D" parent="Fabiano/Target/Head"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, 0)
 shape = SubResource("SphereShape3D_head")
 
-[node name="Blocks" type="Node3D" parent="Fabiano"]
-script = ExtResource("4_blocks")
+[node name="Flesh" type="Node3D" parent="Fabiano"]
+script = ExtResource("4_flesh")
 
 [node name="Shield" type="MeshInstance3D" parent="Fabiano"]
 script = ExtResource("5_ring")
