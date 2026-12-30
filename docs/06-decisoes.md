@@ -2197,4 +2197,10 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | D80-A | O modelo do Fabiano entra na versão seguinte à da luta, a v0.7.11 |
 | D81-A | A v0.7.11 sai só com o modelo; os sons dele e as caixas de energia vêm depois |
 | D82-Ok | Fazer de uma vez tudo o que falta para a entrega: sons, caixas, fuga, centro comercial e texturas. A parte cinemática (RF-75) sai do plano |
-| D83 | (proposto) Tudo isso num só PR e numa só versão, a v0.7.12, em vez de uma versão por peça (muda a D63-A). A v1.0.0 vem depois, com um OK separado |
+| D83-Ok | Tudo isso num só PR e numa só versão, a v0.7.12, em vez de uma versão por peça (muda a D63-A). A v1.0.0 vem depois, com um OK separado |
+| X311-1 | O cerco começa com o "Broken Siren", do Freesound |
+| X312-1 | A cerca elétrica do cerco usa o "Force Field Hum Loop", do Freesound |
+| X313-1 | O Fabiano surge com o "Deep Monster Roar", do Freesound |
+| X314-1 | A derrota dele usa o "dyingBeast", do Freesound |
+| X315-1 | A tela de vitória toca "Light at the End of the Tunnel", do Freesound |
+| D84-A | A v1.0.0 sai logo depois da v0.7.12, com o mesmo jogo |
