@@ -10,10 +10,18 @@ const GROUP := &"wall_weapons"
 ## The gun this wall sells, and the ammo of it.
 @export var weapon: WeaponRules.Weapon = WeaponRules.Weapon.DAILY
 
-@onready var _daily: Node3D = $Daily
-@onready var _sprint: Node3D = $Sprint
+## The gun on the board, for each one that a wall may sell (G52-Ok).
+@onready var _models: Dictionary[int, Node3D] = {
+	WeaponRules.Weapon.DAILY: $Daily,
+	WeaponRules.Weapon.SPRINT: $Sprint,
+	WeaponRules.Weapon.REVOLVER: $Revolver,
+	WeaponRules.Weapon.SMG: $Smg,
+	WeaponRules.Weapon.RIFLE: $Rifle,
+	WeaponRules.Weapon.DOUBLE_BARREL: $DoubleBarrel,
+	WeaponRules.Weapon.CROSSBOW: $Crossbow,
+}
 
 
 func _ready() -> void:
-	_daily.visible = weapon == WeaponRules.Weapon.DAILY
-	_sprint.visible = weapon == WeaponRules.Weapon.SPRINT
+	for sold in _models:
+		_models[sold].visible = sold == weapon

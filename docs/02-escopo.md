@@ -157,7 +157,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-73 | Texturas em tudo, em duas partes: madeira, metal, tecido e paredes; depois, o resto, com a ambientação | X249-Ok, X283-A, D68-A |
 | RF-74 | Kit médico: comprado num armário, levado consigo (1 por pessoa) e usado quando precisar | N264-C a N266-A, W95-A |
 | RF-76 | Caixa misteriosa que às vezes vem vazia e muda de lugar pelo mapa, e as máquinas espalhadas pelas regiões | N315-A, W112-A, W113-A |
-| RF-77 | Mais 8 armas, em duas versões de 4, que só saem na caixa misteriosa. As 4 primeiras: Trovão, Marimbondo, Sertão e Coice. As outras: Gavião, Britadeira, Ferrão e Rojão | G45-A a G51-A |
+| RF-77 | Mais 8 armas, em duas versões de 4, que saem na caixa misteriosa. As 4 primeiras: Trovão, Marimbondo, Sertão e Coice. As outras: Gavião, Britadeira, Ferrão e Rojão. Desde a rodada 175, as 4 primeiras e o Ferrão também ficam na parede | G45-A a G51-A, G52-Ok |
 | RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A, D71-A, N336-A a N350-A, X297-A, X299-A a X301-Ok |
 | RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
 | RF-80 | Uma habilidade ativa para cada classe, na tecla Q: raio de cura, barreira, torreta e grito de guerra | E25-A, E26-A, K25-A a K29-A, H63-A a H69-A, H70-Ok, H71-A, H72-A, D69-A, D70-A, N317-A a N335-A, X291-A a X296-A |

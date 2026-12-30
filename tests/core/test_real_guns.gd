@@ -1,6 +1,7 @@
 extends GutTest
-## Tests for the guns that only come from the box: their values in game/core/weapon_rules.gd (G47-A,
-## G50-A), and what the shots of the ones with bullets show, in game/core/bullet_rules.gd (G46-A).
+## Tests for the guns with plain bullets, arrows and grenades: their values in
+## game/core/weapon_rules.gd (G47-A, G50-A, G52-Ok), and what the shots of the ones with
+## bullets show, in game/core/bullet_rules.gd (G46-A).
 
 const REVOLVER := WeaponRules.Weapon.REVOLVER
 const SMG := WeaponRules.Weapon.SMG
@@ -58,8 +59,17 @@ func test_which_ones_fire_while_the_button_is_held() -> void:
 		assert_eq(WeaponRules.is_automatic(gun), held, WeaponRules.weapon_name(gun))
 
 
-func test_no_wall_sells_them() -> void:
-	for gun in ALL:
+func test_the_prices_of_the_ones_on_a_wall() -> void:  # G52-Ok
+	var prices := {REVOLVER: 1000, SMG: 1000, DOUBLE: 1500, CROSSBOW: 1750, RIFLE: 2000}
+	for gun: int in prices:
+		assert_eq(WeaponRules.price(gun, []), prices[gun])
+		assert_eq(WeaponRules.price(gun, [gun]), prices[gun] * 2 / 5, "the ammo")
+
+
+func test_no_wall_sells_the_ones_only_of_the_box() -> void:  # G52-Ok
+	var deploy := WeaponRules.Weapon.DEPLOY
+	var deadline := WeaponRules.Weapon.DEADLINE
+	for gun: int in [SNIPER, HEAVY, LAUNCHER, deploy, deadline]:
 		assert_eq(WeaponRules.price(gun, []), 0)
 
 

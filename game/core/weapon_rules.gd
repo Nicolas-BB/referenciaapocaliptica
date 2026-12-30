@@ -4,10 +4,11 @@ extends RefCounted
 ## guns of the wall, Daily and Sprint (G12-A, G13-A), with their prices (G14-A), and the two
 ## of the mystery box (G38-A): the megaphone, Deploy (N164-A), and the scanner, Deadline (N169-A).
 ## On the screen they have plain names, "Escopeta", "Metralhadora", "Megafone" and "Leitor a Laser"
-## (X257); the code keeps the first ones. The four guns with real bullets, "Trovão", "Marimbondo",
-## "Sertão" and "Coice", also come only from the box (G46-A, G47-A, G48-A), and so do the four after
-## them (G50-A): "Gavião", with a scope, "Britadeira", heavy to carry, "Ferrão", a crossbow whose
-## arrow goes through zombies, and "Rojão", whose grenades burst ([GrenadeRules]).
+## (X257); the code keeps the first ones. Then come four guns with real bullets, "Trovão",
+## "Marimbondo", "Sertão" and "Coice" (G46-A, G47-A), and four more (G50-A): "Gavião", with a scope,
+## "Britadeira", heavy to carry, "Ferrão", a crossbow whose arrow goes through zombies, and "Rojão",
+## whose grenades burst ([GrenadeRules]). The first four and the "Ferrão" are also on walls; the
+## others, the megaphone and the scanner only come from the box (G52-Ok).
 ## The PC that shoots counts ammo, rate and spread; the server applies the damage (L12-A).
 ## The values are proposed, to be tuned by playing.
 
@@ -48,7 +49,7 @@ const UPGRADED := 100  # added to the number of a gun that went through the mach
 
 ## The values of each gun. "pellets" is how many lines one shot traces (the Daily spreads 8);
 ## "damage" is per line. An automatic gun fires while the button is held. "article" goes before
-## the name in the texts. The Deploy and the Deadline are not on the wall: no price (G38-A).
+## the name in the texts. The ones that no wall sells have no price (G38-A, G52-Ok).
 const STATS := {
 	Weapon.PISTOL:
 	{
@@ -143,8 +144,8 @@ const STATS := {
 		"reload": 2.4,
 		"hip_spread": 2.0,
 		"aim_spread": 0.0,
-		"price": 0,
-		"ammo_price": 0,
+		"price": 1000,  # G52-Ok, as the ones of the next four with a price
+		"ammo_price": 400,
 	},
 	Weapon.SMG:
 	{
@@ -159,8 +160,8 @@ const STATS := {
 		"reload": 1.8,
 		"hip_spread": 3.0,
 		"aim_spread": 1.0,
-		"price": 0,
-		"ammo_price": 0,
+		"price": 1000,
+		"ammo_price": 400,
 	},
 	Weapon.RIFLE:
 	{
@@ -175,8 +176,8 @@ const STATS := {
 		"reload": 2.2,
 		"hip_spread": 3.0,
 		"aim_spread": 0.0,
-		"price": 0,
-		"ammo_price": 0,
+		"price": 2000,
+		"ammo_price": 800,
 	},
 	Weapon.DOUBLE_BARREL:
 	{
@@ -191,8 +192,8 @@ const STATS := {
 		"reload": 2.2,
 		"hip_spread": 7.0,
 		"aim_spread": 5.0,
-		"price": 0,
-		"ammo_price": 0,
+		"price": 1500,
+		"ammo_price": 600,
 	},
 	Weapon.SNIPER:
 	{
@@ -239,8 +240,8 @@ const STATS := {
 		"reload": 1.5,
 		"hip_spread": 2.0,
 		"aim_spread": 0.0,
-		"price": 0,
-		"ammo_price": 0,
+		"price": 1750,
+		"ammo_price": 700,
 	},
 	Weapon.LAUNCHER:
 	{

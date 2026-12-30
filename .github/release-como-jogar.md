@@ -54,6 +54,20 @@ Cada um começa com R$ 500 e ganha mais acertando e matando zumbis (mais ainda c
 
 A porta da copa (R$ 1.500) leva à escada, à recepção e à rua. Na rua não há tábuas: os zumbis saem do chão perto de você.
 
+### Armas na parede
+
+| Arma | Preço | Onde |
+|---|---|---|
+| Escopeta | R$ 750 | Escritório, recepção, loja do posto e loja de ferragens |
+| Trovão | R$ 1.000 | Loja do posto e loja de brinquedos |
+| Marimbondo | R$ 1.000 | Recepção e corredor norte da Central de Dados |
+| Metralhadora | R$ 1.250 | Escritório, Central de Dados e loja de pesca e caça |
+| Coice | R$ 1.500 | Lado de fora da loja do posto e lanchonete |
+| Ferrão | R$ 1.750 | Praça da Torre Eiffel, na parede do lado do pet shop |
+| Sertão | R$ 2.000 | Corredor sul da Central de Dados |
+
+A lanchonete, a praça e as lojas de ferragens, de brinquedos e de pesca e caça ficam no centro comercial.
+
 ### Ônibus
 
 Na rua, o ônibus leva o grupo de graça ao **posto de gasolina**, à **Central de Dados** e ao **centro comercial**, sempre nessa ordem. Para entrar, é só andar para dentro. No painel da frente, um toque no **E** faz ele buzinar e sair em 5 s; outro toque cancela. Ficou para trás? Com a luz do botão da parada **verde**, aperte **E** para chamá-lo; amarela, ele já vem; vermelha, está em viagem para outro lugar. Também dá para ir a pé, pela estrada ou cortando caminho pelo milharal.
@@ -68,7 +82,7 @@ Durante a viagem, alguns zumbis se penduram nas janelas e entram pelas portas. O
 
 ### Caixa e power-ups
 
-A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Além da Escopeta e da Metralhadora, estas armas só saem nela:
+A **caixa misteriosa** sorteia uma arma: pague com **E**, espere o sorteio e aperte **E** de novo para pegar. Procure o facho de luz dourado no céu: ela está embaixo dele. Às vezes a caixa vem vazia: o dinheiro volta, e ela aparece em outro lugar do mapa. Ela sorteia as armas da parede e mais cinco, que só saem nela: **Gavião, Britadeira, Rojão, Megafone e Leitor a Laser**.
 
 | Arma | Como é |
 |---|---|

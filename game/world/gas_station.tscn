@@ -503,6 +503,16 @@ omni_range = 11.0
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, -1.5)
 weapon = 1
 
+[node name="Revolver" parent="." instance=ExtResource("3_wall_weapon")]
+editor_description = "Dentro da loja, atrás da prateleira."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.7, 0, -4.7)
+weapon = 5
+
+[node name="DoubleBarrel" parent="." instance=ExtResource("3_wall_weapon")]
+editor_description = "Do lado de fora da loja, na parede do lado."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 0, 5)
+weapon = 8
+
 [node name="MedkitCabinet" parent="." instance=ExtResource("14_medkit_cabinet")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41.7, 0, 0.8)
 
