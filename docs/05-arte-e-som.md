@@ -147,6 +147,8 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
   - **Carros** (X305-A) em três tipos, pequeno, perua e picape, com a ferrugem do ônibus. Trocam os blocos cinza da rua, do túnel e do centro comercial, nos mesmos lugares. Não copiam nenhum modelo de verdade.
   - **Sombra da lua mais leve** (X306-A): o desenho dela passou de 4096 para 2048 pontos de lado. No PC de desenvolvimento, a 1920 × 1080, isso rendeu 7 a 8 FPS na rua do escritório e no centro comercial. Na rua, as peças novas gastam de 3 a 8, e o FPS no mesmo ponto foi de 121 para 124.
 - **Centro comercial** (W98-A, X273-A), no lugar do shopping da v0.5.20: um calçadão a céu aberto, com 22 lojas de tipos variados, cada uma com cor, letreiro (o tipo da loja e, embaixo, um nome inventado, W108-A) e toldo próprios, e os objetos do que ela vende: pães e bolos, remédios, roupas em cabides, vasos de flores, lanches, cadeiras de barbeiro, livros, sapatos, colares, óculos, casinhas de cachorro, sofá, televisões, cadernos, ursos, perfumes, balões, ferramentas, violões, caixas térmicas, bolas e máquinas de lavar. As 6 abertas têm balcão e caixa registradora. A praça copia as de Ivaiporã (rodada 145): a Torre Eiffel com fios de luz dourada, o chafariz, os canteiros redondos com banco de madeira, os postes verdes de dois globos e os bancos de ferro com vasos verde-água. O portal da estrada é azul acinzentado, com o arco e os pilares inclinados do real. Debaixo da torre fica o palco com uma torre de caixas de som. Com o som ligado, uma luz passa devagar do rosa ao laranja e anéis saem do palco pelo chão, um a cada 1,4 s, sem piscar.
+  - **As paredes lisas** (W121-A, v0.7.12): nas duas que dão para a rua do ônibus, uma vitrine fechada com porta de enrolar enferrujada ("Chaveiro · volto já" e "Aluga-se este ponto"), cartazes e as pichações "Socorro" e "Não durma"; na da praça, cartazes e "Eles voltam". (textos propostos)
+  - **O calçadão** (W121-A, v0.7.12): mesas com guarda-sol listrado e uma cadeira caída, um carrinho de pipoca ainda com pipoca, lixeiras cheias, bandeirinhas que balançam com o vento e mato nas frestas do piso. Tudo por código.
 - **A beira da estrada** (W107-A) copia quatro lugares de Ivaiporã, com formas simples: o torii da Praça do Japão, o lago do Jardim Botânico com os pedalinhos de cisne brancos e verdes, a araucária do trevo e a igreja de tijolo com o telhado que sobe em curva até a frente. Cada um tem luz própria, para aparecer na névoa. A igreja não leva nome.
 - **O ponto de ônibus** (v0.7.2, W116-A) é a mesma peça nas quatro paradas, feita por código (X303-A) a partir de uma foto do usuário, que fica fora do repositório: 3 pilares largos de metal preto, nervuras curvas que sobem para o lado da rua, cobertura de vidro azul, painéis de vidro fosco com moldura preta e dois bancos compridos. As duas lâmpadas só brilham, sem iluminar em volta, para poupar os PCs fracos (proposto). Os vidros seguram pessoas e zumbis, mas os tiros passam (proposto). A chuva não cai embaixo dele.
 - **Sem piadas de programação** (X256-B): os textos do cenário servem para qualquer pessoa.
@@ -169,6 +171,8 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **Relevo:** só a madeira das tábuas e a da porta padrão têm a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
 - **As tábuas** das barricadas têm três tons, para não ficarem iguais (proposto).
 - **Peso:** no PC de desenvolvimento, o FPS não mudou, e a memória de vídeo subiu de 300 para 302 MB.
+
+**A segunda parte** (v0.7.12, D68-A) usa as mesmas imagens no que ainda era liso: todas as lojas do centro comercial, a igreja e o telhado dela, o portal, o torii, a Torre Eiffel, os prédios da rua do escritório, os painéis das armadilhas, a maleta do kit médico e o quadro das armas na parede. Continuam lisos, de propósito, o vidro, as telas, a louça, o plástico e as peças quase pretas, em que a textura não apareceria.
 
 **O chão a céu aberto** (v0.7.2, X302-A) usa outras seis, do mesmo site e também em CC0, com 1024 × 1024 pontos e compactadas (D65-A):
 
@@ -203,7 +207,13 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **As animações:** andar e correr vêm do arquivo do usuário. As outras (parado, começo da fase, preparo da corrida, tontura, levantar e arremessar, choque e tapa) são feitas por código em `game/dev/fabiano/build_clips.gd`, que grava `assets/zombie/fabiano_clips.res`. (proposto)
 - **Derrotado**, o corpo cai mole, como o dos zumbis. (proposto)
 - **O que ele arremessa** é um pedaço do concreto da torre, feito por código. (proposto)
-- As 3 caixas de energia ainda são blocos cinza, e os sons são os que o jogo já tinha.
+- **As 3 caixas de energia** (v0.7.12, X308-A) são armários elétricos de metal enferrujado, feitos por código: base de concreto, grades, uma bobina e isoladores em cima e um triângulo de aviso na porta. Quebrada, a porta abre e mostra os fusíveis. (proposto)
+- **Os sons** são do Freesound, um para cada coisa: surgir, preparar a corrida, bater na parede, arremessar, pedra caindo, choque, escudo caindo e voltando, caixa quebrando e a derrota.
+
+## Fuga e tela de vitória (E24-A)
+
+- **Sem cena pronta:** o jogador vai dentro do ônibus, olhando para onde quiser, e a tela escurece no túnel (D82-Ok).
+- **A tela de vitória** tem as letras e cores da de fim de jogo, com o título em dourado e uma música calma. (proposto)
 
 ## Objetos do Fabiano e pistas (X308-A)
 
@@ -452,6 +462,17 @@ O repositório é público, então:
 | Objeto guardado na caixa | `keepsake_put.ogg` | [881277 · Short Circuit](https://freesound.org/s/881277/) (X310-1) | Qvantor | CC0 |
 | Começo do cerco na torre | `siege_start.ogg` | [522069 · Broken Siren](https://freesound.org/s/522069/) (provisório, X311) | DRFX | CC0 |
 | Cerca elétrica do cerco | `electric_fence.ogg` | [883854 · Force Field Hum Loop](https://freesound.org/s/883854/) (em loop; provisório, X312) | Qvantor | CC0 |
+| Fabiano surgindo e no fim de cada fase | `fabiano_rise.ogg` | [207745 · Deep Monster Roar.wav](https://freesound.org/s/207745/) (provisório, X313) | MisterSegev | CC BY 4.0 |
+| Fabiano preparando a corrida | `fabiano_charge.ogg` | [676482 · Beast 9](https://freesound.org/s/676482/) (proposto) | NearTheAtmoshphere | CC0 |
+| Fabiano batendo na torre ou na cerca | `fabiano_crash.ogg` | [879268 · Heavy Slam Impact](https://freesound.org/s/879268/) (proposto) | Qvantor | CC0 |
+| Tapa e arremesso do Fabiano | `fabiano_swing.ogg` | [475135 · FX - Swoosh - Low Pitch](https://freesound.org/s/475135/) (proposto) | bolkmar | CC0 |
+| Pedra do Fabiano caindo | `fabiano_rock.ogg` | [522099 · Concrete SMASH 2](https://freesound.org/s/522099/) (proposto) | magnuswaker | CC0 |
+| Choque do Fabiano | `fabiano_shock.ogg` | [881273 · Electric Shock Buzz](https://freesound.org/s/881273/) (proposto) | Qvantor | CC0 |
+| Escudo do Fabiano caindo | `shield_down.ogg` | [886834 · Big Switch Off with Hum](https://freesound.org/s/886834/) (proposto) | Qvantor | CC0 |
+| Escudo do Fabiano voltando | `shield_up.ogg` | [886823 · Force Field Power Up](https://freesound.org/s/886823/) (proposto) | Qvantor | CC0 |
+| Caixa de energia quebrando | `power_box_break.ogg` | [427258 · 22) Electric explosion](https://freesound.org/s/427258/) (proposto) | GET_Accel | CC BY 3.0 |
+| Fabiano derrotado | `fabiano_death.ogg` | [734841 · dyingBeast](https://freesound.org/s/734841/) (provisório, X314) | QuantumFellow | CC0 |
+| Tela de vitória | `assets/music/victory.ogg` | [750922 · Light at the End of the Tunnel](https://freesound.org/s/750922/) (provisório, X315) | qubodup | CC BY 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |

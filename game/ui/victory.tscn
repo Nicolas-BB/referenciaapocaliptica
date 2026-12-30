@@ -30,6 +30,7 @@ theme_override_constants/separation = 12
 [node name="Title" type="Label" parent="Content"]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
+theme_override_colors/font_color = Color(1, 0.78, 0.2, 1)
 theme_override_font_sizes/font_size = 96
 text = "VOCÊS ESCAPARAM"
 horizontal_alignment = 1

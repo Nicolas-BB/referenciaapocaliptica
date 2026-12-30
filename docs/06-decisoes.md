@@ -1909,15 +1909,17 @@ O usuário também pediu que o jogo todo (cenas, armas, jogo de câmera) seja ci
 
 O efeito vem de movimento, luz e cor, por causa dos PCs fracos (RNF-01), e nenhuma cena tira o controle no meio de um tiroteio.
 
+**Retirado em 2026-12-30** (D82-Ok): o que está riscado aqui não será feito.
+
 | Código | Decisão |
 |---|---|
-| X279-A | Mãos segurando a arma e uma recarga visível para cada uma |
-| X280-A | Cada arma tem um coice próprio, balança atrasada quando o jogador vira e se mexe quando ele cai de um pulo |
-| H60-A | Câmera discreta: coice nos tiros, tremor perto de explosões, baque ao cair e solavanco ao levar dano. Desliga junto com "Balanço da câmera" |
-| H61-A | Cores mais trabalhadas e bordas um pouco escuras, com opção de desligar |
-| W109-A | Cinco cenas curtas, de 3 a 8 s: começo da partida, Fabiano surgindo, Fabiano derrotado, fuga no ônibus e todos caídos |
-| W110-A | Durante a cena, os zumbis congelam e ninguém leva dano. Ela pula se todos apertarem uma tecla |
-| H62-A | Câmera lenta só no golpe final no Fabiano |
+| X279-A | ~~Mãos segurando a arma e uma recarga visível para cada uma~~ |
+| X280-A | ~~Cada arma tem um coice próprio, balança atrasada quando o jogador vira e se mexe quando ele cai de um pulo~~ |
+| H60-A | ~~Câmera discreta: coice nos tiros, tremor perto de explosões, baque ao cair e solavanco ao levar dano. Desliga junto com "Balanço da câmera"~~ |
+| H61-A | ~~Cores mais trabalhadas e bordas um pouco escuras, com opção de desligar~~ |
+| W109-A | ~~Cinco cenas curtas, de 3 a 8 s: começo da partida, Fabiano surgindo, Fabiano derrotado, fuga no ônibus e todos caídos~~ |
+| W110-A | ~~Durante a cena, os zumbis congelam e ninguém leva dano. Ela pula se todos apertarem uma tecla~~ |
+| H62-A | ~~Câmera lenta só no golpe final no Fabiano~~ |
 | X281-A | O usuário gera na Meshy os objetos vistos de perto que ainda são blocos: caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. O agente cuida do cenário, com texturas e acabamento (RF-73) |
 | D64-A | Depois da v0.7.0 e antes do Fabiano, em versões pequenas: armas, câmera e imagem, modelos e texturas. As cenas entram com cada parte do M8 |
 
@@ -2187,3 +2189,12 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | N368-A | Os eliminados voltam no começo da fase seguinte, perto da torre |
 | H74-A | Barra no alto da tela, com "FABIANO", em 3 partes: azul com o escudo, vermelha quando os tiros valem |
 | D79-A | Nesta versão, a luta inteira com um boneco de blocos cinza e sons que já existem. O modelo, os sons e as cenas curtas vêm na versão seguinte |
+
+## Rodada 172 · O que falta para a entrega (M8, 2026-12-30)
+
+| Código | Decisão |
+|---|---|
+| D80-A | O modelo do Fabiano entra na versão seguinte à da luta, a v0.7.11 |
+| D81-A | A v0.7.11 sai só com o modelo; os sons dele e as caixas de energia vêm depois |
+| D82-Ok | Fazer de uma vez tudo o que falta para a entrega: sons, caixas, fuga, centro comercial e texturas. A parte cinemática (RF-75) sai do plano |
+| D83 | (proposto) Tudo isso num só PR e numa só versão, a v0.7.12, em vez de uma versão por peça (muda a D63-A). A v1.0.0 vem depois, com um OK separado |

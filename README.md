@@ -84,6 +84,17 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [Short Circuit](https://freesound.org/s/881277/), de Qvantor (CC0): um objeto guardado na caixa da torre
 - [Broken Siren](https://freesound.org/s/522069/), de DRFX (CC0): o começo do cerco na torre
 - [Force Field Hum Loop](https://freesound.org/s/883854/), de Qvantor (CC0): a cerca elétrica do cerco
+- [Deep Monster Roar.wav](https://freesound.org/s/207745/), de MisterSegev ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): o Fabiano surgindo
+- [Beast 9](https://freesound.org/s/676482/), de NearTheAtmoshphere (CC0): o Fabiano preparando a corrida
+- [Heavy Slam Impact](https://freesound.org/s/879268/), de Qvantor (CC0): o Fabiano batendo na torre ou na cerca
+- [FX - Swoosh - Low Pitch](https://freesound.org/s/475135/), de bolkmar (CC0): o tapa e o arremesso dele
+- [Concrete SMASH 2](https://freesound.org/s/522099/), de magnuswaker (CC0): a pedra caindo
+- [Electric Shock Buzz](https://freesound.org/s/881273/), de Qvantor (CC0): o choque dele
+- [Big Switch Off with Hum](https://freesound.org/s/886834/), de Qvantor (CC0): o escudo dele caindo
+- [Force Field Power Up](https://freesound.org/s/886823/), de Qvantor (CC0): o escudo dele voltando
+- [22) Electric explosion](https://freesound.org/s/427258/), de GET_Accel ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)): uma caixa de energia quebrando
+- [dyingBeast](https://freesound.org/s/734841/), de QuantumFellow (CC0): o Fabiano derrotado
+- [Light at the End of the Tunnel](https://freesound.org/s/750922/), de qubodup ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a música da tela de vitória
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu
