@@ -23,9 +23,14 @@ func has(point: Vector3) -> bool:
 ## Server only: a free place near [param player] for a zombie to come out, or [constant
 ## Vector3.INF] when none of the ones tried is good. The navigation map tells the free ground from
 ## the cars and the walls. A place under a roof, or inside the bus, does not count (W59-A). With a
-## [param den], the place is beside it, for the pack to come out together (N345-A).
+## [param den], the place is beside it, for the pack to come out together (N345-A). During a
+## [param siege], it is always inside the fence (N355-A).
 func rise_point(
-	player: Vector3, players: Array[Vector3], zombies: Array[Vector3], den := Vector3.INF
+	player: Vector3,
+	players: Array[Vector3],
+	zombies: Array[Vector3],
+	den := Vector3.INF,
+	siege: Siege = null
 ) -> Vector3:
 	var map := get_world_3d().navigation_map
 	var points: Array[Vector3] = []
@@ -36,7 +41,7 @@ func rise_point(
 			else RiseRules.beside(den, randf(), randf())
 		)
 		point.y = global_position.y
-		if not has(point):
+		if not has(point) or (siege != null and not siege.has(point, SiegeRules.RISE_EDGE)):
 			continue
 		var ground := NavigationServer3D.map_get_closest_point(map, point)
 		var free := Vector2(ground.x - point.x, ground.z - point.z).length() <= MAP_SLACK

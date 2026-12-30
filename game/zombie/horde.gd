@@ -12,7 +12,8 @@ extends Node
 ## of the players (N204-A), and out of the ground in an [OpenArea] (N208-A). Some climb into the bus
 ## on its way (N203-A), taken from the same wave (N216-A). It pays the boards put
 ## back, up to a limit in each wave (G18-A), and makes every barricade whole again at a new
-## match (N34-A). It also draws the waves with rain, for the [Storm] (W67-A). The spawner creates
+## match (N34-A). It also draws the waves with rain, for the [Storm] (W67-A). During a [Siege] the
+## wave waits, and the zombies only come inside its fence (N355-A). The spawner creates
 ## each zombie on every PC, the ones that join later included, and the Synchronizer node sends the
 ## wave and the pause to every PC when they change.
 
@@ -38,6 +39,7 @@ var _halted := false  # true during the end screen (N17-A)
 var _fighting := false  # true during a wave, false during the pause
 var _pause_left := 0.0
 var _to_spawn: Array[ZombieKinds.Kind] = []  # the zombies of the wave still to appear
+var _held: Array[ZombieKinds.Kind] = []  # the same, waiting for the end of a siege (N355-A)
 var _spawn_wait := 0.0  # s until the next zombie may appear
 var _in_pack := false  # true from the first one of a pack to the last one (N345-A)
 var _prey: Player = null  # the player the whole pack comes for
@@ -68,6 +70,11 @@ func open() -> void:
 	for barricade: Barricade in get_tree().get_nodes_in_group(Barricade.GROUP):
 		if not barricade.rebuilt.is_connected(_on_board_rebuilt):
 			barricade.rebuilt.connect(_on_board_rebuilt)
+	for siege: Siege in get_tree().get_nodes_in_group(Siege.GROUP):
+		if not siege.begun.is_connected(_begin_siege):
+			siege.begun.connect(_begin_siege)
+			siege.won.connect(_win_siege)
+			siege.ended.connect(_end_siege)
 	set_physics_process(true)
 
 
@@ -98,11 +105,15 @@ func _physics_process(delta: float) -> void:
 		_clear()
 	if not _active:
 		return
-	if _fighting:
+	var siege := Siege.running(get_tree())
+	if siege != null:
+		_besiege(delta, siege)
+	elif _fighting:
 		_fight(delta)
 	else:
 		_count_pause(delta)
-	_send_aboard(delta)
+	if siege == null:
+		_send_aboard(delta)
 	_fog_pack.work(delta, players.get_children(), zombies.get_children(), _spawn_in_fog)
 	_time_to_retarget -= delta
 	if _time_to_retarget <= 0.0:
@@ -155,6 +166,9 @@ func _clear() -> void:
 	_active = false
 	_fighting = false
 	_to_spawn.clear()
+	_held.clear()
+	for siege: Siege in get_tree().get_nodes_in_group(Siege.GROUP):
+		siege.clear()
 	_fog_pack.clear()
 	wave = 0
 	pause_seconds = 0
@@ -194,6 +208,11 @@ func _fight(delta: float) -> void:
 	if _to_spawn.is_empty() and alive.is_empty():
 		_end_wave()
 		return
+	_send_next(delta, alive)
+
+
+## The next zombie, or the next pack, when there is room for it.
+func _send_next(delta: float, alive: Array[Node3D]) -> void:
 	if PowerUps.photo_on(get_tree()):
 		return  # nobody comes in during the photo (N186-A)
 	_spawn_wait -= delta
@@ -210,6 +229,53 @@ func _fight(delta: float) -> void:
 		return
 	_leave_pack()
 	_spawn_wait = WaveRules.SPAWN_INTERVAL
+
+
+## The [Siege] started: the wave waits (N355-A), with its zombies outside the fence back in the
+## queue, as if they had not come yet. The ones already inside stay. A pause starts over.
+func _begin_siege() -> void:
+	var siege := Siege.running(get_tree())
+	_held = _to_spawn.duplicate()
+	for zombie: Zombie in _alive_zombies():
+		if not siege.has(zombie.global_position):
+			_held.push_front(zombie.kind)
+			zombie.queue_free()
+	_to_spawn.clear()
+	_spawn_wait = 0.0
+	_leave_pack()
+	if not _fighting:
+		_begin_pause()
+
+
+## The zombies of the siege have the strength of the wave (N307-A), and never run out.
+func _besiege(delta: float, siege: Siege) -> void:
+	if siege.phase != SiegeRules.Phase.FIGHT:
+		return
+	if _to_spawn.is_empty():
+		_to_spawn = ZombieKinds.lineup(wave, players.get_child_count())
+	_send_next(delta, _alive_zombies())
+
+
+## The time of the siege is over: the zombies inside die at once, paying nobody and with no burst,
+## and the spectators come back by the tower (N356-A).
+func _win_siege() -> void:
+	var siege := Siege.running(get_tree())
+	_to_spawn.clear()
+	for zombie: Zombie in _alive_zombies():
+		zombie.take_damage(zombie.health, false)
+	_bring_back_spectators(
+		func(player: Player) -> Transform3D: return siege.comeback_place(player.slot)
+	)
+
+
+## The fence is open: the wave goes on from where it was. With nobody left inside, the zombies of
+## the siege go away.
+func _end_siege() -> void:
+	for zombie: Zombie in _alive_zombies():
+		zombie.queue_free()
+	_to_spawn = _held.duplicate()
+	_held.clear()
+	_leave_pack()
 
 
 func _leave_pack() -> void:
@@ -273,10 +339,17 @@ func _end_wave() -> void:
 	wave += 1
 	_begin_pause()
 	var colleague := _first_standing()
+	_bring_back_spectators(
+		func(player: Player) -> Transform3D: return _comeback_place(player, colleague)
+	)
+
+
+## [param place] tells where each one comes back.
+func _bring_back_spectators(place: Callable) -> void:
 	for player: Player in players.get_children():
 		if player.health.state == DownRules.State.SPECTATOR:
 			player.health.reset()
-			player.respawn(_comeback_place(player, colleague))
+			player.respawn(place.call(player))
 
 
 func _first_standing() -> Player:
@@ -343,7 +416,9 @@ func _spawn_zombie(kind: ZombieKinds.Kind, alive: Array[Node3D]) -> bool:
 	var data := _package(kind)
 	for area: OpenArea in get_tree().get_nodes_in_group(OpenArea.GROUP):
 		if area.has(player):
-			data.position = area.rise_point(player, _player_positions(), zombie_positions, _den)
+			data.position = area.rise_point(
+				player, _player_positions(), zombie_positions, _den, Siege.running(get_tree())
+			)
 			if data.position == Vector3.INF:
 				_den = Vector3.INF  # no room left beside the first one: anywhere near the player
 				return false
@@ -376,8 +451,12 @@ func _package(kind: ZombieKinds.Kind) -> Dictionary:
 func _drawn_player() -> Player:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	var leaving := bus != null and bus.trip.is_moving()
+	var siege := Siege.running(get_tree())
 	var on_foot := players.get_children().filter(
-		func(player: Player) -> bool: return not (leaving and player.riding)
+		func(player: Player) -> bool:
+			if siege != null and not siege.has(player.global_position):
+				return false
+			return not (leaving and player.riding)
 	)
 	var standing := on_foot.filter(func(player: Player) -> bool: return player.health.is_standing())
 	var drawn: Array[Node] = on_foot if standing.is_empty() else standing
@@ -454,9 +533,10 @@ func _bring_back_far_ones() -> void:
 func _retarget() -> void:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	var on_the_way := bus != null and bus.trip.is_moving()
+	var siege := Siege.running(get_tree())
 	var standing: Array[Player] = []
 	for player: Player in players.get_children():
-		if player.health.is_standing():
+		if player.health.is_standing() and (siege == null or siege.has(player.global_position)):
 			standing.append(player)
 	var riders := _riders()
 	for zombie: Zombie in zombies.get_children():

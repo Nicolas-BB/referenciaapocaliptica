@@ -159,7 +159,7 @@ func _offer(delta: float) -> void:
 		return
 	var carried := holders.count(player.name.to_int())
 	var index := KeepsakeRules.closest(holders, places, to_local(player.global_position))
-	var by_box := _is_by(player)
+	var by_box := _is_by(player) and not KeepsakeRules.is_full(holders)  # then it is the Siege
 	if index < 0 and not by_box:
 		return
 	var asks := index >= 0 or carried > 0

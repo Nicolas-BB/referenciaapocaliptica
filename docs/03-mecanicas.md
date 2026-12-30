@@ -1387,9 +1387,25 @@ As contas ficam em `game/core/haunt_rules.gd`, com testes no GUT.
 | Caixa | Um toque no E, a até 2 m, guarda tudo o que a pessoa tem. Não dá para tirar | N354-A; o resto é (proposto) |
 | Gato guia | Não ajuda | E27-A |
 
-**O cerco** (v0.7.9, ainda não feito). Com a caixa completa, alguém aperta E quando o grupo estiver pronto, com todos os que estão de pé dentro da cerca (N354-A). A contagem de ondas para, e os zumbis saem do chão lá dentro por 60 s, valendo dinheiro (N355-A, N307-A). Quem for eliminado volta quando o cerco acaba; se todos caírem, é fim de jogo (N356-A). Enquanto a luta não existir, o fantasma aparece no meio da torre, some, a cerca abre e as ondas voltam (N357-A).
+**O cerco** (v0.7.9). Com a caixa completa, o grupo defende a torre até o Fabiano surgir (N298-A).
 
-As contas ficam em `game/core/keepsake_rules.gd`, com testes no GUT.
+| O quê | Valor | Decisão |
+|---|---|---|
+| Começo | Um toque no E na caixa, "Ligar a caixa", com todos os que estão de pé dentro da cerca. Se faltar alguém, o texto avisa | N354-A; os textos são (proposto) |
+| Cerca | Fecha com eletricidade, também nas aberturas das trilhas e nos painéis caídos. Ninguém passa, nem zumbi; os tiros passam. Encostar nela não machuca | N299-A; o resto é (proposto) |
+| Tempo | 60 s, no alto da tela de todos, com "RESISTA" | N307-A; o texto é (proposto) |
+| Zumbis | Saem do chão dentro da cerca, sem parar, com a força, os tipos e o limite de vivos da onda atual. Valem dinheiro | N307-A, N355-A |
+| Onda atual | Espera. Os zumbis dela que estavam fora da cerca voltam para a fila e aparecem depois. Na pausa, a contagem recomeça do início | N355-A; o resto é (proposto) |
+| Eliminados | Voltam perto da torre, quando os 60 s acabam | N356-A; o lugar é (proposto) |
+| Todos caídos | Fim de jogo | N356-A |
+| Só resta de pé quem está fora (entrou no meio) | A cerca abre, a onda continua, e dá para tentar de novo | (proposto) |
+| Fim | 3 raios descem pela torre em 3 s. O primeiro mata os zumbis de dentro, sem dinheiro. Com o último, o fantasma surge no meio e fica 3,4 s. A cerca abre 7 s depois do primeiro raio | N357-A; os tempos são (proposto) |
+| Luz piscando | Os raios vêm a cada 1,4 s, abaixo do limite de 3 clarões por segundo. Com a opção desligada, só se ouvem os trovões. A cerca se move, mas não pisca | (proposto) |
+| Repetir | Só na próxima partida | (proposto) |
+
+O fantasma não aparece em outro lugar durante o cerco. Quando a luta existir (RF-35), ela entra no lugar do fim.
+
+As contas ficam em `game/core/keepsake_rules.gd` e `game/core/siege_rules.gd`, com testes no GUT.
 
 ## Mapa cinza (M1)
 

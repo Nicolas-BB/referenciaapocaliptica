@@ -140,6 +140,9 @@ game/world/keepsake_box.tscn o puzzle secreto: a caixa no pé da torre, os 3 obj
 game/world/keepsake_place.gd um lugar onde um objeto pode estar, com os pontos e o desenho da pista
 game/world/clue_screen.tscn a tela de um monitor que mostra uma pista
 game/core/keepsake_rules.gd as regras dos objetos: o sorteio, o alcance, os nomes e os textos
+game/world/siege.tscn       o cerco na torre: a parede da cerca, o tempo na tela e o fim, com os raios (tower_bolt.gd)
+game/world/electric_ring.gd a eletricidade na cerca, com o sombreador (electric_ring.gdshader)
+game/core/siege_rules.gd    as regras do cerco: quem precisa estar dentro, os tempos, os raios e onde os eliminados voltam
 game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
 game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
@@ -594,6 +597,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O fantasma do Fabiano** (`FabianoGhost`) também é um só, na cena principal, e não conhece o mapa. O servidor sorteia um jogador e até 40 lugares à frente dele, e fica com o primeiro que tem chão, está no mesmo andar e à vista. Os outros PCs só recebem o lugar e se ele está lá; aparecer, sumir, o som e o olhar são feitos em cada PC. A pose é feita por código (`FabianoBody`), e nada nele tem colisão.
 - **O puzzle secreto** (`KeepsakeBox`) também não conhece o mapa: acha pelos grupos o armário de rede, os lugares (`KeepsakePlace`) e as telas (`ClueScreen`). Um mapa novo só precisa de 3 ou mais lugares, cada um com um número diferente. Não é um `RegionPuzzle`: não acende luz de parada, não paga prêmio e o gato não o segue.
 - **O que vai pela rede no puzzle secreto** são três listas, uma posição para cada objeto: o lugar sorteado, onde ele está no chão e quem o tem. Vazias, a internet ainda não voltou. Telas, ícones, luzes e sons saem delas em cada PC, por isso quem entra no meio da partida vê tudo certo.
+- **O cerco** (`Siege`) também não conhece o mapa: só precisa da caixa e do raio da cerca. O servidor decide a fase e os segundos, que são tudo o que vai pela rede, além de um aviso para cada raio. A `Horde` escuta três sinais dele (começou, venceu, abriu), guarda a fila da onda e, enquanto isso, sorteia lugares só dentro do círculo.
+- **A parede do cerco** fica fora do mapa de caminhos dos zumbis: quem está dentro nunca precisa dar a volta nela, e as trilhas continuam abertas para eles depois.
 - **O milho não é uma parede:** `Corn.hides` diz se há plantas entre dois pontos, para o fantasma não aparecer atrás delas.
 - **As luzes que voltam** (`InternetLights`) são do mapa, não do armário. As paredes do escritório são uma peça só, e o renderizador Compatibility põe até 8 luzes em cada peça: por isso as luzes fracas se apagam quando as novas acendem.
 - **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.

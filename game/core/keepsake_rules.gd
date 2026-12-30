@@ -57,6 +57,4 @@ static func pick_text(index: int) -> String:
 static func box_text(holders: PackedInt32Array, carried: int) -> String:
 	if carried > 0:
 		return "Guardar na caixa"
-	if is_full(holders):
-		return "A caixa está completa"
 	return "Faltam coisas dele aqui · %d de %d" % [holders.count(IN_BOX), COUNT]

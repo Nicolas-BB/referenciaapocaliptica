@@ -82,6 +82,8 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [Horror Sting (Eyes in the dark) 2](https://freesound.org/s/670841/), de SilverIllusionist (CC BY 4.0): o fantasma do Fabiano aparecendo
 - [Spooky Ring](https://freesound.org/s/630035/), de el_boss (CC0): um objeto do Fabiano achado
 - [Short Circuit](https://freesound.org/s/881277/), de Qvantor (CC0): um objeto guardado na caixa da torre
+- [Broken Siren](https://freesound.org/s/522069/), de DRFX (CC0): o começo do cerco na torre
+- [Force Field Hum Loop](https://freesound.org/s/883854/), de Qvantor (CC0): a cerca elétrica do cerco
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu
