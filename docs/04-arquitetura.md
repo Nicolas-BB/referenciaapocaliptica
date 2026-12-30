@@ -133,6 +133,7 @@ game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os fer
 game/world/fountain.tscn    o chafariz da praça; os canteiros são o flower_bed.tscn, e os postes, o globe_post.tscn
 game/world/city_gate.tscn   o portal "Bem-vindos a Ivaiporã", sobre a estrada
 game/world/roadside.gd      põe os lugares da beira da estrada onde a regra manda, cada um num gramado
+game/core/road_edge_rules.gd onde ficam as árvores, os postes de madeira e as placas da estrada
 game/core/roadside_rules.gd em que ponto da estrada fica cada lugar, o tamanho da clareira e a névoa mais fina
 game/world/torii.tscn       o torii vermelho, com as lanternas de pedra e a cerejeira
 game/world/lake.tscn        o lago com o deque; os pedalinhos de cisne são o swan_boat.gd

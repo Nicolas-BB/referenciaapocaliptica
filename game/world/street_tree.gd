@@ -19,8 +19,14 @@ const BARK := Color(0.33, 0.27, 0.22)
 const DARK := Color(0.19, 0.29, 0.15)
 const LIGHT := Color(0.46, 0.6, 0.28)
 
+## m from the camera: a tree farther than this is a simpler one (X304-A), in one mesh, with lumps
+## in the place of the leaves and no shadow.
+const SIMPLE_FROM := 26.0
+const SIMPLE_LEAVES := 26  # in each clump of that one
+
 static var _woods: Dictionary[int, ArrayMesh] = {}
 static var _crowns: Dictionary[int, ArrayMesh] = {}
+static var _simple: Dictionary[int, ArrayMesh] = {}
 static var _paint: ShaderMaterial
 
 @export_range(0, 1) var kind := 0
@@ -30,13 +36,23 @@ static var _paint: ShaderMaterial
 func _ready() -> void:
 	if not _woods.has(kind):
 		_grow(kind, bark)
-	var wood := MeshInstance3D.new()
-	wood.mesh = _woods[kind]
-	add_child(wood)
-	var crown := MeshInstance3D.new()
-	crown.mesh = _crowns[kind]
-	crown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(crown)
+	var wood := _picture(_woods[kind], true)
+	wood.visibility_range_end = SIMPLE_FROM
+	var crown := _picture(_crowns[kind], false)
+	crown.visibility_range_end = SIMPLE_FROM
+	var simple := _picture(_simple[kind], false)
+	simple.visibility_range_begin = SIMPLE_FROM
+
+
+## The three pictures have the same box: the distance is to its middle, and they must swap at once.
+func _picture(mesh: ArrayMesh, shadow: bool) -> MeshInstance3D:
+	var picture := MeshInstance3D.new()
+	picture.mesh = mesh
+	picture.custom_aabb = _woods[kind].get_aabb().merge(_crowns[kind].get_aabb())
+	if not shadow:
+		picture.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(picture)
+	return picture
 
 
 ## The material of the leaves, also of the weeds (see [Kerb]).
@@ -66,6 +82,9 @@ static func _grow(tree_kind: int, bark_material: Material) -> void:
 	random.seed = 114 + tree_kind
 	var wood := SolidTool.new()
 	var leaves := SolidTool.new()
+	var simple := SolidTool.new()
+	var still := Color(BARK, 0.0)  # the wind does not move it
+	simple.add_rod(Vector3.DOWN * 0.1, FORK, TRUNK, still, 5, false)
 	var knee := Vector3(0.1, 1.5, 0.12)
 	var middle := lerpf(TRUNK.x, TRUNK.y, 0.5)
 	wood.add_rod(Vector3.DOWN * 0.1, knee, Vector2(TRUNK.x, middle), BARK, 9, false)
@@ -82,18 +101,38 @@ static func _grow(tree_kind: int, bark_material: Material) -> void:
 		var bend := FORK.lerp(tip, 0.45) + Vector3.UP * 0.5
 		wood.add_rod(FORK + Vector3.DOWN * 0.15, bend, Vector2(0.27, 0.17), BARK, 6, false)
 		wood.add_rod(bend, tip, Vector2(0.17, 0.05), BARK, 5, false)
-		_add_clump(leaves, random, tip, heart)
+		if index % 2 == 0:
+			simple.add_rod(FORK, tip, Vector2(0.25, 0.08), still, 3, false)
+		_add_simple_clump(simple, tip, _add_clump(leaves, random, tip, heart), index)
 	for index in 5:
 		var place := heart + Vector3(1.8, 1.0, 0).rotated(Vector3.UP, index * TAU / 5.0 + 0.7)
-		_add_clump(leaves, random, place, heart)
+		_add_simple_clump(simple, place, _add_clump(leaves, random, place, heart), index + 2)
 	_woods[tree_kind] = wood.commit(bark_material)
 	_crowns[tree_kind] = leaves.commit(paint())
+	_simple[tree_kind] = simple.commit(paint())
 
 
-## A round bunch of leaves, with a dark lump inside, so that nobody sees through it.
+## The same bunch seen from afar: a lump, in one of three greens, with a few big leaves that break
+## its outline.
+static func _add_simple_clump(tool: SolidTool, middle: Vector3, size: float, index: int) -> void:
+	var color := Color(DARK.lerp(LIGHT, 0.15 + 0.17 * (index % 3)), 0.0)
+	tool.add_ball(middle, Vector3(size, size * 0.66, size) * 0.8, color.darkened(0.2), 6)
+	for leaf in SIMPLE_LEAVES:
+		var up := 1.0 - 2.0 * (leaf + 0.5) / SIMPLE_LEAVES
+		var turn := leaf * 2.39996 + index
+		var out := Vector3(cos(turn), 0, sin(turn)) * sqrt(1.0 - up * up) + Vector3.UP * up
+		var foot := middle + out * Vector3(1, 0.66, 1) * size * 0.34
+		var tip := foot + (out + Vector3(sin(turn * 3.0), -0.3, cos(turn * 5.0)) * 0.7) * 0.75
+		var across := (tip - foot).cross(Vector3(cos(turn * 2.0), 1.0, sin(turn * 2.0)))
+		across = across.normalized() * 0.42
+		tool.add_triangle(foot + across, foot - across, tip, out, color)
+
+
+## A round bunch of leaves, with a dark lump inside, so that nobody sees through it. Returns how
+## wide it is, in m.
 static func _add_clump(
 	leaves: SolidTool, random: RandomNumberGenerator, middle: Vector3, heart: Vector3
-) -> void:
+) -> float:
 	var size := random.randf_range(CLUMP.x, CLUMP.y)
 	leaves.add_ball(middle, Vector3(size, size * 0.66, size) * 0.72, DARK.darkened(0.35), 6)
 	for index in LEAVES:
@@ -112,6 +151,7 @@ static func _add_clump(
 		var bend := place + along * 0.45
 		leaves.add_triangle(place, bend + across, bend - across, normal, color)
 		leaves.add_triangle(bend - across, bend + across, place + along, normal, color)
+	return size
 
 
 static func _roll(random: RandomNumberGenerator) -> Vector3:
