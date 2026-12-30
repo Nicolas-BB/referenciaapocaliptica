@@ -13,20 +13,44 @@ func add(middle: Vector3, size: Vector3, color: Color, turn := Basis.IDENTITY) -
 	_colors.append(color)
 
 
-func build() -> void:
-	var box := BoxMesh.new()
+## Where each one is, its size included: a block of 1 m, moved by it.
+func places() -> Array[Transform3D]:
+	return _places
+
+
+## Draws them all, as boxes or as another [param shape] that fills the same place.
+func build(shape: PrimitiveMesh = BoxMesh.new()) -> void:
 	var material := StandardMaterial3D.new()
 	material.vertex_color_use_as_albedo = true
 	material.vertex_color_is_srgb = true
 	material.roughness = 0.5
-	box.material = material
+	shape.material = material
 	var all := MultiMesh.new()
 	all.transform_format = MultiMesh.TRANSFORM_3D
 	all.use_colors = true
-	all.mesh = box
+	all.mesh = shape
 	all.instance_count = _places.size()
 	for index in _places.size():
 		all.set_instance_transform(index, _places[index])
 		all.set_instance_color(index, _colors[index])
 	multimesh = all
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## A ball 1 m wide, with few sides, for [method build].
+static func ball() -> SphereMesh:
+	var mesh := SphereMesh.new()
+	mesh.radial_segments = 10
+	mesh.rings = 5
+	return mesh
+
+
+## A standing cylinder, 1 m wide and 1 m tall, for [method build].
+static func rod() -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.5
+	mesh.bottom_radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 14
+	mesh.rings = 1
+	return mesh

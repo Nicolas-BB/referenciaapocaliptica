@@ -25,7 +25,7 @@ static func thickness(point: Vector2) -> float:
 	var away := point.distance_to(TowerRules.PLACE) - TowerRules.CLEARING
 	for stop in BusRoute.STOPS.size():
 		var local := BusRoute.stop_pose(stop).affine_inverse() * Vector3(point.x, 0.0, point.y)
-		away = minf(away, _distance_to(CornRules.CLEARING, Vector2(local.x, local.z)))
+		away = minf(away, _distance_to(CornRules.clearing(stop), Vector2(local.x, local.z)))
 	return smoothstep(0.0, EDGE, away)
 
 

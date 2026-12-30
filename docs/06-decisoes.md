@@ -1831,8 +1831,45 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | H59-A | O que falta aparece em 3 luzes no armário de rede e uma em cada parada, sem texto na tela |
 | D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, ~~o teste em grupo e~~ a v0.7.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
 | X270-A | Os sons do gerador e do combustível ficam como estão, aprovados no teste do puzzle do posto |
+| X271-A | Os tons e o som de erro da sequência de luzes ficam como estão, aprovados no teste do puzzle da Central |
 
 As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. Os puzzles são feitos em branches separadas e só entram na `main` depois da v0.6.0.
+
+## Rodada 144 · Centro comercial (M7, 2026-12-28)
+
+O usuário testou o puzzle do cofre e pediu para trocar o shopping por um centro comercial, com várias lojas bem ambientadas ao longo da rua, para a busca do código ficar mais difícil.
+
+| Código | Decisão |
+|---|---|
+| W98-A | Uma rua só de pedestres, que sai da parada, com lojas dos dois lados |
+| W99-A | Cerca de 60 m de rua e umas 20 lojas; o milharal recua um pouco |
+| W100-A | A céu aberto, com toldos, postes e letreiros |
+| N287-A | Em umas 6 lojas dá para entrar; as outras são só vitrine |
+| N288-A | As 3 etiquetas da senha ficam em qualquer loja, na vitrine ou dentro das abertas, afastadas entre si |
+| N289-A | Há etiquetas de preço comuns pelas lojas; as da senha são as que têm os quadradinhos |
+| N290-A | O palco com a armadilha de som vai para uma pracinha no meio da rua; as armas, o kit, o café e o cofre (na joalheria) ficam dentro de lojas abertas |
+| X273-A | Lojas de tipos variados, cada uma com fachada, letreiro e objetos próprios |
+| X274-A | A parada se chama "Centro comercial" |
+| D60-A | Entra no mesmo PR do cofre, depois da v0.6.0; o grupo testa a v0.5.21 com o shopping antigo |
+
+É feito em duas etapas: primeiro a rua com os prédios simples, para testar o tamanho e a busca; depois, a arte de cada loja.
+
+## Rodada 145 · A cidade é Ivaiporã (M7, 2026-12-28)
+
+O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do jogo. As fotos dos lugares serviram só de referência e não entram no repositório.
+
+| Código | Decisão |
+|---|---|
+| W101-A | O nome "Ivaiporã" aparece no portal e nas placas |
+| W102 | ~~Nomes de lojas reais (B)~~: a escolha contava que nada seria público, mas o repositório e as releases são públicos. Trocada pela W108-A |
+| W108-A | As lojas têm nomes inventados |
+| W103-A | A réplica da Torre Eiffel fica na pracinha do centro comercial, iluminada, para ser vista de longe |
+| W104-A | Ela tem uns 20 m (a da cidade tem 32 m), para caber na pracinha |
+| W105-A | A pracinha é como a praça do centro: chafariz, canteiros, postes de globo e o palco |
+| W106-A | O portal fica sobre a estrada, depois do túnel, na chegada ao escritório |
+| W107-A | O lago, o torii, a igreja e a araucária ficam para depois, na beira da estrada, numa versão só deles |
+| D61-A | A torre, a pracinha e o portal entram agora, com a arte das lojas; o resto, depois do puzzle da internet |
+| X272-Ok | O som do cofre abrindo |
 
 ## Rodada 150 · Memória de vídeo (2026-12-29)
 

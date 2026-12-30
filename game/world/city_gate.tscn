@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/city_gate.gd" id="1_gate"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(1.6, 6.4, 1.5)
+
+[node name="CityGate" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "O portal da entrada de Ivaiporã (W101-A, W106-A). A origem fica no chão, no meio da estrada, que vai ao longo de Z. Quem chega vem do +Z."
+collision_mask = 0
+script = ExtResource("1_gate")
+
+[node name="ShapeWest" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 3.2, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="ShapeEast" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9, 3.2, 0)
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="Welcome" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.56, 0.37)
+pixel_size = 0.008
+modulate = Color(0.95, 0.93, 0.85, 1)
+text = "BEM-VINDOS A IVAIPORÃ"
+font_size = 84
+outline_size = 0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 3.5)
+light_color = Color(1, 0.85, 0.62, 1)
+light_energy = 3.5
+omni_range = 12.0
+
+[node name="Goodbye"type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 6.56, -0.37)
+pixel_size = 0.008
+modulate = Color(0.95, 0.93, 0.85, 1)
+text = "VOLTE SEMPRE"
+font_size = 84
+outline_size = 0

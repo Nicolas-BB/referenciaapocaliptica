@@ -11,27 +11,43 @@ roughness = 0.6
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.23, 0.23, 0.26, 1)
+albedo_color = Color(0.12, 0.12, 0.13, 1)
 albedo_texture = ExtResource("3_metal")
 roughness = 0.5
 uv1_triplanar = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_seat"]
-material = SubResource("StandardMaterial3D_wood")
-size = Vector3(2.2, 0.08, 0.5)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pot"]
+albedo_color = Color(0.22, 0.56, 0.52, 1)
+roughness = 0.7
 
-[sub_resource type="BoxMesh" id="BoxMesh_base"]
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_wood")
+size = Vector3(1.9, 0.05, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
 material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1.8, 0.38, 0.3)
+size = Vector3(0.06, 0.42, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_arm"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(0.06, 0.5, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pot"]
+material = SubResource("StandardMaterial3D_pot")
+size = Vector3(0.62, 0.62, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pot_edge"]
+material = SubResource("StandardMaterial3D_pot")
+size = Vector3(0.7, 0.1, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bench"]
-size = Vector3(2.2, 0.46, 0.5)
+size = Vector3(2, 0.46, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_plant"]
-size = Vector3(0.45, 1.5, 0.45)
+size = Vector3(0.66, 1.5, 0.66)
 
 [node name="MallBench" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
-editor_description = "Um banco do shopping (X261-A), ao longo de X, com uma planta de cada lado. A origem fica no chão, no meio."
+editor_description = "Um banco de ferro e madeira, ao longo de X, com um vaso verde-água de cada lado, como os da Praça França de Ivaiporã (W105-A). A origem fica no chão, no meio."
 collision_mask = 0
 
 [node name="Bench" type="CollisionShape3D" parent="."]
@@ -46,18 +62,63 @@ shape = SubResource("BoxShape3D_plant")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.75, 0)
 shape = SubResource("BoxShape3D_plant")
 
-[node name="Seat" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+[node name="SeatFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.13)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_seat")
+mesh = SubResource("BoxMesh_board")
 
-[node name="Base" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+[node name="SeatBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, -0.1)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_base")
+mesh = SubResource("BoxMesh_board")
+
+[node name="BackRest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.17, -0.985, 0, 0.985, 0.17, 0, 0.78, -0.26)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_board")
+
+[node name="LegLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.21, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_leg")
+
+[node name="LegRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.21, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_leg")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.65, -0.26)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_arm")
+
+[node name="ArmRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.65, -0.26)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_arm")
+
+[node name="PotLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.31, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pot")
+
+[node name="PotLeftEdge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.62, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pot_edge")
+
+[node name="PotRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.31, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pot")
+
+[node name="PotRightEdge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.62, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pot_edge")
 
 [node name="FernLeft" parent="." instance=ExtResource("1_fern")]
-transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -1.45, 0.8, 0)
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -1.45, 1.25, 0)
 
 [node name="FernRight" parent="." instance=ExtResource("1_fern")]
-transform = Transform3D(-1.6, 0, 0, 0, 1.6, 0, 0, 0, -1.6, 1.45, 0.8, 0)
+transform = Transform3D(-1.6, 0, 0, 0, 1.6, 0, 0, 0, -1.6, 1.45, 1.25, 0)

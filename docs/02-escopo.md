@@ -186,7 +186,9 @@ Decisões da rodada 143 (2026-12-28):
 - cada região conserta uma parte da internet, em qualquer ordem e com as ondas normais: a energia no posto, os cabos na Central de Dados e a peça da antena no shopping (E20-A, N275-A, N276-A);
 - a internet é religada num armário de rede no escritório, por uma pessoa de cada vez (E21-A, N281-A);
 - cada puzzle paga R$ 1.500 para cada jogador; a internet de volta melhora a arma da mão de cada um (N280-A, N284-A);
-- uma versão por peça: posto → Central de Dados → shopping → internet → gato, que fecha a fase com a v0.7.0 (D59-A, D73-A).
+- uma versão por peça: posto → Central de Dados → shopping → internet → gato, que fecha a fase com a v0.7.0 (D59-A, D73-A);
+- na rodada 144, o shopping virou um centro comercial a céu aberto, com umas 20 lojas ao longo de um calçadão, na mesma parada e com o mesmo puzzle (W98-A a W100-A, N287-A a N290-A);
+- na rodada 145, a cidade do jogo passou a se basear em Ivaiporã: o portal, a praça e a réplica da Torre Eiffel entram com o centro comercial, e o lago, o torii, a igreja e a araucária, depois do puzzle da internet (W101-A, W103-A a W107-A, D61-A).
 
 ## M8 · Fabiano e fuga (v1.0.0)
 

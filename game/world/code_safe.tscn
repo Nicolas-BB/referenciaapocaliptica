@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/code_safe.gd" id="1_safe"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/menu_click.ogg" id="3_key"]
+[ext_resource type="AudioStream" path="res://assets/sounds/puzzle_wrong.ogg" id="4_wrong"]
+[ext_resource type="AudioStream" path="res://assets/sounds/safe_open.ogg" id="5_open"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.3, 0.33, 0.37, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.4, 0.44, 0.49, 1)
+metallic = 0.3
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.06, 0.07, 0.08, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keys"]
+albedo_color = Color(0.3, 0.32, 0.35, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brass"]
+albedo_color = Color(0.85, 0.65, 0.25, 1)
+metallic = 0.4
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_part"]
+albedo_color = Color(0.3, 0.5, 0.6, 1)
+emission_enabled = true
+emission = Color(0.15, 0.5, 0.7, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_safe"]
+size = Vector3(1.1, 1.5, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_side"]
+material = SubResource("StandardMaterial3D_steel")
+size = Vector3(0.1, 1.5, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lid"]
+material = SubResource("StandardMaterial3D_steel")
+size = Vector3(0.9, 0.1, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_back"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.9, 1.3, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shelf"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.9, 0.04, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_door")
+size = Vector3(1.04, 1.44, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.46, 0.18, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pad"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.3, 0.38, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_key"]
+material = SubResource("StandardMaterial3D_keys")
+size = Vector3(0.07, 0.065, 0.02)
+
+[sub_resource type="MultiMesh" id="MultiMesh_keys"]
+transform_format = 1
+instance_count = 12
+mesh = SubResource("BoxMesh_key")
+buffer = PackedFloat32Array(1, 0, 0, -0.09, 0, 1, 0, 0.13, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.13, 0, 0, 1, 0, 1, 0, 0, 0.09, 0, 1, 0, 0.13, 0, 0, 1, 0, 1, 0, 0, -0.09, 0, 1, 0, 0.043, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0.043, 0, 0, 1, 0, 1, 0, 0, 0.09, 0, 1, 0, 0.043, 0, 0, 1, 0, 1, 0, 0, -0.09, 0, 1, 0, -0.043, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.043, 0, 0, 1, 0, 1, 0, 0, 0.09, 0, 1, 0, -0.043, 0, 0, 1, 0, 1, 0, 0, -0.09, 0, 1, 0, -0.13, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, -0.13, 0, 0, 1, 0, 1, 0, 0, 0.09, 0, 1, 0, -0.13, 0, 0, 1, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_wheel"]
+material = SubResource("StandardMaterial3D_brass")
+inner_radius = 0.09
+outer_radius = 0.12
+rings = 20
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hub"]
+material = SubResource("StandardMaterial3D_brass")
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.09
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoke"]
+material = SubResource("StandardMaterial3D_brass")
+size = Vector3(0.2, 0.022, 0.022)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dish"]
+material = SubResource("StandardMaterial3D_part")
+top_radius = 0.2
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 18
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rod"]
+material = SubResource("StandardMaterial3D_brass")
+top_radius = 0.03
+bottom_radius = 0.014
+height = 0.26
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(1.5, 0.46, 0.04)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_safe"]
+properties/0/path = NodePath(".:code")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:spots")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:typed")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:wrong")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:solved")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[node name="CodeSafe" type="Node3D"]
+editor_description = "O puzzle do shopping (N279-A): um cofre com a peça da antena e uma senha de 3 números, em etiquetas nas lojas. A origem fica no chão, encostada na parede, com a frente no +Z. Uma peça para qualquer mapa: em shops, um nó com as lojas (Shop), que precisa vir antes do cofre; em stop, o número da parada."
+script = ExtResource("1_safe")
+
+[node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.35)
+shape = SubResource("BoxShape3D_safe")
+
+[node name="Box" type="Node3D" parent="."]
+
+[node name="Left" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.75, 0.32)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_side")
+
+[node name="Right" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.75, 0.32)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_side")
+
+[node name="Top" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.32)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lid")
+
+[node name="Bottom" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.32)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lid")
+
+[node name="Back" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_back")
+
+[node name="Shelf" type="MeshInstance3D" parent="Box"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.3)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_shelf")
+
+[node name="Part" type="Node3D" parent="."]
+editor_description = "A peça da antena (E20-A)."
+transform = Transform3D(0.8, -0.6, 0, 0.48, 0.64, -0.6, 0.36, 0.48, 0.8, 0.04, 0.97, 0.28)
+
+[node name="Dish" type="MeshInstance3D" parent="Part"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_dish")
+
+[node name="Rod" type="MeshInstance3D" parent="Part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_rod")
+
+[node name="Door" type="Node3D" parent="."]
+editor_description = "A origem é a dobradiça, no lado esquerdo de quem olha."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0, 0.64)
+
+[node name="Plate" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.75, 0.035)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_door")
+
+[node name="Screen" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 1.3, 0.08)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_screen")
+
+[node name="Display" type="Label3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 1.31, 0.095)
+pixel_size = 0.0018
+text = "_ _ _"
+font_size = 80
+outline_size = 0
+
+[node name="Pad" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.95, 0.08)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pad")
+
+[node name="Keys" type="MultiMeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.95, 0.095)
+cast_shadow = 0
+multimesh = SubResource("MultiMesh_keys")
+
+[node name="Wheel" type="Node3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.74, 0.95, 0.13)
+
+[node name="Ring" type="MeshInstance3D" parent="Door/Wheel"]
+cast_shadow = 0
+mesh = SubResource("TorusMesh_wheel")
+
+[node name="Hub" type="MeshInstance3D" parent="Door/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_hub")
+
+[node name="Spoke1" type="MeshInstance3D" parent="Door/Wheel"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_spoke")
+
+[node name="Spoke2" type="MeshInstance3D" parent="Door/Wheel"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_spoke")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_sign")
+
+[node name="Title" type="Label3D" parent="Sign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.025)
+pixel_size = 0.0028
+modulate = Color(1, 0.8, 0.4, 1)
+text = "COFRE"
+font_size = 64
+outline_size = 0
+
+[node name="Hint" type="Label3D" parent="Sign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.025)
+pixel_size = 0.0022
+text = "Senha nas etiquetas das lojas"
+font_size = 40
+outline_size = 0
+
+[node name="Key" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.8)
+stream = ExtResource("3_key")
+bus = &"Effects"
+
+[node name="Wrong" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.8)
+stream = ExtResource("4_wrong")
+bus = &"Effects"
+
+[node name="Open" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.8)
+stream = ExtResource("5_open")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+visible = false
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_safe")

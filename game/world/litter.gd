@@ -12,6 +12,8 @@ const PAPERS := 5  # in each piece
 const THINGS := 2
 const PLAZA_THINGS := 6
 const PLAZA_PAPERS := 10
+## m from the bus where the sides of each open area end: the shopping street has shops after that.
+const PLAZA_ENDS: Array[float] = [40.0, 40.0, 40.0, 21.0]
 const CANS := 5  # at each stop
 const TUNNEL_CANS := 4
 ## m from the middle of the road: at its edge, out of the way of the bus.
@@ -43,7 +45,7 @@ func _ready() -> void:
 		_litter_road(index * BusRoute.length() / count, BusRoute.length() / count)
 	for stop in BusRoute.STOPS.size():
 		if stop > 0:
-			_litter_plaza(BusRoute.stop_pose(stop))
+			_litter_plaza(BusRoute.stop_pose(stop), PLAZA_ENDS[stop])
 		for can in CANS:
 			var side := _random.randf_range(-6.5, 0.0)  # the other side is of the bus
 			_add_can(BusRoute.stop_way(stop) + _random.randf_range(-16.0, 16.0), side)
@@ -63,11 +65,11 @@ func _litter_road(from: float, length: float) -> void:
 
 
 ## Along the two sides of the open area of a region, where nothing is built.
-func _litter_plaza(bus: Transform3D) -> void:
+func _litter_plaza(bus: Transform3D, end: float) -> void:
 	_begin()
 	for index in PLAZA_THINGS + PLAZA_PAPERS:
 		var away := _random.randf_range(16.0, 19.5) * (1.0 if index % 2 == 0 else -1.0)
-		var place := bus * Vector3(_random.randf_range(8.0, 40.0), 0.0, away)
+		var place := bus * Vector3(_random.randf_range(8.0, end), 0.0, away)
 		var at := Transform3D(Basis(Vector3.UP, _random.randf() * TAU), place)
 		if index < PLAZA_THINGS:
 			_add_thing(at)

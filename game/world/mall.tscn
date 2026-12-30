@@ -9,319 +9,463 @@
 [ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="7_plaster_picture"]
 [ext_resource type="Texture2D" path="res://assets/textures/tiles.webp" id="8_tiles"]
 [ext_resource type="PackedScene" path="res://game/world/stage.tscn" id="9_stage"]
-[ext_resource type="PackedScene" path="res://game/world/shop_front.tscn" id="10_front"]
+[ext_resource type="PackedScene" path="res://game/world/shop.tscn" id="10_shop"]
 [ext_resource type="PackedScene" path="res://game/world/mall_bench.tscn" id="11_bench"]
 [ext_resource type="PackedScene" path="res://game/world/lure_trap.tscn" id="12_trap"]
-[ext_resource type="Texture2D" path="res://assets/textures/paint.webp" id="13_paint"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
-albedo_color = Color(0.68, 0.58, 0.68, 1)
-albedo_texture = ExtResource("7_plaster_picture")
-roughness = 0.9
-uv1_scale = Vector3(0.3, 0.3, 0.3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_inside"]
-albedo_color = Color(0.86, 0.78, 0.76, 1)
-albedo_texture = ExtResource("7_plaster_picture")
-roughness = 0.85
-uv1_scale = Vector3(0.3, 0.3, 0.3)
-uv1_triplanar = true
-uv1_world_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pillar"]
-albedo_color = Color(0.88, 0.81, 0.75, 1)
-albedo_texture = ExtResource("13_paint")
-roughness = 0.6
-uv1_scale = Vector3(0.4, 0.4, 0.4)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_purple"]
-albedo_color = Color(0.23, 0.09, 0.23, 1)
-albedo_texture = ExtResource("13_paint")
-roughness = 0.6
-uv1_scale = Vector3(0.4, 0.4, 0.4)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
-albedo_color = Color(0.12, 0.11, 0.13, 1)
-roughness = 0.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
-albedo_color = Color(1, 0.45, 0.75, 1)
-emission_enabled = true
-emission = Color(1, 0.3, 0.65, 1)
-emission_energy_multiplier = 1.2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamp"]
-albedo_color = Color(1, 0.96, 0.9, 1)
-emission_enabled = true
-emission = Color(1, 0.9, 0.8, 1)
-emission_energy_multiplier = 1.3
+[ext_resource type="PackedScene" path="res://game/world/code_safe.tscn" id="13_safe"]
+[ext_resource type="PackedScene" path="res://game/world/street_lamp.tscn" id="14_lamp"]
+[ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="15_car"]
+[ext_resource type="PackedScene" path="res://game/world/eiffel_tower.tscn" id="16_tower"]
+[ext_resource type="PackedScene" path="res://game/world/fountain.tscn" id="17_fountain"]
+[ext_resource type="PackedScene" path="res://game/world/flower_bed.tscn" id="18_flower_bed"]
+[ext_resource type="PackedScene" path="res://game/world/globe_post.tscn" id="19_globe_post"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
-albedo_color = Color(0.56, 0.52, 0.54, 1)
+albedo_color = Color(0.4, 0.4, 0.42, 1)
 albedo_texture = ExtResource("7_plaster_picture")
-uv1_scale = Vector3(12, 12, 12)
+uv1_scale = Vector3(12, 17, 12)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
-albedo_color = Color(0.86, 0.78, 0.72, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_walk"]
+albedo_color = Color(0.7, 0.6, 0.54, 1)
 albedo_texture = ExtResource("8_tiles")
-roughness = 0.3
-uv1_scale = Vector3(7, 8.3, 7)
+roughness = 0.6
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_square"]
+albedo_color = Color(0.74, 0.68, 0.56, 1)
+albedo_texture = ExtResource("8_tiles")
+roughness = 0.6
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.14, 0.13, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.13, 0.24, 0.22, 1)
+roughness = 0.6
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yard"]
 material = SubResource("StandardMaterial3D_yard")
-size = Vector2(40, 40)
+size = Vector2(41, 56)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
-material = SubResource("StandardMaterial3D_floor")
-size = Vector2(21.7, 25.4)
+[sub_resource type="PlaneMesh" id="PlaneMesh_main"]
+material = SubResource("StandardMaterial3D_walk")
+size = Vector2(24.5, 8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_band"]
-material = SubResource("StandardMaterial3D_purple")
-size = Vector3(0.14, 1.3, 26.1)
+[sub_resource type="PlaneMesh" id="PlaneMesh_cross"]
+material = SubResource("StandardMaterial3D_walk")
+size = Vector2(9, 18.25)
 
-[sub_resource type="BoxMesh" id="BoxMesh_strip"]
-material = SubResource("StandardMaterial3D_strip")
-size = Vector3(0.06, 0.07, 26.1)
+[sub_resource type="PlaneMesh" id="PlaneMesh_square"]
+material = SubResource("StandardMaterial3D_square")
+size = Vector2(14.5, 16.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_awning"]
-material = SubResource("StandardMaterial3D_purple")
-size = Vector3(1.8, 0.16, 6.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_door_side"]
+[sub_resource type="BoxMesh" id="BoxMesh_gate_post"]
 material = SubResource("StandardMaterial3D_dark")
-size = Vector3(0.4, 3, 0.16)
+size = Vector3(0.3, 4.4, 0.3)
 
-[sub_resource type="BoxMesh" id="BoxMesh_door_bar"]
-material = SubResource("StandardMaterial3D_dark")
-size = Vector3(0.4, 0.16, 5.16)
+[sub_resource type="BoxMesh" id="BoxMesh_gate_board"]
+material = SubResource("StandardMaterial3D_board")
+size = Vector3(0.24, 1, 8)
 
-[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
-material = SubResource("StandardMaterial3D_lamp")
-size = Vector3(3, 0.05, 0.5)
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate_post"]
+size = Vector3(0.3, 4.4, 0.3)
 
 [node name="Mall" type="Node3D"]
 script = ExtResource("4_floor_view")
-editor_description = "O shopping (W53-Ok), abandonado, com a arte da v0.5.20 (X261-A): um salão com vitrines e um palco com caixas de som no meio, que chama os zumbis (N258-A). A origem fica no chão, no meio da rua, e o shopping é o lado +X."
+editor_description = "O centro comercial (W98-A), no lugar do antigo shopping: um calçadão aberto em T, só de pedestres, que sai da parada, chega à praça da Torre Eiffel, com o palco (W103-A, W105-A, N290-A), e segue para os dois lados, com lojas em volta (W99-A). A origem fica no chão, no meio da rua do ônibus, e as lojas ficam no lado +X."
 
 [node name="Ground" parent="." instance=ExtResource("1_ground")]
 
 [node name="Yard" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0.01, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.01, 0)
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_yard")
+
+[node name="MainWalk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_main")
+
+[node name="NorthWalk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0.02, -17.375)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_cross")
+
+[node name="SouthWalk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0.02, 17.375)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_cross")
+
+[node name="Square" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.25, 0.02, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_square")
 
 [node name="Stop" parent="." instance=ExtResource("2_stop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 6)
 number = 3
-title = "shopping"
+title = "centro comercial"
 
-[node name="Building" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group", "wall_covers"]]
-use_collision = true
+[node name="Gate" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.3, 0, 0)
+collision_mask = 0
 
-[node name="Walls" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.75, 0)
-size = Vector3(22, 5.5, 26)
-material = SubResource("StandardMaterial3D_wall")
+[node name="ShapeNorth" type="CollisionShape3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -3.85)
+shape = SubResource("BoxShape3D_gate_post")
 
-[node name="Inside" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 2.5, 0)
-operation = 2
-size = Vector3(21.4, 5.2, 25.4)
-material = SubResource("StandardMaterial3D_inside")
+[node name="ShapeSouth" type="CollisionShape3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 3.85)
+shape = SubResource("BoxShape3D_gate_post")
 
-[node name="FrontDoor" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.4, 0)
-operation = 2
-size = Vector3(1, 3.2, 5)
-material = SubResource("StandardMaterial3D_wall")
-
-[node name="SideDoor" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 1.2, 13)
-operation = 2
-size = Vector3(3, 2.8, 1)
-material = SubResource("StandardMaterial3D_wall")
-
-[node name="PillarNorthWest" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.6, -6)
-size = Vector3(0.8, 5.2, 0.8)
-material = SubResource("StandardMaterial3D_pillar")
-
-[node name="PillarNorthEast" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2.6, -6)
-size = Vector3(0.8, 5.2, 0.8)
-material = SubResource("StandardMaterial3D_pillar")
-
-[node name="PillarSouthWest" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.6, 6)
-size = Vector3(0.8, 5.2, 0.8)
-material = SubResource("StandardMaterial3D_pillar")
-
-[node name="PillarSouthEast" type="CSGBox3D" parent="Building"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39, 2.6, 6)
-size = Vector3(0.8, 5.2, 0.8)
-material = SubResource("StandardMaterial3D_pillar")
-
-[node name="FrontArt" type="Node3D" parent="."]
-
-[node name="Band" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.95, 4.7, 0)
+[node name="PostNorth" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -3.85)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_band")
+mesh = SubResource("BoxMesh_gate_post")
 
-[node name="Strip" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.94, 4, 0)
+[node name="PostSouth" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 3.85)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_strip")
+mesh = SubResource("BoxMesh_gate_post")
 
-[node name="Name" type="Label3D" parent="FrontArt"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.86, 4.7, 0)
-pixel_size = 0.011
-text = "S H O P P I N G"
-font_size = 88
-outline_size = 0
-
-[node name="Awning" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.2, 3.35, 0)
+[node name="Board" type="MeshInstance3D" parent="Gate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, 0)
 cast_shadow = 0
-mesh = SubResource("BoxMesh_awning")
+mesh = SubResource("BoxMesh_gate_board")
 
-[node name="DoorNorth" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.12, 1.5, -2.5)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_door_side")
-
-[node name="DoorSouth" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.12, 1.5, 2.5)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_door_side")
-
-[node name="DoorTop" type="MeshInstance3D" parent="FrontArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.12, 3, 0)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_door_bar")
-
-[node name="Hours" type="Label3D" parent="FrontArt"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.98, 1.8, 4.2)
-pixel_size = 0.004
-modulate = Color(1, 0.85, 0.6, 1)
-text = "ABERTO
-10H ÀS 22H"
-font_size = 48
-outline_size = 0
-
-[node name="InsideArt" type="Node3D" parent="."]
-
-[node name="Floor" type="MeshInstance3D" parent="InsideArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.85, 0.02, 0)
-cast_shadow = 0
-mesh = SubResource("PlaneMesh_floor")
-
-[node name="LampNorth" type="MeshInstance3D" parent="InsideArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 5.06, -6)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_lamp")
-
-[node name="LampSouth" type="MeshInstance3D" parent="InsideArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 5.06, 6)
-cast_shadow = 0
-mesh = SubResource("BoxMesh_lamp")
-
-[node name="Exit" type="Label3D" parent="InsideArt"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38, 2.9, 12.67)
-pixel_size = 0.005
-modulate = Color(0.35, 1, 0.55, 1)
-text = "SAÍDA"
-font_size = 56
+[node name="Name" type="Label3D" parent="Gate"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.13, 4.6, 0)
+pixel_size = 0.009
+modulate = Color(1, 0.88, 0.6, 1)
+text = "CENTRO COMERCIAL"
+font_size = 72
 outline_size = 0
 
 [node name="Shops" type="Node3D" parent="."]
 
-[node name="Fashion" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.2, 0, -12.7)
+[node name="Bakery" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.75, 0, -4)
+title = "PADARIA
+ESPIGA QUENTE"
+color = Color(0.72, 0.6, 0.45, 1)
+sign_color = Color(0.5, 0.26, 0.1, 1)
+kind = 0
+number = 1
 
-[node name="Shoes" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, -12.7)
-title = "CALÇADOS"
-color = Color(0.2, 0.34, 0.5, 1)
-mannequins = false
+[node name="Pharmacy" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 0, -4)
+title = "FARMÁCIA
+SARA LOGO"
+color = Color(0.7, 0.74, 0.72, 1)
+sign_color = Color(0.08, 0.4, 0.24, 1)
+is_open = true
+floors = 2
+kind = 1
 number = 2
 
-[node name="Party" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27.2, 0, 12.7)
-title = "FESTAS"
-color = Color(0.6, 0.42, 0.15, 1)
+[node name="Clothes" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.75, 0, -4)
+title = "MODA
+DONA FILÓ"
+color = Color(0.5, 0.42, 0.5, 1)
+sign_color = Color(0.5, 0.2, 0.35, 1)
+kind = 2
 number = 3
 
-[node name="Toys" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 32.9, 0, 12.7)
-title = "BRINQUEDOS"
-color = Color(0.2, 0.45, 0.3, 1)
-mannequins = false
+[node name="Flowers" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.25, 0, -4)
+title = "FLORICULTURA
+PÉTALA AZUL"
+color = Color(0.62, 0.68, 0.55, 1)
+sign_color = Color(0.3, 0.42, 0.16, 1)
+floors = 2
+kind = 3
 number = 4
 
-[node name="Sports" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.3, 0, -8.6)
-title = "ESPORTES"
-color = Color(0.55, 0.18, 0.16, 1)
+[node name="Diner" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.75, 0, 4)
+title = "LANCHONETE
+FOME DE LEÃO"
+color = Color(0.74, 0.66, 0.5, 1)
+sign_color = Color(0.6, 0.14, 0.1, 1)
+is_open = true
+kind = 4
 number = 5
 
-[node name="Books" parent="Shops" instance=ExtResource("10_front")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.3, 0, 8.4)
-title = "LIVRARIA"
-color = Color(0.3, 0.2, 0.42, 1)
-mannequins = false
+[node name="Barber" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.25, 0, 4)
+title = "BARBEARIA
+BIGODE TORTO"
+color = Color(0.45, 0.48, 0.54, 1)
+sign_color = Color(0.12, 0.2, 0.42, 1)
+floors = 2
+kind = 5
 number = 6
 
-[node name="BenchNorth" parent="." instance=ExtResource("11_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -7.6)
+[node name="Books" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.75, 0, 4)
+title = "LIVRARIA
+PÁGINA VIRADA"
+color = Color(0.55, 0.47, 0.4, 1)
+sign_color = Color(0.3, 0.2, 0.42, 1)
+floors = 2
+kind = 6
+number = 7
 
-[node name="BenchSouth" parent="." instance=ExtResource("11_bench")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 7.6)
+[node name="Shoes" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 29.25, 0, 4)
+title = "CALÇADOS
+PASSO MANSO"
+color = Color(0.55, 0.6, 0.66, 1)
+sign_color = Color(0.2, 0.34, 0.5, 1)
+kind = 7
+number = 8
+
+[node name="Jewelry" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -22)
+title = "JOALHERIA
+PEDRA LUNAR"
+color = Color(0.4, 0.38, 0.42, 1)
+sign_color = Color(0.45, 0.33, 0.1, 1)
+is_open = true
+floors = 2
+kind = 8
+number = 9
+
+[node name="Glasses" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -16.5)
+title = "ÓTICA
+VISTA LONGA"
+color = Color(0.68, 0.7, 0.72, 1)
+sign_color = Color(0.1, 0.36, 0.46, 1)
+kind = 9
+number = 10
+
+[node name="Pets" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, -11)
+title = "PET SHOP
+PATA SUJA"
+color = Color(0.7, 0.6, 0.42, 1)
+sign_color = Color(0.75, 0.38, 0.08, 1)
+kind = 10
+number = 11
+
+[node name="Furniture" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, -5.5)
+title = "MÓVEIS
+PÉ DE MESA"
+color = Color(0.5, 0.42, 0.34, 1)
+sign_color = Color(0.36, 0.22, 0.12, 1)
+floors = 2
+kind = 11
+number = 12
+
+[node name="Electronics" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, 0)
+title = "ELETRÔNICOS
+LIGA TUDO"
+color = Color(0.36, 0.4, 0.46, 1)
+sign_color = Color(0.1, 0.24, 0.55, 1)
+floors = 2
+kind = 12
+number = 13
+
+[node name="Paper" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.5, 0, 5.5)
+title = "PAPELARIA
+LÁPIS TORTO"
+color = Color(0.74, 0.7, 0.58, 1)
+sign_color = Color(0.62, 0.42, 0.08, 1)
+kind = 13
+number = 14
+
+[node name="Toys" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, 16.5)
+title = "BRINQUEDOS
+PIÃO MALUCO"
+color = Color(0.72, 0.62, 0.66, 1)
+sign_color = Color(0.2, 0.45, 0.3, 1)
+is_open = true
+kind = 14
+number = 15
+
+[node name="Perfumes" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 41, 0, 22)
+title = "PERFUMARIA
+BRISA ROXA"
+color = Color(0.62, 0.52, 0.6, 1)
+sign_color = Color(0.42, 0.14, 0.4, 1)
+floors = 2
+kind = 15
+number = 16
+
+[node name="Party" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -12.75)
+title = "FESTAS
+BALÃO FUJÃO"
+color = Color(0.72, 0.64, 0.42, 1)
+sign_color = Color(0.6, 0.2, 0.42, 1)
+kind = 16
+number = 17
+
+[node name="Hardware" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -18.25)
+title = "FERRAGENS
+PREGO CERTO"
+color = Color(0.5, 0.5, 0.48, 1)
+sign_color = Color(0.6, 0.3, 0.06, 1)
+is_open = true
+floors = 2
+kind = 17
+number = 18
+
+[node name="Music" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -23.75)
+title = "INSTRUMENTOS
+CORDA SOLTA"
+color = Color(0.48, 0.36, 0.32, 1)
+sign_color = Color(0.4, 0.1, 0.1, 1)
+kind = 18
+number = 19
+
+[node name="Fishing" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 12.75)
+title = "PESCA E CAÇA
+ISCA BRABA"
+color = Color(0.46, 0.52, 0.44, 1)
+sign_color = Color(0.14, 0.3, 0.2, 1)
+is_open = true
+kind = 19
+number = 20
+
+[node name="Sports" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 18.25)
+title = "ESPORTES
+BOLA MURCHA"
+color = Color(0.64, 0.6, 0.58, 1)
+sign_color = Color(0.55, 0.18, 0.16, 1)
+floors = 2
+kind = 20
+number = 21
+
+[node name="Laundry" parent="Shops" instance=ExtResource("10_shop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, 23.75)
+title = "LAVANDERIA
+MEIA PERDIDA"
+color = Color(0.6, 0.68, 0.72, 1)
+sign_color = Color(0.12, 0.42, 0.56, 1)
+kind = 21
+number = 22
+
+[node name="Tower" parent="." instance=ExtResource("16_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0, 0)
+
+[node name="SquareName" type="Label3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 36.96, 3.6, 0)
+pixel_size = 0.0045
+modulate = Color(1, 0.88, 0.6, 1)
+text = "PRAÇA FRANÇA"
+font_size = 56
+outline_size = 0
 
 [node name="Stage" parent="." instance=ExtResource("9_stage")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, 0)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 39.5, 0, 0)
 
 [node name="LureTrap" parent="." instance=ExtResource("12_trap")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.3, 0, -3.7)
-area_size = Vector3(40, 5, 40)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0, -7)
+area_size = Vector3(56, 5, 44)
 
 [node name="Area" parent="LureTrap" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0, 4.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3.5)
 
 [node name="Sound" parent="LureTrap/Area" index="0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 11)
 
-[node name="LightNorth" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 4.4, -6)
-light_color = Color(1, 0.88, 0.82, 1)
-light_energy = 3.0
-omni_range = 14.0
+[node name="Fountain" parent="." instance=ExtResource("17_fountain")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0, 11.5)
 
-[node name="LightSouth" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 4.4, 6)
-light_color = Color(1, 0.88, 0.82, 1)
-light_energy = 3.0
-omni_range = 14.0
+[node name="FlowerBeds" type="Node3D" parent="."]
+
+[node name="North" parent="FlowerBeds" instance=ExtResource("18_flower_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0, -11.5)
+
+[node name="SquareNorth" parent="FlowerBeds" instance=ExtResource("18_flower_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.6, 0, -6.4)
+number = 2
+
+[node name="SquareSouth" parent="FlowerBeds" instance=ExtResource("18_flower_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.6, 0, 6.4)
+number = 3
+
+[node name="GlobePosts" type="Node3D" parent="."]
+
+[node name="NorthWest" parent="GlobePosts" instance=ExtResource("19_globe_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.6, 0, -5.6)
+
+[node name="NorthEast" parent="GlobePosts" instance=ExtResource("19_globe_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.6, 0, -7.4)
+
+[node name="SouthWest" parent="GlobePosts" instance=ExtResource("19_globe_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.6, 0, 5.6)
+
+[node name="SouthEast" parent="GlobePosts" instance=ExtResource("19_globe_post")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.6, 0, 7.4)
+
+[node name="BenchNorth" parent="." instance=ExtResource("11_bench")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.5, 0, -19.5)
+
+[node name="BenchSouth" parent="." instance=ExtResource("11_bench")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.5, 0, 19.5)
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Main" parent="Lamps" instance=ExtResource("14_lamp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 21, 0, 2.4)
+
+[node name="North" parent="Lamps" instance=ExtResource("14_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.6, 0, -16)
+
+[node name="South" parent="Lamps" instance=ExtResource("14_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 39.4, 0, 16)
+
+[node name="Cars" type="Node3D" parent="."]
+editor_description = "O estacionamento, atrás das lojas da rua de entrada."
+
+[node name="Car1" parent="Cars" instance=ExtResource("15_car")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -15)
+
+[node name="Car2" parent="Cars" instance=ExtResource("15_car")]
+transform = Transform3D(-0.996, 0, 0.087, 0, 1, 0, -0.087, 0, -0.996, 21.5, 0, -14.6)
+
+[node name="Car3" parent="Cars" instance=ExtResource("15_car")]
+transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 14, 0, 15.4)
 
 [node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, -6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.2, 0, -18.85)
 weapon = 1
 
 [node name="Sprint" parent="." instance=ExtResource("3_wall_weapon")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, 6)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.2, 0, 12.15)
 weapon = 2
 
 [node name="MedkitCabinet" parent="." instance=ExtResource("6_medkit_cabinet")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.85, 0, -9.8)
 
 [node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0, -12.7)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.15, 0, 9.8)
+
+[node name="CodeSafe" parent="." node_paths=PackedStringArray("shops") instance=ExtResource("13_safe")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.8, 0, -21.4)
+shops = NodePath("../Shops")
+stop = 3
 
 [node name="BoxSpot" type="Marker3D" parent="." groups=["box_spots"]]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 44.7, 0, -9.5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 0, 13.35)
 
 [editable path="LureTrap"]

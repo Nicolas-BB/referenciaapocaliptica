@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/shop.gd" id="1_shop"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.7, 0.8, 0.85, 0.1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
+albedo_color = Color(1, 0.9, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.65, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="QuadMesh" id="QuadMesh_glass"]
+material = SubResource("StandardMaterial3D_glass")
+
+[sub_resource type="BoxMesh" id="BoxMesh_strip"]
+material = SubResource("StandardMaterial3D_strip")
+size = Vector3(1, 0.05, 0.1)
+
+[node name="Shop" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Uma loja do centro comercial (W98-A), de 5,5 × 6 m, montada por código. O nome, as cores, os andares e se dá para entrar ficam no Inspetor. A origem fica no chão, no meio da fachada, virada para +Z; a loja vai para -Z."
+collision_mask = 0
+script = ExtResource("1_shop")
+
+[node name="Strip" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_strip")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_glass")
+
+[node name="Name" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.58, 0.12)
+pixel_size = 0.0062
+text = "MODA"
+font_size = 50
+outline_size = 0
+line_spacing = -14.0
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, -2.8)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 0.9
+omni_range = 6.0
