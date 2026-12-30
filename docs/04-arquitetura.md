@@ -80,6 +80,10 @@ game/world/wire_fence.gd    a cerca de arame quebrada em volta da torre; o desen
 game/world/yard_fence.gd    a cerca de tela com arame farpado, para qualquer pátio: os trechos ficam no Inspetor
 game/world/site_things.gd   a guarita, os aparelhos de ar, o gerador, a cancela e as câmeras da Central de Dados
 game/world/antenna.gd       a antena alta, com a luz vermelha que pisca devagar
+game/world/street_things.gd a banca, o orelhão, as lixeiras, os cavaletes, os cones e o que há no terreno baldio
+game/world/lot_wall.gd      o muro baixo com pichações, para qualquer rua: os trechos e as frases ficam no Inspetor
+game/world/spray.gd         as letras pichadas, feitas de riscos com tinta escorrida
+game/world/parked_car.gd    os carros abandonados, em três tipos: o tipo e a cor ficam no Inspetor
 game/world/trails.gd        a terra batida das trilhas e da clareira da torre
 game/core/tower_rules.gd    onde ficam a torre, a clareira e as trilhas, e o ritmo da luz
 game/world/road.gd          a estrada entre as paradas, de asfalto e de terra, com os postes, desenhada ao longo da rota do ônibus

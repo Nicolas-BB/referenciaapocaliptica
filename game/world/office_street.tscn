@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://game/world/open_area.gd" id="1_open_area"]
 [ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="2_car"]
@@ -8,6 +8,23 @@
 [ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="6_stop"]
 [ext_resource type="Material" path="res://game/world/materials/ground_asphalt.tres" id="7_asphalt"]
 [ext_resource type="Material" path="res://game/world/materials/ground_sidewalk.tres" id="8_sidewalk"]
+
+[ext_resource type="PackedScene" path="res://game/world/kerb.tscn" id="11_kerb"]
+[ext_resource type="PackedScene" path="res://game/world/street_tree.tscn" id="12_tree"]
+[ext_resource type="PackedScene" path="res://game/world/news_stand.tscn" id="13_news"]
+[ext_resource type="PackedScene" path="res://game/world/phone_booth.tscn" id="14_phone"]
+[ext_resource type="PackedScene" path="res://game/world/street_bin.tscn" id="15_bin"]
+[ext_resource type="PackedScene" path="res://game/world/police_trestle.tscn" id="16_trestle"]
+[ext_resource type="PackedScene" path="res://game/world/street_cones.tscn" id="17_cones"]
+[ext_resource type="PackedScene" path="res://game/world/lot_wall.tscn" id="18_wall"]
+[ext_resource type="PackedScene" path="res://game/world/stick_goal.tscn" id="19_goal"]
+[ext_resource type="PackedScene" path="res://game/world/old_sofa.tscn" id="20_sofa"]
+[ext_resource type="PackedScene" path="res://game/world/rubble.tscn" id="21_rubble"]
+[ext_resource type="Material" path="res://game/world/materials/ground_dirt.tres" id="22_dirt"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lot"]
+material = ExtResource("22_dirt")
+size = Vector2(13, 44)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
 albedo_color = Color(0.4, 0.4, 0.43, 1)
@@ -42,7 +59,7 @@ size = Vector3(0.14, 5, 0.14)
 
 [node name="OfficeStreet" type="Node3D"]
 script = ExtResource("5_floor_view")
-editor_description = "A rua do escritório, a primeira parada do ônibus (W51-B, W58-A), em blocos cinza (D45-A). A origem fica no chão, no meio da rua; o escritório é o lado +X, no limite do mapa, e o outro lado se abre para o descampado (W63-A)."
+editor_description = "A rua do escritório, a primeira parada do ônibus (W51-B, W58-A). A origem fica no chão, no meio da rua; o escritório é o lado +X, no limite do mapa, e o outro lado tem um terreno baldio (W120-A), que se abre para o descampado (W63-A)."
 
 [node name="Ground" type="CSGCombiner3D" parent="." groups=["navigation_mesh_source_group"]]
 use_collision = true
@@ -112,12 +129,107 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0, 3.5)
 
 [node name="Car2" parent="Cars" instance=ExtResource("2_car")]
 transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, -2.6, 0, 14)
+kind = 2
+paint = Color(0.74, 0.73, 0.68, 1)
 
 [node name="Car3" parent="Cars" instance=ExtResource("2_car")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.3, 0, -4)
+kind = 1
+paint = Color(0.56, 0.16, 0.12, 0.9)
 
 [node name="Car4" parent="Cars" instance=ExtResource("2_car")]
 transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -1.5, 0, -14)
+paint = Color(0.72, 0.6, 0.3, 1)
+
+[node name="Edges" type="Node3D" parent="."]
+
+[node name="KerbAcross" parent="Edges" instance=ExtResource("11_kerb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.5, 0, 0)
+random_seed = 31
+
+[node name="KerbOffice" parent="Edges" instance=ExtResource("11_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
+bare = Array[Vector2]([Vector2(-9, 12)])
+weeds = 60
+tall = 0.24
+random_seed = 32
+
+[node name="WallWeeds" parent="Edges" instance=ExtResource("11_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.65, 0, 0)
+stones = false
+weeds = 120
+tall = 0.5
+random_seed = 33
+
+[node name="Tree1" parent="Edges" instance=ExtResource("12_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, 12.9)
+
+[node name="Tree2" parent="Edges" instance=ExtResource("12_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -11.2)
+kind = 1
+
+[node name="Things" type="Node3D" parent="."]
+editor_description = "O que ficou na rua (W119-A). A barricada da polícia fecha só o lado -X: o ônibus passa do outro."
+
+[node name="NewsStand" parent="Things" instance=ExtResource("13_news")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.8, 0, -5.5)
+
+[node name="Phone" parent="Things" instance=ExtResource("14_phone")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.1, 0, -14.5)
+
+[node name="BinOffice" parent="Things" instance=ExtResource("15_bin")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.1, 0, 2)
+
+[node name="BinAcross" parent="Things" instance=ExtResource("15_bin")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -7.1, 0, -3.2)
+
+[node name="Trestle1" parent="Things" instance=ExtResource("16_trestle")]
+transform = Transform3D(0.985, 0, -0.174, 0, 1, 0, 0.174, 0, 0.985, -3.6, 0, -18)
+
+[node name="Trestle2" parent="Things" instance=ExtResource("16_trestle")]
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -0.4, 0, -17.6)
+
+[node name="ConesNorth" parent="Things" instance=ExtResource("17_cones")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -19)
+
+[node name="ConesSouth" parent="Things" instance=ExtResource("17_cones")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.6, 0, 9.5)
+
+[node name="Lot" type="Node3D" parent="."]
+editor_description = "O terreno baldio do outro lado da rua (W120-A), no lugar do milharal, que recua aqui (CornRules.BEHIND). O muro tem três passagens."
+
+[node name="Ground" type="MeshInstance3D" parent="Lot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_lot")
+
+[node name="Wall" parent="Lot" instance=ExtResource("18_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0, 0)
+runs = Array[Vector2]([Vector2(-20, -13), Vector2(-9.5, -1.5), Vector2(2, 9), Vector2(12.5, 20)])
+broken = Array[int]([3, 4])
+words = Array[String](["ELES OUVEM", "", "NÃO FIQUE NA RUA", "ABRIGO >"])
+
+[node name="Goal" parent="Lot" instance=ExtResource("19_goal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -13)
+
+[node name="Sofa" parent="Lot" instance=ExtResource("20_sofa")]
+transform = Transform3D(0.259, 0, 0.966, 0, 1, 0, -0.966, 0, 0.259, -18.6, 0, 1)
+
+[node name="Rubble" parent="Lot" instance=ExtResource("21_rubble")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -10.6, 0, 6)
+
+[node name="Tree" parent="Lot" instance=ExtResource("12_tree")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -15.5, 0, 14)
+kind = 1
+
+[node name="Weeds" parent="Lot" instance=ExtResource("11_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+length = 42.0
+stones = false
+weeds = 160
+tall = 0.6
+spread = 6.0
+random_seed = 34
 
 [node name="Lamps" type="Node3D" parent="."]
 

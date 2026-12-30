@@ -13,21 +13,11 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 - [x] Posto e a volta dele: árvores por cima da rua, meio-fio com mato, morros e casas ao longe, cobertura e totem melhores e objetos no pátio (W114-A, W115-A, v0.7.3)
 - [x] Beira da estrada: árvores, postes com fios, placas, mato e morros em mais dois lados, com árvores mais leves de longe (W117-A, X304-A, v0.7.4)
 - [x] Central de Dados com cara de lugar vigiado: cerca com portão aberto, antena, aparelhos de ar grandes, gerador e guarita (W118-A, v0.7.5)
-- [ ] Centro comercial e rua do escritório (RF-79, D75-A, v0.7.6; faltam as perguntas)
-- [ ] Texturas, parte 2: o que ainda estiver liso, junto com a ambientação de cada região (RF-73, D68-A)
+- [x] Rua do escritório: árvores, banca, orelhão, barricada da polícia, terreno baldio com muro pichado, carros em três tipos e sombras mais leves (W119-A, W120-A, X305-A, X306-A, v0.7.6)
 
-## Depois
+## A seguir: M8 · Fabiano e fuga
 
-Jogo cinemático (RF-75), entre a v0.7.0 e o Fabiano, em versões pequenas (D64-A):
-
-- [x] Modelos da Meshy: caixa misteriosa, Oficina (PES-62), máquina de café, gerador, cofre e armário de rede (X281-A, v0.7.1)
-- [ ] Armas: mãos, recarga visível, coice e peso de cada uma (X279-A, X280-A)
-- [ ] Câmera e imagem: coice, tremor, baque, cores e bordas, com as opções de desligar (H60-A, H61-A)
-- [ ] Texturas e acabamento do cenário (RF-73, X281-A)
-
-As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte do M8.
-
-M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
+É o próximo passo depois da v0.7.6 (D77-Ok), uma versão por peça (D63-A). As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte.
 
 - [x] Os números do M8: vida, dano e tempos (N304-A a N313-A)
 - [ ] Os nomes dos 3 objetos do Fabiano, com a equipe (N306-A)
@@ -37,6 +27,18 @@ M8 · Fabiano e fuga (v1.0.0), uma versão por peça (D63-A):
 - [ ] Arte e sons do Fabiano (X277-A, X278-B)
 - [ ] Fuga no ônibus e tela de vitória (RF-36, E24-A, N303-A)
 - [ ] Release v1.0.0, sem teste em grupo (D73-A)
+
+## Depois do Fabiano e da fuga
+
+- [ ] Centro comercial: paredes da rua com vitrines fechadas, cartazes e pichações, e o calçadão com mesas, carrinho de pipoca e bandeirinhas (RF-79, W121-A)
+- [ ] Texturas, parte 2: o que ainda estiver liso (RF-73, D68-A)
+
+Jogo cinemático (RF-75), em versões pequenas:
+
+- [x] Modelos da Meshy: caixa misteriosa, Oficina (PES-62), máquina de café, gerador, cofre e armário de rede (X281-A, v0.7.1)
+- [ ] Armas: mãos, recarga visível, coice e peso de cada uma (X279-A, X280-A)
+- [ ] Câmera e imagem: coice, tremor, baque, cores e bordas, com as opções de desligar (H60-A, H61-A)
+- [ ] Texturas e acabamento do cenário (RF-73, X281-A)
 
 Outras, sem data:
 

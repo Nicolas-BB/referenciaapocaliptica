@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/street_things.gd" id="1_things"]
+
+[node name="StreetCones" type="StaticBody3D"]
+editor_description = "Três cones, um deles caído (W119-A). Só para a vista: ninguém bate neles. A origem fica no chão."
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 4

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/street_things.gd" id="1_things"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(0.7, 2.2, 0.5)
+
+[node name="PhoneBooth" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Um orelhão fora do gancho (W119-A). A origem fica no chão, no poste, e a frente é +Z."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 1
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.15)
+shape = SubResource("BoxShape3D_body")

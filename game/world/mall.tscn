@@ -434,12 +434,17 @@ editor_description = "O estacionamento, atrás das lojas da rua de entrada."
 
 [node name="Car1" parent="Cars" instance=ExtResource("15_car")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -15)
+kind = 1
+paint = Color(0.3, 0.44, 0.58, 0.9)
 
 [node name="Car2" parent="Cars" instance=ExtResource("15_car")]
 transform = Transform3D(-0.996, 0, 0.087, 0, 1, 0, -0.087, 0, -0.996, 21.5, 0, -14.6)
+paint = Color(0.74, 0.73, 0.68, 1)
 
 [node name="Car3" parent="Cars" instance=ExtResource("15_car")]
 transform = Transform3D(0.966, 0, 0.259, 0, 1, 0, -0.259, 0, 0.966, 14, 0, 15.4)
+kind = 2
+paint = Color(0.56, 0.16, 0.12, 0.9)
 
 [node name="Daily" parent="." instance=ExtResource("3_wall_weapon")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.2, 0, -18.85)
