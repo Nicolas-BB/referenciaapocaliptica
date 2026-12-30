@@ -45,6 +45,16 @@ func closest(slack := 0.0) -> UpgradeMachine:
 	return gun.shop.closest(UpgradeMachine.GROUP, UpgradeRules.can_use, slack) as UpgradeMachine
 
 
+## Server only: the gun of the hand gets better at once, with no machine nor price, and full
+## (N284-A). False with nothing to upgrade.
+func upgrade_for_free() -> bool:
+	var weapon := UpgradeRules.pick(_player.hand.held, gun.owned)
+	if weapon < 0:
+		return false
+	gun.give_full(WeaponRules.upgrade(weapon), WeaponRules.find(gun.owned, weapon), 0, 0)
+	return true
+
+
 ## Sent by the PC of the player to the server: "I want to pay to upgrade the gun in this slot".
 @rpc("any_peer", "call_remote", "reliable")
 func _request_pay(slot: int) -> void:

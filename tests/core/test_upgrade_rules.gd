@@ -29,6 +29,16 @@ func test_every_gun_is_upgraded_once() -> void:
 	assert_false(UpgradeRules.can_upgrade(-1), "no gun")
 
 
+func test_the_internet_upgrades_the_gun_of_the_hand() -> void:  # N284-A
+	var better := WeaponRules.upgrade(SPRINT)
+	assert_eq(UpgradeRules.pick(PISTOL, [PISTOL, DAILY]), PISTOL)
+	assert_eq(UpgradeRules.pick(better, [PISTOL, better]), -1, "money instead")
+	assert_eq(UpgradeRules.pick(DAILY, [PISTOL]), -1, "she no longer has it")
+	assert_eq(UpgradeRules.pick(KnifeRules.HELD, [PISTOL, DAILY]), DAILY)
+	assert_eq(UpgradeRules.pick(KnifeRules.HELD, [PISTOL, better]), PISTOL)
+	assert_eq(UpgradeRules.pick(KnifeRules.HELD, [better]), -1)
+
+
 func test_an_upgraded_gun_keeps_its_base() -> void:
 	for weapon: int in WeaponRules.STATS:
 		var better := WeaponRules.upgrade(weapon)

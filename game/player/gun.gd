@@ -780,10 +780,10 @@ func _update_view(delta: float) -> void:
 	elif _reload_left > 0.0:
 		var progress := 1.0 - _reload_left / WeaponRules.reload_time(slots[hand])
 		drop = RELOAD_DROP * sin(PI * progress)
-	# The cup, the medical kit, the healing device or the fuel can is in front of her.
+	# The cup, the medical kit, the healing device, the fuel can or the network cabinet is in front.
 	var lift := maxf(_player.coffees.lift(), _player.medkits.lift())
 	drop = maxf(drop, RELOAD_DROP * maxf(lift, _player.healer.lift()))
-	drop = RELOAD_DROP if _player.is_carrying() else drop
+	drop = RELOAD_DROP if _player.is_carrying() or _player.is_at_rack() else drop
 	_model.position = HIP_POSITION.lerp(AIM_POSITION, _aim_amount) + Vector3.DOWN * drop
 	_model.rotation.x = deg_to_rad(GunFeel.kick(slots[gun_hand]) if slots else 0.0) * _recoil
 	var flashes := _flash_left > 0.0 and Options.flashing  # X287-A

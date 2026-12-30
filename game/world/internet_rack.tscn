@@ -1,0 +1,232 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/internet_rack.gd" id="1_rack"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/upgrade_ready.ogg" id="3_right"]
+[ext_resource type="AudioStream" path="res://assets/sounds/puzzle_wrong.ogg" id="4_wrong"]
+[ext_resource type="Theme" path="res://game/ui/hud_theme.tres" id="5_theme"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rack"]
+size = Vector3(0.84, 2, 0.46)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.05, 0.06, 0.07, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_sign"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.84, 0.24, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_part"]
+size = Vector3(0.09, 0.09, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step"]
+size = Vector3(0.045, 0.045, 0.02)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rack"]
+properties/0/path = NodePath(".:user")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:done")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:letter")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:wrong")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:turn")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:solved")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+
+[node name="InternetRack" type="Node3D"]
+editor_description = "O armário de rede que religa a internet (RF-53, E21-A), depois que todos os outros puzzles do mapa estão resolvidos. A origem fica no chão, encostada na parede, com a frente no +Z. Uma peça para qualquer mapa: ela acha os outros puzzles sozinha; em stop, o número da parada."
+script = ExtResource("1_rack")
+
+[node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.23)
+shape = SubResource("BoxShape3D_rack")
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_sign")
+
+[node name="Title" type="Label3D" parent="Sign"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.025)
+pixel_size = 0.0022
+modulate = Color(0.6, 0.9, 1, 1)
+text = "INTERNET"
+font_size = 60
+outline_size = 0
+
+[node name="Parts" type="Node3D" parent="."]
+editor_description = "Uma luz por puzzle, na ordem das paradas: vermelha enquanto falta, verde quando está pronto (H59-A)."
+
+[node name="Part1" type="MeshInstance3D" parent="Parts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.82, 0.46)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_part")
+
+[node name="Name" type="Label3D" parent="Parts/Part1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, 0.02)
+pixel_size = 0.0014
+font_size = 56
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Part2" type="MeshInstance3D" parent="Parts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.66, 0.46)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_part")
+
+[node name="Name" type="Label3D" parent="Parts/Part2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, 0.02)
+pixel_size = 0.0014
+font_size = 56
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Part3" type="MeshInstance3D" parent="Parts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 1.5, 0.46)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_part")
+
+[node name="Name" type="Label3D" parent="Parts/Part3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0, 0.02)
+pixel_size = 0.0014
+font_size = 56
+outline_size = 0
+horizontal_alignment = 0
+
+[node name="Steps" type="Node3D" parent="."]
+editor_description = "Uma luz por tecla do QTE: quantas já foram (N282-A)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.46)
+
+[node name="Step1" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.315, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step2" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step3" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.175, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step4" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step5" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.035, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step6" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step7" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step8" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.175, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step9" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Step10" type="MeshInstance3D" parent="Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.315, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_step")
+
+[node name="Right" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.6)
+stream = ExtResource("3_right")
+bus = &"Effects"
+
+[node name="Wrong" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.6)
+stream = ExtResource("4_wrong")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+visible = false
+
+[node name="Panel" type="VBoxContainer" parent="Hud"]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -300.0
+offset_right = 160.0
+offset_bottom = -72.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("5_theme")
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="Hud/Panel"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"KeyCap"
+
+[node name="Text" type="Label" parent="Hud/Panel/Key"]
+layout_mode = 2
+theme_type_variation = &"HudBigNumber"
+theme_override_constants/outline_size = 0
+text = "Q"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Hud/Panel"]
+custom_minimum_size = Vector2(240, 10)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+max_value = 1.5
+show_percentage = false
+
+[node name="Count" type="Label" parent="Hud/Panel"]
+layout_mode = 2
+text = "0 de 10"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Hud/Panel"]
+layout_mode = 2
+theme_type_variation = &"HudCaption"
+text = "Atire para sair"
+horizontal_alignment = 1
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_rack")

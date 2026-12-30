@@ -105,7 +105,7 @@ func _physics_process(delta: float) -> void:
 	_lift = move_toward(_lift, 1.0 if is_healing() else 0.0, delta / HealRules.LIFT_TIME)
 	_icon.visible = _player.health.is_standing()
 	_icon.show_state(HealRules.shade(is_healing(), _used, _wait_left), is_healing())
-	if Player.controls_enabled and Input.is_action_just_pressed("use_skill"):
+	if _player.taps_skill():
 		_tap()
 	_show_marks(delta)
 

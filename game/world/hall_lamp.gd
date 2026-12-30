@@ -5,6 +5,10 @@ extends Node3D
 
 @export var faulty := false
 
+## True while the internet is back (N284-A): even a faulty one stays lit.
+var repaired := false:
+	set = _set_repaired
+
 var _wait := 0.0  # s until the next failure; below zero, the failure is happening
 
 @onready var _light: SpotLight3D = $Light
@@ -22,7 +26,13 @@ func _ready() -> void:
 func _apply_options() -> void:
 	_wait = _next_wait()
 	_show(1.0)
-	set_process(faulty and Options.flashing)
+	set_process(faulty and Options.flashing and not repaired)
+
+
+func _set_repaired(value: bool) -> void:
+	repaired = value
+	if is_node_ready():
+		_apply_options()
 
 
 func _process(delta: float) -> void:

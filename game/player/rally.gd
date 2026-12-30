@@ -59,9 +59,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_icon.visible = _player.health.is_standing()
 	_icon.show_state(RallyRules.shade(_wait_left), false)
-	if not Player.controls_enabled or not Input.is_action_just_pressed("use_skill"):
-		return
-	if not _can_cry():
+	if not _player.taps_skill() or not _can_cry():
 		return
 	if multiplayer.is_server():
 		_cry()

@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 	if _is_turret:
 		shade = TurretRules.shade(_wait_left)
 	_icon.show_state(shade, _choosing)
-	if Player.controls_enabled and Input.is_action_just_pressed("use_skill"):
+	if _player.taps_skill():
 		_choosing = not _choosing
 	_choosing = _choosing and _can_put() and not _player.gun.megaphone.is_on()
 	_ghost.visible = _choosing

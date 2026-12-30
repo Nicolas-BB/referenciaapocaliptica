@@ -105,6 +105,8 @@ Cada região também tem um **puzzle** que ajuda a religar a internet e paga R$ 
 - **Central de Dados:** na mesa de controle, ao lado da porta da frente, aperte E e observe a ordem em que as fileiras de armários acendem. Depois, repita a ordem nos painéis, na ponta de cada fileira. Se errar, volte à mesa: a sequência é a mesma a partida toda.
 - **Centro comercial:** ache as 3 etiquetas da senha, espalhadas pelas lojas no meio dos preços comuns. Elas têm 3 quadradinhos, e o vermelho diz se o número é o primeiro, o segundo ou o terceiro da senha. Em algumas lojas dá para entrar. Depois, aperte E no cofre, no fundo da joalheria, e digite a senha com as teclas de número.
 
+Com os três prontos, volte ao escritório para **religar a internet**, no armário de rede da copa. Uma pessoa aperta E e depois as 10 teclas que aparecem, com 1,5 s para cada, enquanto as outras a protegem. Errar volta 2 teclas, e atirar sai do armário; outra pessoa pode continuar de onde parou. No fim, as luzes acendem e a arma da mão de cada um vira Turbo (ou R$ 5.000, se já for).
+
 Alguns zumbis deixam um **power-up**: passe por cima para pegar, e ele vale para o grupo todo.
 
 | Power-up | O que faz |

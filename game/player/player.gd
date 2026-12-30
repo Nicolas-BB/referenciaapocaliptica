@@ -234,10 +234,22 @@ func _update_riding() -> void:
 
 
 ## True while she drinks a coffee (N252-A), uses a medical kit (N266-A), heals (N320-A) or carries a
-## fuel can (N277-A): she only walks.
+## fuel can (N277-A): she only walks. Also at the network cabinet, where she does not even walk.
 func has_hands_busy() -> bool:
-	var using := coffees.is_drinking() or medkits.is_using()
-	return using or healer.is_healing() or is_carrying()
+	var using := coffees.is_drinking() or medkits.is_using() or healer.is_healing()
+	return using or is_carrying() or is_at_rack()
+
+
+## True while she turns the internet back on, on every PC (N281-A).
+func is_at_rack() -> bool:
+	return InternetRack.is_used_by(get_tree(), name.to_int())
+
+
+## Owner: true in the frame of a tap on the key of her skill (K25-A), unless it was an answer to
+## the network cabinet, which may ask for the same key (N282-A).
+func taps_skill() -> bool:
+	var tapped := controls_enabled and Input.is_action_just_pressed("use_skill")
+	return tapped and not InternetRack.took_key()
 
 
 ## True while she carries a fuel can, on every PC.
@@ -264,11 +276,12 @@ func _physics_process(delta: float) -> void:
 		_watch()
 		return
 	var standing := health.is_standing()
-	reviving = standing and controls_enabled and Input.is_action_pressed("interact")
+	# Down, she only turns and shoots (N12-A); at the network cabinet, the keys are for it (N281-A).
+	var playing := controls_enabled and standing and not is_at_rack()
+	reviving = playing and Input.is_action_pressed("interact")
 	revive_target = _nearest_down() if standing else null
 	_time_since_slide += delta
 	var on_floor := is_on_floor()
-	var playing := controls_enabled and standing  # down, she only turns and shoots (N12-A)
 	var keys := Vector2.ZERO
 	if playing:
 		keys = Input.get_vector("move_left", "move_right", "move_forward", "move_back")

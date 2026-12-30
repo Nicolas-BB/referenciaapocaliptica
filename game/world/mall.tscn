@@ -464,6 +464,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.15, 0, 9.8)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.8, 0, -21.4)
 shops = NodePath("../Shops")
 stop = 3
+part = "Antena"
 
 [node name="BoxSpot" type="Marker3D" parent="." groups=["box_spots"]]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 44, 0, 13.35)
