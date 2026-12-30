@@ -22,6 +22,7 @@ var _told_on := false  # owner: the last thing told to the server
 var _told_target := ""
 var _used := 0.0  # owner: s stuck since the last unit of ammo
 var _beep_left := 0.0  # s
+var _burning := 0.0  # server only: s on a ShotTarget since its last damage
 
 @onready var gun: Gun = get_parent()
 
@@ -67,13 +68,45 @@ func advance(delta: float, holding: bool) -> bool:
 			_tell(on, target_name)
 		else:
 			_report.rpc_id(1, on, target_name)
-	if target == null:
+	if target == null and _burnt(-_camera.global_basis.z) == null:
 		return false
 	_used += delta
 	if _used < 1.0:
 		return false
 	_used -= 1.0
 	return true
+
+
+## Server only: the laser sticks to no [ShotTarget] (RF-35), but burns the one it points at, little
+## by little. The server knows where the other players look by their flashlights.
+func _physics_process(delta: float) -> void:
+	if not multiplayer.is_server():
+		return
+	var burnt: ShotTarget = null
+	if on and target == null:
+		var player := gun.get_parent().get_parent() as Player
+		burnt = _burnt(-(player.global_basis * Basis(Vector3.RIGHT, player.flashlight.pitch)).z)
+	if burnt == null:
+		_burning = 0.0
+		return
+	_burning += delta * PowerUpRules.pace(PowerUps.coffee_on(get_tree()))
+	if _burning < DeadlineRules.BURN_TICK:
+		return
+	_burning -= DeadlineRules.BURN_TICK
+	var upgraded := WeaponRules.is_upgraded(gun.version_of(WeaponRules.Weapon.DEADLINE))
+	gun.hit_target(burnt, DeadlineRules.BURN_DAMAGE * (UpgradeRules.DAMAGE if upgraded else 1))
+
+
+## The open [ShotTarget] under a laser along [param forward], or null.
+func _burnt(forward: Vector3) -> ShotTarget:
+	if not on:
+		return null
+	var origin := _camera.global_position
+	var far := origin + forward * DeadlineRules.RANGE
+	var query := PhysicsRayQueryParameters3D.create(origin, far, Gun.SHOT_MASK)
+	var hit := gun.get_world_3d().direct_space_state.intersect_ray(query)
+	var found := ShotTarget.hit_by(hit.get("collider"))
+	return found if found != null and found.open else null
 
 
 ## The zombie blew up, died or went away: the laser is free, on this PC.

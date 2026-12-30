@@ -143,6 +143,11 @@ game/core/keepsake_rules.gd as regras dos objetos: o sorteio, o alcance, os nome
 game/world/siege.tscn       o cerco na torre: a parede da cerca, o tempo na tela e o fim, com os raios (tower_bolt.gd)
 game/world/electric_ring.gd a eletricidade na cerca, com o sombreador (electric_ring.gdshader)
 game/core/siege_rules.gd    as regras do cerco: quem precisa estar dentro, os tempos, os raios e onde os eliminados voltam
+game/world/boss_fight.tscn  a luta contra o Fabiano: a vida, as fases, o escudo, as 3 caixas (power_box.tscn), o prêmio e a barra na tela
+game/world/fabiano.gd       o Fabiano em forma física: por onde anda, os golpes e quem eles ferem; o boneco cinza é o fabiano_blocks.gd
+game/world/danger_spot.gd   o círculo no chão que avisa onde um golpe vai ferir, com o sombreador (danger_spot.gdshader)
+game/world/shot_target.gd   o que as armas ferem e não é zumbi: o Fabiano e as caixas de energia
+game/core/fabiano_rules.gd  as regras da luta: vida, golpes, tempos, danos e lugares das caixas
 game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
 game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
@@ -599,6 +604,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O que vai pela rede no puzzle secreto** são três listas, uma posição para cada objeto: o lugar sorteado, onde ele está no chão e quem o tem. Vazias, a internet ainda não voltou. Telas, ícones, luzes e sons saem delas em cada PC, por isso quem entra no meio da partida vê tudo certo.
 - **O cerco** (`Siege`) também não conhece o mapa: só precisa da caixa e do raio da cerca. O servidor decide a fase e os segundos, que são tudo o que vai pela rede, além de um aviso para cada raio. A `Horde` escuta três sinais dele (começou, venceu, abriu), guarda a fila da onda e, enquanto isso, sorteia lugares só dentro do círculo.
 - **A parede do cerco** fica fora do mapa de caminhos dos zumbis: quem está dentro nunca precisa dar a volta nela, e as trilhas continuam abertas para eles depois.
+- **A luta contra o Fabiano** (`BossFight`) é outra cena, que o cerco recebe em `fight`. Sem ela, o cerco só abre a cerca no fim. O servidor decide tudo: por onde ele anda, os golpes e o dano. Pela rede vão a vida, a fase, o escudo, as caixas, o lugar, o giro e o que ele está fazendo; cada golpe com aviso no chão manda também uma mensagem, e o círculo é desenhado em cada PC.
+- **O que as armas acertam** é um `Zombie` ou um `ShotTarget`. O segundo só avisa quanto levou, e quem é dono dele decide o resto. Um alvo novo não precisa mexer nas armas.
 - **O milho não é uma parede:** `Corn.hides` diz se há plantas entre dois pontos, para o fantasma não aparecer atrás delas.
 - **As luzes que voltam** (`InternetLights`) são do mapa, não do armário. As paredes do escritório são uma peça só, e o renderizador Compatibility põe até 8 luzes em cada peça: por isso as luzes fracas se apagam quando as novas acendem.
 - **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.

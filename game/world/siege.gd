@@ -3,15 +3,18 @@ extends Node3D
 ## The siege that calls Fabiano (RF-34, N298-A): with the [KeepsakeBox] full and everybody on their
 ## feet inside the fence, a tap on E closes it with electricity, and the zombies come out of the
 ## ground in there until the time is over (N354-A, N355-A). It knows nothing of the map: the origin
-## is on the ground, in the middle of the circle. While there is no fight, it ends with lightning
-## and the [FabianoGhost] in the middle (N357-A).
+## is on the ground, in the middle of the circle. It ends with lightning and the [FabianoGhost] in
+## the middle (N357-A), whose place he takes in the flesh: the [BossFight] goes on inside the same
+## fence (RF-35), and with none in the map it just opens.
 ## On the server: the phase and the seconds left, which the Synchronizer sends to every PC. The
 ## [Horde] listens to the signals, holds its wave and sends the zombies.
 ## On every PC: the wall, its picture and sounds, the seconds on the screen and, for its player, the
 ## text and the tap on E.
 
 signal begun  ## Server only, like the ones below.
-signal won  ## The time is over: the zombies inside die, and who was out comes back.
+## The time is over, or Fabiano fell: the zombies inside die, and who was out comes back.
+signal won
+signal passed  ## Fabiano lost a phase: who was out comes back (N368-A).
 signal ended  ## The fence is open again, after winning or with nobody left inside.
 
 const GROUP := &"sieges"
@@ -27,6 +30,8 @@ const HUM_UNIT := 2.0  # m
 
 ## The box with the things of Fabiano, which starts it.
 @export var box: KeepsakeBox
+## The fight that comes after it, in the same place, or none.
+@export var fight: BossFight
 @export var radius := 15.0  # m
 
 ## Set by the server only.
@@ -64,6 +69,9 @@ func _ready() -> void:
 	_ring.build(radius)
 	_build_wall()
 	_show_phase()
+	if fight != null:
+		fight.passed.connect(passed.emit)
+		fight.fell.connect(_finish)
 
 
 ## The siege going on in the map of [param tree], or null.
@@ -76,7 +84,7 @@ static func running(tree: SceneTree) -> Siege:
 
 ## True while the fence is closed.
 func is_closed() -> bool:
-	return phase == SiegeRules.Phase.FIGHT or phase == SiegeRules.Phase.ENDING
+	return phase != SiegeRules.Phase.OFF and phase != SiegeRules.Phase.DONE
 
 
 ## True when [param point], on the map, is inside the fence.
@@ -98,6 +106,8 @@ func comeback_place(slot: int) -> Transform3D:
 func clear() -> void:
 	phase = SiegeRules.Phase.OFF
 	seconds = 0
+	if fight != null:
+		fight.stop()
 
 
 func _physics_process(delta: float) -> void:
@@ -106,6 +116,8 @@ func _physics_process(delta: float) -> void:
 			_fight(delta)
 		elif phase == SiegeRules.Phase.ENDING:
 			_end(delta)
+		elif phase == SiegeRules.Phase.BOSS and not SiegeRules.is_held(_standing(), radius):
+			_give_up()
 	_offer(delta)
 
 
@@ -114,8 +126,7 @@ func _physics_process(delta: float) -> void:
 func _fight(delta: float) -> void:
 	_left -= delta
 	if not SiegeRules.is_held(_standing(), radius):
-		clear()
-		ended.emit()
+		_give_up()
 	elif _left <= 0.0:
 		seconds = 0
 		_ending = 0.0
@@ -126,7 +137,12 @@ func _fight(delta: float) -> void:
 		seconds = ceili(_left)
 
 
-## Server only: the lightning, the ghost in the middle, and the fence opens.
+func _give_up() -> void:
+	clear()
+	ended.emit()
+
+
+## Server only: the lightning, the ghost in the middle, and then Fabiano, with one more lightning.
 func _end(delta: float) -> void:
 	if _struck < SiegeRules.strikes(_ending):
 		_struck += 1
@@ -137,9 +153,22 @@ func _end(delta: float) -> void:
 			for ghost: FabianoGhost in get_tree().get_nodes_in_group(FabianoGhost.GROUP):
 				ghost.appear(global_position, SiegeRules.GHOST_STAYS)
 	_ending += delta
-	if _ending >= SiegeRules.ENDING_TIME:
+	if _ending < SiegeRules.ENDING_TIME:
+		return
+	if fight == null:
 		phase = SiegeRules.Phase.DONE
 		ended.emit()
+		return
+	_strike.rpc()
+	phase = SiegeRules.Phase.BOSS
+	fight.begin(get_tree().get_node_count_in_group(Player.GROUP))
+
+
+## Server only: Fabiano fell, and the fence opens. Nobody faces him again in this match.
+func _finish() -> void:
+	won.emit()
+	phase = SiegeRules.Phase.DONE
+	ended.emit()
 
 
 @rpc("authority", "call_local", "reliable")

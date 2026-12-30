@@ -126,8 +126,9 @@ func _burst(grenade: Grenade, point: Vector3) -> void:
 			var amount := GrenadeRules.damage(away, grenade.weapon)
 			if amount > 0 and not _wall_between(point, zombie.global_position):
 				hurt[zombie] = amount
+	var others := _hurt_others(grenade, point)
 	_push_props(point)
-	_explode.rpc(point, grenade.shooter, not hurt.is_empty())
+	_explode.rpc(point, grenade.shooter, others or not hurt.is_empty())
 	for zombie: Zombie in hurt:
 		var way := zombie.global_position - point
 		way.y = 0.0
@@ -135,6 +136,19 @@ func _burst(grenade: Grenade, point: Vector3) -> void:
 			way = Vector3(grenade.direction.x, 0.0, grenade.direction.z)
 		zombie.flinch.rpc([FlinchRules.Part.BODY], way.normalized())
 		grenade.gun.hit(zombie, hurt[zombie], false, true)
+
+
+## Server only: the same, for what is not a zombie (RF-35). True when it got something.
+func _hurt_others(grenade: Grenade, point: Vector3) -> bool:
+	var any := false
+	if not is_instance_valid(grenade.gun):
+		return false
+	for other in ShotTarget.all_open(get_tree()):
+		var amount := GrenadeRules.damage(other.away_from(point), grenade.weapon)
+		if amount > 0 and not _wall_between(point, other.global_position):
+			grenade.gun.hit_target(other, amount)
+			any = true
+	return any
 
 
 func _wall_between(point: Vector3, feet: Vector3) -> bool:

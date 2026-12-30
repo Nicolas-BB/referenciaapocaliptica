@@ -101,7 +101,8 @@ func _end() -> void:
 func _hurt(tick: int) -> void:
 	var origin := _camera.global_position
 	var forward := -_camera.global_basis.z
-	if not _zombies_in_cone(origin, forward).is_empty():
+	var others := _others_in_cone(origin, forward)
+	if not others.is_empty() or not _zombies_in_cone(origin, forward).is_empty():
 		_gun.show_hit_mark(false)  # always white: no bonus on the head (N175-A)
 	if multiplayer.is_server():
 		_apply(origin, forward, tick)
@@ -137,20 +138,34 @@ func _apply(origin: Vector3, forward: Vector3, tick: int) -> void:
 		var id := zombie.get_instance_id()
 		_gun.hit(zombie, damage, false, id in _paid)
 		_paid[id] = true
+	for other in _others_in_cone(origin, forward):
+		_gun.hit_target(other, damage)
 
 
 ## The living zombies inside the cone, with no wall of the map in the way.
 func _zombies_in_cone(origin: Vector3, forward: Vector3) -> Array[Zombie]:
 	var found: Array[Zombie] = []
-	var space := _gun.get_world_3d().direct_space_state
 	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
 		if zombie.dead:  # every PC knows it; the health, only the server
 			continue
-		var tall := ZombieKinds.tall(zombie.kind)
-		var point := DeployRules.aimed_point(origin, forward, zombie.global_position, tall)
-		if not DeployRules.reaches(origin, forward, point):
-			continue
-		var query := PhysicsRayQueryParameters3D.create(origin, point, Gun.WALL_MASK)
-		if space.intersect_ray(query).is_empty():
+		if _reaches(origin, forward, zombie.global_position, ZombieKinds.tall(zombie.kind)):
 			found.append(zombie)
 	return found
+
+
+## The same, for what is not a zombie (RF-35).
+func _others_in_cone(origin: Vector3, forward: Vector3) -> Array[ShotTarget]:
+	return ShotTarget.all_open(get_tree()).filter(
+		func(other: ShotTarget) -> bool:
+			return _reaches(
+				origin, forward, other.global_position, other.tall / Movement.STAND_HEIGHT
+			)
+	)
+
+
+func _reaches(origin: Vector3, forward: Vector3, feet: Vector3, tall: float) -> bool:
+	var point := DeployRules.aimed_point(origin, forward, feet, tall)
+	if not DeployRules.reaches(origin, forward, point):
+		return false
+	var query := PhysicsRayQueryParameters3D.create(origin, point, Gun.WALL_MASK)
+	return _gun.get_world_3d().direct_space_state.intersect_ray(query).is_empty()

@@ -2169,3 +2169,21 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 |---|---|
 | X309-1 | Quando alguém pega um objeto do Fabiano, toca o "Spooky Ring", do Freesound |
 | X310-1 | Quando o objeto é guardado na caixa, toca o "Short Circuit", do Freesound |
+
+## Rodada 171 · Luta contra o Fabiano (M8, 2026-12-30)
+
+| Código | Decisão |
+|---|---|
+| N358-A | Ele anda atrás do jogador mais perto: 3,5, 4 e 4,5 m/s, por fase |
+| N359-A | Os golpes se somam: corrida na fase 1, mais o arremesso na 2, mais o choque na 3. Um golpe a cada 5, 4 e 3 s |
+| N360-A | Quem fica colado nele leva um tapa de 20, no máximo um por segundo |
+| N361-A | Corrida: prepara 1 s e corre em linha reta a 12 m/s. Se bate na torre ou na cerca, fica tonto 2 s |
+| N362-A | Arremesso: a 15 m/s, acerta até 2 m da queda. Na fase 3, são 3 seguidos |
+| N363-A | Choque: círculos de 3 m brilham por 1,5 s, um embaixo de cada jogador e mais 3 sorteados |
+| N364-A | 3 caixas de energia a uns 10 m da torre, em lugares sorteados, com vida de 400 mais 200 por jogador extra. Qualquer arma quebra |
+| N365-A | No fim de cada fase, o escudo volta na hora com 3 caixas novas, e ele fica 3 s parado. A vida já tirada não volta |
+| N366-A | A cabeça vale em dobro |
+| N367-A | Até 4 zumbis vivos, mais 1 por jogador extra, só comuns, com a força da onda, um a cada 4 s |
+| N368-A | Os eliminados voltam no começo da fase seguinte, perto da torre |
+| H74-A | Barra no alto da tela, com "FABIANO", em 3 partes: azul com o escudo, vermelha quando os tiros valem |
+| D79-A | Nesta versão, a luta inteira com um boneco de blocos cinza e sons que já existem. O modelo, os sons e as cenas curtas vêm na versão seguinte |

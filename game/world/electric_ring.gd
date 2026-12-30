@@ -7,9 +7,9 @@ extends MeshInstance3D
 const SHADER := preload("res://game/world/electric_ring.gdshader")
 const SIDES := WireFence.PANELS
 const HEIGHT := 2.6  # m
-const FADE := 0.8  # s to light up, and to go out
 
 var lit := false
+var fade := 0.8  # s to light up, and to go out
 
 var _power := 0.0
 var _material := ShaderMaterial.new()
@@ -61,7 +61,7 @@ func build(radius: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_power = move_toward(_power, 1.0 if lit else 0.0, delta / FADE)
+	_power = move_toward(_power, 1.0 if lit else 0.0, delta / fade)
 	visible = _power > 0.0
 	if visible:
 		_material.set_shader_parameter("power", _power)

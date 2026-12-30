@@ -24,8 +24,8 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 - [x] Fantasma do Fabiano (RF-33, E22-A, N296-A, v0.7.7)
 - [x] Puzzle secreto, parte 1: as telas, os 3 objetos e a caixa na torre (RF-34, E23-A, N297-A, N351-A a N353-A, v0.7.8)
 - [x] Puzzle secreto, parte 2: o cerco na torre (RF-34, N298-A, N354-A a N357-A, v0.7.9)
-- [ ] Luta, em blocos cinza (RF-35, N299-A a N302-A)
-- [ ] Arte e sons do Fabiano (X277-A, X278-B)
+- [x] Luta, em blocos cinza (RF-35, N299-A a N302-A, N358-A a N368-A, H74-A, v0.7.10)
+- [ ] Modelo, sons e cenas curtas do Fabiano na luta (X277-A, X278-B, D79-A)
 - [ ] Fuga no ônibus e tela de vitória (RF-36, E24-A, N303-A)
 - [ ] Release v1.0.0, sem teste em grupo (D73-A)
 

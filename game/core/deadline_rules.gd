@@ -13,6 +13,8 @@ const EMPTY_TIME := 3.0  # s a full bar takes to empty
 const BLAST_RADIUS := 3.0  # m (N168-A)
 const BLAST_CENTER_DAMAGE := 200
 const BLAST_EDGE_DAMAGE := 50  # at BLAST_RADIUS; beyond it, nothing
+const BURN_TICK := 0.25  # s between two hits on a ShotTarget, which it does not stick to (RF-35)
+const BURN_DAMAGE := 60  # each: 240 per second
 const SLOW_BEEP := 0.4  # s between two beeps with the bar empty (X218-A)
 const FAST_BEEP := 0.07  # and with the bar full
 

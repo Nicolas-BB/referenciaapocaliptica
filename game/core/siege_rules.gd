@@ -4,13 +4,14 @@ extends RefCounted
 ## box, the group holds out inside the fence, which closes with electricity (N299-A), until he
 ## shows up.
 
-enum Phase { OFF, FIGHT, ENDING, DONE }
+## BOSS: the fight against him (RF-35), with the fence still closed.
+enum Phase { OFF, FIGHT, ENDING, BOSS, DONE }
 
 const TIME := 60.0  # s (N307-A)
-const ENDING_TIME := 7.0  # s from the first lightning to the fence open again (N357-A)
+const ENDING_TIME := 7.0  # s from the first lightning to Fabiano in the flesh (N357-A)
 const STRIKES: Array[float] = [0.0, 1.4, 2.8]  # s of each lightning in the ending
 const GHOST_AT := 2.8  # s: he comes with the last one
-const GHOST_STAYS := 3.4  # s
+const GHOST_STAYS := 4.2  # s, until he takes the place of his ghost
 const THUNDER_DELAY := 0.15  # s: the lightning is right there
 
 const EDGE := 0.5  # m from the fence, at least, for it not to close on somebody

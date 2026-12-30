@@ -419,6 +419,10 @@ func _mark_hits(origin: Vector3, directions: PackedVector3Array, weapon: int) ->
 			if Zombie.hit_by(hit.collider) != null:
 				hit_any = true
 				head_any = head_any or Zombie.is_head(hit.collider)
+			var other := ShotTarget.hit_by(hit.collider)
+			if other != null and other.open:
+				hit_any = true
+				head_any = head_any or ShotTarget.is_head(hit.collider)
 	if hit_any:
 		show_hit_mark(head_any)
 
@@ -462,6 +466,7 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 	var damage := {}  # Zombie -> the damage of all its pellets
 	var head := {}  # Zombie -> true if a pellet hit the head
 	var parts := {}  # Zombie -> the parts its pellets got, each one once
+	var others := {}  # ShotTarget -> the damage of all its pellets
 	var space := get_world_3d().direct_space_state
 	var targets := WeaponRules.targets(weapon)
 	for direction in directions:
@@ -469,6 +474,10 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 		var end := ShotLine.end(hits, origin, direction, targets)
 		Prop.shove_line(space, origin, end, PropRules.pellet_push(weapon))
 		for hit in hits:
+			var other := ShotTarget.hit_by(hit.collider)
+			if other != null:
+				var on_head := ShotTarget.is_head(hit.collider)
+				others[other] = others.get(other, 0) + WeaponRules.damage(on_head, weapon)
 			var zombie := Zombie.hit_by(hit.collider)
 			if zombie == null or not zombie.is_alive():
 				continue  # a wall, or already dead, lying on the floor: no money
@@ -482,6 +491,8 @@ func _apply_shot(origin: Vector3, directions: PackedVector3Array, weapon: int) -
 	for zombie: Zombie in damage:
 		zombie.flinch.rpc(parts[zombie], directions[0])
 		hit(zombie, damage[zombie], head[zombie])
+	for other: ShotTarget in others:
+		hit_target(other, others[other])
 
 
 ## Owner: one strike of the knife, with the knife in the hand or quick on V (K15-A). The hit
@@ -498,7 +509,7 @@ func _strike(quick: bool) -> void:
 	var origin := _player.global_position
 	var forward := -_camera.global_basis.z
 	_swing_sound.play()
-	if _knife_target(origin, forward) != null:
+	if _knife_target(origin, forward) != null or _knife_other(origin, forward) != null:
 		show_hit_mark(false)  # always white: no bonus on the head (H21-Ok)
 		_hit_sound.play()
 	if multiplayer.is_server():
@@ -529,6 +540,10 @@ func _apply_strike(origin: Vector3, forward: Vector3) -> void:
 	if zombie != null:
 		zombie.flinch.rpc([FlinchRules.Part.BODY], Vector3(forward.x, 0.0, forward.z))
 		hit(zombie, KnifeRules.DAMAGE, false)
+		return
+	var other := _knife_other(origin, forward)
+	if other != null:
+		hit_target(other, KnifeRules.DAMAGE)
 
 
 ## On every PC: true with the bonus of the war cry (RF-80).
@@ -559,6 +574,27 @@ func hit(zombie: Zombie, amount: int, headshot: bool, only_kill := false) -> voi
 		_show_kill()
 	else:
 		_kill_from_server.rpc_id(get_multiplayer_authority())
+
+
+## Server only: as [method hit], for what is not a zombie (RF-35). It pays nothing: the prize comes
+## at the end of the fight.
+func hit_target(target: ShotTarget, amount: int) -> void:
+	var power_ups := get_tree().get_first_node_in_group(PowerUps.GROUP) as PowerUps
+	var overclock := power_ups != null and power_ups.overclock()
+	target.take(RallyRules.damage(amount, is_boosted()), overclock)
+
+
+## The closest [ShotTarget] within reach of the knife, or null. The reach counts from its side.
+func _knife_other(origin: Vector3, forward: Vector3) -> ShotTarget:
+	var others: Array[ShotTarget] = []
+	var feet: Array[Vector3] = []
+	for other in ShotTarget.all_open(get_tree()):
+		if _wall_between(origin, other.global_position):
+			continue
+		others.append(other)
+		feet.append(other.global_position.move_toward(origin, other.radius))
+	var index := KnifeRules.pick(origin, forward, feet)
+	return others[index] if index >= 0 else null
 
 
 ## The closest living zombie within reach of the knife of a player with the feet at

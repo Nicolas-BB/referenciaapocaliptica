@@ -74,6 +74,7 @@ func open() -> void:
 		if not siege.begun.is_connected(_begin_siege):
 			siege.begun.connect(_begin_siege)
 			siege.won.connect(_win_siege)
+			siege.passed.connect(_bring_back_to_siege)
 			siege.ended.connect(_end_siege)
 	set_physics_process(true)
 
@@ -249,6 +250,8 @@ func _begin_siege() -> void:
 
 ## The zombies of the siege have the strength of the wave (N307-A), and never run out.
 func _besiege(delta: float, siege: Siege) -> void:
+	if siege.phase == SiegeRules.Phase.BOSS:
+		_send_helpers(delta)
 	if siege.phase != SiegeRules.Phase.FIGHT:
 		return
 	if _to_spawn.is_empty():
@@ -256,13 +259,33 @@ func _besiege(delta: float, siege: Siege) -> void:
 	_send_next(delta, _alive_zombies())
 
 
-## The time of the siege is over: the zombies inside die at once, paying nobody and with no burst,
-## and the spectators come back by the tower (N356-A).
+## A few common zombies help Fabiano, one at a time (N367-A).
+func _send_helpers(delta: float) -> void:
+	_spawn_wait -= delta
+	if _spawn_wait > 0.0 or PowerUps.photo_on(get_tree()):
+		return
+	var alive := _alive_zombies()
+	if alive.size() >= FabianoRules.zombies_alive(players.get_child_count()):
+		return
+	if _spawn_zombie(ZombieKinds.Kind.COMMON, alive):
+		_spawn_wait = FabianoRules.ZOMBIE_GAP
+
+
+## The time of the siege is over, or Fabiano fell: the zombies inside die at once, paying nobody and
+## with no burst.
 func _win_siege() -> void:
-	var siege := Siege.running(get_tree())
 	_to_spawn.clear()
 	for zombie: Zombie in _alive_zombies():
 		zombie.take_damage(zombie.health, false)
+	_bring_back_to_siege()
+
+
+## The spectators come back by the tower (N356-A, N368-A), and the power-ups may fall again as in a
+## new wave: the fight is long, and they are part of it (N302-A).
+func _bring_back_to_siege() -> void:
+	var siege := Siege.running(get_tree())
+	for power_ups: PowerUps in get_tree().get_nodes_in_group(PowerUps.GROUP):
+		power_ups.renew()
 	_bring_back_spectators(
 		func(player: Player) -> Transform3D: return siege.comeback_place(player.slot)
 	)

@@ -34,9 +34,10 @@ func test_the_lightnings_are_far_from_the_limit_of_flashes() -> void:
 		assert_gt(gap, StormRules.flash_seconds())
 
 
-func test_the_ghost_leaves_before_the_fence_opens() -> void:
+func test_the_ghost_stays_until_fabiano_takes_its_place() -> void:
 	assert_eq(SiegeRules.GHOST_AT, SiegeRules.STRIKES[-1])
-	assert_lt(SiegeRules.GHOST_AT + SiegeRules.GHOST_STAYS, SiegeRules.ENDING_TIME)
+	var leaves := SiegeRules.GHOST_AT + SiegeRules.GHOST_STAYS
+	assert_almost_eq(leaves, SiegeRules.ENDING_TIME, 0.01)
 
 
 func test_each_one_comes_back_in_another_place_looking_at_the_tower() -> void:
