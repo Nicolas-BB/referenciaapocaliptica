@@ -1399,13 +1399,53 @@ As contas ficam em `game/core/haunt_rules.gd`, com testes no GUT.
 | Eliminados | Voltam perto da torre, quando os 60 s acabam | N356-A; o lugar é (proposto) |
 | Todos caídos | Fim de jogo | N356-A |
 | Só resta de pé quem está fora (entrou no meio) | A cerca abre, a onda continua, e dá para tentar de novo | (proposto) |
-| Fim | 3 raios descem pela torre em 3 s. O primeiro mata os zumbis de dentro, sem dinheiro. Com o último, o fantasma surge no meio e fica 3,4 s. A cerca abre 7 s depois do primeiro raio | N357-A; os tempos são (proposto) |
+| Fim | 3 raios descem pela torre em 3 s. O primeiro mata os zumbis de dentro, sem dinheiro. Com o último, o fantasma surge no meio. 7 s depois do primeiro raio, cai mais um, e o Fabiano toma o lugar do fantasma, em forma física | N357-A; os tempos são (proposto) |
 | Luz piscando | Os raios vêm a cada 1,4 s, abaixo do limite de 3 clarões por segundo. Com a opção desligada, só se ouvem os trovões. A cerca se move, mas não pisca | (proposto) |
-| Repetir | Só na próxima partida | (proposto) |
+| Repetir | Só na próxima partida, depois de vencer o Fabiano | (proposto) |
 
-O fantasma não aparece em outro lugar durante o cerco. Quando a luta existir (RF-35), ela entra no lugar do fim.
+O fantasma não aparece em outro lugar durante o cerco nem durante a luta.
 
-As contas ficam em `game/core/keepsake_rules.gd` e `game/core/siege_rules.gd`, com testes no GUT.
+### A luta contra o Fabiano (RF-35, v0.7.10)
+
+Começa logo depois do cerco, com a cerca ainda fechada. Por enquanto, ele é um boneco de blocos cinza de 2,5 m, com sons que o jogo já tinha. O modelo, os sons e as cenas vêm na versão seguinte (D79-A).
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Vida | 9.000, mais 6.000 por jogador extra, dividida em 3 fases iguais | N300-A, N308-A |
+| Escudo | Enquanto está de pé, nada o fere. Cai por 15 s quando as 3 caixas de energia quebram e volta com 3 caixas novas | N301-A, N309-A |
+| Caixas | 3, a uns 10 m da torre, em lugares sorteados e longe uma da outra. Vida de 400, mais 200 por jogador extra. Qualquer arma quebra | N364-A |
+| Onde os tiros valem | A cabeça vale em dobro | N366-A |
+| Andar | Vai atrás do jogador mais perto: 3,5, 4 e 4,5 m/s, por fase | N358-A |
+| Tapa | 20 de dano em quem está colado nele (até 2 m), no máximo um por segundo | N360-A; o alcance é (proposto) |
+| Golpes | Fase 1: corrida. Fase 2: também o arremesso. Fase 3: também o choque. Um a cada 5, 4 e 3 s, sem repetir o mesmo duas vezes seguidas | N359-A; o "sem repetir" é (proposto) |
+| Fim de fase | O escudo volta na hora, com 3 caixas novas, e ele fica 3 s parado, soltando faíscas. A vida já tirada não volta | N365-A |
+| Zumbis | Só comuns, com a força da onda: até 4 vivos, mais 1 por jogador extra, um a cada 4 s | N367-A |
+| Eliminados | Voltam perto da torre no começo da fase seguinte e na vitória | N368-A |
+| Todos caídos | Fim de jogo | N356-A |
+| Só resta de pé quem está fora | A cerca abre e ele some. Dá para chamar de novo pela caixa | (proposto) |
+| Barra | No alto da tela, "FABIANO", em 3 partes: azul com o escudo, vermelha quando os tiros valem. No começo, avisa "Quebre as 3 caixas de energia" | H74-A; o aviso é (proposto) |
+| Vitória | R$ 5.000 e munição cheia para cada um. Os zumbis de dentro morrem, a cerca abre e as ondas continuam. O corpo fica 5 s. Ele não volta na mesma partida | N312-A, D79-A; os 5 s são (proposto) |
+
+Os golpes:
+
+| Golpe | Dano | Como é | Como escapar |
+|---|---|---|---|
+| Corrida | 40 | Prepara 1 s e corre em linha reta a 12 m/s. Fere cada jogador uma vez (N310-A, N361-A) | Sair da frente: ele para de mirar no último 0,25 s. Se bate na torre ou na cerca, fica tonto 2 s |
+| Arremesso | 25 | Um pedaço de pedra a 15 m/s, que acerta até 2 m da queda. Na fase 3, são 3 seguidos (N310-A, N362-A) | Sair do círculo laranja no chão |
+| Choque | 35 | Círculos de 3 m brilham por 1,5 s: um embaixo de cada jogador e mais 3 sorteados (N310-A, N363-A) | Sair do círculo azul. Pular não adianta |
+
+Detalhes (proposto):
+
+- Acertar o Fabiano ou uma caixa não dá dinheiro: o prêmio vem na vitória. Os zumbis pagam como sempre.
+- Todas as armas o ferem, também a régua e a torreta, e o grito de guerra aumenta o dano como nos zumbis. O Leitor a Laser não gruda nele: tira 60 a cada 0,25 s enquanto aponta.
+- A corrida destrói a barreira do Coronel. Andando, ele para e bate nela até quebrar.
+- O limite de power-ups por onda recomeça na luta e a cada fase, para eles continuarem caindo (N302-A).
+
+Os power-ups na luta (N311-A): a Fúria só dobra o dano, a Fotografia o para por 3 s, e o Limpa Tudo só mata os zumbis.
+
+**Luz piscando:** os avisos no chão só crescem, sem piscar. Com a opção desligada, o choque não mostra os raios em volta do círculo. (proposto)
+
+As contas ficam em `game/core/keepsake_rules.gd`, `game/core/siege_rules.gd` e `game/core/fabiano_rules.gd`, com testes no GUT.
 
 ## Mapa cinza (M1)
 

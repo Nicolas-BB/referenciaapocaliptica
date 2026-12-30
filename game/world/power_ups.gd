@@ -194,8 +194,13 @@ func _set_photo_seconds(value: int) -> void:
 		photo_left = value
 
 
+## Server only: up to 2 more may fall (N52-A), as in a new wave.
+func renew() -> void:
+	_dropped = 0
+
+
 func _on_wave_changed(_wave: int) -> void:
-	_dropped = 0  # up to 2 in each wave (N52-A)
+	renew()
 
 
 ## On every PC: the power-up on the floor from the data of the server.

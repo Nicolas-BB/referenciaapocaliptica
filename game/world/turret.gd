@@ -36,7 +36,7 @@ var up := false:
 var _time_left := 0.0  # server only
 var _shot_wait := 0.0  # server only: s until the next shot
 var _look_wait := 0.0  # server only: s until it looks for the nearest one again
-var _target: Zombie = null  # server only
+var _target: Node3D = null  # server only: a Zombie or a ShotTarget
 var _open := 0.0  # 0 folded, 1 open. Each PC moves its own
 var _flash_left := 0.0
 var _search := 0.0
@@ -132,6 +132,9 @@ func _shoot(way: Vector3) -> void:
 	_show_shot.rpc(_eye(), way)
 	var space := get_world_3d().direct_space_state
 	for hit in ShotLine.trace(space, _eye(), way):
+		var other := ShotTarget.hit_by(hit.collider)
+		if other != null:
+			_player.gun.hit_target(other, TurretRules.DAMAGE)
 		var zombie := Zombie.hit_by(hit.collider)
 		if zombie == null or not zombie.is_alive():
 			continue
@@ -153,41 +156,55 @@ func _show_shot(eye: Vector3, way: Vector3) -> void:
 		bullets.throw(_model.mouth(), eye, PackedVector3Array([way]))
 
 
-## Server only: the nearest living zombie it sees, or null.
-func _nearest() -> Zombie:
-	var zombies: Array[Zombie] = []
+## Server only: the nearest living zombie it sees, or what else a gun may hurt (RF-35), or null.
+func _nearest() -> Node3D:
+	var foes: Array[Node3D] = []
+	foes.append_array(get_tree().get_nodes_in_group(Zombie.GROUP).filter(_is_foe))
+	foes.append_array(ShotTarget.all_open(get_tree()))
 	var points: Array[Vector3] = []
-	for zombie: Zombie in get_tree().get_nodes_in_group(Zombie.GROUP):
-		if zombie.is_alive():
-			zombies.append(zombie)
-			points.append(_aim_point(zombie, TurretRules.AIM_POINTS[0]))
+	for foe in foes:
+		points.append(_aim_point(foe, TurretRules.AIM_POINTS[0]))
 	for index in TurretRules.nearest_first(_eye(), points):
-		if _seen_point(zombies[index]) != null:
-			return zombies[index]
+		if _seen_point(foes[index]) != null:
+			return foes[index]
 	return null
+
+
+## True for a living zombie, and for an open [ShotTarget].
+static func _is_foe(node: Node3D) -> bool:
+	if node is Zombie:
+		return (node as Zombie).is_alive()
+	return node is ShotTarget and (node as ShotTarget).open
 
 
 ## Server only: true while it may go on shooting at its target, which may be gone from the match.
 func _has_target() -> bool:
-	return is_instance_valid(_target) and _target.is_alive()
+	return is_instance_valid(_target) and _is_foe(_target)
 
 
-## The point of [param zombie] that a shot reaches, with no wall on the way, or null. Another living
-## zombie in front of it will do.
-func _seen_point(zombie: Zombie) -> Variant:
+## The point of [param foe] that a shot reaches, with no wall on the way, or null. Another foe in
+## front of it will do.
+func _seen_point(foe: Node3D) -> Variant:
 	var space := get_world_3d().direct_space_state
 	for height in TurretRules.AIM_POINTS:
-		var point := _aim_point(zombie, height)
+		var point := _aim_point(foe, height)
 		for hit in ShotLine.trace(space, _eye(), _eye().direction_to(point)):
-			var first := Zombie.hit_by(hit.collider)
-			if first != null and first.is_alive():
+			var first: Node3D = Zombie.hit_by(hit.collider)
+			if first == null:
+				first = ShotTarget.hit_by(hit.collider)
+			if first != null and _is_foe(first):
 				return point
 	return null
 
 
 ## [param height] is the one of a standing zombie; a dog is lower.
-func _aim_point(zombie: Zombie, height: float) -> Vector3:
-	return zombie.global_position + Vector3.UP * height * ZombieKinds.tall(zombie.kind)
+func _aim_point(foe: Node3D, height: float) -> Vector3:
+	var tall := 1.0
+	if foe is Zombie:
+		tall = ZombieKinds.tall((foe as Zombie).kind)
+	elif foe is ShotTarget:
+		tall = (foe as ShotTarget).tall / Movement.STAND_HEIGHT
+	return foe.global_position + Vector3.UP * height * tall
 
 
 func _eye() -> Vector3:

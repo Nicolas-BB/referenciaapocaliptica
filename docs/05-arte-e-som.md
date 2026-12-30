@@ -195,7 +195,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 
 - **Pálido e transparente**, com as pernas sumindo antes do chão e um brilho fraco próprio, sem luz na cena. Fica um pouco mais claro de longe, e a névoa não o esconde. Não pisca, por causa de quem tem sensibilidade à luz. (proposto)
 - **Parado**, com os braços para baixo, a cabeça baixa e a respiração lenta, virado para o jogador mais perto. A pose é feita por código. (proposto)
-- **O modelo** é do usuário, gerado na Meshy só com texto (X31-A), em `assets/zombie/fabiano.glb`: 3 mil triângulos, textura de 1024 px, 0,5 MB. O original fica em `assets/zombie/meshy/`, fora do git. O fantasma tem 2 m (proposto); na luta, o mesmo modelo terá uns 2,5 m.
+- **O modelo** é do usuário, gerado na Meshy só com texto (X31-A), em `assets/zombie/fabiano.glb`: 3 mil triângulos, textura de 1024 px, 0,5 MB. O original fica em `assets/zombie/meshy/`, fora do git. O fantasma tem 2 m (proposto); na luta, o mesmo modelo terá uns 2,5 m. Na v0.7.10, a luta ainda usa um boneco provisório de blocos cinza e sons que o jogo já tinha (D79-A).
 
 ## Objetos do Fabiano e pistas (X308-A)
 
