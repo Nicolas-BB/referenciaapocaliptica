@@ -584,6 +584,21 @@ weapon = 1
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 26.2, 0, 12.15)
 weapon = 2
 
+[node name="Crossbow" parent="." instance=ExtResource("3_wall_weapon")]
+editor_description = "Na praça, na parede do lado do pet shop."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 0, -8.25)
+weapon = 11
+
+[node name="Revolver" parent="." instance=ExtResource("3_wall_weapon")]
+editor_description = "No fundo da loja de brinquedos."
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 46.8, 0, 17.1)
+weapon = 5
+
+[node name="DoubleBarrel" parent="." instance=ExtResource("3_wall_weapon")]
+editor_description = "No fundo da lanchonete, ao lado da máquina de café."
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.5, 0, 9.8)
+weapon = 8
+
 [node name="MedkitCabinet" parent="." instance=ExtResource("6_medkit_cabinet")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.85, 0, -9.8)
 

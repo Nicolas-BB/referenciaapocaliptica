@@ -2222,3 +2222,12 @@ O usuário pediu que os zumbis ganhem velocidade mais devagar e que caia muniç�
 |---|---|
 | N371-Ok | O zumbi comum ganha 0,175 m/s por onda (proposto; era 0,35) e chega aos mesmos 4,5 m/s na onda 21, não mais na 11. Ele passa a correr na onda 10, não mais na 6 (revê a N245-A) |
 | N372-Ok | A Munição Cheia ganha um sorteio só dela: 8% por zumbi morto, no máximo 2 por onda, além dos outros power-ups (proposto; completa a N52-A e a N53-A) |
+
+## Rodada 175 · Mais armas nas paredes (2026-12-30)
+
+O usuário pediu mais estandes, com armas diferentes e em mais lugares das regiões, deixando algumas só na caixa, já com a release. As armas, os preços e os lugares foram escolhidos pelo agente.
+
+| Código | Decisão |
+|---|---|
+| G52-Ok | Cinco armas da caixa também ficam na parede (proposto): Trovão e Marimbondo, R$ 1.000; Coice, R$ 1.500; Ferrão, R$ 1.750; Sertão, R$ 2.000. A munição custa 40% do preço. Só na caixa: Gavião, Britadeira, Rojão, Megafone e Leitor a Laser (revê a G48-A e a G50-A) |
+| W122-Ok | São 8 estandes novos (proposto): 1 na recepção, 2 no posto, 2 na Central de Dados e 3 no centro comercial |

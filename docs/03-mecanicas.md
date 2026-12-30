@@ -412,6 +412,20 @@ As contas ficam em `game/core/money_rules.gd`, com testes no GUT (F11-A).
 - **Quando as armas voltam ao começo** (N31-A): a caída fica com a arma da mão; o espectador volta no fim da onda com as suas armas e toda a munição cheia; no fim de jogo, e para quem entra no meio da partida, só a pistola.
 - **No mapa** (W5-A, X13-A): uma placa escura de 1,2 × 0,6 m com o modelo da arma, a Daily na parede norte e a Sprint ~~na parede leste~~ (revisto na rodada 25, W7-B) na parede do fundo da Sala 1, de frente para a porta P1 (veja "Portas e barricadas").
 
+### Mais armas nas paredes (rodada 175)
+
+Cinco das armas de bala também ficam na parede (G52-Ok), espalhadas pelas regiões (W122-Ok). Continuam saindo na caixa, com as mesmas chances. Só na caixa ficam cinco: Gavião, Britadeira, Rojão, Megafone e Leitor a Laser.
+
+| Arma | Preço | Munição | Onde |
+|---|---|---|---|
+| Trovão | R$ 1.000 | R$ 400 | Dentro da loja do posto e no fundo da loja de brinquedos |
+| Marimbondo | R$ 1.000 | R$ 400 | Recepção do escritório e corredor norte da Central de Dados |
+| Coice | R$ 1.500 | R$ 600 | Do lado de fora da loja do posto e no fundo da lanchonete, ao lado da máquina de café |
+| Ferrão | R$ 1.750 | R$ 700 | Praça da Torre Eiffel, na parede do lado do pet shop |
+| Sertão | R$ 2.000 | R$ 800 | Corredor sul da Central de Dados |
+
+Os preços e os lugares são (proposto).
+
 ### Valores iniciais das armas (proposto, a ajustar jogando; rodada 24)
 
 | O quê | Pistola | Escopeta | Metralhadora | Decisão |
@@ -442,7 +456,7 @@ As contas ficam em `game/core/weapon_rules.gd`, com testes no GUT (F14-A).
 
 ### Armas de bala (RF-77, G46-A a G51-A)
 
-Armas de verdade, com nomes inventados, que só saem na caixa misteriosa. São 8, em duas partes. As 4 primeiras:
+Armas de verdade, com nomes inventados, que ~~só~~ saem na caixa misteriosa; desde a rodada 175, cinco delas também ficam na parede (G52-Ok). São 8, em duas partes. As 4 primeiras:
 
 | O quê | Trovão | Marimbondo | Sertão | Coice | Decisão |
 |---|---|---|---|---|---|
@@ -471,7 +485,7 @@ As outras 4:
 - **A flecha do Ferrão** (G50-A): atravessa até 3 zumbis em linha, com o dano inteiro em cada um, e a besta recarrega sozinha depois do tiro. A flecha fica presa na parede por 6 s (proposto) e não dá para pegá-la de volta.
 - **A granada do Rojão** (G50-A): voa num arco, a 30 m/s, e explode no primeiro toque, ou depois de 5 s no ar (proposto). Só machuca zumbis, sem bônus na cabeça. Paredes e portas fechadas protegem, e os objetos soltos são empurrados. Paga R$ 50 por morte; o acerto não paga, como no Leitor a Laser (proposto).
 - **A explosão do Rojão** (proposto): uma bola de fogo que vira fumaça, com faíscas. Com "Luz piscando" desligada, ficam só a fumaça e as faíscas.
-- **Sem munição à venda:** nenhuma das 8 está na parede. A munição volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
+- **Munição:** o Trovão, o Marimbondo, o Sertão, o Coice e o Ferrão têm munição à venda na parede deles (G52-Ok). A do Gavião, da Britadeira e do Rojão só volta com a mesma arma na caixa, com o power-up de munição ou na Oficina.
 - **O tiro** (proposto; menos no Ferrão e no Rojão, que não têm bala): um clarão na ponta do cano, um risco brilhante até onde a bala bate e uma faísca ali, menos em zumbi. Com "Luz piscando" desligada nas Opções, o clarão some em todas as armas (X287-A), porque as automáticas piscam mais de 3 vezes por segundo. O dano é na hora: o risco é só visual.
 - **O coice** (proposto): o Trovão, o Coice, o Gavião e o Rojão levantam muito a arma, e as automáticas, pouco. Só o modelo se mexe: a mira não sai do lugar.
 

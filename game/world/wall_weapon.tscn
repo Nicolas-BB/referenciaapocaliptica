@@ -1,9 +1,14 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://game/world/wall_weapon.gd" id="1_wall"]
 [ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
 [ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="3_sprint"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="4_wood"]
+[ext_resource type="PackedScene" path="res://game/player/models/revolver_model.tscn" id="5_revolver"]
+[ext_resource type="PackedScene" path="res://game/player/models/smg_model.tscn" id="6_smg"]
+[ext_resource type="PackedScene" path="res://game/player/models/rifle_model.tscn" id="7_rifle"]
+[ext_resource type="PackedScene" path="res://game/player/models/double_barrel_model.tscn" id="8_double"]
+[ext_resource type="PackedScene" path="res://game/player/models/crossbow_model.tscn" id="9_crossbow"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
 albedo_color = Color(0.3, 0.29, 0.3, 1)
@@ -27,3 +32,24 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 1.4, 0.11)
 
 [node name="Sprint" parent="." instance=ExtResource("3_sprint")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 1.4, 0.21)
+
+[node name="Revolver" parent="." instance=ExtResource("5_revolver")]
+transform = Transform3D(0, 0, 1.7, 0, 1.7, 0, -1.7, 0, 0, 0.15, 1.4, 0.11)
+visible = false
+
+[node name="Smg" parent="." instance=ExtResource("6_smg")]
+transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, 0.09, 1.45, 0.11)
+visible = false
+
+[node name="Rifle" parent="." instance=ExtResource("7_rifle")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 0.13, 1.4, 0.11)
+visible = false
+
+[node name="DoubleBarrel" parent="." instance=ExtResource("8_double")]
+transform = Transform3D(0, 0, 1.4, 0, 1.4, 0, -1.4, 0, 0, 0.14, 1.4, 0.11)
+visible = false
+
+[node name="Crossbow" parent="." instance=ExtResource("9_crossbow")]
+editor_description = "Deitada na placa, com o arco de frente: em pé, ele atravessaria a parede."
+transform = Transform3D(0, 0, 1.2, 1.2, 0, 0, 0, 1.2, 0, 0.04, 1.4, 0.15)
+visible = false
