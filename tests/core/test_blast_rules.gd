@@ -40,7 +40,7 @@ func test_a_tenth_of_the_wave_bursts_from_wave_5_on() -> void:
 	assert_eq(ZombieKinds.bloated_count(4, 100), 0)
 	assert_eq(ZombieKinds.bloated_count(5, 100), 10)
 	assert_eq(ZombieKinds.bloated_count(20, 100), 10)
-	assert_eq(ZombieKinds.bloated_count(5, WaveRules.total(5, 1)), 3)
+	assert_eq(ZombieKinds.bloated_count(5, WaveRules.total(5, 1)), 1)  # 10% of 18
 
 
 func test_only_the_bloated_one_bursts() -> void:

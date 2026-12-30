@@ -49,15 +49,15 @@ func test_the_share_of_fast_ones_grows_up_to_40_percent() -> void:
 
 
 func test_the_fast_ones_with_one_player() -> void:
-	assert_eq(ZombieKinds.fast_count(4, WaveRules.total(4, 1)), 5)
-	assert_eq(ZombieKinds.fast_count(8, WaveRules.total(8, 1)), 18)
+	assert_eq(ZombieKinds.fast_count(4, WaveRules.total(4, 1)), 3)  # 20% of 15
+	assert_eq(ZombieKinds.fast_count(8, WaveRules.total(8, 1)), 10)  # 40% of 27
 
 
 func test_the_lineup_keeps_the_total_of_the_wave() -> void:
 	var kinds := ZombieKinds.lineup(8, 1)
 	assert_eq(kinds.size(), WaveRules.total(8, 1))
 	assert_eq(kinds.count(TANK), 1)
-	assert_eq(kinds.count(FAST), 18)
+	assert_eq(kinds.count(FAST), 10)
 	var others := kinds.count(TANK) + kinds.count(FAST) + kinds.count(BLOATED)
 	others += kinds.count(ZombieKinds.Kind.HOUND)
 	assert_eq(kinds.count(COMMON), kinds.size() - others)
