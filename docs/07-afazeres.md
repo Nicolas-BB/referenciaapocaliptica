@@ -10,7 +10,7 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 
 - [x] Texturas do chão e da estrada (RF-73, X302-A, v0.7.2)
 - [x] Ponto de ônibus melhor, nas quatro paradas (W116-A, v0.7.2)
-- [ ] Posto e a volta dele: árvores por cima da rua, meio-fio com mato, morros e casas ao longe, cobertura e totem melhores e objetos no pátio (W114-A, W115-A, v0.7.3)
+- [x] Posto e a volta dele: árvores por cima da rua, meio-fio com mato, morros e casas ao longe, cobertura e totem melhores e objetos no pátio (W114-A, W115-A, v0.7.3)
 - [ ] Ambientação das outras regiões e da estrada, uma por versão (RF-79, W111-A)
 - [ ] Texturas, parte 2: o que ainda estiver liso, junto com a ambientação de cada região (RF-73, D68-A)
 

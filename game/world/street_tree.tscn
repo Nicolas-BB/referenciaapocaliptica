@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/street_tree.gd" id="1_tree"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="2_wood"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bark"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_wood")
+roughness = 1.0
+uv1_scale = Vector3(0.9, 0.35, 0.9)
+uv1_triplanar = true
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+height = 5.0
+radius = 0.32
+
+[node name="StreetTree" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Uma árvore de rua, feita por código (W114-A, X303-A). A origem fica no chão, no meio do tronco, e a copa pende para +X, por cima da rua. Só o tronco segura alguém."
+collision_mask = 0
+script = ExtResource("1_tree")
+bark = SubResource("StandardMaterial3D_bark")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 2.5, 0)
+shape = SubResource("CylinderShape3D_trunk")

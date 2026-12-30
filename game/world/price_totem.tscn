@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/price_totem.gd" id="1_totem"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="2_lit"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_totem"]
+size = Vector3(2.5, 7, 0.44)
+
+[node name="PriceTotem" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "A placa de preços do posto, acesa por dentro (W115-A). A origem fica no chão, no meio, e os dois lados que se leem são +Z e -Z."
+collision_mask = 0
+script = ExtResource("1_totem")
+lit = ExtResource("2_lit")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_totem")
+
+[node name="South" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.27)
+
+[node name="Name" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.52, 0)
+pixel_size = 0.006
+text = "POSTO
+ESTRELA"
+font_size = 84
+outline_size = 0
+line_spacing = -18.0
+
+[node name="Fuel1" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 4.225, 0)
+pixel_size = 0.004
+text = "COMUM"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Fuel2" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.235, 0)
+pixel_size = 0.004
+text = "ADITIVADA"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Fuel3" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.245, 0)
+pixel_size = 0.004
+text = "DIESEL"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Price1" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 4.225, 0.02)
+pixel_size = 0.006
+text = "6,29"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Price2" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 3.235, 0.02)
+pixel_size = 0.006
+text = "6,49"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Price3" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 2.245, 0.02)
+pixel_size = 0.006
+text = "6,15"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Shop" type="Label3D" parent="South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+pixel_size = 0.004
+text = "CONVENIÊNCIA
+24 HORAS"
+font_size = 64
+outline_size = 0
+line_spacing = -12.0
+
+[node name="North" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.27)
+
+[node name="Name" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.52, 0)
+pixel_size = 0.006
+text = "POSTO
+ESTRELA"
+font_size = 84
+outline_size = 0
+line_spacing = -18.0
+
+[node name="Fuel1" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 4.225, 0)
+pixel_size = 0.004
+text = "COMUM"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Fuel2" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3.235, 0)
+pixel_size = 0.004
+text = "ADITIVADA"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Fuel3" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.245, 0)
+pixel_size = 0.004
+text = "DIESEL"
+font_size = 44
+outline_size = 0
+modulate = Color(0.12, 0.1, 0.1, 1)
+
+[node name="Price1" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 4.225, 0.02)
+pixel_size = 0.006
+text = "6,29"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Price2" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 3.235, 0.02)
+pixel_size = 0.006
+text = "6,49"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Price3" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 2.245, 0.02)
+pixel_size = 0.006
+text = "6,15"
+font_size = 84
+outline_size = 0
+modulate = Color(1, 0.5, 0.16, 1)
+
+[node name="Shop" type="Label3D" parent="North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0)
+pixel_size = 0.004
+text = "CONVENIÊNCIA
+24 HORAS"
+font_size = 64
+outline_size = 0
+line_spacing = -12.0
