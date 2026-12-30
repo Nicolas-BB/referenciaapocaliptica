@@ -190,7 +190,7 @@ func _scatter(plant: ArrayMesh, space: float, size: float) -> MultiMesh:
 		var tall := Vector3(1.0, random.randf_range(0.86, 1.1), 1.0)
 		var at := Vector3(place.x, 0.0, place.y) * size
 		var slot := CornRules.slot_of(index, side)
-		patch.set_instance_transform(slot,Transform3D(turned.scaled(tall), at))
+		patch.set_instance_transform(slot, Transform3D(turned.scaled(tall), at))
 	return patch
 
 
