@@ -21,7 +21,7 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 
 - [x] Os números do M8: vida, dano e tempos (N304-A a N313-A)
 - [ ] Os nomes dos 3 objetos do Fabiano, com a equipe (N306-A)
-- [ ] Fantasma do Fabiano (RF-33, E22-A, N296-A)
+- [x] Fantasma do Fabiano (RF-33, E22-A, N296-A, v0.7.7)
 - [ ] Puzzle secreto: os 3 objetos e o cerco na torre (RF-34, E23-A, N297-A, N298-A)
 - [ ] Luta, em blocos cinza (RF-35, N299-A a N302-A)
 - [ ] Arte e sons do Fabiano (X277-A, X278-B)

@@ -134,6 +134,8 @@ game/world/internet_lights.gd as luzes de um mapa que acendem quando a internet 
 game/core/internet_rules.gd as regras de religar a internet: as teclas, os tempos, o erro e o prêmio
 game/world/guide_cat.tscn   o gato que guia até a próxima pista, com o corpo (guide_cat_body.gd)
 game/core/guide_rules.gd    as regras do gato: a região, quando aparece, espera ou some, e o caminho
+game/world/fabiano_ghost.tscn o fantasma do Fabiano, com o corpo (fabiano_body.gd) e o sombreador (fabiano_ghost.gdshader)
+game/core/haunt_rules.gd    as regras do fantasma: de quanto em quanto tempo aparece, onde, e quando some
 game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
 game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
@@ -585,6 +587,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O gato guia** (`GuideCat`) é um só, na cena principal, e não conhece o mapa. Cada `RegionPuzzle` responde três perguntas: onde estão as próximas pistas (`clues`), quanto já andou (`steps`) e quanto tempo o gato fica em cada pista (`clue_time`). Um puzzle novo só precisa responder a elas.
 - **O caminho do gato** sai do mapa de caminhos dos zumbis, que só existe no servidor, e é refeito a cada segundo, porque uma porta pode abrir. Os outros PCs recebem o lugar, o giro e o que ele está fazendo, só quando mudam, até 20 vezes por segundo, e cada um suaviza o movimento.
 - **A aparência do gato** (`GuideCatBody`, com o `cat_soul.gdshader`) brilha sem nenhuma luz na cena, por causa do limite de 8 luzes por peça.
+- **O fantasma do Fabiano** (`FabianoGhost`) também é um só, na cena principal, e não conhece o mapa. O servidor sorteia um jogador e até 40 lugares à frente dele, e fica com o primeiro que tem chão, está no mesmo andar e à vista. Os outros PCs só recebem o lugar e se ele está lá; aparecer, sumir, o som e o olhar são feitos em cada PC. A pose é feita por código (`FabianoBody`), e nada nele tem colisão.
+- **O milho não é uma parede:** `Corn.hides` diz se há plantas entre dois pontos, para o fantasma não aparecer atrás delas.
 - **As luzes que voltam** (`InternetLights`) são do mapa, não do armário. As paredes do escritório são uma peça só, e o renderizador Compatibility põe até 8 luzes em cada peça: por isso as luzes fracas se apagam quando as novas acendem.
 - **As lojas** são indicadas em `shops`, que vem antes do cofre no mapa; os lugares das etiquetas de cada uma vêm de `Shop.tag_place`. Cada loja sorteia os preços comuns pelo seu número, então são iguais em todos os PCs sem passar pela rede.
 - **Cada loja esconde o que está atrás dela** (`OccluderInstance3D`), e os preços só são desenhados a até 22 m. O telhado fica abaixo de `OpenArea.ROOF_HEIGHT`, para nenhum zumbi nascer dentro.
