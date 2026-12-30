@@ -1901,7 +1901,7 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N303-A | Dá para continuar: quem quiser não embarca, e as ondas seguem. A fuga acontece quando todos os que estão de pé entram |
 | X277-A | Um modelo que o usuário gera na Meshy. O fantasma é o mesmo, transparente; na luta, tem uns 2,5 m e faíscas da torre |
 | X278-B | Sem fala: só sons |
-| D63-A | Uma versão por peça: fantasma, puzzle, luta em blocos cinza, arte e sons, fuga, e o teste em grupo com a v1.0.0 |
+| D63-A | Uma versão por peça: fantasma, puzzle, luta em blocos cinza, arte e sons, fuga, e ~~o teste em grupo com~~ a v1.0.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
 
 O usuário também pediu que o jogo todo (cenas, armas, jogo de câmera) seja cinemático, com modelos muito bem feitos (RF-75). O que isso quer dizer em cada parte é da rodada 148.
 
