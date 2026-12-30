@@ -133,6 +133,8 @@ func _start() -> void:
 		trap.clear()
 	for puzzle: RegionPuzzle in get_tree().get_nodes_in_group(RegionPuzzle.GROUP):
 		puzzle.clear()
+	for box: KeepsakeBox in get_tree().get_nodes_in_group(KeepsakeBox.GROUP):
+		box.clear()
 	for cat: GuideCat in get_tree().get_nodes_in_group(GuideCat.GROUP):
 		cat.clear()
 	for ghost: FabianoGhost in get_tree().get_nodes_in_group(FabianoGhost.GROUP):

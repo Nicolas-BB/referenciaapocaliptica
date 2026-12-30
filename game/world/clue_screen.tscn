@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/clue_screen.gd" id="1_screen"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_glass"]
+size = Vector2(0.53, 0.3)
+
+[node name="ClueScreen" type="MeshInstance3D"]
+editor_description = "O desenho que aparece na tela de um monitor quando a internet volta: a pista de um objeto do Fabiano (N297-A). Fica por cima da tela, virado para +Z. Em order, qual dos 3 objetos ele mostra."
+cast_shadow = 0
+mesh = SubResource("QuadMesh_glass")
+script = ExtResource("1_screen")

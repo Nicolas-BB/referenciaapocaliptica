@@ -1929,7 +1929,7 @@ São valores iniciais, para ajustar jogando.
 |---|---|
 | N304-A | O fantasma aparece a cada 4 min, e 1 min mais rápido por puzzle resolvido, a até uns 25 m. Some se alguém chega a 10 m ou depois de 6 s |
 | N305-A | O objeto vai no bolso: dá para correr e atirar. Quem cai o deixa no chão |
-| N306-A | A equipe escolhe os 3 objetos do Fabiano. **Faltam os nomes** |
+| N306-A | A equipe escolhe os 3 objetos do Fabiano. ~~**Faltam os nomes**~~ (2026-12-30: crachá, caneca e relógio até ela escolher, ver a rodada 169) |
 | N307-A | O cerco dura 60 s, com zumbis de todos os lados na força da onda atual |
 | N308-A | Vida de 9.000 para uma pessoa, mais 6.000 por jogador extra (27.000 com 4), dividida igualmente entre as 3 fases |
 | N309-A | O escudo cai por 15 s depois de quebradas as 3 caixas; depois volta, com caixas novas |
@@ -2145,3 +2145,20 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | Código | Decisão |
 |---|---|
 | X307-1 | Quando o fantasma do Fabiano aparece, toca o "Horror Sting (Eyes in the dark) 2", do Freesound |
+
+## Rodada 169 · Puzzle secreto (M8, 2026-12-30)
+
+| Código | Decisão |
+|---|---|
+| N306-A | Os objetos começam como crachá, caneca e relógio. A equipe pode trocar depois |
+| N351-A | As telas mostram só o desenho do lugar, em 3 monitores do salão |
+| N352-A | O objeto fica no chão, num ponto sorteado do lugar, com um brilho fraco. Um toque no E pega |
+| N353-A | Qualquer um pode levar, até os 3 de uma vez |
+| H73-A | 3 ícones pequenos na tela de todos, que acendem um a um |
+| E27-A | O gato guia não ajuda: o puzzle é secreto |
+| N354-A | Os 3 vão para uma caixa no pé da torre, e alguém aperta E para começar o cerco. Só funciona com todos os que estão de pé dentro da cerca |
+| N355-A | No cerco, a contagem de ondas para. Os zumbis saem do chão dentro da cerca, sem parar, e dão dinheiro |
+| N356-A | Quem for eliminado no cerco volta quando ele acaba, a tempo da luta. Se todos caírem, é fim de jogo |
+| D78-A | Duas versões: os objetos e as telas na v0.7.8, o cerco na v0.7.9 |
+| N357-A | Enquanto a luta não existe, o cerco acaba com raios na torre: o fantasma aparece no meio, some, a cerca abre e as ondas voltam |
+| X308-A | Modelos feitos por código e sons do Freesound, que o usuário escolhe no teste |

@@ -1371,6 +1371,26 @@ De vez em quando, desde as primeiras ondas, o fantasma do Fabiano aparece longe,
 
 As contas ficam em `game/core/haunt_rules.gd`, com testes no GUT.
 
+### O puzzle secreto (RF-34, E23-A)
+
+**Os objetos** (v0.7.8). Com a internet de volta, 3 monitores do salão mostram o desenho de 3 lugares da beira da estrada. Em cada um há um objeto do Fabiano, e o grupo leva os três à caixa de energia, no pé da torre.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Objetos | Crachá, caneca e relógio, até a equipe escolher outros | N306-A |
+| Lugares | 3 dos 4 (torii, lago, araucária e igreja), sorteados a cada partida, um objeto em cada | E23-A, N297-A |
+| Pista | Só o desenho do lugar. Não diz qual objeto está lá, nem para onde levar | N351-A |
+| Ponto | Um de 4 em cada lugar, no chão, com um brilho fraco. Um toque no E pega, a até 1,5 m | N352-A; os 4 pontos e a distância são (proposto) |
+| Quem leva | Qualquer um, até os 3, no bolso: dá para correr, atirar e andar de ônibus | N305-A, N353-A |
+| Quem cai ou sai da partida | Deixa os objetos no chão. Se estava no ônibus, eles voltam ao lugar de onde vieram | N305-A; o ônibus é (proposto) |
+| Ícones | 3, embaixo do número da onda, iguais para todos. Acendem com o objeto no bolso de alguém ou na caixa, e só aparecem depois do primeiro achado | H73-A; o "depois do primeiro" é (proposto) |
+| Caixa | Um toque no E, a até 2 m, guarda tudo o que a pessoa tem. Não dá para tirar | N354-A; o resto é (proposto) |
+| Gato guia | Não ajuda | E27-A |
+
+**O cerco** (v0.7.9, ainda não feito). Com a caixa completa, alguém aperta E quando o grupo estiver pronto, com todos os que estão de pé dentro da cerca (N354-A). A contagem de ondas para, e os zumbis saem do chão lá dentro por 60 s, valendo dinheiro (N355-A, N307-A). Quem for eliminado volta quando o cerco acaba; se todos caírem, é fim de jogo (N356-A). Enquanto a luta não existir, o fantasma aparece no meio da torre, some, a cerca abre e as ondas voltam (N357-A).
+
+As contas ficam em `game/core/keepsake_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).
