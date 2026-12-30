@@ -2107,3 +2107,14 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | Código | Decisão |
 |---|---|
 | D73-A | O teste em grupo sai do plano, e nenhuma versão espera por ele. A v0.6.0 sai igual à v0.5.35, e os rascunhos do M7 entram em ordem, cada um com a sua versão pequena: posto, Central de Dados, centro comercial, internet, lugares de Ivaiporã e gato, que fecha a fase com a v0.7.0. Os modelos dos objetos saem na v0.7.1 |
+
+## Rodada 165 · Ambientação do posto, chão e ponto de ônibus (2026-12-29)
+
+| Código | Decisão |
+|---|---|
+| W114-A | Em volta do posto: árvores que fecham por cima da rua, meio-fio com mato e, ao longe, morros e casas de telhado laranja, só de cenário |
+| W115-A | No posto: faixa colorida mais larga na cobertura, totem de preços maior e aceso, calibrador de pneus, máquina de gelo, tambores e um carro abandonado |
+| X302-A | Texturas do ambientCG (CC0) no chão: asfalto gasto, concreto manchado, terra e grama. O asfalto novo vale para a estrada inteira, sem emenda |
+| X303-A | Os modelos da ambientação são feitos por código, pelo agente |
+| W116-A | O ponto de ônibus da foto entra já, nas quatro paradas, com a mesma peça |
+| D74-A | Duas versões: o chão e o ponto de ônibus na v0.7.2; o posto e a volta dele na v0.7.3 |

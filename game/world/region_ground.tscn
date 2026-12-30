@@ -3,18 +3,12 @@
 [ext_resource type="PackedScene" path="res://game/world/street_lamp.tscn" id="3_lamp"]
 [ext_resource type="Script" path="res://game/world/rain.gd" id="4_rain"]
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="5_rain_sound"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
-albedo_color = Color(0.22, 0.22, 0.24, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plaza"]
-albedo_color = Color(0.32, 0.32, 0.33, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
-albedo_color = Color(0.45, 0.45, 0.46, 1)
+[ext_resource type="Material" path="res://game/world/materials/ground_asphalt.tres" id="6_asphalt"]
+[ext_resource type="Material" path="res://game/world/materials/ground_concrete.tres" id="7_concrete"]
+[ext_resource type="Material" path="res://game/world/materials/ground_sidewalk.tres" id="8_sidewalk"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sidewalk"]
-material = SubResource("StandardMaterial3D_sidewalk")
+material = ExtResource("8_sidewalk")
 size = Vector2(3, 40)
 
 [node name="RegionGround" type="Node3D"]
@@ -26,19 +20,19 @@ editor_description = "O que toda região da cidade tem (W59-A): a rua da parada,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(15, 1, 40)
-material = SubResource("StandardMaterial3D_road")
+material = ExtResource("6_asphalt")
 
 [node name="Plaza1" type="CSGBox3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, -0.5, 0)
 use_collision = true
 size = Vector3(20, 1, 40)
-material = SubResource("StandardMaterial3D_plaza")
+material = ExtResource("7_concrete")
 
 [node name="Plaza2" type="CSGBox3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.5, -0.5, 0)
 use_collision = true
 size = Vector3(20, 1, 40)
-material = SubResource("StandardMaterial3D_plaza")
+material = ExtResource("7_concrete")
 
 [node name="SidewalkStop" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 0)

@@ -24,9 +24,11 @@
 [ext_resource type="PackedScene" path="res://game/world/lake.tscn" id="21_lake"]
 [ext_resource type="PackedScene" path="res://game/world/araucaria.tscn" id="22_araucaria"]
 [ext_resource type="PackedScene" path="res://game/world/church.tscn" id="23_church"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
-albedo_color = Color(0.27, 0.25, 0.21, 1)
+[ext_resource type="Material" path="res://game/world/materials/ground_earth.tres" id="24_earth"]
+[ext_resource type="Material" path="res://game/world/materials/ground_asphalt.tres" id="25_asphalt"]
+[ext_resource type="Material" path="res://game/world/materials/ground_dirt.tres" id="26_dirt"]
+[ext_resource type="Material" path="res://game/world/materials/ground_rut.tres" id="27_rut"]
+[ext_resource type="Material" path="res://game/world/materials/ground_grass.tres" id="28_grass"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.34, 0.24, 1)
@@ -34,20 +36,8 @@ albedo_texture = ExtResource("18_wood")
 uv1_scale = Vector3(0.6, 0.6, 0.6)
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asphalt"]
-albedo_color = Color(0.22, 0.22, 0.24, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paint"]
 albedo_color = Color(0.75, 0.65, 0.2, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trail"]
-albedo_color = Color(0.4, 0.33, 0.25, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rut"]
-albedo_color = Color(0.25, 0.2, 0.15, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
-albedo_color = Color(0.2, 0.26, 0.13, 1)
 
 [node name="City" type="Node3D"]
 editor_description = "A volta do ônibus (PES-48): o descampado (W63-A) com o milharal e a cerca (W64-A, W65-A), a estrada em laço irregular (W72-A), as três regiões (W53-Ok) e o ônibus. A origem fica no chão, no meio da volta. O lado leste (+X) fica aberto para a primeira parada, que é do mapa que recebe a cidade: hoje, a rua do escritório, com o meio da rua a 110,1 m daqui. O lugar e o giro de cada região vêm da BusRoute (game/core/bus_route.gd), e um teste confere."
@@ -60,19 +50,19 @@ script = ExtResource("1_floor_view")
 
 [node name="Field" type="Node3D" parent="Land"]
 script = ExtResource("6_field")
-ground = SubResource("StandardMaterial3D_ground")
+ground = ExtResource("24_earth")
 wood = SubResource("StandardMaterial3D_wood")
 
 [node name="Road" type="Node3D" parent="Land"]
 script = ExtResource("7_road")
-asphalt = SubResource("StandardMaterial3D_asphalt")
+asphalt = ExtResource("25_asphalt")
 paint = SubResource("StandardMaterial3D_paint")
-earth = SubResource("StandardMaterial3D_trail")
-rut = SubResource("StandardMaterial3D_rut")
+earth = ExtResource("26_dirt")
+rut = ExtResource("27_rut")
 
 [node name="Trails" type="Node3D" parent="Land"]
 script = ExtResource("9_trails")
-earth = SubResource("StandardMaterial3D_trail")
+earth = ExtResource("26_dirt")
 
 [node name="PowerTower" parent="Land" instance=ExtResource("8_tower")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
@@ -86,7 +76,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 110.1, 0, 22.5)
 [node name="Roadside" type="Node3D" parent="Land"]
 editor_description = "Os lugares de Ivaiporã na beira da estrada, um em cada trecho (W107-A). O script põe cada um no lugar, pela ordem da lista da RoadsideRules (game/core/roadside_rules.gd)."
 script = ExtResource("19_roadside")
-grass = SubResource("StandardMaterial3D_grass")
+grass = ExtResource("28_grass")
 
 [node name="Torii" parent="Land/Roadside" instance=ExtResource("20_torii")]
 

@@ -125,6 +125,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **Central de Dados** (v0.5.19, X258-A): frio e azulado, com uma faixa de luz azul na fachada, piso claro, 4 fileiras de armários pretos com luzinhas azuis, verdes e laranja, cabos no teto, canos e cilindros de gás vermelhos e uma mesa de controle com 3 telas. As luzinhas mudam devagar, em 2 a 6 s, e ficam paradas com a opção "Luz piscando" desligada.
 - **Centro comercial** (W98-A, X273-A), no lugar do shopping da v0.5.20: um calçadão a céu aberto, com 22 lojas de tipos variados, cada uma com cor, letreiro (o tipo da loja e, embaixo, um nome inventado, W108-A) e toldo próprios, e os objetos do que ela vende: pães e bolos, remédios, roupas em cabides, vasos de flores, lanches, cadeiras de barbeiro, livros, sapatos, colares, óculos, casinhas de cachorro, sofá, televisões, cadernos, ursos, perfumes, balões, ferramentas, violões, caixas térmicas, bolas e máquinas de lavar. As 6 abertas têm balcão e caixa registradora. A praça copia as de Ivaiporã (rodada 145): a Torre Eiffel com fios de luz dourada, o chafariz, os canteiros redondos com banco de madeira, os postes verdes de dois globos e os bancos de ferro com vasos verde-água. O portal da estrada é azul acinzentado, com o arco e os pilares inclinados do real. Debaixo da torre fica o palco com uma torre de caixas de som. Com o som ligado, uma luz passa devagar do rosa ao laranja e anéis saem do palco pelo chão, um a cada 1,4 s, sem piscar.
 - **A beira da estrada** (W107-A) copia quatro lugares de Ivaiporã, com formas simples: o torii da Praça do Japão, o lago do Jardim Botânico com os pedalinhos de cisne brancos e verdes, a araucária do trevo e a igreja de tijolo com o telhado que sobe em curva até a frente. Cada um tem luz própria, para aparecer na névoa. A igreja não leva nome.
+- **O ponto de ônibus** (v0.7.2, W116-A) é a mesma peça nas quatro paradas, feita por código (X303-A) a partir de uma foto do usuário, que fica fora do repositório: 3 pilares largos de metal preto, nervuras curvas que sobem para o lado da rua, cobertura de vidro azul, painéis de vidro fosco com moldura preta e dois bancos compridos. As duas lâmpadas só brilham, sem iluminar em volta, para poupar os PCs fracos (proposto). Os vidros seguram pessoas e zumbis, mas os tiros passam (proposto). A chuva não cai embaixo dele.
 - **Sem piadas de programação** (X256-B): os textos do cenário servem para qualquer pessoa.
 - **O armário de primeiros socorros** e a maleta (v0.5.18, RF-74) são verdes, com a cruz branca, e feitos com formas simples. A cruz vermelha não é usada: é um emblema protegido por lei.
 
@@ -133,7 +134,6 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 | Uso | Arquivo | Original |
 |---|---|---|
 | Paredes e piso de concreto | `assets/textures/plaster.webp` | [Concrete034](https://ambientcg.com/a/Concrete034) |
-| Pátio | `assets/textures/asphalt.webp` | [Asphalt031](https://ambientcg.com/a/Asphalt031) |
 | Piso da loja | `assets/textures/tiles.webp` | [Tiles107](https://ambientcg.com/a/Tiles107) |
 | Tábuas das barricadas e cerca do mapa | `assets/textures/wood_rough.webp` | [Wood049](https://ambientcg.com/a/Wood049) |
 | Porta padrão (hoje, só no mapa de teste) | `assets/textures/planks.webp` | [Planks037A](https://ambientcg.com/a/Planks037A) |
@@ -146,6 +146,21 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **Relevo:** só a madeira das tábuas e a da porta padrão têm a segunda imagem, a de relevo (`_normal`), porque é a que o jogador vê mais de perto.
 - **As tábuas** das barricadas têm três tons, para não ficarem iguais (proposto).
 - **Peso:** no PC de desenvolvimento, o FPS não mudou, e a memória de vídeo subiu de 300 para 302 MB.
+
+**O chão a céu aberto** (v0.7.2, X302-A) usa outras seis, do mesmo site e também em CC0, com 1024 × 1024 pontos e compactadas (D65-A):
+
+| Uso | Arquivo | Original |
+|---|---|---|
+| Ruas, estrada e pátio do posto | `assets/textures/asphalt.webp` | [Asphalt027C](https://ambientcg.com/a/Asphalt027C) |
+| Área aberta das regiões, piso das bombas e paredes do túnel | `assets/textures/concrete.webp` | [Concrete042A](https://ambientcg.com/a/Concrete042A) |
+| Calçadas | `assets/textures/sidewalk.webp` | [Concrete047A](https://ambientcg.com/a/Concrete047A) |
+| Descampado e o morro do túnel | `assets/textures/earth.webp` | [Ground103](https://ambientcg.com/a/Ground103) |
+| Estrada de terra, marcas de roda e trilhas | `assets/textures/dirt.webp` | [Ground067](https://ambientcg.com/a/Ground067) |
+| Gramados da beira da estrada | `assets/textures/grass.webp` | [Ground037](https://ambientcg.com/a/Ground037) |
+
+- **Sem emenda:** o desenho segue o lugar no mapa, e não cada pedaço de chão, então a estrada inteira parece uma peça só. Manchas grandes, claras e escuras, escondem a repetição. Isso está em `game/world/ground.gdshader`, e cada tipo de chão é um arquivo `ground_*.tres` em `game/world/materials/`. Um mapa novo só precisa usar esses arquivos.
+- **As cores** (proposto): perto das de antes, com a terra das estradas mais avermelhada, como a do norte do Paraná.
+- **Peso:** com o chão e o abrigo novos, o FPS ficou igual no PC de desenvolvimento, a 1920 × 1080: 137 no posto e 104 na rua do escritório.
 
 ## Gato guia (X268-A, X275)
 

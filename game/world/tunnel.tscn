@@ -1,13 +1,23 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://game/world/parked_car.tscn" id="1_car"]
 [ext_resource type="Script" path="res://game/world/lamp_failure.gd" id="2_failure"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete.webp" id="3_concrete"]
+[ext_resource type="Texture2D" path="res://assets/textures/earth.webp" id="4_earth"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_concrete"]
-albedo_color = Color(0.34, 0.33, 0.32, 1)
+albedo_color = Color(0.62, 0.6, 0.58, 1)
+albedo_texture = ExtResource("3_concrete")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_earth"]
-albedo_color = Color(0.27, 0.25, 0.21, 1)
+albedo_color = Color(0.75, 0.75, 0.72, 1)
+albedo_texture = ExtResource("4_earth")
+uv1_scale = Vector3(0.33, 0.33, 0.33)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamp"]
 albedo_color = Color(1, 0.6, 0.25, 1)

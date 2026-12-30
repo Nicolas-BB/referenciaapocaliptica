@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/bus_shelter.gd" id="1_shelter"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="2_metal"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.13, 0.13, 0.15, 1)
+albedo_texture = ExtResource("2_metal")
+roughness = 0.5
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seat"]
+albedo_color = Color(0.5, 0.52, 0.55, 1)
+albedo_texture = ExtResource("2_metal")
+roughness = 0.45
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_panel"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.7, 0.78, 0.82, 0.42)
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.5, 0.65, 0.75, 1)
+emission_energy_multiplier = 0.06
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.05, 0.25, 0.75, 0.6)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.03, 0.2, 0.7, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lamp"]
+albedo_color = Color(0.9, 0.96, 1, 1)
+emission_enabled = true
+emission = Color(0.8, 0.92, 1, 1)
+emission_energy_multiplier = 1.2
+
+[node name="BusShelter" type="Node3D"]
+script = ExtResource("1_shelter")
+editor_description = "O abrigo do ponto de ônibus (W116-A), feito por código (X303-A). A origem fica no chão, no primeiro pilar; ele vai para o lado +Z, e a rua é o lado -X. Os vidros seguram pessoas e zumbis, mas deixam os tiros passarem."
+metal = SubResource("StandardMaterial3D_metal")
+seat = SubResource("StandardMaterial3D_seat")
+panel_glass = SubResource("StandardMaterial3D_panel")
+roof_glass = SubResource("StandardMaterial3D_roof")
+lamp = SubResource("StandardMaterial3D_lamp")
+
+[node name="Solid" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+collision_mask = 0
+
+[node name="Panels" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+collision_layer = 24
+collision_mask = 0

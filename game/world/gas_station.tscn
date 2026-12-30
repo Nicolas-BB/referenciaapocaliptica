@@ -6,9 +6,9 @@
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="5_coffee_machine"]
 [ext_resource type="Material" path="res://game/world/materials/plaster.tres" id="6_plaster"]
-[ext_resource type="Texture2D" path="res://assets/textures/asphalt.webp" id="7_asphalt"]
+[ext_resource type="Material" path="res://game/world/materials/ground_asphalt.tres" id="7_asphalt"]
 [ext_resource type="Texture2D" path="res://assets/textures/tiles.webp" id="8_tiles"]
-[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="9_plaster_picture"]
+[ext_resource type="Material" path="res://game/world/materials/ground_concrete.tres" id="9_concrete"]
 [ext_resource type="PackedScene" path="res://game/world/gas_pump.tscn" id="10_pump"]
 [ext_resource type="PackedScene" path="res://game/world/shop_shelf.tscn" id="11_shelf"]
 [ext_resource type="PackedScene" path="res://game/world/shop_fridge.tscn" id="12_fridge"]
@@ -17,16 +17,6 @@
 [ext_resource type="PackedScene" path="res://game/world/fuel_generator.tscn" id="15_generator"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="15_metal"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="16_wood"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
-albedo_color = Color(0.62, 0.62, 0.66, 1)
-albedo_texture = ExtResource("7_asphalt")
-uv1_scale = Vector3(12, 12, 12)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slab"]
-albedo_color = Color(0.62, 0.61, 0.58, 1)
-albedo_texture = ExtResource("9_plaster_picture")
-uv1_scale = Vector3(3, 4, 3)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.75, 0.74, 0.7, 1)
@@ -82,11 +72,11 @@ albedo_color = Color(0.6, 0.75, 0.8, 0.14)
 roughness = 0.1
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yard"]
-material = SubResource("StandardMaterial3D_yard")
+material = ExtResource("7_asphalt")
 size = Vector2(40, 40)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_slab"]
-material = SubResource("StandardMaterial3D_slab")
+material = ExtResource("9_concrete")
 size = Vector2(9, 12)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]

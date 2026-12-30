@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://game/world/ground.gdshader" id="1_ground"]
+[ext_resource type="Texture2D" path="res://assets/textures/earth.webp" id="2_picture"]
+
+[resource]
+shader = ExtResource("1_ground")
+shader_parameter/picture = ExtResource("2_picture")
+shader_parameter/color = Color(0.29, 0.25, 0.2, 1)
+shader_parameter/size = 3.0
+shader_parameter/patches = 0.8
