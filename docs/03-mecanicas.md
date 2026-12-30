@@ -1437,7 +1437,7 @@ Os golpes:
 Detalhes (proposto):
 
 - Acertar o Fabiano ou uma caixa não dá dinheiro: o prêmio vem na vitória. Os zumbis pagam como sempre.
-- Todas as armas o ferem, também a régua, a torreta e o grito de guerra. O Leitor a Laser não gruda nele: tira 60 a cada 0,25 s enquanto aponta.
+- Todas as armas o ferem, também a régua e a torreta, e o grito de guerra aumenta o dano como nos zumbis. O Leitor a Laser não gruda nele: tira 60 a cada 0,25 s enquanto aponta.
 - A corrida destrói a barreira do Coronel. Andando, ele para e bate nela até quebrar.
 - O limite de power-ups por onda recomeça na luta e a cada fase, para eles continuarem caindo (N302-A).
 

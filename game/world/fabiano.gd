@@ -239,8 +239,9 @@ func _throw(delta: float) -> void:
 	_left = FabianoRules.THROW_GAP
 
 
-## A circle under each player, and some more (N363-A).
+## A circle under each player, and some more (N363-A). Two of them in one place hurt only once.
 func _light_the_ground() -> void:
+	var hurt: Array[Player] = []
 	var spots: Array[Vector3] = []
 	for player in _fight.standing():
 		spots.append(player.global_position)
@@ -250,12 +251,15 @@ func _light_the_ground() -> void:
 		spots.append(_fight.to_global(out * away))
 	for spot in spots:
 		var warning := FabianoRules.SHOCK_WARNING
-		_send(spot, warning, FabianoRules.SHOCK_RADIUS, FabianoRules.SHOCK_DAMAGE, false)
+		_send(spot, warning, FabianoRules.SHOCK_RADIUS, FabianoRules.SHOCK_DAMAGE, false, hurt)
 
 
-func _send(at: Vector3, seconds: float, radius: float, damage: int, thrown: bool) -> void:
+## [param hurt] has the ones already hurt by the same move, who take no more of it.
+func _send(
+	at: Vector3, seconds: float, radius: float, damage: int, thrown: bool, hurt: Array[Player] = []
+) -> void:
 	at.y = _fight.global_position.y
-	_coming.append({"at": at, "left": seconds, "radius": radius, "damage": damage})
+	_coming.append({"at": at, "left": seconds, "radius": radius, "damage": damage, "hurt": hurt})
 	_warn.rpc(at, seconds, radius, thrown)
 
 
@@ -266,7 +270,10 @@ func _hurt_with_what_comes(delta: float) -> void:
 			continue
 		_coming.erase(danger)
 		for player in _fight.standing():
+			if player in danger.hurt:
+				continue
 			if FabianoRules.is_hit(danger.at, player.global_position, danger.radius):
+				danger.hurt.append(player)
 				player.health.take_damage(danger.damage)
 
 

@@ -84,6 +84,18 @@ func test_he_does_every_state_with_nobody_there() -> void:
 	assert_eq(_fight.fabiano.state, FabianoRules.State.DEAD)
 
 
+## Two circles in the same place took twice the health.
+func test_the_circles_of_one_shock_hurt_each_player_once() -> void:
+	_fight.begin(1)
+	_fight.fabiano._light_the_ground()
+	var coming := _fight.fabiano._coming
+	assert_eq(coming.size(), FabianoRules.SHOCK_MORE)
+	for danger in coming:
+		assert_true(is_same(danger.hurt, coming[0].hurt))
+	_fight.fabiano._light_the_ground()
+	assert_false(is_same(coming[0].hurt, coming[-1].hurt), "the next shock hurts again")
+
+
 func test_the_siege_waits_for_him_to_fall() -> void:
 	var siege := SIEGE.instantiate() as Siege
 	siege.fight = _fight
