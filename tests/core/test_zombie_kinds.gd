@@ -108,8 +108,8 @@ func test_the_tanks_come_only_in_the_second_half() -> void:
 func test_the_common_one_walks_in_the_first_waves_and_runs_later() -> void:
 	var run_from := ZombieKinds.run_from(COMMON)
 	assert_eq(_moving(ZombieKinds.speed(COMMON, 1), run_from), ZombieRules.Clip.WALK)
-	assert_eq(_moving(ZombieKinds.speed(COMMON, 5), run_from), ZombieRules.Clip.WALK)
-	assert_eq(_moving(ZombieKinds.speed(COMMON, 6), run_from), ZombieRules.Clip.RUN)
+	assert_eq(_moving(ZombieKinds.speed(COMMON, 9), run_from), ZombieRules.Clip.WALK)
+	assert_eq(_moving(ZombieKinds.speed(COMMON, 10), run_from), ZombieRules.Clip.RUN)
 
 
 func test_the_fast_one_always_runs_and_the_heavy_ones_never_do() -> void:

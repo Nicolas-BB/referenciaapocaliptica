@@ -8,6 +8,8 @@ enum Kind { FORMAT, HOTFIX, BACKUP, DOUBLE_MONEY, OVERCLOCK, PHOTO, COFFEE }
 
 const CHANCE := 0.04  # of each kill by a shot or the knife (N52-A, N54-Ok)
 const WAVE_LIMIT := 2  # power-ups that may fall in one wave (N52-A)
+const AMMO_CHANCE := 0.08  # of each kill that left none of them: a full ammo (N372-Ok)
+const AMMO_WAVE_LIMIT := 2  # of those in one wave, besides the others (N372-Ok)
 const LIFETIME := 30.0  # s on the floor; then it goes (N55-B)
 const BLINK_TIME := 3.0  # s: it blinks at the end, to warn that it goes (N55-B)
 const BLINK_PERIOD := 0.25  # s it shows, then the same hidden, as the guns on the floor
@@ -42,6 +44,12 @@ const COLORS: Array[Color] = [
 ## the yard, where nobody reaches it (N52-A, W17-A).
 static func drops(roll: float, dropped: int, inside: bool) -> bool:
 	return inside and dropped < WAVE_LIMIT and roll < CHANCE
+
+
+## The same for the draw of its own that the full ammo has, when [method drops] gave nothing
+## (N372-Ok).
+static func drops_ammo(roll: float, dropped: int, inside: bool) -> bool:
+	return inside and dropped < AMMO_WAVE_LIMIT and roll < AMMO_CHANCE
 
 
 ## The power-up that falls, all of them as likely: [param roll] is a random number from 0 to 1

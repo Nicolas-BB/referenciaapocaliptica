@@ -33,7 +33,7 @@ Na primeira vez que hospedar, o Windows pergunta sobre o **Firewall**: clique em
 
 ### Sobreviver
 
-Os zumbis vêm em ondas, cada uma com mais zumbis, mais resistentes e, até a onda 6, com golpes mais fortes. Nas primeiras eles andam; da onda 6 em diante, correm, cada vez mais rápido até a 11. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
+Os zumbis vêm em ondas, cada uma com mais zumbis, mais resistentes e, até a onda 6, com golpes mais fortes. Nas primeiras eles andam; da onda 10 em diante, correm, cada vez mais rápido até a 21. Eles surgem do lado de fora, arrancam as tábuas das entradas e vêm atrás de quem está mais perto. O grampeador tem 12 grampos, e acertar a cabeça dá o dobro de dano. Com um zumbi colado em você, dê um golpe de régua com **V**. Sem vida, você cai: um colega reanima segurando **E** perto de você por 3 s. Depois de 30 s no chão sem ajuda, você passa a assistir e volta na onda seguinte. Se todos caírem, é fim de jogo: a tela mostra a onda alcançada, e a partida recomeça em 5 s.
 
 A vida volta sozinha, devagar, depois de 8 s sem levar golpes. Para curar tudo de uma vez, compre um **kit médico** (R$ 500) num armário de primeiros socorros: há um no salão do escritório e um dentro do prédio de cada parada do ônibus. Você leva um por vez e usa com **H**; por 2 s, só dá para andar.
 

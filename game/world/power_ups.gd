@@ -36,6 +36,7 @@ var _coffee_left := 0.0  # server only: s left of the coffee
 var _double_left := 0.0  # server only: s left of the double money
 var _overclock_left := 0.0  # server only: s left of the one-shot kills
 var _dropped := 0  # server only: power-ups that fell in this wave (N52-A)
+var _ammo_dropped := 0  # server only: the full ammos of their own draw, too (N372-Ok)
 var _rng := RandomNumberGenerator.new()
 
 @onready var _picked_sound: AudioStreamPlayer = $PickedSound
@@ -87,14 +88,20 @@ func overclock() -> bool:
 ## Server only: a shot or the knife killed [param zombie]; it may leave a power-up where it
 ## fell, unless it was still in the yard or climbing into the bus (N52-A, W17-A, N54-Ok). In the
 ## bus, the power-up goes along with it. The werewolf always leaves one, besides the limit of the
-## wave (N342-A).
+## wave (N342-A). With none of them, a full ammo may still fall, in a draw of its own (N372-Ok).
 func on_kill(zombie: Zombie) -> void:
+	var kind := PowerUpRules.pick(_rng.randf())
 	if not ZombieKinds.leaps(zombie.kind):
-		if not PowerUpRules.drops(_rng.randf(), _dropped, not zombie.is_outside()):
+		var inside := not zombie.is_outside()
+		if PowerUpRules.drops(_rng.randf(), _dropped, inside):
+			_dropped += 1
+		elif PowerUpRules.drops_ammo(_rng.randf(), _ammo_dropped, inside):
+			_ammo_dropped += 1
+			kind = PowerUpRules.Kind.BACKUP
+		else:
 			return
-		_dropped += 1
 	var where := Bus.landing(get_tree(), zombie.prize_place())
-	spawner.spawn({"kind": PowerUpRules.pick(_rng.randf()), "where": where})
+	spawner.spawn({"kind": kind, "where": where})
 
 
 ## Server only, at a new match: no power-up on the floor and no effect left (N56-Ok).
@@ -109,7 +116,7 @@ func clear() -> void:
 	overclock_seconds = 0
 	photo_seconds = 0
 	coffee_seconds = 0
-	_dropped = 0
+	renew()
 
 
 ## Server only: the first player standing within reach of a power-up takes it (K16-A).
@@ -194,9 +201,10 @@ func _set_photo_seconds(value: int) -> void:
 		photo_left = value
 
 
-## Server only: up to 2 more may fall (N52-A), as in a new wave.
+## Server only: up to 2 more may fall (N52-A), and 2 more full ammos (N372-Ok), as in a new wave.
 func renew() -> void:
 	_dropped = 0
+	_ammo_dropped = 0
 
 
 func _on_wave_changed(_wave: int) -> void:
