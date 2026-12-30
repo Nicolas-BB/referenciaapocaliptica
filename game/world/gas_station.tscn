@@ -17,6 +17,15 @@
 [ext_resource type="PackedScene" path="res://game/world/fuel_generator.tscn" id="15_generator"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="15_metal"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="16_wood"]
+[ext_resource type="Script" path="res://game/world/canopy_band.gd" id="17_band"]
+[ext_resource type="Material" path="res://game/world/materials/lit_sign.tres" id="18_lit"]
+[ext_resource type="PackedScene" path="res://game/world/price_totem.tscn" id="19_totem"]
+[ext_resource type="PackedScene" path="res://game/world/street_tree.tscn" id="20_tree"]
+[ext_resource type="PackedScene" path="res://game/world/kerb.tscn" id="21_kerb"]
+[ext_resource type="PackedScene" path="res://game/world/air_pump.tscn" id="22_air"]
+[ext_resource type="PackedScene" path="res://game/world/ice_machine.tscn" id="23_ice"]
+[ext_resource type="PackedScene" path="res://game/world/oil_drums.tscn" id="24_drums"]
+[ext_resource type="PackedScene" path="res://game/world/wrecked_car.tscn" id="25_car"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
 albedo_color = Color(0.75, 0.74, 0.7, 1)
@@ -95,10 +104,6 @@ height = 0.004
 radial_segments = 20
 rings = 1
 
-[sub_resource type="BoxMesh" id="BoxMesh_band"]
-material = SubResource("StandardMaterial3D_red")
-size = Vector3(9.12, 0.28, 14.12)
-
 [sub_resource type="BoxMesh" id="BoxMesh_lamp"]
 material = SubResource("StandardMaterial3D_lamp")
 size = Vector3(1.2, 0.05, 1.2)
@@ -126,23 +131,6 @@ size = Vector3(0.4, 0.28, 0.4)
 [sub_resource type="BoxMesh" id="BoxMesh_tube"]
 material = SubResource("StandardMaterial3D_lamp")
 size = Vector3(2.4, 0.06, 0.25)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sign"]
-albedo_color = Color(0.78, 0.77, 0.73, 1)
-emission_enabled = true
-emission = Color(0.8, 0.77, 0.65, 1)
-emission_energy_multiplier = 0.22
-
-[sub_resource type="BoxMesh" id="BoxMesh_totem"]
-material = SubResource("StandardMaterial3D_sign")
-size = Vector3(1.9, 5.2, 0.35)
-
-[sub_resource type="BoxMesh" id="BoxMesh_totem_top"]
-material = SubResource("StandardMaterial3D_red")
-size = Vector3(1.96, 1.3, 0.41)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_totem"]
-size = Vector3(1.9, 5.2, 0.35)
 
 [sub_resource type="TorusMesh" id="TorusMesh_tyre"]
 material = SubResource("StandardMaterial3D_dark")
@@ -326,14 +314,29 @@ material = SubResource("StandardMaterial3D_white")
 [node name="CanopyArt" type="Node3D" parent="."]
 
 [node name="Band" type="MeshInstance3D" parent="CanopyArt"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.72, 0)
-mesh = SubResource("BoxMesh_band")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.42, 0)
+script = ExtResource("17_band")
+lit = ExtResource("18_lit")
 
 [node name="Name" type="Label3D" parent="CanopyArt"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.42, 4.72, 0)
-pixel_size = 0.004
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.33, 4.96, 0)
+pixel_size = 0.008
 text = "POSTO ESTRELA"
-font_size = 64
+font_size = 72
+outline_size = 0
+
+[node name="NameNorth" type="Label3D" parent="CanopyArt"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 4.96, -7.17)
+pixel_size = 0.008
+text = "POSTO ESTRELA"
+font_size = 72
+outline_size = 0
+
+[node name="NameSouth" type="Label3D" parent="CanopyArt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 4.96, 7.17)
+pixel_size = 0.008
+text = "POSTO ESTRELA"
+font_size = 72
 outline_size = 0
 
 [node name="Lamp1" type="MeshInstance3D" parent="CanopyArt"]
@@ -369,61 +372,91 @@ area_size = Vector3(12, 3, 9)
 [node name="Area" parent="FireTrap" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0, 12)
 
-[node name="Totem" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 2.6, -11)
-collision_mask = 0
+[node name="Totem" parent="." instance=ExtResource("19_totem")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, -11)
 
-[node name="Shape" type="CollisionShape3D" parent="Totem"]
-shape = SubResource("BoxShape3D_totem")
+[node name="AirPump" parent="." instance=ExtResource("22_air")]
+transform = Transform3D(0.5, 0, -0.866, 0, 1, 0, 0.866, 0, 0.5, 27.6, 0, 9)
 
-[node name="Board" type="MeshInstance3D" parent="Totem"]
-mesh = SubResource("BoxMesh_totem")
+[node name="IceMachine" parent="." instance=ExtResource("23_ice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.2, 0, 5.46)
 
-[node name="Top" type="MeshInstance3D" parent="Totem"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
-mesh = SubResource("BoxMesh_totem_top")
+[node name="OilDrums" parent="." instance=ExtResource("24_drums")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 28.5, 0, -10.5)
 
-[node name="NameSouth" type="Label3D" parent="Totem"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0.22)
-pixel_size = 0.006
-text = "POSTO
-ESTRELA"
-font_size = 80
-outline_size = 0
+[node name="WreckedCar" parent="." instance=ExtResource("25_car")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 24, 0, 13.6)
 
-[node name="NameNorth" type="Label3D" parent="Totem"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1.95, -0.22)
-pixel_size = 0.006
-text = "POSTO
-ESTRELA"
-font_size = 80
-outline_size = 0
+[node name="Trees" type="Node3D" parent="."]
+editor_description = "As árvores que fecham por cima da rua (W114-A). A copa pende para o lado +X de cada uma."
 
-[node name="PricesSouth" type="Label3D" parent="Totem"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0.19)
-pixel_size = 0.005
-text = "COMUM
-6,29
-ADITIVADA
-6,49
-DIESEL
-6,15"
-font_size = 64
-outline_size = 0
-modulate = Color(0.12, 0.1, 0.1, 1)
+[node name="West1" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, -21.5)
 
-[node name="PricesNorth" type="Label3D" parent="Totem"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, -0.45, -0.19)
-pixel_size = 0.005
-text = "COMUM
-6,29
-ADITIVADA
-6,49
-DIESEL
-6,15"
-font_size = 64
-outline_size = 0
-modulate = Color(0.12, 0.1, 0.1, 1)
+[node name="West2" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0.953, 0, 0.302, 0, 1.04, 0, -0.302, 0, 0.953, -9.1, 0, -15)
+kind = 1
+
+[node name="West3" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0.921, 0, -0.389, 0, 0.95, 0, 0.389, 0, 0.921, -8.9, 0, -4.8)
+
+[node name="West4" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0.98, 0, 0.199, 0, 1, 0, -0.199, 0, 0.98, -9.2, 0, 3.6)
+kind = 1
+
+[node name="West5" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0.995, 0, -0.1, 0, 1.06, 0, 0.1, 0, 0.995, -8.8, 0, 15.2)
+kind = 1
+
+[node name="West6" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, -9, 0, 21.8)
+
+[node name="East1" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(-0.98, 0, 0.199, 0, 1.05, 0, -0.199, 0, -0.98, 9, 0, -20.5)
+
+[node name="East2" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, 20.5)
+kind = 1
+
+[node name="East3" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(-0.96, 0, -0.28, 0, 0.96, 0, 0.28, 0, -0.96, 9.2, 0, 15)
+
+[node name="Back1" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 47.6, 0, -8)
+
+[node name="Back2" parent="Trees" instance=ExtResource("20_tree")]
+transform = Transform3D(-0.8, 0, 0.6, 0, 1.05, 0, -0.6, 0, -0.8, 47.8, 0, 9)
+kind = 1
+
+[node name="KerbWest" parent="." instance=ExtResource("21_kerb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.5, 0, 0)
+
+[node name="KerbEast" parent="." instance=ExtResource("21_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
+entrances = Array[Vector2]([Vector2(-7, 4)])
+bare = Array[Vector2]([Vector2(5, 13)])
+weeds = 60
+tall = 0.24
+random_seed = 2
+
+[node name="GrassWest" parent="." instance=ExtResource("21_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, 0)
+length = 46.0
+stones = false
+weeds = 420
+tall = 0.6
+spread = 1.1
+random_seed = 3
+
+[node name="GrassEast" parent="." instance=ExtResource("21_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 0)
+stones = false
+entrances = Array[Vector2]([Vector2(-7, 4)])
+bare = Array[Vector2]([Vector2(4, 13.5)])
+weeds = 130
+tall = 0.4
+spread = 0.3
+random_seed = 4
 
 [node name="Tyres" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4, 0, 5.6)

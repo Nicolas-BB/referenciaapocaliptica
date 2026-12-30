@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/kerb.gd" id="1_kerb"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="2_plaster"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_plaster")
+roughness = 1.0
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+uv1_triplanar = true
+
+[node name="Kerb" type="Node3D"]
+editor_description = "O meio-fio com mato (W114-A), só para a vista: ninguém tropeça nele. Vai ao longo de Z, com a rua do lado -X, e a origem fica no chão, no meio."
+script = ExtResource("1_kerb")
+stone_material = SubResource("StandardMaterial3D_stone")

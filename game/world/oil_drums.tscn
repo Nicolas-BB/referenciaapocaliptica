@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/yard_things.gd" id="1_things"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_standing"]
+size = Vector3(1.26, 0.89, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lying"]
+size = Vector3(0.6, 0.58, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blocker"]
+size = Vector3(1.3, 6, 1.7)
+
+[node name="OilDrums" type="StaticBody3D" groups=["navigation_mesh_source_group"]]
+editor_description = "Três tambores de óleo, um deles caído (W115-A), só de cenário. A origem fica no chão, e o caído é o da frente, +Z."
+collision_mask = 0
+script = ExtResource("1_things")
+thing = 2
+
+[node name="Standing" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.445, -0.2)
+shape = SubResource("BoxShape3D_standing")
+
+[node name="Lying" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.94, 0, 0.343, 0, 1, 0, -0.343, 0, 0.94, 0.4, 0.29, 0.67)
+shape = SubResource("BoxShape3D_lying")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+editor_description = "Ninguém sobe nos tambores, onde os zumbis não alcançam. Só os jogadores batem nele; os tiros passam."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0.25)
+collision_layer = 8
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Blocker"]
+shape = SubResource("BoxShape3D_blocker")

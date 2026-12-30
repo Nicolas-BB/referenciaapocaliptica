@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/hill_town.gd" id="1_town"]
+[ext_resource type="Shader" path="res://game/world/hill_town.gdshader" id="2_town_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_town"]
+shader = ExtResource("2_town_shader")
+
+[node name="HillTown" type="Node3D"]
+editor_description = "Morros e casas de telhado laranja ao longe (W114-A), só de cenário: ficam fora do mapa. A origem fica no chão, no meio da frente, que olha para +Z."
+script = ExtResource("1_town")
+material = SubResource("ShaderMaterial_town")
