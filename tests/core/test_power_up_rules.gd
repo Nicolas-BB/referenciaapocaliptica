@@ -18,6 +18,15 @@ func test_at_most_2_fall_in_a_wave() -> void:
 
 func test_a_zombie_still_in_the_yard_leaves_none() -> void:
 	assert_false(PowerUpRules.drops(0.0, 0, false))
+	assert_false(PowerUpRules.drops_ammo(0.0, 0, false))
+
+
+func test_the_full_ammo_has_a_draw_and_a_limit_of_its_own() -> void:  # N372-Ok
+	assert_eq(PowerUpRules.AMMO_CHANCE, 0.08)
+	assert_true(PowerUpRules.drops_ammo(0.079, 0, true))
+	assert_false(PowerUpRules.drops_ammo(0.08, 0, true))
+	assert_true(PowerUpRules.drops_ammo(0.0, 1, true))
+	assert_false(PowerUpRules.drops_ammo(0.0, 2, true))
 
 
 func test_the_7_are_as_likely() -> void:  # N53-A, N193-A

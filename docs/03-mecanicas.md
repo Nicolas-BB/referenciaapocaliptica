@@ -183,7 +183,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
   - ~~**morrer:** quando o servidor avisa que o zumbi morreu~~ (revisto em 2026-12-23: o corpo cai mole, X239-Ok).
 - **Olhos** (X240-Ok): dois brilhos amarelos pequenos, em todos os tipos, que ajudam a vê-los no escuro. Apagam quando o zumbi morre.
 - **Sem cortes** (X49, X50-A): o andar repete só o trecho do clipe em que o fim bate com o começo (de 0,23 a 1,80 s), e o clipe passa a andar no lugar: ele levava o corpo 19 cm para frente, que voltavam de uma vez a cada repetição (X59-A); a troca de uma animação para outra mistura as duas por ~~0,1 s~~ 0,25 s (revisto em 2026-12-21, N109-A).
-- **Velocidade** (N226-A; era 0,4 m/s, o passo do próprio clipe, X49): o comum começa a 1 m/s na onda 1 e acelera aos poucos, até 4,5 m/s na onda 11 (N245-A). Nas ondas 1 a 5 ele anda, com o andar do Estufado, porque o dele é lento demais; da 6 em diante, ele corre. As pernas aceleram junto com o corpo, para o pé não escorregar.
+- **Velocidade** (N226-A; era 0,4 m/s, o passo do próprio clipe, X49): o comum começa a 1 m/s na onda 1 e acelera aos poucos, até 4,5 m/s na onda 21 (N371-Ok; era na 11, N245-A). Nas ondas 1 a 9 ele anda, com o andar do Estufado, porque o dele é lento demais; da 10 em diante, ele corre. As pernas aceleram junto com o corpo, para o pé não escorregar.
 - **Morte** (N57-B, X46-B, X51-A; revisto em 2026-12-23, X239-Ok): em vez de uma animação pronta, o corpo fica mole e cai de um jeito diferente a cada vez, empurrado pelo tiro que o matou. Fica no chão até completar 3 s; depois, some. É só visual, e cada PC calcula a sua queda.
 - **Reação ao tiro** (RF-58, PES-65): a parte atingida (cabeça, tronco, um braço ou uma perna) balança para trás, na direção do tiro, e volta (N112-A). É só visual: não muda o dano, o passo nem o ataque.
   - **Como um tranco** (N129-A): vai em 0,05 s e volta em 0,20 s. Vários tiros somam até 30° (N128-A).
@@ -194,7 +194,7 @@ As contas ficam em `game/core/zombie_rules.gd` e `game/core/health_rules.gd`, co
 | O quê | Valor | Decisão |
 |---|---|---|
 | Altura | 1,8 m | X42-A |
-| Velocidade | 1 m/s na onda 1, mais 0,35 por onda, até 4,5 m/s na onda 11 | N226-A, N245 |
+| Velocidade | 1 m/s na onda 1, mais 0,175 por onda, até 4,5 m/s na onda 21 | N226-A, ~~N245~~ N371-Ok |
 | Corpo que leva tiro | Do chão até 1,45 m | X56-A |
 | Cabeça que leva tiro | Esfera de 15 cm de raio, presa à cabeça da animação | X52-A, X53-A |
 | Golpe na tela | 1 s, a cada golpe e a cada tábua | X45-B, N58-A |
@@ -364,7 +364,7 @@ As contas ficam em `game/core/medkit_rules.gd`, com testes no GUT.
 | Zumbis vivos ao mesmo tempo | 8 com 1 jogador, mais 1 por jogador a mais (11 com 4) | ~~Z24-A, N227-A~~ N370-Ok |
 | Ritmo de surgimento | Dois por segundo | ~~Z25-A~~ N227-A |
 | Vida do zumbi | 70 na onda 1, mais 10 a cada onda (onda 10: 160) | ~~Z26-A~~ N228-A |
-| Velocidade do comum | 1 m/s na onda 1, mais 0,35 por onda, até 4,5 m/s na onda 11 | ~~Z27-A, X49~~ N226-A, N245 |
+| Velocidade do comum | 1 m/s na onda 1, mais 0,175 por onda, até 4,5 m/s na onda 21 | ~~Z27-A, X49~~ N226-A, ~~N245~~ N371-Ok |
 | Pausa | 10 s entre as ondas e antes da onda 1 | N20-A |
 | Ponto ocupado | Um zumbi a menos de 1 m | Z28-A |
 
@@ -833,6 +833,7 @@ As contas ficam em `game/core/coffee_rules.gd`, com testes no GUT.
 | **Café** | Café com leite | Por 30 s, as armas trabalham em dobro (N188-A, N189-A). Veja abaixo |
 
 - **Quando cai** (N52-A, N53-A, N193-A): cada zumbi morto por tiro ou faca tem 4% de chance de deixar um power-up, no máximo 2 por onda. ~~Os 5~~ (desde a PES-61) Os 7 têm a mesma chance.
+- **Mais munição** (N372-Ok): quando não cai nenhum desses, há outro sorteio, de 8%, só da Munição Cheia, no máximo 2 por onda, que não contam no limite dos outros.
 - **O que não deixa** (W17-A, N54-Ok): um zumbi morto no pátio, antes de entrar, porque ninguém alcança o pátio; e os zumbis mortos pelo Formatar.
 - **Pegar** (K16-A): passando por cima, a até 1 m, sem apertar nada. Só quem está em pé.
 - **Tempo no chão** (N55-B): 30 s, piscando nos últimos 3 s; depois, ele some.

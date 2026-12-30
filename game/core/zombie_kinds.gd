@@ -23,7 +23,7 @@ const STATS := {
 		"damage": 0,  # it grows with the waves, see [method damage]
 		"tear": BarricadeRules.TEAR_TIME,
 		"flinch": 1.0,
-		"run_from": 2.5,  # it walks in waves 1 to 5, and runs from the sixth on (N245)
+		"run_from": 2.5,  # it walks in waves 1 to 9, and runs from the tenth on (N371-Ok)
 		"pitch": 1.0,
 	},
 	Kind.FAST:

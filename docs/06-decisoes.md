@@ -2213,3 +2213,12 @@ O usuário pediu menos zumbis por onda, porque o jogo travava e estava difícil 
 |---|---|
 | N369-Ok | Menos zumbis por onda: com 1 jogador, 6 na onda 1, mais 3 por onda (proposto; eram 10, mais 5; revê a N227-A) |
 | N370-Ok | Menos zumbis vivos ao mesmo tempo: 8, mais 1 por jogador a mais (proposto; eram 14, mais 2; revê a N227-A) |
+
+## Rodada 174 · Zumbis aceleram mais devagar e mais munição (2026-12-30)
+
+O usuário pediu que os zumbis ganhem velocidade mais devagar e que caia munição com mais frequência, já com a release. Os números foram escolhidos pelo agente.
+
+| Código | Decisão |
+|---|---|
+| N371-Ok | O zumbi comum ganha 0,175 m/s por onda (proposto; era 0,35) e chega aos mesmos 4,5 m/s na onda 21, não mais na 11. Ele passa a correr na onda 10, não mais na 6 (revê a N245-A) |
+| N372-Ok | A Munição Cheia ganha um sorteio só dela: 8% por zumbi morto, no máximo 2 por onda, além dos outros power-ups (proposto; completa a N52-A e a N53-A) |
