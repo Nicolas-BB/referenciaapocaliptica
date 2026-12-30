@@ -460,9 +460,9 @@ O repositório é público, então:
 | Fantasma do Fabiano aparecendo | `ghost.ogg` | [670841 · Horror Sting (Eyes in the dark) 2](https://freesound.org/s/670841/) (os 6,2 s do começo, sumindo no fim; X307-1) | SilverIllusionist | CC BY 4.0 |
 | Objeto do Fabiano achado | `keepsake_pick.ogg` | [630035 · Spooky Ring](https://freesound.org/s/630035/) (X309-1) | el_boss | CC0 |
 | Objeto guardado na caixa | `keepsake_put.ogg` | [881277 · Short Circuit](https://freesound.org/s/881277/) (X310-1) | Qvantor | CC0 |
-| Começo do cerco na torre | `siege_start.ogg` | [522069 · Broken Siren](https://freesound.org/s/522069/) (provisório, X311) | DRFX | CC0 |
-| Cerca elétrica do cerco | `electric_fence.ogg` | [883854 · Force Field Hum Loop](https://freesound.org/s/883854/) (em loop; provisório, X312) | Qvantor | CC0 |
-| Fabiano surgindo e no fim de cada fase | `fabiano_rise.ogg` | [207745 · Deep Monster Roar.wav](https://freesound.org/s/207745/) (provisório, X313) | MisterSegev | CC BY 4.0 |
+| Começo do cerco na torre | `siege_start.ogg` | [522069 · Broken Siren](https://freesound.org/s/522069/) (X311-1) | DRFX | CC0 |
+| Cerca elétrica do cerco | `electric_fence.ogg` | [883854 · Force Field Hum Loop](https://freesound.org/s/883854/) (em loop; X312-1) | Qvantor | CC0 |
+| Fabiano surgindo e no fim de cada fase | `fabiano_rise.ogg` | [207745 · Deep Monster Roar.wav](https://freesound.org/s/207745/) (X313-1) | MisterSegev | CC BY 4.0 |
 | Fabiano preparando a corrida | `fabiano_charge.ogg` | [676482 · Beast 9](https://freesound.org/s/676482/) (proposto) | NearTheAtmoshphere | CC0 |
 | Fabiano batendo na torre ou na cerca | `fabiano_crash.ogg` | [879268 · Heavy Slam Impact](https://freesound.org/s/879268/) (proposto) | Qvantor | CC0 |
 | Tapa e arremesso do Fabiano | `fabiano_swing.ogg` | [475135 · FX - Swoosh - Low Pitch](https://freesound.org/s/475135/) (proposto) | bolkmar | CC0 |
@@ -471,8 +471,8 @@ O repositório é público, então:
 | Escudo do Fabiano caindo | `shield_down.ogg` | [886834 · Big Switch Off with Hum](https://freesound.org/s/886834/) (proposto) | Qvantor | CC0 |
 | Escudo do Fabiano voltando | `shield_up.ogg` | [886823 · Force Field Power Up](https://freesound.org/s/886823/) (proposto) | Qvantor | CC0 |
 | Caixa de energia quebrando | `power_box_break.ogg` | [427258 · 22) Electric explosion](https://freesound.org/s/427258/) (proposto) | GET_Accel | CC BY 3.0 |
-| Fabiano derrotado | `fabiano_death.ogg` | [734841 · dyingBeast](https://freesound.org/s/734841/) (provisório, X314) | QuantumFellow | CC0 |
-| Tela de vitória | `assets/music/victory.ogg` | [750922 · Light at the End of the Tunnel](https://freesound.org/s/750922/) (provisório, X315) | qubodup | CC BY 4.0 |
+| Fabiano derrotado | `fabiano_death.ogg` | [734841 · dyingBeast](https://freesound.org/s/734841/) (X314-1) | QuantumFellow | CC0 |
+| Tela de vitória | `assets/music/victory.ogg` | [750922 · Light at the End of the Tunnel](https://freesound.org/s/750922/) (X315-1) | qubodup | CC BY 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |
