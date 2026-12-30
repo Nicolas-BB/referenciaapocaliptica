@@ -20,9 +20,10 @@ O M6 · Ônibus (v0.6.0) e o M7 · Puzzles e internet (v0.7.0) terminaram em 202
 É o próximo passo depois da v0.7.6 (D77-Ok), uma versão por peça (D63-A). As cenas curtas (W109-A, W110-A, H62-A) entram com cada parte.
 
 - [x] Os números do M8: vida, dano e tempos (N304-A a N313-A)
-- [ ] Os nomes dos 3 objetos do Fabiano, com a equipe (N306-A)
+- [ ] Confirmar com a equipe os 3 objetos do Fabiano; por enquanto, crachá, caneca e relógio (N306-A)
 - [x] Fantasma do Fabiano (RF-33, E22-A, N296-A, v0.7.7)
-- [ ] Puzzle secreto: os 3 objetos e o cerco na torre (RF-34, E23-A, N297-A, N298-A)
+- [x] Puzzle secreto, parte 1: as telas, os 3 objetos e a caixa na torre (RF-34, E23-A, N297-A, N351-A a N353-A, v0.7.8)
+- [ ] Puzzle secreto, parte 2: o cerco na torre (RF-34, N298-A, N354-A a N357-A, v0.7.9)
 - [ ] Luta, em blocos cinza (RF-35, N299-A a N302-A)
 - [ ] Arte e sons do Fabiano (X277-A, X278-B)
 - [ ] Fuga no ônibus e tela de vitória (RF-36, E24-A, N303-A)

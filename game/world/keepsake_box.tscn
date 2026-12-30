@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/keepsake_box.gd" id="1_box"]
+[ext_resource type="PackedScene" path="res://game/world/keepsake.tscn" id="2_keepsake"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="3_prompt"]
+[ext_resource type="Texture2D" path="res://assets/ui/keepsakes/badge.svg" id="4_badge"]
+[ext_resource type="Texture2D" path="res://assets/ui/keepsakes/mug.svg" id="5_mug"]
+[ext_resource type="Texture2D" path="res://assets/ui/keepsakes/watch.svg" id="6_watch"]
+[ext_resource type="AudioStream" path="res://assets/sounds/keepsake_pick.ogg" id="7_pick"]
+[ext_resource type="AudioStream" path="res://assets/sounds/keepsake_put.ogg" id="8_put"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.3, 0.33, 0.33, 1)
+metallic_specular = 0.3
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plate"]
+albedo_color = Color(0.85, 0.65, 0.08, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(1.2, 0.86, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(1.28, 0.06, 0.58)
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(1.24, 0.1, 0.54)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(0.012, 0.6, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+material = SubResource("StandardMaterial3D_plate")
+size = Vector3(0.44, 0.13, 0.012)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lamp"]
+radius = 0.04
+height = 0.08
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
+size = Vector3(1.28, 0.95, 0.58)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_box"]
+properties/0/path = NodePath(".:where")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:places")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:holders")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="KeepsakeBox" type="Node3D"]
+editor_description = "O puzzle secreto (RF-34, E23-A): a caixa de energia no pé da torre, onde o grupo guarda os 3 objetos do Fabiano. A origem fica no chão, no meio dela, com a frente para +Z. Uma peça para qualquer mapa que tenha um armário de rede, 3 ou mais lugares (keepsake_place.gd) e 3 telas (clue_screen.tscn)."
+script = ExtResource("1_box")
+
+[node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BoxShape3D_body")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_top")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_foot")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.25)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_door")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.45, 0.252)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_plate")
+
+[node name="Warning" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.45, 0.26)
+pixel_size = 0.0014
+modulate = Color(0.08, 0.08, 0.08, 1)
+text = "ALTA TENSÃO"
+font_size = 48
+outline_size = 0
+
+[node name="Lamps" type="Node3D" parent="."]
+editor_description = "Uma luz por objeto já guardado."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.25)
+
+[node name="Lamp1" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Lamp2" type="MeshInstance3D" parent="Lamps"]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Lamp3" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lamp")
+
+[node name="Slots" type="Node3D" parent="."]
+editor_description = "Onde cada objeto fica depois de guardado, em cima da caixa. A mesma ordem de Things."
+
+[node name="Slot1" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 0.95, 0.05)
+
+[node name="Slot2" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.05)
+
+[node name="Slot3" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.95, 0.05)
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="Badge" parent="Things" instance=ExtResource("2_keepsake")]
+visible = false
+
+[node name="Mug" parent="Things" instance=ExtResource("2_keepsake")]
+visible = false
+kind = 1
+
+[node name="Watch" parent="Things" instance=ExtResource("2_keepsake")]
+visible = false
+kind = 2
+
+[node name="Pick" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_pick")
+bus = &"Effects"
+
+[node name="Put" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("8_put")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("3_prompt")]
+visible = false
+
+[node name="Icons" type="HBoxContainer" parent="Hud"]
+editor_description = "Os 3 objetos, embaixo do número da onda (H73-A). Só aparecem depois do primeiro achado."
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 104.0
+offset_right = -40.0
+offset_bottom = 136.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="Badge" type="TextureRect" parent="Hud/Icons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_badge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Mug" type="TextureRect" parent="Hud/Icons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("5_mug")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Watch" type="TextureRect" parent="Hud/Icons"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_watch")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_box")

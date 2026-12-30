@@ -31,6 +31,7 @@
 [ext_resource type="Material" path="res://game/world/materials/ground_grass.tres" id="28_grass"]
 [ext_resource type="PackedScene" path="res://game/world/hill_town.tscn" id="29_hills"]
 [ext_resource type="Script" path="res://game/world/road_edges.gd" id="30_edges"]
+[ext_resource type="PackedScene" path="res://game/world/keepsake_box.tscn" id="31_keepsakes"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.34, 0.24, 1)
@@ -46,6 +47,10 @@ editor_description = "A volta do ônibus (PES-48): o descampado (W63-A) com o mi
 
 [node name="Fog" type="Node3D" parent="."]
 script = ExtResource("12_fog")
+
+[node name="KeepsakeBox" parent="." instance=ExtResource("31_keepsakes")]
+editor_description = "A caixa do puzzle secreto, no pé da torre, entre dois pés dela (RF-34). Fica fora de Land, que some para quem está no andar de cima do escritório: um objeto do Fabiano pode cair lá."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 2.6)
 
 [node name="Land" type="Node3D" parent="."]
 script = ExtResource("1_floor_view")
