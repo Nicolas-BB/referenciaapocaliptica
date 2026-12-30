@@ -65,7 +65,7 @@ func test_a_new_match_puts_it_in_one_of_the_spots() -> void:
 func test_with_no_spots_it_stays_where_the_map_put_it() -> void:
 	box.restart()
 	_let_run(BoxRules.SINK_TIME)
-	assert_eq(box.global_position, Vector3.ZERO)
+	assert_eq(box.global_position, Vector3(0.0, 0.0, MysteryBox.LID_ROOM))
 	assert_eq(_draw_until_empty(), -1)
 
 

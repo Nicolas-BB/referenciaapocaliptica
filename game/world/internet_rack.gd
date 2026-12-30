@@ -15,12 +15,6 @@ const REQUEST_SLACK := 0.5  # m the server adds to the distance
 const WRONG_COLOR := Color(1.0, 0.25, 0.2)
 const DONE_COLOR := Color(0.2, 1.0, 0.45)
 const LAMP_OFF := Color(0.12, 0.14, 0.16)
-const BODY := Color(0.09, 0.1, 0.12)
-const UNIT := Color(0.2, 0.22, 0.26)
-const CABLES: Array[Color] = [
-	Color(0.15, 0.35, 0.75), Color(0.8, 0.6, 0.1), Color(0.65, 0.15, 0.15), Color(0.2, 0.55, 0.3)
-]
-const FRONT := 0.46  # m from the wall to the front of the cabinet
 const LOW_PITCH := 0.7  # of the tone of the first key; the last one is the highest
 const HIGH_PITCH := 1.5
 
@@ -73,7 +67,6 @@ func _ready() -> void:
 		sound.unit_size = WorldSoundRules.UNIT_SIZE
 		sound.max_distance = WorldSoundRules.RANGE
 	_rng.randomize()
-	_build()
 	_show_steps()
 
 
@@ -367,26 +360,3 @@ func _glow(material: StandardMaterial3D, color: Color) -> void:
 	material.emission_enabled = true
 	material.emission = color
 	material.emission_energy_multiplier = 1.5
-
-
-## The cabinet: the body, the equipment on the shelves and the cables hanging below.
-func _build() -> void:
-	var art := BlockArt.new()
-	art.add(Vector3(0, 1.0, FRONT / 2.0 - 0.02), Vector3(0.84, 2.0, FRONT - 0.04), BODY)
-	for side: float in [-1.0, 1.0]:
-		var edge := Vector3(side * 0.4, 1.0, FRONT - 0.02)
-		art.add(edge, Vector3(0.04, 2.0, 0.04), UNIT.lightened(0.15))
-	for height: float in [0.72, 0.86, 1.0]:
-		art.add(Vector3(0, height, FRONT - 0.02), Vector3(0.72, 0.1, 0.05), UNIT)
-		for port in 8:
-			var at := Vector3(-0.28 + port * 0.08, height - 0.01, FRONT + 0.006)
-			art.add(at, Vector3(0.045, 0.035, 0.01), BODY)
-	for index in 7:
-		var x := -0.26 + index * 0.085
-		var length := 0.3 + 0.09 * (index % 3)
-		var color := CABLES[index % CABLES.size()]
-		art.add(
-			Vector3(x, 0.68 - length / 2.0, FRONT + 0.015), Vector3(0.022, length, 0.022), color
-		)
-	art.build()
-	add_child(art)

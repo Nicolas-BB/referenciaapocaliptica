@@ -207,8 +207,64 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **A torreta do Dev** (RF-80, X293-A, X294-A), feita por código: um tripé de metal que se estica, uma arma pequena com escudo e caixa de munição, e uma luz verde em cima, vermelha nos últimos 3 s. O tiro é o do Marimbondo, mais baixo e mais agudo.
 - **O grito de guerra** (RF-80, X295-A, H72-A), feito por código: um anel e uma cortina baixa de luz dourada que crescem no chão, o brilho dourado das armas e o símbolo de duas setas para cima.
 - **As armas melhoradas** (PES-62, X230-A) usam o mesmo modelo, com um brilho azul mais forte nas bordas, que não pisca.
-- **A impressora "Refatorar"** (PES-62, X229-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. Por enquanto, feita de blocos; o modelo virá da Meshy.
-- **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. Feita de blocos no próprio jogo, assim como os desenhos das xícaras (`assets/ui/coffee/`).
+- **A impressora "Oficina"** (PES-62, X229-A, X257, X281-A): uma impressora 3D industrial de 1,2 × 0,6 × 1,5 m, com a câmara aberta, a cabeça que vai e volta e luzes azuis. O modelo é da Meshy; a cabeça e as luzes são do jogo.
+- **A máquina de café** (RF-70): de 1 × 0,55 × 2 m, vermelha e preta, com o letreiro "CAFÉ", três botões coloridos (vermelho para a vida, amarelo para a velocidade e azul para a recarga) e uma xícara branca com faixa vermelha, a mesma que aparece na mão de quem bebe. O modelo é da Meshy (X281-A); o letreiro, os botões, a xícara e os desenhos (`assets/ui/coffee/`) são do jogo.
+- **Os objetos vistos de perto** (X281-A): caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. Cada arquivo tem uns 3 mil triângulos e até 0,7 MB. Ficam em `assets/furniture/`, e os originais, em `assets/furniture/meshy/`, fora do git. A escala de cada um é ajustada na cena, para caber no tamanho da tabela abaixo.
+- **Texturas compactadas** (proposto): as desses modelos usam a compactação da placa de vídeo (`compress/mode=2`), que ocupa bem menos memória. O Godot faz isso sozinho quando a cena é aberta no editor.
+
+## Prompts da Meshy (X281-A, X277-A)
+
+Os objetos ficaram prontos em 2026-12-29; falta o Fabiano. Para a Meshy, só com texto (X31-A). Peso (proposto): até 5 mil triângulos e textura de 1024 px por objeto; até 10 mil no Fabiano. Letreiros, telas, luzes e tudo o que muda durante o jogo ficam de fora do modelo: o jogo põe por cima. O que abre vem em dois arquivos.
+
+| Modelo | Tamanho (largura × fundo × altura) | Arquivo |
+|---|---|---|
+| Caixa misteriosa, sem a tampa | 1,2 × 0,6 × 0,65 m | `box_body.glb` |
+| Tampa da caixa | 1,2 × 0,6 × 0,15 m | `box_lid.glb` |
+| Oficina, sem a cabeça que se mexe | 1,2 × 0,6 × 1,5 m | `workshop.glb` |
+| Máquina de café | 1 × 0,55 × 2 m | `coffee_machine.glb` |
+| Gerador | 1,6 × 0,9 × 1,2 m | `generator.glb` |
+| Cofre, sem a porta | 1,1 × 0,65 × 1,5 m | `safe_body.glb` |
+| Porta do cofre | 1,04 × 0,07 × 1,44 m | `safe_door.glb` |
+| Armário de rede | 0,84 × 0,46 × 2 m | `network_rack.glb` |
+| Fabiano | 1,8 m, aumentado no jogo para 2,5 m | `fabiano.glb` |
+
+**Caixa misteriosa**
+
+> A heavy antique travel trunk without its lid, wide and low, open top, empty dark interior. Dark walnut planks, worn blackened steel bands and corner guards, brass rivets, leather side handles, scratches and dust. Semi-realistic video game prop, clean shapes, detailed hand-crafted wear, front view facing forward. No text, no symbols, no question marks, no lights, no base.
+
+**Tampa da caixa**
+
+> A slightly curved lid of a heavy antique travel trunk, only the lid, wide and thin, lying flat. Dark walnut planks, worn blackened steel bands and corner guards, brass rivets, a brass latch at the front. Semi-realistic video game prop, matching wear and scratches. No text, no symbols, no question marks, no trunk body, no base.
+
+**Oficina**
+
+> An industrial 3D printer cabinet, taller than wide, closed steel base with drawers and vents, open work chamber above with a flat metal build plate, solid back and side walls, two empty horizontal rails near the top. Graphite metal with worn edges, orange safety details, cables and bolts. Semi-realistic video game prop, clean shapes. No text, no logo, no screen content, no printing head, no base.
+
+**Máquina de café**
+
+> A tall retro coffee vending machine, glossy red and black metal, chrome trims, recessed niche in the middle with a drip tray and two nozzles, flat blank panel above the niche for buttons, blank rounded header at the top. Slightly worn paint, small dents. Semi-realistic video game prop, clean shapes, front facing forward. No text, no logo, no cup, no icons, no base.
+
+**Gerador**
+
+> A portable industrial diesel generator, wide and low, black tubular steel frame, metal engine block with cooling fins, yellow fuel tank on top with a round cap, short exhaust pipe, small blank control panel at the front. Oil stains, chipped paint, dust. Semi-realistic video game prop, clean shapes. No text, no logo, no wheels, no base.
+
+**Cofre, sem a porta**
+
+> An old heavy steel safe without its door, tall box, open front, thick walls, empty interior with one metal shelf in the middle, visible hinges on the left side. Dark green-gray painted steel, worn edges showing bare metal, scratches. Semi-realistic video game prop, clean shapes, front facing forward. No text, no logo, no door, no objects inside, no base.
+
+**Porta do cofre**
+
+> A thick flat steel door of an old heavy safe, only the door, tall rectangle, standing upright. Dark green-gray painted steel, worn edges, a round three-spoke steel handle at the lower right, large empty flat area at the upper half for a keypad. Semi-realistic video game prop. No text, no logo, no keypad, no numbers, no safe body, no base.
+
+**Armário de rede**
+
+> A tall narrow network equipment cabinet, open front, black metal frame with perforated sides, blank flat panels in the upper half, stacked equipment with many small ports in the middle, tidy bundles of blue, yellow and red cables hanging in the lower half. Slight dust and scratches. Semi-realistic video game prop, clean shapes, front facing forward. No text, no logo, no lights, no base.
+
+**Fabiano** (o usuário completa os colchetes, com o OK dele; nenhuma foto)
+
+> An imposing adult man, final boss of a video game, full body, T-pose, serious expression. [hair], [beard or no beard], [glasses or no glasses], [body type]. Wearing [usual clothes], torn and scorched by electricity, thin burn lines like lightning on the arms. Pale skin, strong posture. Semi-realistic game character, clean silhouette, no blood, no weapon, no text, no logo, no base.
+
+- **Animações dele:** parado, andar, correr, arremessar, bater com os dois punhos no chão, levar um golpe forte, cair e rugir.
 
 ## Fotos e pessoas reais (X20-A)
 

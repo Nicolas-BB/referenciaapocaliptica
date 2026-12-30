@@ -3,59 +3,15 @@
 [ext_resource type="Script" path="res://game/world/coffee_machine.gd" id="1_machine"]
 [ext_resource type="PackedScene" path="res://game/player/models/coffee_cup.tscn" id="2_cup"]
 [ext_resource type="FontFile" path="res://assets/fonts/BarlowCondensed-SemiBold.ttf" id="3_font"]
-[ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="4_metal"]
+[ext_resource type="PackedScene" path="res://assets/furniture/coffee_machine.glb" id="4_model"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
-albedo_color = Color(0.19, 0.16, 0.15, 1)
-albedo_texture = ExtResource("4_metal")
-metallic = 0.3
-roughness = 0.55
-uv1_scale = Vector3(0.7, 0.7, 0.7)
-uv1_triplanar = true
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.02, 0.02, 0.025, 1)
+metallic_specular = 0.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
-albedo_color = Color(0.35, 0.07, 0.06, 1)
-albedo_texture = ExtResource("4_metal")
-roughness = 0.5
-uv1_scale = Vector3(0.7, 0.7, 0.7)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
-albedo_color = Color(0.6, 0.6, 0.62, 1)
-metallic = 0.5
-roughness = 0.4
-
-[sub_resource type="BoxMesh" id="BoxMesh_cabinet"]
-material = SubResource("StandardMaterial3D_red")
-size = Vector3(1, 0.95, 0.55)
-
-[sub_resource type="BoxMesh" id="BoxMesh_back"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1, 0.4, 0.2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_side"]
-material = SubResource("StandardMaterial3D_red")
-size = Vector3(0.06, 0.4, 0.35)
-
-[sub_resource type="BoxMesh" id="BoxMesh_tray"]
-material = SubResource("StandardMaterial3D_steel")
-size = Vector3(0.8, 0.02, 0.32)
-
-[sub_resource type="BoxMesh" id="BoxMesh_head"]
-material = SubResource("StandardMaterial3D_metal")
-size = Vector3(1, 0.42, 0.55)
-
-[sub_resource type="BoxMesh" id="BoxMesh_sign"]
-material = SubResource("StandardMaterial3D_red")
-size = Vector3(1, 0.23, 0.5)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_nozzle"]
-material = SubResource("StandardMaterial3D_steel")
-top_radius = 0.03
-bottom_radius = 0.02
-height = 0.09
-radial_segments = 8
-rings = 0
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+material = SubResource("StandardMaterial3D_screen")
+size = Vector3(0.56, 0.29, 0.01)
 
 [sub_resource type="BoxMesh" id="BoxMesh_plate"]
 size = Vector3(0.24, 0.24, 0.03)
@@ -64,7 +20,7 @@ size = Vector3(0.24, 0.24, 0.03)
 size = Vector3(1, 2, 0.55)
 
 [node name="CoffeeMachine" type="Node3D" groups=["coffee_machines"]]
-editor_description = "A máquina de café (RF-70), feita de blocos. A origem fica no chão, encostada na parede, e a frente é +Z."
+editor_description = "A máquina de café (RF-70), com o modelo da Meshy (X281-A). A origem fica no chão, encostada na parede, e a frente é +Z."
 script = ExtResource("1_machine")
 
 [node name="Body" type="StaticBody3D" parent="." groups=["navigation_mesh_source_group"]]
@@ -75,36 +31,11 @@ shape = SubResource("BoxShape3D_body")
 
 [node name="Frame" type="Node3D" parent="."]
 
-[node name="Cabinet" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.275)
-mesh = SubResource("BoxMesh_cabinet")
-
-[node name="Back" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.1)
-mesh = SubResource("BoxMesh_back")
-
-[node name="Left" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 1.15, 0.375)
-mesh = SubResource("BoxMesh_side")
-
-[node name="Right" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.47, 1.15, 0.375)
-mesh = SubResource("BoxMesh_side")
-
-[node name="Tray" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0.37)
-mesh = SubResource("BoxMesh_tray")
-
-[node name="Head" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0.275)
-mesh = SubResource("BoxMesh_head")
-
-[node name="Sign" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.885, 0.25)
-mesh = SubResource("BoxMesh_sign")
+[node name="Model" parent="Frame" instance=ExtResource("4_model")]
+transform = Transform3D(1.0932, 0, 0, 0, 1.051, 0, 0, 0, 0.7625, 0, 1.0005, 0.2752)
 
 [node name="Title" type="Label3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.885, 0.505)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.86, 0.555)
 pixel_size = 0.0025
 modulate = Color(1, 0.86, 0.6, 1)
 text = "CAFÉ"
@@ -112,20 +43,18 @@ font = ExtResource("3_font")
 font_size = 72
 outline_size = 0
 
-[node name="NozzleLeft" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.31, 0.37)
-mesh = SubResource("CylinderMesh_nozzle")
-
-[node name="NozzleRight" type="MeshInstance3D" parent="Frame"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 1.31, 0.37)
-mesh = SubResource("CylinderMesh_nozzle")
+[node name="Screen" type="MeshInstance3D" parent="Frame"]
+editor_description = "Fosca, para a lanterna não apagar os nomes das bebidas."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.497, 0.539)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_screen")
 
 [node name="Cup" parent="Frame" instance=ExtResource("2_cup")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0.37)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.655, 0.45)
 
 [node name="Buttons" type="Node3D" parent="."]
-editor_description = "Na ordem de CoffeeRules.Drink: vida, velocidade e recarga. O código põe a cor, o desenho e o nome."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.56)
+editor_description = "Na tela preta, na ordem de CoffeeRules.Drink: vida, velocidade e recarga. O código põe a cor, o desenho e o nome."
+transform = Transform3D(0.59, 0, 0, 0, 0.59, 0, 0, 0, 0.59, 0, 1.52, 0.555)
 
 [node name="Latte" type="Node3D" parent="Buttons"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0, 0)
@@ -188,4 +117,5 @@ editor_description = "Mostra onde a máquina está no escuro, como na impressora
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.95)
 light_color = Color(1, 0.75, 0.45, 1)
 light_energy = 0.5
+light_specular = 0.0
 omni_range = 2.5

@@ -1882,10 +1882,65 @@ O usuário testou a rua e escolheu Ivaiporã, no Paraná, como base da cidade do
 | N295-A | Depois dos três puzzles, aparece no escritório e leva até o armário de rede |
 | X275 | ~~O modelo é o "Somali Cat Animated", do Sketchfab (A)~~: o usuário gerou o próprio gato na Meshy, já com as animações. Também troca a X269-A |
 | X276-1 | O miado é o "cat meow", de tuberatanka |
+| D62-A | Enquanto o grupo não testa a v0.5.21, só as perguntas do M8, sem código |
+
+## Rodada 147 · Fabiano e fuga (M8, 2026-12-28)
+
+| Código | Decisão |
+|---|---|
+| E22-A | O fantasma só assusta: aparece longe, olha para o grupo e some quando alguém chega perto |
+| N296-A | Aparece de vez em quando, desde as primeiras ondas, e mais a cada puzzle resolvido |
+| E23-A | O puzzle secreto: achar 3 objetos do Fabiano e levar à torre. Eles ficam no torii, no lago, na araucária ou na igreja |
+| N297-A | Com a internet de volta, as telas do escritório mostram o desenho de 3 dos 4 lugares, sorteados a cada partida |
+| N298-A | Com os 3 objetos na torre, vem um cerco: o grupo a defende por cerca de 1 minuto, e ele surge |
+| N299-A | A cerca da clareira fecha com eletricidade até alguém vencer. O cerco só começa com todos os que estão de pé lá dentro |
+| N300-A | A luta tem 3 fases, cada uma com um golpe novo: corre para cima; arremessa coisas; dá choques no chão, com aviso antes |
+| N301-A | Um escudo ligado à torre o protege. O grupo quebra 3 caixas de energia, o escudo cai por um tempo, e aí os tiros valem |
+| N302-A | Poucos zumbis na luta, para ainda caírem power-ups; a contagem de ondas para |
+| E24-A | O ônibus busca o grupo perto da torre e sai da cidade pelo portal. Depois, a tela de vitória, com os números de cada um |
+| N303-A | Dá para continuar: quem quiser não embarca, e as ondas seguem. A fuga acontece quando todos os que estão de pé entram |
+| X277-A | Um modelo que o usuário gera na Meshy. O fantasma é o mesmo, transparente; na luta, tem uns 2,5 m e faíscas da torre |
+| X278-B | Sem fala: só sons |
+| D63-A | Uma versão por peça: fantasma, puzzle, luta em blocos cinza, arte e sons, fuga, e ~~o teste em grupo com~~ a v1.0.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
+
+O usuário também pediu que o jogo todo (cenas, armas, jogo de câmera) seja cinemático, com modelos muito bem feitos (RF-75). O que isso quer dizer em cada parte é da rodada 148.
+
+## Rodada 148 · Jogo cinemático (RF-75, 2026-12-28)
+
+O efeito vem de movimento, luz e cor, por causa dos PCs fracos (RNF-01), e nenhuma cena tira o controle no meio de um tiroteio.
+
+| Código | Decisão |
+|---|---|
+| X279-A | Mãos segurando a arma e uma recarga visível para cada uma |
+| X280-A | Cada arma tem um coice próprio, balança atrasada quando o jogador vira e se mexe quando ele cai de um pulo |
+| H60-A | Câmera discreta: coice nos tiros, tremor perto de explosões, baque ao cair e solavanco ao levar dano. Desliga junto com "Balanço da câmera" |
+| H61-A | Cores mais trabalhadas e bordas um pouco escuras, com opção de desligar |
+| W109-A | Cinco cenas curtas, de 3 a 8 s: começo da partida, Fabiano surgindo, Fabiano derrotado, fuga no ônibus e todos caídos |
+| W110-A | Durante a cena, os zumbis congelam e ninguém leva dano. Ela pula se todos apertarem uma tecla |
+| H62-A | Câmera lenta só no golpe final no Fabiano |
+| X281-A | O usuário gera na Meshy os objetos vistos de perto que ainda são blocos: caixa misteriosa, Oficina, máquina de café, gerador, cofre e armário de rede. O agente cuida do cenário, com texturas e acabamento (RF-73) |
+| D64-A | Depois da v0.7.0 e antes do Fabiano, em versões pequenas: armas, câmera e imagem, modelos e texturas. As cenas entram com cada parte do M8 |
+
+## Rodada 149 · Os números do Fabiano (M8, 2026-12-28)
+
+São valores iniciais, para ajustar jogando.
+
+| Código | Decisão |
+|---|---|
+| N304-A | O fantasma aparece a cada 4 min, e 1 min mais rápido por puzzle resolvido, a até uns 25 m. Some se alguém chega a 10 m ou depois de 6 s |
+| N305-A | O objeto vai no bolso: dá para correr e atirar. Quem cai o deixa no chão |
+| N306-A | A equipe escolhe os 3 objetos do Fabiano. **Faltam os nomes** |
+| N307-A | O cerco dura 60 s, com zumbis de todos os lados na força da onda atual |
+| N308-A | Vida de 9.000 para uma pessoa, mais 6.000 por jogador extra (27.000 com 4), dividida igualmente entre as 3 fases |
+| N309-A | O escudo cai por 15 s depois de quebradas as 3 caixas; depois volta, com caixas novas |
+| N310-A | Dano: corrida 40, arremesso 25, choque 35 |
+| N311-A | Contra ele, Fúria dobra o dano, em vez de matar num tiro; Fotografia o para por 3 s; Limpa Tudo só mata os zumbis |
+| N312-A | Prêmio: R$ 5.000 e a munição cheia para cada um |
+| N313-A | O ônibus da fuga chega 20 s depois da vitória e espera o tempo que for |
+
+Quem continua jogando não o enfrenta de novo na mesma partida.
 
 ## Rodada 150 · Memória de vídeo (2026-12-29)
-
-As rodadas que faltam antes desta estão nas branches seguintes do M7, que esperam a v0.6.0.
 
 | Código | Decisão |
 |---|---|
