@@ -191,6 +191,12 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 - **O modelo** é do usuário, gerado na Meshy, em `assets/cat/cat.glb`: 2,9 mil triângulos, textura de 1024 px, 1,4 MB. O original fica em `assets/cat/meshy/`, fora do git. No jogo, tem uns 65 cm com a cauda.
 - **As animações** são do arquivo dele: corre para guiar, fica parado em pé para esperar e, na pista, senta e lambe a pata de vez em quando.
 
+## Fantasma do Fabiano (X277-A)
+
+- **Pálido e transparente**, com as pernas sumindo antes do chão e um brilho fraco próprio, sem luz na cena. Fica um pouco mais claro de longe, e a névoa não o esconde. Não pisca, por causa de quem tem sensibilidade à luz. (proposto)
+- **Parado**, com os braços para baixo, a cabeça baixa e a respiração lenta, virado para o jogador mais perto. A pose é feita por código. (proposto)
+- **O modelo** é do usuário, gerado na Meshy só com texto (X31-A), em `assets/zombie/fabiano.glb`: 3 mil triângulos, textura de 1024 px, 0,5 MB. O original fica em `assets/zombie/meshy/`, fora do git. O fantasma tem 2 m (proposto); na luta, o mesmo modelo terá uns 2,5 m.
+
 ## Céu (RF-72)
 
 - **A imagem** foi gerada pelo usuário com uma ferramenta de IA da OpenAI, a partir de um prompt escrito pelo Claude: noite, nuvens de tempestade e lua cheia, em volta inteira (360°). O arquivo original tem 1774 × 887 pontos.
@@ -252,7 +258,7 @@ A arte das regiões é montada pelo agente, com formas simples do Godot e textur
 
 ## Prompts da Meshy (X281-A, X277-A)
 
-Os objetos ficaram prontos em 2026-12-29; falta o Fabiano. Para a Meshy, só com texto (X31-A). Peso (proposto): até 5 mil triângulos e textura de 1024 px por objeto; até 10 mil no Fabiano. Letreiros, telas, luzes e tudo o que muda durante o jogo ficam de fora do modelo: o jogo põe por cima. O que abre vem em dois arquivos.
+Os objetos ficaram prontos em 2026-12-29, e o Fabiano, em 2026-12-30. Para a Meshy, só com texto (X31-A). Peso (proposto): até 5 mil triângulos e textura de 1024 px por objeto; até 10 mil no Fabiano. Letreiros, telas, luzes e tudo o que muda durante o jogo ficam de fora do modelo: o jogo põe por cima. O que abre vem em dois arquivos.
 
 | Modelo | Tamanho (largura × fundo × altura) | Arquivo |
 |---|---|---|
@@ -427,6 +433,7 @@ O repositório é público, então:
 | Tons da sequência de luzes | `upgrade_ready.ogg` | O mesmo da arma pronta, mais grave ou mais agudo para cada símbolo (X271-A) | samplecat | CC0 |
 | Cofre abrindo | `safe_open.ogg` | [445100 · vault](https://freesound.org/s/445100/) (um trecho de 0,9 s; X272-Ok). As teclas usam o clique dos menus | lezaarth | CC0 |
 | Miado do gato guia | `cat_meow.ogg` | [110011 · cat meow](https://freesound.org/s/110011/) (X276-1) | tuberatanka | CC0 |
+| Fantasma do Fabiano aparecendo | `ghost.ogg` | [670841 · Horror Sting (Eyes in the dark) 2](https://freesound.org/s/670841/) (os 6,2 s do começo, sumindo no fim; provisório, X307) | SilverIllusionist | CC BY 4.0 |
 | Clique da lanterna | `flashlight.ogg` | [502506 · Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/) | Rudmer_Rotteveel | CC0 |
 | Clique dos menus | `menu_click.ogg` | [878237 · UI Click Soft Tap](https://freesound.org/s/878237/) | Qvantor | CC0 |
 | Música do menu | `assets/music/menu.ogg` | [155139 · Action music loop with dark ambient drones](https://freesound.org/s/155139/) (em loop) | burning-mir | CC0 |

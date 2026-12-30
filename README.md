@@ -6,7 +6,7 @@ A documentação fica em [`docs/`](docs/).
 
 ## Créditos
 
-Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor, do mapa-múndi, da caixa misteriosa, da Oficina, da máquina de café, do gerador, do cofre e do armário de rede foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do cachorro zumbi, do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão, do Rojão, do aparelho de cura, da barreira e da torreta foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
+Os modelos e as animações dos zumbis, dos personagens e do gato e os modelos do Fabiano, do grampeador, da lixeira, da régua, do megafone, do leitor de código de barras, da cadeira de escritório, da samambaia, do extintor, do mapa-múndi, da caixa misteriosa, da Oficina, da máquina de café, do gerador, do cofre e do armário de rede foram gerados com a [Meshy](https://www.meshy.ai). Os modelos do cachorro zumbi, do Trovão, do Marimbondo, do Sertão, do Coice, do Gavião, da Britadeira, do Ferrão, do Rojão, do aparelho de cura, da barreira e da torreta foram feitos por código, pelo agente de IA. A imagem do céu foi gerada com uma ferramenta de IA da [OpenAI](https://openai.com). As texturas de parede e chão vêm do [ambientCG](https://ambientcg.com) (CC0).
 
 Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros das armas de bala, do [OpenGameArt](https://opengameart.org), e a voz do Megafone, gravada pela equipe da Referência Digital. Os de licença CC BY-NC só podem ser usados sem fins comerciais.
 
@@ -79,6 +79,7 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [Pouring Water Into Metal Pot or Kettle](https://freesound.org/s/585516/), de ahriik (CC0): o combustível caindo no gerador
 - [vault](https://freesound.org/s/445100/), de lezaarth (CC0): o cofre do centro comercial abrindo
 - [cat meow](https://freesound.org/s/110011/), de tuberatanka (CC0): o miado do gato guia
+- [Horror Sting (Eyes in the dark) 2](https://freesound.org/s/670841/), de SilverIllusionist (CC BY 4.0): o fantasma do Fabiano aparecendo
 - [Small_Flashlight_Click_on_Fast.wav](https://freesound.org/s/502506/), de Rudmer_Rotteveel (CC0): a lanterna
 - [UI Click Soft Tap](https://freesound.org/s/878237/), de Qvantor (CC0): o clique dos menus
 - [Action music loop with dark ambient drones](https://freesound.org/s/155139/), de burning-mir (CC0): a música do menu

@@ -2137,5 +2137,5 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | W121-A | No centro comercial: vitrines fechadas com porta de enrolar, cartazes e pichações nas paredes da rua; no calçadão, mesas de lanchonete, carrinho de pipoca, bandeirinhas e mato nas frestas |
 | X305-A | Os carros de bloco cinza viram carros feitos por código, em três tipos: pequeno, perua e picape |
 | X306-A | Junto com a ambientação, achar o que mais pesa e aliviar, para não perder mais FPS |
-| D76-A | A rua do escritório e os carros na v0.7.6; o centro comercial na v0.7.7 |
-| D77-Ok | Depois da v0.7.6, o próximo passo é o Fabiano e a fuga (M8). O centro comercial (v0.7.7) e o jogo cinemático ficam para depois dele (muda a D64-A) |
+| D76-A | A rua do escritório e os carros na v0.7.6; ~~o centro comercial na v0.7.7~~ (adiado pela D77-Ok: a v0.7.7 é o fantasma do Fabiano) |
+| D77-Ok | Depois da v0.7.6, o próximo passo é o Fabiano e a fuga (M8). O centro comercial e o jogo cinemático ficam para depois dele (muda a D64-A) |

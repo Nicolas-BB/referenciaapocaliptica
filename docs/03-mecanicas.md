@@ -1353,6 +1353,24 @@ A alma de um gato, azulada e transparente (X268-A), aparece quando o grupo está
 
 As contas ficam em `game/core/guide_rules.gd`, com testes no GUT.
 
+## Fabiano e fuga (M8)
+
+### O fantasma do Fabiano (RF-33, E22-A)
+
+De vez em quando, desde as primeiras ondas, o fantasma do Fabiano aparece longe, parado, olhando para o grupo. Só assusta: não fere ninguém, ninguém o acerta e os zumbis o ignoram.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Quando aparece | A cada 4 min, com 1 min a menos por puzzle resolvido | N304-A |
+| Mínimo | 1 min, com todos os puzzles resolvidos | (proposto) |
+| Distância | De uns 11 a 22 m de quem o vê (a N304-A diz até uns 25 m) | N304-A; os números são (proposto) |
+| Quando some | Alguém chega a 10 m, ou depois de 6 s | N304-A |
+| Quem vê primeiro | Um jogador de pé e fora do ônibus, sorteado. O fantasma aparece à frente dele, sem parede nem milho no meio. Todos os outros veem o mesmo fantasma | (proposto) |
+| Onde | Em qualquer chão onde um zumbi anda, no mesmo andar do jogador e a mais de 6 m do ônibus. Sem lugar bom, tenta de novo a cada 3 s | (proposto) |
+| Som | Um só, ao aparecer, ouvido a até 45 m. Sem fala | X278-B; a distância é (proposto) |
+
+As contas ficam em `game/core/haunt_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

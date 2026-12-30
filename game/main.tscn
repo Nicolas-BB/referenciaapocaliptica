@@ -23,6 +23,7 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/coffee.ogg" id="21_coffee_sound"]
 [ext_resource type="Script" path="res://game/world/photo_look.gd" id="22_photo_look"]
 [ext_resource type="PackedScene" path="res://game/world/guide_cat.tscn" id="23_guide_cat"]
+[ext_resource type="PackedScene" path="res://game/world/fabiano_ghost.tscn" id="25_ghost"]
 [ext_resource type="Script" path="res://game/world/bullets.gd" id="23_bullets"]
 [ext_resource type="Script" path="res://game/world/grenades.gd" id="24_grenades"]
 
@@ -121,6 +122,8 @@ power_ups = NodePath("../PowerUps")
 spawn_path = NodePath("../PowerUps")
 
 [node name="GuideCat" parent="." instance=ExtResource("23_guide_cat")]
+
+[node name="FabianoGhost" parent="." instance=ExtResource("25_ghost")]
 
 [node name="Horde" type="Node" parent="." node_paths=PackedStringArray("players", "zombies", "spawner", "player_spawn_points")]
 script = ExtResource("6_horde")

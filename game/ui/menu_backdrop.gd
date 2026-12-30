@@ -125,6 +125,7 @@ func _prepare_effects() -> void:
 		RallyWave.sample(),
 		StreetTree.sample(),
 		RoadEdges.sample(),
+		FabianoBody.sample(),
 		preload("res://game/world/barrier_model.tscn").instantiate() as Node3D,
 		preload("res://game/world/turret_model.tscn").instantiate() as Node3D,
 	]

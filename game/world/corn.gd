@@ -8,6 +8,7 @@ extends Node3D
 ## where they already are: nothing goes through the network, and nobody bumps into the corn.
 ## The origin of the node is on the ground, in the middle of the city.
 
+const GROUP := &"corn"
 const SHADER := preload("res://game/world/corn.gdshader")
 const RUSTLE := preload("res://assets/sounds/corn_rustle.ogg")
 const PATCH := 12.0  # m
@@ -35,6 +36,21 @@ var _far := Node3D.new()  # the plants seen from afar
 func grow(bounds: Rect2) -> void:
 	_bounds = bounds
 	_cells = CornRules.grid(bounds)
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
+
+
+## True when there are plants between two points of the map, lower than their tops.
+func hides(from: Vector3, to: Vector3) -> bool:
+	var steps := ceili(from.distance_to(to) / CornRules.CELL)
+	for step in steps + 1:
+		var point := to_local(from.lerp(to, step / float(maxi(1, steps))))
+		var low := point.y < CornPlant.HEIGHT * 0.8
+		if low and CornRules.grows_at(_cells, _bounds, Vector2(point.x, point.z)):
+			return true
+	return false
 
 
 func _ready() -> void:
