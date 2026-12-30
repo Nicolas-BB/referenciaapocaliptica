@@ -72,7 +72,7 @@ Os sons vêm do [Freesound](https://freesound.org), menos quase todos os tiros d
 - [RAIN_Heavy Rain Outdoor 01_KVV_FREE](https://freesound.org/s/860133/), de KVV_Audio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)): a chuva na rua
 - [Thunder Claps, Distant, Boomy, Cracking Strikes, Storm](https://freesound.org/s/681517/), de PNMCarrieRailfan ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)): os trovões (três trechos)
 - [Foley_Object_Flame_Thrower_Loop_Stereo](https://freesound.org/s/563138/), de Nox_Sound (CC0): o fogo no posto
-- [Factory Warning Buzzer](https://freesound.org/s/832414/), de qubodup (CC0): o alarme do gás na Central de Dados
+- [Factory Warning Buzzer](https://freesound.org/s/832414/), de qubodup (CC0): o alarme do gás na Central de Dados e o erro na sequência de luzes
 - [Compressed Air Pressure Release Valve Loop (Synthetic)](https://freesound.org/s/861613/), de kkenny101 (CC0): o chiado do gás
 - [(Bossa Nova Loop) Thank You for Shopping!](https://freesound.org/s/464924/), de plasterbrain (CC0): a música do shopping
 - [Generator StartUp, Run, Shutdown.wav](https://freesound.org/s/169940/), de JeffWojo (CC0): o gerador do posto

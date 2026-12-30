@@ -58,7 +58,7 @@ O que falta fazer no jogo, em ordem. Desde 2026-12-23 (D46-Ok), esta lista fica 
 M7 · Puzzles e internet (v0.7.0), uma versão por peça (D59-A):
 
 - [x] Puzzle do posto: os galões e o gerador (RF-51, N277-A, N280-A, H59-A, v0.6.1)
-- [ ] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A)
+- [x] Puzzle da Central de Dados: a sequência de luzes (RF-51, N278-A, v0.6.2)
 - [ ] Puzzle do shopping: o cofre e a peça da antena (RF-51, N279-A)
 - [ ] Religar a internet: o armário de rede no escritório, com o QTE (RF-53, E21-A, N281-A a N284-A, H59-A)
 - [ ] Gato guia (RF-30, PES-64, N285-A, N286-A, X268-A, X269-A)

@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://game/world/gas_trap.tscn" id="12_trap"]
 [ext_resource type="PackedScene" path="res://game/world/gas_cylinders.tscn" id="13_cylinders"]
 [ext_resource type="PackedScene" path="res://game/world/control_desk.tscn" id="14_desk"]
+[ext_resource type="PackedScene" path="res://game/world/light_sequence.tscn" id="15_sequence"]
+[ext_resource type="PackedScene" path="res://game/world/sequence_panel.tscn" id="16_panel"]
 [ext_resource type="PackedScene" path="res://game/world/upgrade_machine.tscn" id="15_upgrade_machine"]
 [ext_resource type="Texture2D" path="res://assets/textures/metal.webp" id="16_metal"]
 
@@ -412,6 +414,29 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 43.7, 0, 1.5)
 
 [node name="CoffeeMachine" parent="." instance=ExtResource("5_coffee_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, -7.7)
+
+[node name="SequencePanels" type="Node3D" parent="."]
+editor_description = "Os painéis do puzzle, um na ponta de cada fileira de armários (N278-A)."
+
+[node name="Triangle" parent="SequencePanels" instance=ExtResource("16_panel")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, -4.4)
+
+[node name="Circle" parent="SequencePanels" instance=ExtResource("16_panel")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, -1.6)
+symbol = 1
+
+[node name="Square" parent="SequencePanels" instance=ExtResource("16_panel")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, 1.6)
+symbol = 2
+
+[node name="Cross" parent="SequencePanels" instance=ExtResource("16_panel")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 29, 0, 4.4)
+symbol = 3
+
+[node name="LightSequence" parent="." node_paths=PackedStringArray("panels") instance=ExtResource("15_sequence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24.3, 0, 4.6)
+panels = NodePath("../SequencePanels")
+stop = 2
 
 [node name="UpgradeMachine" parent="." instance=ExtResource("15_upgrade_machine")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -7.65)

@@ -118,6 +118,8 @@ game/core/trap_rules.gd     os números das armadilhas: preço, tempos, distânc
 game/world/region_puzzle.gd um puzzle que conserta uma parte da internet, para qualquer mapa: resolvido ou não, e o prêmio
 game/world/fuel_generator.tscn o puzzle do posto: o gerador e os galões (fuel_can.tscn)
 game/core/fuel_rules.gd     os números do puzzle do posto: o sorteio dos lugares, as distâncias e o tempo de despejar
+game/world/light_sequence.tscn o puzzle da Central de Dados: a sequência de luzes e os painéis (sequence_panel.tscn)
+game/core/sequence_rules.gd as regras da sequência: o sorteio, os tempos, o acerto e o erro
 game/world/shop_front.tscn  a vitrine de uma loja fechada, com manequins ou prateleiras; o nome e a cor ficam no Inspetor
 game/world/stage.tscn       o palco do shopping, com a torre de caixas de som
 game/world/block_art.gd     muitas caixas coloridas desenhadas de uma vez só, para as vitrines, o palco e os cabos do teto
@@ -549,6 +551,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **Mãos ocupadas:** `Player.is_carrying` pergunta aos geradores do mapa se o jogador está na lista; o resto usa o mesmo caminho do café e do kit (`has_hands_busy`).
 - **Pegar e soltar** são pedidos ao servidor, que confere quem pediu, se está em pé e a distância, com 0,5 m de folga. **Despejar** não tem pedido: o servidor já sabe quem está segurando o E (`reviving`, o mesmo de reanimar e reconstruir).
 - **Os lugares dos galões** são nós comuns na cena da região, indicados em `spots`.
+- **A sequência de luzes** (`LightSequence`) só existe no servidor: os outros PCs recebem a fase, a luz acesa agora e quantos acertos já foram, nunca a resposta. Apertar um painel é um pedido, e o servidor confere quem pediu, a distância e a fase. O piscar de cada aperto vai por um aviso a todos (`_show_press`).
+- **Os painéis** (`SequencePanel`) são nós comuns na cena da região, indicados em `panels`, um de cada símbolo.
 
 #### Power-ups (PES-33, F21-A, L19-A, L20-A)
 

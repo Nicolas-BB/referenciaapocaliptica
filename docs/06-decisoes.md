@@ -1830,8 +1830,9 @@ O usuário pediu para parar com as piadas de programação e deixar o jogo mais 
 | X269-A | O modelo do gato vem de um animado gratuito, com licença livre |
 | H59-A | O que falta aparece em 3 luzes no armário de rede e uma em cada parada, sem texto na tela |
 | D59-A | Uma versão por peça: posto, Central de Dados, shopping, internet, gato e, por fim, ~~o teste em grupo e~~ a v0.7.0 (o teste em grupo saiu em 2026-12-29, ver D73-A) |
+| X270-A | Os sons do gerador e do combustível ficam como estão, aprovados no teste do puzzle do posto |
 
-As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. O puzzle do posto é feito numa branch separada e só entra na `main` depois da v0.6.0.
+As respostas dos puzzles mudam a cada partida, e todos dão para fazer sozinho. Os puzzles são feitos em branches separadas e só entram na `main` depois da v0.6.0.
 
 ## Rodada 150 · Memória de vídeo (2026-12-29)
 

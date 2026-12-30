@@ -1264,6 +1264,21 @@ O gerador, ao lado da loja, está sem combustível. Há **3 galões** vermelhos 
 
 Três luzes no painel do gerador mostram quantos galões já foram. As contas ficam em `game/core/fuel_rules.gd`, com testes no GUT.
 
+### Central de Dados: a sequência de luzes (N278-A)
+
+Cada uma das 4 fileiras de armários tem uma cor e um símbolo: triângulo amarelo, círculo azul, quadrado vermelho e cruz roxa. Na mesa de controle, ao lado da porta da frente, alguém pede a sequência: as fileiras acendem uma de cada vez, cada uma com o seu tom. Depois, o grupo repete a ordem nos painéis, na ponta de cada fileira. O símbolo e o tom ajudam quem não distingue bem as cores.
+
+| O quê | Valor | Decisão |
+|---|---|---|
+| Tamanho | 5 luzes, sorteadas a cada partida, nunca a mesma duas vezes seguidas | N278-A; 5 é (proposto) |
+| Ver a sequência | Um toque no E na mesa, quantas vezes quiser. Cada luz dura 0,7 s, com 0,35 s entre elas: cerca de 6 s no total | (proposto) |
+| Repetir | Um toque no E em cada painel, a até 1,4 m, sem limite de tempo. Qualquer pessoa aperta qualquer painel, então o grupo pode dividir | (proposto) |
+| Ver de novo no meio | Recomeça a contagem dos acertos | (proposto) |
+| Errar | Tudo pisca em vermelho e recomeça: é preciso pedir a sequência de novo, que continua a mesma | (proposto) |
+| Fim | As 4 fileiras acendem e ficam acesas | (proposto) |
+
+Cinco luzes no quadro em cima da mesa mostram quantas já foram certas. As contas ficam em `game/core/sequence_rules.gd`, com testes no GUT.
+
 ## Mapa cinza (M1)
 
 Desde a PES-37, o mapa cinza saiu do jogo, mas o arquivo fica para testes (W21-A).

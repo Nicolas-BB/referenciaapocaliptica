@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/light_sequence.gd" id="1_sequence"]
+[ext_resource type="PackedScene" path="res://game/ui/key_prompt.tscn" id="2_prompt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/puzzle_wrong.ogg" id="3_wrong"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dark"]
+albedo_color = Color(0.07, 0.08, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+material = SubResource("StandardMaterial3D_dark")
+size = Vector3(1.3, 0.5, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lamp"]
+size = Vector3(0.13, 0.13, 0.03)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sequence"]
+properties/0/path = NodePath(".:solved")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+properties/1/path = NodePath(".:phase")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:entered")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:lit")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="LightSequence" type="Node3D"]
+editor_description = "O puzzle da Central de Dados (N278-A): na mesa, o E mostra a sequência de luzes; depois, o grupo a repete nos painéis. A origem fica no chão, na parede atrás da mesa, com a frente no +Z. Uma peça para qualquer mapa: em panels, um nó com 4 SequencePanel, um de cada símbolo; em stop, o número da parada."
+script = ExtResource("1_sequence")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0.03)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_board")
+
+[node name="Title" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.98, 0.06)
+pixel_size = 0.0025
+text = "LIGAÇÃO DOS CABOS"
+font_size = 48
+outline_size = 0
+modulate = Color(0.7, 0.9, 1, 1)
+
+[node name="Lamps" type="Node3D" parent="."]
+editor_description = "Uma luz por símbolo certo."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76, 0.065)
+
+[node name="Lamp1" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Lamp2" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Lamp3" type="MeshInstance3D" parent="Lamps"]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Lamp4" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Lamp5" type="MeshInstance3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, 0, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_lamp")
+
+[node name="Wrong" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0.1)
+stream = ExtResource("3_wrong")
+bus = &"Effects"
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Prompt" parent="Hud" instance=ExtResource("2_prompt")]
+visible = false
+
+[node name="Synchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_sequence")
