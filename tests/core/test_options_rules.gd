@@ -47,6 +47,23 @@ func test_the_volume_turns_into_decibels() -> void:
 	assert_eq(OptionsRules.volume_db(0), OptionsRules.SILENT_DB)
 
 
+func test_the_resolution_of_the_3d_goes_from_50_to_100_in_steps_of_10() -> void:
+	assert_eq(OptionsRules.clean_render_scale(70), 70)
+	assert_eq(OptionsRules.clean_render_scale(74.0), 70)
+	assert_eq(OptionsRules.clean_render_scale(1), 50)
+	assert_eq(OptionsRules.clean_render_scale(400), 100)
+	assert_eq(OptionsRules.clean_render_scale("half"), 100)
+
+
+func test_the_fps_limit_is_one_of_the_list() -> void:
+	for limit in OptionsRules.FPS_LIMITS:
+		assert_eq(OptionsRules.clean_fps_limit(limit), limit)
+	assert_eq(OptionsRules.clean_fps_limit(1), OptionsRules.NO_FPS_LIMIT)
+	assert_eq(OptionsRules.clean_fps_limit(null), OptionsRules.NO_FPS_LIMIT)
+	assert_eq(OptionsRules.fps_limit_text(60), "60 FPS")
+	assert_eq(OptionsRules.fps_limit_text(OptionsRules.NO_FPS_LIMIT), "Sem limite")
+
+
 func test_aiming_zooms_in_with_any_field_of_view() -> void:
 	for fov: float in [OptionsRules.MIN_FOV, OptionsRules.DEFAULT_FOV, OptionsRules.MAX_FOV]:
 		assert_lt(WeaponRules.aim_fov(fov), fov)

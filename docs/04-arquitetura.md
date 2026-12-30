@@ -209,6 +209,7 @@ game/ui/options.gd          autoload Options: as opções deste PC (sensibilidad
 game/ui/click_sounds.tscn   autoload ClickSounds: o clique de todos os botões e chaves das telas
 game/ui/options_menu.tscn   a tela de opções, usada pelo menu principal e pelo menu do Esc
 game/ui/keys_menu.tscn      a tela de teclas, aberta pela tela de opções
+game/ui/performance_menu.tscn  a tela de desempenho, aberta pela tela de opções
 game/ui/menu_theme.tres     o tema das telas de menu: a letra, as cores e o desenho dos botões
 game/core/                  regras puras com testes: movimento, balanço da câmera, nome e vaga, IP de rede local, versão, zumbis, armas, vida, cair e reanimar, ondas, dinheiro, portas, entradas, caixa misteriosa, armas no chão, sons
 ```

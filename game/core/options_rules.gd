@@ -23,6 +23,17 @@ const DEFAULT_EFFECTS := 100
 const DEFAULT_MUSIC := 50  # so the music of the menu does not cover the sounds
 const SILENT_DB := -80.0  # what 0% gives to the bus: nothing is heard
 
+# The performance screen (RF-81, X316-Ok). The defaults are the game as it always was.
+const MIN_RENDER_SCALE := 50  # % of the pixels of each side of the screen
+const MAX_RENDER_SCALE := 100
+const RENDER_SCALE_STEP := 10
+const NO_FPS_LIMIT := 0  # as Engine.max_fps
+const FPS_LIMITS: Array[int] = [30, 60, 120, NO_FPS_LIMIT]
+const DEFAULT_COLOR_EFFECTS := true
+const DEFAULT_DETAILS := true
+const DEFAULT_VSYNC := true
+const LIGHTEST_FPS_LIMIT := 60
+
 
 static func clean_sensitivity(value: Variant) -> float:
 	return _clean(value, MIN_SENSITIVITY, MAX_SENSITIVITY, DEFAULT_SENSITIVITY)
@@ -48,6 +59,21 @@ static func volume_db(percent: int) -> float:
 	if percent <= MIN_VOLUME:
 		return SILENT_DB
 	return linear_to_db(percent / float(MAX_VOLUME))
+
+
+## The resolution of the 3D in %, from 50 to 100, in steps of 10.
+static func clean_render_scale(value: Variant) -> int:
+	var clean := _clean(value, MIN_RENDER_SCALE, MAX_RENDER_SCALE, MAX_RENDER_SCALE)
+	return roundi(clean / RENDER_SCALE_STEP) * RENDER_SCALE_STEP
+
+
+## One of [constant FPS_LIMITS]; anything else is no limit.
+static func clean_fps_limit(value: Variant) -> int:
+	return value if value is int and value in FPS_LIMITS else NO_FPS_LIMIT
+
+
+static func fps_limit_text(limit: int) -> String:
+	return "Sem limite" if limit == NO_FPS_LIMIT else "%d FPS" % limit
 
 
 ## As the screen shows it: "1,0×".

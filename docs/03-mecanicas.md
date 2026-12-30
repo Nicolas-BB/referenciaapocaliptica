@@ -1068,7 +1068,7 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
 - O jogo **lembra o nome, o último IP e as opções** entre sessões (H3-A, Y13-A), no arquivo `settings.cfg` da pasta de dados do Godot (`%APPDATA%\Godot\app_userdata\Referência Apocalíptica`).
 - **IP na tela** (O4-Ok): durante a partida, quem hospeda vê "Seu IP: ... · porta 7777" no canto superior esquerdo. Aparecem só os endereços de rede local; se o PC tiver mais de um (ex.: Wi-Fi e cabo), aparecem todos.
 - O jogo abre em **tela cheia sem bordas**; Alt+Enter alterna para janela (U3-A). Rodando pelo editor do Godot, abre em janela, para dar para abrir vários jogos no mesmo PC (J1-B).
-- **Contador de FPS** (F27-A): o F3 mostra e esconde, em qualquer tela, quantas imagens o PC desenha por segundo, no canto superior esquerdo, abaixo do IP. O jogo abre com ele escondido. Serve para o teste nos PCs fracos (RNF-01). O número não passa da frequência do monitor (60, num monitor comum).
+- **Contador de FPS** (F27-A): o F3 mostra e esconde, em qualquer tela, quantas imagens o PC desenha por segundo, no canto superior esquerdo, abaixo do IP. O jogo abre com ele escondido. Serve para o teste nos PCs fracos (RNF-01). Com o V-Sync ligado, o número não passa da frequência do monitor (60, num monitor comum).
 - **Esc durante a partida** abre um menu com **Voltar**, **Opções** e **Sair para o menu**, por cima do jogo escurecido e sem título. O jogo **não pausa**, porque os outros continuam jogando (U4-Ok, U5-Ok).
   - Com o menu aberto, o mouse fica solto e a Bia ignora teclado e mouse; a gravidade continua. Esc de novo é o mesmo que Voltar (U6-Ok).
   - Só para o anfitrião, abaixo dos botões: "Você é o anfitrião: sair fecha a partida para todos." (U7-A)
@@ -1080,12 +1080,24 @@ Dos sons das armas, os colegas ouvem só os tiros, a voz do Deploy e os bipes da
   | Campo de visão | De 60° a 90° | 75° | K20-A |
   | Efeitos | O volume dos sons do jogo, de 0% a 100%, de 5 em 5% | 100% | F29-B, F30-A |
   | Música | O volume da música, de 0% a 100%, de 5 em 5% | 50% | F29-B, F30-A |
-  | Sombras | Ligadas ou desligadas. Desligadas, cada zumbi fica com uma mancha escura no chão | Ligadas | X131-A, X111-A |
   | Luz piscando | Ligada ou desligada. Desligada, não há relâmpago nem clarão dos tiros, e a lâmpada que falha fica acesa, só neste PC | Ligada | X114-A, X115-A, X287-A |
   | Balanço da câmera | Ligado ou desligado. Desligado, a câmera também não inclina no slide, para quem sente enjoo | Ligado | N114-A, U16-A |
   | ~~Palavrão no grito do Megafone~~ (escondida, X289-Ok) | Só volta se a equipe gravar a versão com palavrão | | X210-A, X211-A, X212-A |
+  | Desempenho | Abre a tela de desempenho | | X316-Ok |
   | Teclas | Abre a tela de teclas | | U13-A |
-  | Restaurar padrão | Volta ao padrão todas as de cima, menos as teclas | | Y13-A |
+  | Restaurar padrão | Volta ao padrão todas as de cima, com as de desempenho, menos as teclas | | Y13-A |
+- **Tela de desempenho** (RF-81, X316-Ok): o que cada PC pode desligar para o jogo ficar mais leve. Vale só neste PC, na hora, e não muda nenhuma regra da partida (os valores são propostos).
+
+  | Opção | Valores | Padrão | No "mais leve" |
+  |---|---|---|---|
+  | Deixar o mais leve possível | Um botão que muda todas as de baixo de uma vez | | |
+  | Resolução do 3D | De 50% a 100%, de 10 em 10%. Os textos da tela continuam nítidos | 100% | 50% |
+  | Limite de FPS | 30, 60, 120 ou sem limite | Sem limite | 60 |
+  | Sombras | Desligadas, cada zumbi fica com uma mancha escura no chão (X131-A, X111-A) | Ligadas | Desligadas |
+  | Brilho das luzes e ajuste de cor | Os dois juntos. Desligados, a Fotografia ainda deixa o mapa em preto e branco | Ligados | Desligados |
+  | Detalhes | Desligados, o milho tem metade das plantas, a chuva tem metade das gotas e não há folhas ao vento. O milho esconde as Bias do mesmo jeito | Ligados | Desligados |
+  | V-Sync | Ligado, cada imagem espera o monitor: ela não aparece cortada, mas os FPS podem cair | Ligado | Desligado |
+  | Restaurar padrão | Volta só as opções desta tela | | |
 - **Tela de teclas** (U13-A): uma linha para cada ação, com a tecla dela, no teclado ou no mouse (K21-A). O agachar tem duas linhas, "Agachar" e "Agachar (alternativa)" (K23-A).
   - Um clique na tecla mostra "Aperte uma tecla...", e a próxima tecla ou botão do mouse vale na hora. O Esc cancela.
   - Se a tecla já é de outra ação, as duas trocam, e nenhuma fica sem tecla (K22-A).

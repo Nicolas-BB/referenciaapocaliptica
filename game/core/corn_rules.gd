@@ -87,6 +87,13 @@ static func grows_in(cells: PackedByteArray, bounds: Rect2, part: Rect2) -> bool
 	return false
 
 
+## Where the plant [param index] of a square of [param side] by [param side] goes in the list: the
+## first half is every other plant, as on a chessboard, so drawing only that half leaves no hole.
+static func slot_of(index: int, side: int) -> int:
+	var second := (index % side + floori(index / float(side))) % 2 == 1
+	return floori(index / 2.0) + (ceili(side * side / 2.0) if second else 0)
+
+
 ## How much somebody at [param speed] m/s shakes the corn, from 0 to 1.
 static func shake(speed: float) -> float:
 	return clampf(inverse_lerp(RUSTLE_FROM, RUSTLE_FULL, speed), 0.0, 1.0)

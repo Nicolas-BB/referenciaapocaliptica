@@ -55,6 +55,13 @@ func _ready() -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	custom_aabb = AABB(-Vector3.ONE * REACH, Vector3.ONE * 2.0 * REACH)
 	visible = false
+	Options.changed.connect(_apply_options)
+	_apply_options()
+
+
+## A light PC draws half of the drops (X316-Ok).
+func _apply_options() -> void:
+	multimesh.visible_instance_count = -1 if Options.details else floori(COUNT / 2.0)
 
 
 func _physics_process(delta: float) -> void:
