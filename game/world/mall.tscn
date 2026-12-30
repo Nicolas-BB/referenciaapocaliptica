@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="4_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/coffee_machine.tscn" id="5_coffee_machine"]
 [ext_resource type="PackedScene" path="res://game/world/medkit_cabinet.tscn" id="6_medkit_cabinet"]
-[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="7_plaster_picture"]
+[ext_resource type="Material" path="res://game/world/materials/ground_concrete.tres" id="7_concrete"]
 [ext_resource type="Texture2D" path="res://assets/textures/tiles.webp" id="8_tiles"]
 [ext_resource type="PackedScene" path="res://game/world/stage.tscn" id="9_stage"]
 [ext_resource type="PackedScene" path="res://game/world/shop.tscn" id="10_shop"]
@@ -19,11 +19,6 @@
 [ext_resource type="PackedScene" path="res://game/world/fountain.tscn" id="17_fountain"]
 [ext_resource type="PackedScene" path="res://game/world/flower_bed.tscn" id="18_flower_bed"]
 [ext_resource type="PackedScene" path="res://game/world/globe_post.tscn" id="19_globe_post"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yard"]
-albedo_color = Color(0.4, 0.4, 0.42, 1)
-albedo_texture = ExtResource("7_plaster_picture")
-uv1_scale = Vector3(12, 17, 12)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_walk"]
 albedo_color = Color(0.7, 0.6, 0.54, 1)
@@ -50,7 +45,7 @@ albedo_color = Color(0.13, 0.24, 0.22, 1)
 roughness = 0.6
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yard"]
-material = SubResource("StandardMaterial3D_yard")
+material = ExtResource("7_concrete")
 size = Vector2(41, 56)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_main"]

@@ -6,12 +6,8 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/rain.ogg" id="4_rain_sound"]
 [ext_resource type="Script" path="res://game/world/floor_view.gd" id="5_floor_view"]
 [ext_resource type="PackedScene" path="res://game/world/bus_stop.tscn" id="6_stop"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
-albedo_color = Color(0.22, 0.22, 0.24, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sidewalk"]
-albedo_color = Color(0.45, 0.45, 0.46, 1)
+[ext_resource type="Material" path="res://game/world/materials/ground_asphalt.tres" id="7_asphalt"]
+[ext_resource type="Material" path="res://game/world/materials/ground_sidewalk.tres" id="8_sidewalk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
 albedo_color = Color(0.4, 0.4, 0.43, 1)
@@ -26,7 +22,7 @@ emission = Color(1, 0.75, 0.4, 1)
 emission_energy_multiplier = 1.8
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_sidewalk"]
-material = SubResource("StandardMaterial3D_sidewalk")
+material = ExtResource("8_sidewalk")
 size = Vector2(3, 40)
 
 [sub_resource type="BoxMesh" id="BoxMesh_post"]
@@ -54,7 +50,7 @@ use_collision = true
 [node name="Road" type="CSGBox3D" parent="Ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 size = Vector3(15, 1, 40)
-material = SubResource("StandardMaterial3D_road")
+material = ExtResource("7_asphalt")
 
 [node name="SidewalkOffice" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 0)
