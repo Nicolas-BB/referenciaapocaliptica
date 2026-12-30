@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/lot_wall.gd" id="1_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="2_plaster"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plaster"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_plaster")
+roughness = 1.0
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true
+
+[node name="LotWall" type="Node3D"]
+editor_description = "O muro baixo de um terreno baldio, com pichações (W120-A). Vai ao longo de Z, com a rua do lado +X, e a origem fica no chão, no meio da frente dele. Fica aberto entre um pedaço e o outro. Ninguém pula o muro: os zumbis dão a volta."
+script = ExtResource("1_wall")
+plaster = SubResource("StandardMaterial3D_plaster")

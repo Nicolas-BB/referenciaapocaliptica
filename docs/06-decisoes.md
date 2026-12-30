@@ -2127,3 +2127,15 @@ Quem continua jogando não o enfrenta de novo na mesma partida.
 | W117-A | Na estrada: árvores soltas nas margens, morros atrás da cerca nos outros lados do mapa, postes de madeira com fios, placas de trânsito e mato na beira |
 | W118-A | Na Central de Dados: cerca de tela com portão aberto, antena alta com luz vermelha, aparelhos de ar-condicionado grandes, gerador e uma guarita, com cara de lugar vigiado |
 | X304-A | De longe, o jogo troca cada árvore por uma versão bem mais simples, também no posto |
+
+## Rodada 167 · Rua do escritório, centro comercial e nova ordem (2026-12-30)
+
+| Código | Decisão |
+|---|---|
+| W119-A | Na rua do escritório: árvores na calçada, meio-fio com mato, lixeiras, orelhão, banca de jornal fechada e uma barricada abandonada da polícia, com cavaletes e cones, que serve de proteção |
+| W120-A | Do outro lado da rua: um muro baixo com pichações e um terreno baldio atrás, com aberturas para o milharal |
+| W121-A | No centro comercial: vitrines fechadas com porta de enrolar, cartazes e pichações nas paredes da rua; no calçadão, mesas de lanchonete, carrinho de pipoca, bandeirinhas e mato nas frestas |
+| X305-A | Os carros de bloco cinza viram carros feitos por código, em três tipos: pequeno, perua e picape |
+| X306-A | Junto com a ambientação, achar o que mais pesa e aliviar, para não perder mais FPS |
+| D76-A | A rua do escritório e os carros na v0.7.6; o centro comercial na v0.7.7 |
+| D77-Ok | Depois da v0.7.6, o próximo passo é o Fabiano e a fuga (M8). O centro comercial (v0.7.7) e o jogo cinemático ficam para depois dele (muda a D64-A) |

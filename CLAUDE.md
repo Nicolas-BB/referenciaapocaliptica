@@ -9,7 +9,7 @@ Repo: `Nicolas-BB/referenciaapocaliptica` (público; remote `git@github-mine:Nic
 - Os Linear Docs não são mais espelhos: `docs/` fica só no repositório (D48-A, 2026-12-23). Também é uma exceção à regra global e vale só aqui.
 
 ## Fase atual
-**Agora: ambientação** de cada região e da estrada (RF-79), uma por versão, começando pelo posto. Depois vêm o jogo cinemático (RF-75) e o M8 · Fabiano e fuga (v1.0.0), nas rodadas 147 a 149.
+**Agora: M8 · Fabiano e fuga** (v1.0.0), nas rodadas 147 a 149, uma versão por peça (D63-A). A ambientação (RF-79) saiu da v0.7.2 à v0.7.6. O centro comercial (W121-A) e o jogo cinemático (RF-75) ficaram para depois do Fabiano (D77-Ok, 2026-12-30).
 
 **M7 · Puzzles e internet** (v0.7.0, publicada em 2026-12-29), nas rodadas 143 a 146 e 164: cada região conserta uma parte da internet, que volta num armário de rede no escritório, com um gato que guia até a próxima pista. As peças saíram uma por versão (D73-A), da v0.6.1 à v0.7.0, e os modelos dos objetos, na v0.7.1. Não há mais teste em grupo no plano: nenhuma versão espera por ele (D73-A). O andamento fica em `docs/07-afazeres.md`.
 
