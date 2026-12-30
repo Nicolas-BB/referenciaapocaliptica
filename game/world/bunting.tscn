@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/bunting.gd" id="1_bunting"]
+
+[node name="Bunting" type="Node3D"]
+editor_description = "Bandeirinhas penduradas de um lado ao outro da rua (W121-A), só para a vista. As pontas de cada fio ficam no Inspetor, duas a duas."
+script = ExtResource("1_bunting")

@@ -3,6 +3,13 @@ extends MultiMeshInstance3D
 ## Many colored boxes, only for the looks, drawn all at once by the video card, to spare the weak
 ## PCs. Whoever uses it calls [method add] for each box and then [method build].
 
+const PLASTER := preload("res://assets/textures/plaster.webp")
+const TILE := 0.4  # of the texture, for each m
+const LIGHTER := 1.3  # the texture is a little dark
+
+## True for the grain of the walls (RF-73); false for what moves or is smooth: the grain stays still
+## in the world.
+var grainy := true
 var _places: Array[Transform3D] = []
 var _colors: Array[Color] = []
 
@@ -24,6 +31,13 @@ func build(shape: PrimitiveMesh = BoxMesh.new()) -> void:
 	material.vertex_color_use_as_albedo = true
 	material.vertex_color_is_srgb = true
 	material.roughness = 0.5
+	if grainy:
+		material.albedo_texture = PLASTER
+		material.albedo_color = Color(LIGHTER, LIGHTER, LIGHTER)
+		material.uv1_scale = Vector3.ONE * TILE
+		material.uv1_triplanar = true
+		material.uv1_world_triplanar = true
+		material.roughness = 0.8
 	shape.material = material
 	var all := MultiMesh.new()
 	all.transform_format = MultiMesh.TRANSFORM_3D

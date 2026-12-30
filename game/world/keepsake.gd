@@ -28,6 +28,8 @@ func _ready() -> void:
 			_add_mug(boxes, rods)
 		Kind.WATCH:
 			_add_watch(boxes, rods)
+	boxes.grainy = false
+	rods.grainy = false
 	boxes.build()
 	rods.build(BlockArt.rod())
 	add_child(boxes)

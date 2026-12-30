@@ -6,12 +6,13 @@ extends MeshInstance3D
 ## it gets.
 
 const SHADER := preload("res://game/world/danger_spot.gdshader")
-const LANDS := preload("res://assets/sounds/board_break.ogg")
-const SHOCKS := preload("res://assets/sounds/deadline_blast.ogg")
+const LANDS := preload("res://assets/sounds/fabiano_rock.ogg")
+const SHOCKS := preload("res://assets/sounds/fabiano_shock.ogg")
 const SHOCK_COLOR := Color(0.35, 0.65, 1.0)
 const THROWN_COLOR := Color(1.0, 0.5, 0.15)
 const LIFT := 0.06  # m over the ground
 const AFTER := 0.9  # s it stays after the end, going away
+const SOUND_TIME := 2.0  # s after the end, for the sound to finish
 const CONCRETE := preload("res://assets/textures/concrete.webp")
 const ROCK := Vector3(0.75, 0.55, 0.6)
 const RING_TIME := 0.25  # s of the shock before it goes away
@@ -68,17 +69,19 @@ func _process(delta: float) -> void:
 		_done = true
 		_arrive()
 	var over := _time - _seconds
-	_material.set_shader_parameter("power", 1.0 - over / AFTER)
+	_material.set_shader_parameter("power", maxf(0.0, 1.0 - over / AFTER))
 	if _ring != null and over > RING_TIME:
 		_ring.lit = false
 	if over >= AFTER:
+		visible = false
+	if over >= SOUND_TIME:
 		queue_free()
 
 
 func _arrive() -> void:
 	var sound := AudioStreamPlayer3D.new()
 	sound.stream = SHOCKS if _rock == null else LANDS
-	sound.pitch_scale = 0.8 if _rock == null else 0.6
+	sound.pitch_scale = 1.0 if _rock == null else 0.8
 	sound.bus = &"Effects"
 	sound.unit_size = WorldSoundRules.UNIT_SIZE
 	sound.max_distance = WorldSoundRules.RANGE

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/world/shop_side.gd" id="1_side"]
+
+[node name="ShopSide" type="Node3D"]
+editor_description = "O que cobre a parede lisa de uma loja (W121-A): vitrine fechada com porta de enrolar, cartazes e pichação. Só para a vista. A origem fica no chão, no meio da parede, e +Z sai dela."
+script = ExtResource("1_side")

@@ -46,11 +46,12 @@ func _ready() -> void:
 	boxes.add(Vector3(0, 1.63, -1.42), Vector3(0.11, 0.07, 0.24), BEAK)
 	boxes.add(Vector3(0, 0.62, 0.1), Vector3(0.84, 0.12, 0.6), SEAT)
 	boxes.add(Vector3(0, 0.85, 0.42), Vector3(0.84, 0.5, 0.1), SEAT, Basis(Vector3.RIGHT, 0.2))
+	for art: BlockArt in [balls, rods, boxes]:
+		art.grainy = false  # it moves
+		add_child(art)
 	balls.build(BlockArt.ball())
 	rods.build(BlockArt.rod())
 	boxes.build()
-	for art: BlockArt in [balls, rods, boxes]:
-		add_child(art)
 
 
 func _process(delta: float) -> void:

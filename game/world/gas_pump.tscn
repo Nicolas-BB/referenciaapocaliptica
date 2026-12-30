@@ -35,6 +35,8 @@ uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yellow"]
 albedo_color = Color(0.85, 0.65, 0.1, 1)
+albedo_texture = ExtResource("1_metal")
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_island"]
 material = SubResource("StandardMaterial3D_concrete")

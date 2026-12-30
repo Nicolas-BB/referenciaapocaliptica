@@ -21,13 +21,19 @@
 [ext_resource type="PackedScene" path="res://game/world/old_sofa.tscn" id="20_sofa"]
 [ext_resource type="PackedScene" path="res://game/world/rubble.tscn" id="21_rubble"]
 [ext_resource type="Material" path="res://game/world/materials/ground_dirt.tres" id="22_dirt"]
+[ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="23_plaster"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lot"]
 material = ExtResource("22_dirt")
 size = Vector2(13, 44)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_building"]
-albedo_color = Color(0.4, 0.4, 0.43, 1)
+albedo_color = Color(0.52, 0.52, 0.56, 1)
+albedo_texture = ExtResource("23_plaster")
+roughness = 0.9
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
 albedo_color = Color(0.12, 0.12, 0.13, 1)

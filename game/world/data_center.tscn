@@ -53,8 +53,11 @@ uv1_scale = Vector3(0.6, 0.6, 0.6)
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blue"]
-albedo_color = Color(0.05, 0.12, 0.26, 1)
+albedo_color = Color(0.06, 0.13, 0.28, 1)
+albedo_texture = ExtResource("16_metal")
 roughness = 0.5
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_strip"]
 albedo_color = Color(0.3, 0.7, 1, 1)

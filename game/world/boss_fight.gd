@@ -14,8 +14,8 @@ const TRIES := 12  # places drawn for each box
 const MAP_SLACK := 0.4  # m from the navigation map: farther, it would be inside something
 const BLUE := Color(0.35, 0.65, 1.0)
 const RED := Color(0.9, 0.2, 0.17)
-const SHIELD_FALLS := preload("res://assets/sounds/safe_open.ogg")
-const SHIELD_RISES := preload("res://assets/sounds/upgrade_ready.ogg")
+const SHIELD_FALLS := preload("res://assets/sounds/shield_down.ogg")
+const SHIELD_RISES := preload("res://assets/sounds/shield_up.ogg")
 
 ## m from the middle to the fence.
 @export var radius := 15.0
@@ -181,7 +181,6 @@ func _set_shielded(value: bool) -> void:
 	show_targets()
 	if changed and is_node_ready() and fabiano.is_fighting() and not Network.dedicated:
 		_sound.stream = SHIELD_RISES if shielded else SHIELD_FALLS
-		_sound.pitch_scale = 0.6 if shielded else 0.8
 		_sound.play()
 
 

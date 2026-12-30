@@ -67,16 +67,16 @@ func _physics_process(delta: float) -> void:
 	_request_wait -= delta
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
 	if bus != null:
-		_show_light(bus.trip.light(number))
+		_show_light(bus.light(number))
 	_show_puzzle()
 	var player := Player.mine(get_tree())
+	_prompt.visible = false
 	if bus == null or player == null or not Player.controls_enabled or not _can_use(player):
-		_prompt.visible = false
 		return
 	var line := bus.trip.stop_prompt(Options.key_name("interact"), number)
-	_prompt.visible = not line.is_empty()
-	if line.is_empty():
+	if line.is_empty() or bus.charter != null:
 		return
+	_prompt.visible = true
 	_prompt.show_prompt(line)
 	if _request_wait > 0.0 or not Input.is_action_just_pressed("interact"):
 		return

@@ -21,6 +21,10 @@ const REQUEST_SLACK := 0.5  # m the server adds to the distance: it knows the ow
 const ENGINE_IDLE_DB := -10.0
 const ENGINE_FULL_DB := 0.0
 const ENGINE_FULL_PITCH := 1.6  # standing, it is 1
+const OUT_OF_TOWN := -2  # what the sign shows, in the place of a stop
+const BLOCKERS := 8  # physics layer 4: only the players bump into it
+const DOORS: Array[float] = [-2.2, 3.5]  # m along the bus: the middle of each one
+const DOOR := Vector3(0.06, 2.0, 1.6)  # m
 
 ## The boxes the players, the zombies and the shots hit: the middle and the size. How it looks is in
 ## [BusLook], with the same openings. The windows have bars and no glass, and the shots go through
@@ -59,6 +63,8 @@ const BOXES := [
 ## The trip this PC moves its bus by. On the server it is the real one; on the others, always near
 ## the one of the server.
 var trip := BusTrip.new()
+## What takes it out of the lap, from the moment it is asked for, or null: the trip waits.
+var charter: Escape = null
 ## The trip of the server, sent as one value (see [method BusTrip.pack]). Between two messages it
 ## goes on here.
 var server_trip: Vector3:
@@ -84,6 +90,7 @@ var _request_wait := 0.0
 @onready var _bang: AudioStreamPlayer3D = $Bang
 @onready var _sign: BusSign = $Look/Sign
 @onready var _inside_sign: BusSign = $Look/InsideSign
+@onready var _doors: StaticBody3D = $Doors
 @onready var _axles: Array[MeshInstance3D] = [$Look/FrontAxle, $Look/BackAxle]
 
 
@@ -102,7 +109,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_advance(delta)
 	var before := global_transform
-	transform = BusRoute.pose(trip.distance())
+	var chartered := charter != null and charter.drives()
+	transform = charter.pose() if chartered else BusRoute.pose(trip.distance())
 	_step = global_transform * before.affine_inverse()
 	_step_time = delta
 	for player: Player in get_tree().get_nodes_in_group(Player.GROUP):
@@ -125,11 +133,31 @@ func velocity_at(point: Vector3) -> Vector3:
 	return (point - _step.affine_inverse() * point) / _step_time
 
 
+## True on its way, in the lap or out of it.
+func is_moving() -> bool:
+	return trip.is_moving() or (charter != null and charter.is_moving())
+
+
+## The light of the button of the stop [param number] (H54-A).
+func light(number: int) -> BusTrip.Light:
+	return trip.light(number) if charter == null else BusTrip.Light.AWAY
+
+
+func honk() -> void:
+	_horn.play()
+
+
+## The two doors closed or open: closed, nobody gets out. The shots still go through.
+func close_doors(closed: bool) -> void:
+	_doors.visible = closed
+	_doors.set_deferred("collision_layer", BLOCKERS if closed else 0)
+
+
 ## Server only: somebody called it from the stop [param number]. It goes there straight, taking
 ## whoever is inside (N206-A). It answers only when it stands with nothing to do.
 func call_to(number: int) -> void:
 	var legs := trip.legs_to(number)
-	if trip.legs == 0 and legs > 0:
+	if charter == null and trip.legs == 0 and legs > 0:
 		trip.start(legs, BusRules.CALL_WAIT)
 
 
@@ -196,10 +224,10 @@ func _advance(delta: float) -> void:
 func _follow_changes() -> void:
 	if trip.is_waiting() and not _was_waiting:
 		_horn.play()
-	if trip.is_moving() and not _was_moving:
+	if is_moving() and not _was_moving:
 		_chime.play()
 	_was_waiting = trip.is_waiting()
-	_was_moving = trip.is_moving()
+	_was_moving = is_moving()
 	_set_solid(not _was_moving)
 	var pace := clampf(velocity_at(global_position).length() / BusRules.SPEED, 0.0, 1.0)
 	_engine.volume_db = lerpf(ENGINE_IDLE_DB, ENGINE_FULL_DB, pace)
@@ -207,8 +235,9 @@ func _follow_changes() -> void:
 
 
 func _roll_wheels() -> void:
-	var way := trip.distance() - _rolled
-	_rolled = trip.distance()
+	var gone := charter.way() if charter != null and charter.drives() else trip.distance()
+	var way := gone - _rolled
+	_rolled = gone
 	for axle in _axles:
 		axle.rotate_x(-way / BusLook.WHEEL_RADIUS)
 
@@ -216,6 +245,12 @@ func _roll_wheels() -> void:
 ## The signs say where it goes; standing, where it would go next. The one inside is what tells the
 ## next stop to the ones in the bus (H52-A), in the place of the voice of the GPS (X232-A).
 func _write_sign() -> void:
+	if charter != null and charter.drives():
+		if _sign_stop != OUT_OF_TOWN:
+			_sign_stop = OUT_OF_TOWN
+			_sign.write(EscapeRules.SIGN)
+			_inside_sign.write(EscapeRules.INSIDE_SIGN)
+		return
 	if trip.next_stop() == _sign_stop:
 		return
 	var title := BusStop.titles(get_tree())[trip.next_stop()]
@@ -256,7 +291,7 @@ func _show_prompt(delta: float) -> void:
 	var player := Player.mine(get_tree())
 	var inside := player != null and player.riding
 	var line := PackedStringArray()
-	if inside and Player.controls_enabled and _can_use_panel(player):
+	if inside and charter == null and Player.controls_enabled and _can_use_panel(player):
 		line = trip.panel_prompt(Options.key_name("interact"), BusStop.titles(get_tree()))
 	_prompt.visible = not line.is_empty()
 	if line.is_empty():
@@ -284,6 +319,8 @@ func _request_panel(give_up: bool) -> void:
 ## Server only: leaves to the next stop (N205-A), or gives it up before the departure (N207-A).
 ## Two players tapping together do not undo each other: each one says what she wants.
 func _use_panel(give_up: bool) -> void:
+	if charter != null:
+		return
 	if give_up and trip.is_waiting():
 		trip.stand(trip.stop)
 	elif not give_up and trip.legs == 0:
@@ -308,6 +345,21 @@ func _build() -> void:
 		shape.shape = box
 		shape.position = part[0]
 		add_child(shape)
+	var tool := SolidTool.new()
+	for door in DOORS:
+		var box := BoxShape3D.new()
+		box.size = DOOR
+		var shape := CollisionShape3D.new()
+		shape.shape = box
+		shape.position = Vector3(1.44, DOOR.y / 2.0 + 0.08, door)
+		_doors.add_child(shape)
+		# Two bars across and a sheet below: the way out still shows.
+		tool.add_box(Vector3(1.44, 0.55, door), Vector3(0.04, 0.8, 1.56), BusLook.INSIDE)
+		for height: float in [1.3, 1.75, 2.0]:
+			tool.add_box(Vector3(1.44, height, door), Vector3(0.04, 0.05, 1.56), BusLook.STEEL)
+		for side: float in [-0.76, 0.0, 0.76]:
+			tool.add_box(Vector3(1.44, 1.1, door + side), Vector3(0.05, 1.9, 0.05), BusLook.STEEL)
+	$Doors/Picture.mesh = tool.commit(BusLook.paint())
 	$Look/Body.mesh = BusLook.body()
 	$Look/Body.material_override = BusLook.paint()
 	$Look/Lamps.mesh = BusLook.lamps()

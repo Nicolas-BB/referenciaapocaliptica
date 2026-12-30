@@ -170,6 +170,8 @@ func _clear() -> void:
 	_held.clear()
 	for siege: Siege in get_tree().get_nodes_in_group(Siege.GROUP):
 		siege.clear()
+	for escape: Escape in get_tree().get_nodes_in_group(Escape.GROUP):
+		escape.clear()
 	_fog_pack.clear()
 	wave = 0
 	pause_seconds = 0
@@ -473,7 +475,7 @@ func _package(kind: ZombieKinds.Kind) -> Dictionary:
 ## its first came for, while she may still be drawn.
 func _drawn_player() -> Player:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
-	var leaving := bus != null and bus.trip.is_moving()
+	var leaving := bus != null and bus.is_moving()
 	var siege := Siege.running(get_tree())
 	var on_foot := players.get_children().filter(
 		func(player: Player) -> bool:
@@ -555,7 +557,7 @@ func _bring_back_far_ones() -> void:
 ## goes after the ones in there with it (N218-A).
 func _retarget() -> void:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
-	var on_the_way := bus != null and bus.trip.is_moving()
+	var on_the_way := bus != null and bus.is_moving()
 	var siege := Siege.running(get_tree())
 	var standing: Array[Player] = []
 	for player: Player in players.get_children():

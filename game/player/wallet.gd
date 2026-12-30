@@ -41,7 +41,9 @@ func _ready() -> void:
 ## Server only: the pay for a shot that hit a zombie (G10-A, N23-A), a board or a power-up. The
 ## class of the player may raise it (N233-A).
 func earn(amount: int) -> void:
-	money += ClassRules.earned(_player.character, amount)
+	var earned := ClassRules.earned(_player.character, amount)
+	money += earned
+	_player.tally.earned += earned
 
 
 ## What this player pays for something that costs [param price], by her class (N255-A).

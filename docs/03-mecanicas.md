@@ -1204,6 +1204,8 @@ O ônibus liga a rua do escritório a três regiões da cidade, na mesma partida
 
 **A Praça França** (rodada 145), de 14,5 × 16,5 m, é o meio do centro comercial. No centro dela fica a réplica da Torre Eiffel, de 20 m (W103-A, W104-A): passa-se por baixo, entre os 4 pés, onde está o palco. As luzes douradas dela se veem da parada e das outras áreas limpas; na névoa, só o clarão do topo aparece, fraco, como o da torre de energia (proposto). Em volta há um chafariz, 3 canteiros redondos com banco e 4 postes de globo (W105-A). Ninguém sobe no chafariz, nos canteiros nem nos balcões das lojas, para não ficar fora do alcance dos zumbis, mas os tiros passam por cima (proposto).
 
+**O que sobrou do movimento** (W121-A, v0.7.12): duas mesas de lanchonete com guarda-sol, uma na frente da lanchonete e outra na praça, o carrinho de pipoca e duas lixeiras. Pessoas e zumbis dão a volta, e ninguém sobe neles. As bandeirinhas ficam a mais de 3 m do chão, e o caminho da parada até a praça continua livre (proposto).
+
 **O portal da cidade** (W106-A) fica sobre a estrada, na chegada ao escritório. De um lado se lê "Bem-vindos a Ivaiporã" e, do outro, "Volte sempre" (proposto).
 
 **Os lugares da beira da estrada** (W107-A), um em cada trecho da volta, só de cenário (a ordem e os detalhes são propostos):
@@ -1407,7 +1409,7 @@ O fantasma não aparece em outro lugar durante o cerco nem durante a luta.
 
 ### A luta contra o Fabiano (RF-35, v0.7.10; com o modelo, v0.7.11)
 
-Começa logo depois do cerco, com a cerca ainda fechada. Ele tem 2,5 m e faíscas da torre em volta (X277-A), e o corpo avisa o que vem: abaixa antes de correr, levanta uma pedra antes de arremessar e bate as mãos no chão no choque. Os sons ainda são os que o jogo já tinha; os dele e as cenas curtas vêm depois.
+Começa logo depois do cerco, com a cerca ainda fechada. Ele tem 2,5 m e faíscas da torre em volta (X277-A), e o corpo avisa o que vem: abaixa antes de correr, levanta uma pedra antes de arremessar e bate as mãos no chão no choque. Desde a v0.7.12, cada golpe tem o seu som, e o escudo e as caixas de energia também (D81-A). As cenas curtas saíram do plano (D82-Ok).
 
 | O quê | Valor | Decisão |
 |---|---|---|
@@ -1424,7 +1426,7 @@ Começa logo depois do cerco, com a cerca ainda fechada. Ele tem 2,5 m e faísca
 | Todos caídos | Fim de jogo | N356-A |
 | Só resta de pé quem está fora | A cerca abre e ele some. Dá para chamar de novo pela caixa | (proposto) |
 | Barra | No alto da tela, "FABIANO", em 3 partes: azul com o escudo, vermelha quando os tiros valem. No começo, avisa "Quebre as 3 caixas de energia" | H74-A; o aviso é (proposto) |
-| Vitória | R$ 5.000 e munição cheia para cada um. Os zumbis de dentro morrem, a cerca abre e as ondas continuam. O corpo fica 5 s. Ele não volta na mesma partida | N312-A, D79-A; os 5 s são (proposto) |
+| Vitória | R$ 5.000 e munição cheia para cada um. Os zumbis de dentro morrem, a cerca abre, as ondas continuam e o ônibus vem buscar o grupo. O corpo fica 5 s. Ele não volta na mesma partida | N312-A, D79-A; os 5 s são (proposto) |
 
 Os golpes:
 
@@ -1438,14 +1440,34 @@ Detalhes (proposto):
 
 - Acertar o Fabiano ou uma caixa não dá dinheiro: o prêmio vem na vitória. Os zumbis pagam como sempre.
 - Todas as armas o ferem, também a régua e a torreta, e o grito de guerra aumenta o dano como nos zumbis. O Leitor a Laser não gruda nele: tira 60 a cada 0,25 s enquanto aponta.
-- A corrida destrói a barreira do Coronel. Andando, ele para e bate nela até quebrar.
+- A corrida destrói a barreira da Infra. Andando, ele para e bate nela até quebrar.
 - O limite de power-ups por onda recomeça na luta e a cada fase, para eles continuarem caindo (N302-A).
 
 Os power-ups na luta (N311-A): a Fúria só dobra o dano, a Fotografia o para por 3 s (mas não o que ele já arremessou), e o Limpa Tudo só mata os zumbis.
 
 **Luz piscando:** os avisos no chão só crescem, sem piscar. Com a opção desligada, o choque não mostra os raios em volta do círculo. (proposto)
 
-As contas ficam em `game/core/keepsake_rules.gd`, `game/core/siege_rules.gd` e `game/core/fabiano_rules.gd`, com testes no GUT.
+### A fuga no ônibus (RF-36, E24-A, v0.7.12)
+
+É o final do jogo. Com o Fabiano derrotado, o ônibus vem buscar o grupo na torre e sai da cidade.
+
+| O quê | Como é | Decisão |
+|---|---|---|
+| Quando chega | 20 s depois da vitória. Se estava no meio de uma viagem, termina essa viagem antes | N313-A; terminar antes é (proposto) |
+| De onde vem | É o mesmo ônibus da cidade: sai da parada em que está, entra no milharal, amassa as plantas por onde passa e para do lado de fora da cerca, ao norte da torre | E24-A; o lugar e o milho são (proposto) |
+| Espera | O tempo que for. As ondas e os zumbis continuam normais | N313-A |
+| Partida | 3 s depois de todos os que estão de pé entrarem. Quem quiser continuar jogando é só não embarcar | N303-A; os 3 s são (proposto) |
+| Caídos e eliminados | Não impedem a partida, e também veem a vitória | (proposto) |
+| Na saída | As portas fecham, ninguém mais se fere, e os zumbis que estavam dentro somem | (proposto) |
+| Caminho | Pelo milharal até a estrada, pela rua do escritório, pelo portal da cidade e pelo túnel, onde a tela escurece | E24-A; o trajeto é (proposto) |
+| Botões das paradas e painel | Não funcionam desde que ele parte para a torre: a luz fica vermelha | (proposto) |
+| Todos caídos durante a espera | Fim de jogo, como sempre, e o ônibus volta para a parada do escritório | (proposto) |
+
+**Textos na tela** (proposto): "O ônibus está vindo buscar vocês" e, com ele parado, "Entrem no ônibus para fugir da cidade · 1 de 3". A placa do ônibus mostra "DESTINO: LONGE DAQUI".
+
+**A tela de vitória** (E24-A): "VOCÊS ESCAPARAM" (sozinho, "VOCÊ ESCAPOU"), a onda, o tempo da partida e uma linha por jogador, com abates, abates na cabeça, quedas, reanimações e dinheiro ganho, de quem abateu mais para quem abateu menos. Depois de 25 s, começa uma nova partida, da onda 1 (os números, a ordem e os 25 s são (proposto)).
+
+As contas ficam em `game/core/keepsake_rules.gd`, `game/core/siege_rules.gd`, `game/core/fabiano_rules.gd`, `game/core/escape_rules.gd` e `game/core/tally.gd`, com testes no GUT.
 
 ## Mapa cinza (M1)
 

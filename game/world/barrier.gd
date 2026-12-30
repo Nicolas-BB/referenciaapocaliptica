@@ -183,7 +183,7 @@ func _process(delta: float) -> void:
 ## Server only: the bus goes through it.
 func _is_run_over() -> bool:
 	var bus := get_tree().get_first_node_in_group(Bus.GROUP) as Bus
-	if bus == null or not bus.trip.is_moving():
+	if bus == null or not bus.is_moving():
 		return false
 	for side: float in [-0.5, 0.0, 0.5]:
 		var point := bus.to_local(to_global(Vector3(side * BarrierRules.WIDTH, 0, 0)))

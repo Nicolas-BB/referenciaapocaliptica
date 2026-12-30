@@ -148,8 +148,17 @@ game/world/fabiano.gd       o Fabiano em forma física: por onde anda, os golpes
 game/world/danger_spot.gd   o círculo no chão que avisa onde um golpe vai ferir, com o sombreador (danger_spot.gdshader)
 game/world/shot_target.gd   o que as armas ferem e não é zumbi: o Fabiano e as caixas de energia
 game/core/fabiano_rules.gd  as regras da luta: vida, golpes, tempos, danos e lugares das caixas
+game/world/power_box_model.gd o desenho da caixa de energia, com a porta que abre quando ela quebra
+game/world/escape.tscn      a fuga: chama o ônibus depois da luta, leva-o até a torre e para fora da cidade, e avisa a vitória
+game/core/escape_rules.gd   as regras da fuga: as etapas, os tempos, os caminhos e os textos
+game/core/turned_way.gd     um caminho de retas e curvas, com começo e fim
+game/core/tally.gd          os números de cada jogador na partida, para a tela de vitória
+game/ui/victory.tscn        a tela de vitória, dentro da tela de fim de jogo
 game/world/shop.tscn        uma loja do centro comercial, montada por código; o nome, as cores, os andares, o que ela vende e se dá para entrar ficam no Inspetor
 game/world/shop_goods.gd    o que cada tipo de loja vende, em caixas, bolas e cilindros desenhados em 3 vezes
+game/world/shop_side.tscn   o que cobre a parede lisa de uma loja: porta de enrolar, cartazes e pichação, escolhidos no Inspetor
+game/world/bunting.tscn     as bandeirinhas de um lado ao outro da rua
+game/world/street_things.gd os objetos de rua feitos por código, cada um numa cena: lixeira, orelhão, banca, mesa de lanchonete, carrinho de pipoca...
 game/world/eiffel_tower.tscn a réplica da Torre Eiffel de Ivaiporã, com os ferros montados por código
 game/world/fountain.tscn    o chafariz da praça; os canteiros são o flower_bed.tscn, e os postes, o globe_post.tscn
 game/world/city_gate.tscn   o portal "Bem-vindos a Ivaiporã", sobre a estrada
@@ -605,6 +614,8 @@ Os nomes que o jogador vê mudaram na rodada 139, mas os do código continuam os
 - **O cerco** (`Siege`) também não conhece o mapa: só precisa da caixa e do raio da cerca. O servidor decide a fase e os segundos, que são tudo o que vai pela rede, além de um aviso para cada raio. A `Horde` escuta três sinais dele (começou, venceu, abriu), guarda a fila da onda e, enquanto isso, sorteia lugares só dentro do círculo.
 - **A parede do cerco** fica fora do mapa de caminhos dos zumbis: quem está dentro nunca precisa dar a volta nela, e as trilhas continuam abertas para eles depois.
 - **A luta contra o Fabiano** (`BossFight`) é outra cena, que o cerco recebe em `fight`. Sem ela, o cerco só abre a cerca no fim. O servidor decide tudo: por onde ele anda, os golpes e o dano. Pela rede vão a vida, a fase, o escudo, as caixas, o lugar, o giro e o que ele está fazendo; cada golpe com aviso no chão manda também uma mensagem, e o círculo é desenhado em cada PC.
+- **A fuga** (`Escape`) começa quando a luta avisa que o Fabiano caiu (`fell`). Enquanto ela dirige, o ônibus (`Bus.charter`) segue o lugar que ela diz, no lugar da volta pelas paradas. Como na viagem comum, cada PC move o ônibus sozinho, e o servidor manda só a etapa, a parada de onde ele saiu e o relógio, 4 vezes por segundo. Quem entra no meio vê tudo no lugar certo, também o milho amassado.
+- **Os números da vitória** (`Tally`) são contados no servidor, em cada jogador, e só vão pela rede uma vez, com a tela de vitória. O `GameOver` mostra as duas telas: o fim de jogo e a vitória.
 - **O que as armas acertam** é um `Zombie` ou um `ShotTarget`. O segundo só avisa quanto levou, e quem é dono dele decide o resto. Um alvo novo não precisa mexer nas armas.
 - **O milho não é uma parede:** `Corn.hides` diz se há plantas entre dois pontos, para o fantasma não aparecer atrás delas.
 - **As luzes que voltam** (`InternetLights`) são do mapa, não do armário. As paredes do escritório são uma peça só, e o renderizador Compatibility põe até 8 luzes em cada peça: por isso as luzes fracas se apagam quando as novas acendem.

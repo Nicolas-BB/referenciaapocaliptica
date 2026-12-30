@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="12_wood"]
 [ext_resource type="Texture2D" path="res://assets/textures/plaster.webp" id="13_plaster"]
 [ext_resource type="Texture2D" path="res://assets/textures/fabric.webp" id="14_fabric"]
+[ext_resource type="Texture2D" path="res://assets/textures/paint.webp" id="15_paint"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
 albedo_color = Color(0.36, 0.36, 0.36, 1)
@@ -26,7 +27,9 @@ uv1_triplanar = true
 albedo_color = Color(0.08, 0.08, 0.09, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_white"]
-albedo_color = Color(0.9, 0.9, 0.9, 1)
+albedo_color = Color(0.94, 0.94, 0.94, 1)
+albedo_texture = ExtResource("15_paint")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter"]
 albedo_color = Color(0.68, 0.62, 0.6, 1)

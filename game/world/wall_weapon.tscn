@@ -3,9 +3,13 @@
 [ext_resource type="Script" path="res://game/world/wall_weapon.gd" id="1_wall"]
 [ext_resource type="PackedScene" path="res://game/player/models/daily_model.tscn" id="2_daily"]
 [ext_resource type="PackedScene" path="res://game/player/models/sprint_model.tscn" id="3_sprint"]
+[ext_resource type="Texture2D" path="res://assets/textures/wood_rough.webp" id="4_wood"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
-albedo_color = Color(0.15, 0.15, 0.17, 1)
+albedo_color = Color(0.3, 0.29, 0.3, 1)
+albedo_texture = ExtResource("4_wood")
+roughness = 0.8
+uv1_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_board"]
 material = SubResource("StandardMaterial3D_board")

@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" path="res://game/ui/game_over.gd" id="1_game_over"]
 [ext_resource type="Theme" path="res://game/ui/menu_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://game/ui/victory.tscn" id="3_victory"]
 
 [node name="GameOver" type="CanvasLayer"]
 layer = -1
 script = ExtResource("1_game_over")
+
+[node name="Victory" parent="." instance=ExtResource("3_victory")]
 
 [node name="Screen" type="ColorRect" parent="."]
 visible = false

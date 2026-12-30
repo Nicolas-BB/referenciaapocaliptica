@@ -722,7 +722,7 @@ func _walk_towards(goal: Vector3) -> Vector3:
 	if there and Barrier.between(get_tree(), global_position, goal) == null:
 		_face(to_goal)
 		return Vector3.ZERO
-	if riding and _bus.trip.is_moving():
+	if riding and _bus.is_moving():
 		return _walk_straight(goal)
 	_agent.target_position = goal
 	var to_corner := _agent.get_next_path_position() - global_position

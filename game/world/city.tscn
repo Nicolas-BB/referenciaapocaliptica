@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" path="res://game/world/keepsake_box.tscn" id="31_keepsakes"]
 [ext_resource type="PackedScene" path="res://game/world/siege.tscn" id="32_siege"]
 [ext_resource type="PackedScene" path="res://game/world/boss_fight.tscn" id="33_fight"]
+[ext_resource type="PackedScene" path="res://game/world/escape.tscn" id="34_escape"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
 albedo_color = Color(0.45, 0.34, 0.24, 1)
@@ -63,6 +64,11 @@ fight = NodePath("../BossFight")
 [node name="BossFight" parent="." instance=ExtResource("33_fight")]
 editor_description = "A luta contra o Fabiano (RF-35), no mesmo lugar e com o mesmo raio do cerco."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="Escape" parent="." node_paths=PackedStringArray("fight", "bus") instance=ExtResource("34_escape")]
+editor_description = "A fuga no ônibus depois da luta (RF-36): os caminhos ficam em game/core/escape_rules.gd."
+fight = NodePath("../BossFight")
+bus = NodePath("../Bus")
 
 [node name="Land" type="Node3D" parent="."]
 script = ExtResource("1_floor_view")

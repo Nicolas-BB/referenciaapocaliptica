@@ -7,11 +7,12 @@ extends CharacterBody3D
 ## his place, his turn, his state and his slaps to every PC, which draws the pose, the warnings on
 ## the ground and the sounds.
 
-const GROWL := preload("res://assets/sounds/zombie_growl_1.ogg")
+const ROAR := preload("res://assets/sounds/fabiano_rise.ogg")
+const GROWL := preload("res://assets/sounds/fabiano_charge.ogg")
 const SPARK := preload("res://assets/sounds/keepsake_put.ogg")
-const CRASH := preload("res://assets/sounds/bus_bang.ogg")
-const SWING := preload("res://assets/sounds/ruler_swing.ogg")
-const FALL := preload("res://assets/sounds/zombie_death.ogg")
+const CRASH := preload("res://assets/sounds/fabiano_crash.ogg")
+const SWING := preload("res://assets/sounds/fabiano_swing.ogg")
+const FALL := preload("res://assets/sounds/fabiano_death.ogg")
 const FOLLOW := 16.0  # per second: how fast the other PCs take the place that arrives
 const TURN_SPEED := 6.0  # per second, walking and getting ready
 const MARGIN := 1.0  # m from the fence, for the circles drawn at random
@@ -286,7 +287,7 @@ func _warn(at: Vector3, seconds: float, radius: float, thrown: bool) -> void:
 	spot.start(at, seconds, radius, _flesh.hands() if thrown else Vector3.INF)
 	if thrown:
 		_flesh.throw_it(FabianoRules.throws(_fight.phase))
-		_say(SWING, 0.6)
+		_say(SWING, 0.8)
 
 
 func _closest() -> Player:
@@ -337,7 +338,7 @@ func _set_slaps(value: int) -> void:
 	slaps = value
 	if hit and is_node_ready():
 		_flesh.slap()
-		_say(SWING, 0.8)
+		_say(SWING, 1.2)
 
 
 func _set_state(value: FabianoRules.State) -> void:
@@ -360,15 +361,15 @@ func _show_state() -> void:
 	_fight.show_targets()
 	match state:
 		FabianoRules.State.RISE:
-			_say(SPARK, 0.6)
+			_say(ROAR, 1.0)
 		FabianoRules.State.READY:
-			_say(GROWL, 0.55)
+			_say(GROWL, 1.0)
 		FabianoRules.State.SHOCK:
 			_say(SPARK, 0.9)
 		FabianoRules.State.DIZZY:
 			_say(CRASH, 0.8)
 		FabianoRules.State.DEAD:
-			_say(FALL, 0.55)
+			_say(FALL, 1.0)
 
 
 func _say(stream: AudioStream, pitch: float) -> void:

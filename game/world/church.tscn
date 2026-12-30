@@ -4,6 +4,7 @@
 [ext_resource type="Shader" path="res://game/world/brick.gdshader" id="2_brick"]
 [ext_resource type="Script" path="res://game/world/keepsake_place.gd" id="3_keepsake"]
 [ext_resource type="Texture2D" path="res://assets/ui/clues/church.svg" id="4_clue"]
+[ext_resource type="Texture2D" path="res://assets/textures/planks.webp" id="5_planks"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_stains"]
 frequency = 0.02
@@ -21,8 +22,11 @@ shader_parameter/joint_color = Color(0.45, 0.3, 0.24, 1)
 shader_parameter/stains = SubResource("NoiseTexture2D_stains")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
-albedo_color = Color(0.2, 0.13, 0.11, 1)
+albedo_color = Color(0.32, 0.21, 0.18, 1)
+albedo_texture = ExtResource("5_planks")
 roughness = 0.8
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
 shading_mode = 0

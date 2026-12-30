@@ -4,7 +4,7 @@ extends StaticBody3D
 ## [member thing]: only for the looks, but the ones with a shape stop people and shots. Their paint
 ## rusts like the one of the bus. The origin is on the ground; the front is +Z.
 
-enum Thing { BIN, PHONE, NEWS_STAND, TRESTLE, CONES, SOFA, RUBBLE, GOAL }
+enum Thing { BIN, PHONE, NEWS_STAND, TRESTLE, CONES, SOFA, RUBBLE, GOAL, TABLE, POPCORN }
 
 # The alpha of a color is how much the part rusts.
 const DARK := Color(0.09, 0.1, 0.11, 0.0)
@@ -55,6 +55,10 @@ func _ready() -> void:
 			_add_rubble(tool)
 		Thing.GOAL:
 			_add_goal(tool)
+		Thing.TABLE:
+			_add_table(tool)
+		Thing.POPCORN:
+			_add_popcorn_cart(tool)
 	var picture := MeshInstance3D.new()
 	picture.mesh = tool.commit(BusLook.paint())
 	if thing in [Thing.CONES, Thing.GOAL, Thing.RUBBLE]:  # too small for a shadow that is worth it
@@ -241,6 +245,98 @@ func _add_rubble(tool: SolidTool) -> void:
 	for index in 3:
 		var turn := Basis(Vector3.UP, index * 1.3 + 0.4) * Basis(Vector3.BACK, 0.22)
 		tool.add_box(Vector3(-0.2 + index * 0.3, 0.36, 0.1), Vector3(1.9, 0.04, 0.16), WOOD, turn)
+
+
+## A table of a diner under its umbrella, left in the middle of a meal (W121-A). One of its three
+## chairs fell. 1.8 m wide.
+func _add_table(tool: SolidTool) -> void:
+	tool.add_rod(Vector3.ZERO, Vector3.UP * 0.05, Vector2(0.56, 0.5), DARK, 12)
+	tool.add_rod(Vector3.ZERO, Vector3.UP * 2.45, Vector2.ONE * 0.05, STEEL, 8)
+	tool.add_rod(Vector3.UP * 0.72, Vector3.UP * 0.76, Vector2.ONE * 0.86, WHITE, 16)
+	const PARTS := 8
+	for part in PARTS:  # the cloth, with a hem that hangs
+		var corners: Array[Vector3] = []
+		for side: int in [part, part + 1]:
+			corners.append(Vector3.RIGHT.rotated(Vector3.UP, side * TAU / PARTS) * 1.05)
+		var top := Vector3.UP * 2.42
+		var low := Vector3.UP * 2.08
+		var color := RED if part % 2 == 0 else WHITE
+		tool.add_face([top, corners[0] + low, corners[1] + low], Vector3.ZERO, color)
+		tool.add_face(
+			[top, corners[0] + low, corners[1] + low], Vector3.UP * 5.0, color.darkened(0.45)
+		)
+		var hem := Vector3.UP * (low.y - 0.14)
+		tool.add_face(
+			[corners[0] + low, corners[1] + low, corners[1] + hem, corners[0] + hem],
+			Vector3.UP * low.y,
+			color.darkened(0.1)
+		)
+	for turn: float in [0.4, 2.6]:
+		var seat := Basis(Vector3.UP, turn)
+		_add_chair(tool, Transform3D(seat, seat * Vector3(0, 0, 0.62)))
+	var fallen := Basis(Vector3.UP, 4.4) * Basis(Vector3.RIGHT, PI / 2.0)
+	_add_chair(tool, Transform3D(fallen, Vector3(-0.35, 0.2, -0.5)))
+	tool.add_rod(Vector3(0.2, 0.76, 0.1), Vector3(0.2, 0.78, 0.1), Vector2.ONE * 0.24, PAPER, 12)
+	tool.add_ball(Vector3(0.2, 0.8, 0.1), Vector3(0.12, 0.07, 0.11), WOOD, 7)
+	tool.add_rod(Vector3(-0.2, 0.76, 0.16), Vector3(-0.2, 0.88, 0.16), Vector2(0.06, 0.08), RED, 8)
+	tool.add_rod(Vector3(-0.1, 0.79, -0.2), Vector3(0.08, 0.79, -0.26), Vector2.ONE * 0.06, RED, 8)
+
+
+## A folding one, with the table at its -Z.
+static func _add_chair(tool: SolidTool, place: Transform3D) -> void:
+	for side: float in [-0.19, 0.19]:
+		for foot: float in [-0.17, 0.17]:
+			var top := place * Vector3(side, 0.44, -foot)
+			tool.add_rod(
+				place * Vector3(side, 0.015, foot), top, Vector2.ONE * 0.026, STEEL, 5, false
+			)
+		tool.add_rod(
+			place * Vector3(side, 0.44, 0.17),
+			place * Vector3(side, 0.84, 0.23),
+			Vector2.ONE * 0.026,
+			STEEL,
+			5
+		)
+	tool.add_box(place * Vector3(0, 0.45, 0), Vector3(0.4, 0.03, 0.38), YELLOW, place.basis)
+	tool.add_box(place * Vector3(0, 0.74, 0.22), Vector3(0.4, 0.2, 0.025), YELLOW, place.basis)
+
+
+## The cart of the popcorn seller, with its glass box still half full (W121-A). 1.3 m wide.
+func _add_popcorn_cart(tool: SolidTool) -> void:
+	tool.add_box(Vector3(0, 0.68, 0), Vector3(1.2, 0.5, 0.66), RED)
+	tool.add_box(Vector3(0, 0.95, 0), Vector3(1.3, 0.05, 0.76), WHITE)
+	_add_text("PIPOCA", Vector3(0, 0.68, 0.336), 0.32, Color(0.95, 0.85, 0.55))
+	for side: float in [-1.0, 1.0]:
+		var hub := Vector3(side * 0.64, 0.32, 0.05)
+		var out := Vector3.RIGHT * 0.025
+		tool.add_rod(hub - out, hub + out, Vector2.ONE * 0.64, DARK, 14)
+		tool.add_rod(hub - out * 1.4, hub + out * 1.4, Vector2.ONE * 0.5, WOOD, 14)
+		tool.add_rod(hub - out * 2.0, hub + out * 2.0, Vector2.ONE * 0.1, STEEL, 8)
+		var hold := Vector3(side * 0.5, 0.82, -0.33)
+		tool.add_rod(hold, hold + Vector3(0, 0.08, -0.42), Vector2.ONE * 0.045, WOOD, 6)
+		for depth: float in [-0.3, 0.3]:  # the posts of the glass box
+			var post := Vector3(side * 0.52, 0.97, depth)
+			tool.add_box(post + Vector3.UP * 0.45, Vector3(0.04, 0.9, 0.04), WHITE)
+	tool.add_rod(Vector3(0, 0.0, -0.24), Vector3(0, 0.45, -0.24), Vector2.ONE * 0.06, STEEL, 6)
+	var random := RandomNumberGenerator.new()
+	random.seed = 21
+	tool.add_box(Vector3(0.12, 1.03, 0), Vector3(0.76, 0.12, 0.54), PAPER.darkened(0.15))
+	for index in 46:
+		var x := random.randf_range(-0.42, 0.48)
+		var heap := maxf(0.0, 0.22 - absf(x - 0.15) * 0.4)
+		var at := Vector3(x, 1.08 + heap * random.randf(), random.randf_range(-0.26, 0.26))
+		tool.add_ball(at, Vector3.ONE * random.randf_range(0.06, 0.1), PAPER, 5)
+	tool.add_rod(Vector3(-0.3, 1.4, 0), Vector3(-0.3, 1.58, 0), Vector2(0.2, 0.26), STEEL, 10)
+	tool.add_rod(Vector3(-0.3, 1.58, 0), Vector3(-0.3, 1.88, 0), Vector2.ONE * 0.02, STEEL, 4)
+	for index in 6:  # the roof, in stripes
+		var x := -0.6 + index * 0.24
+		var color := RED if index % 2 == 0 else WHITE
+		for side: float in [-1.0, 1.0]:
+			var lean := Basis(Vector3.RIGHT, side * 0.42)
+			tool.add_box(Vector3(x, 1.97, side * 0.22), Vector3(0.24, 0.03, 0.52), color, lean)
+	for index in 4:  # the paper bags
+		var bag := Vector3(0.12 + index * 0.13, 1.04, 0.33)
+		tool.add_box(bag, Vector3(0.1, 0.15, 0.05), WHITE if index % 2 == 0 else RED)
 
 
 ## The goal of the kids of the street, made of sticks. 3 m wide.

@@ -19,6 +19,13 @@
 [ext_resource type="PackedScene" path="res://game/world/fountain.tscn" id="17_fountain"]
 [ext_resource type="PackedScene" path="res://game/world/flower_bed.tscn" id="18_flower_bed"]
 [ext_resource type="PackedScene" path="res://game/world/globe_post.tscn" id="19_globe_post"]
+[ext_resource type="PackedScene" path="res://game/world/shop_side.tscn" id="20_side"]
+[ext_resource type="PackedScene" path="res://game/world/cafe_table.tscn" id="21_table"]
+[ext_resource type="PackedScene" path="res://game/world/popcorn_cart.tscn" id="22_popcorn"]
+[ext_resource type="PackedScene" path="res://game/world/bunting.tscn" id="23_bunting"]
+[ext_resource type="PackedScene" path="res://game/world/kerb.tscn" id="24_kerb"]
+[ext_resource type="PackedScene" path="res://game/world/street_bin.tscn" id="25_bin"]
+[ext_resource type="Texture2D" path="res://assets/textures/paint.webp" id="26_paint"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_walk"]
 albedo_color = Color(0.7, 0.6, 0.54, 1)
@@ -42,7 +49,9 @@ roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
 albedo_color = Color(0.13, 0.24, 0.22, 1)
+albedo_texture = ExtResource("26_paint")
 roughness = 0.6
+uv1_triplanar = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_yard"]
 material = ExtResource("7_concrete")
@@ -417,6 +426,127 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.5, 0, -19.5)
 
 [node name="BenchSouth" parent="." instance=ExtResource("11_bench")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 36.5, 0, 19.5)
+
+[node name="Sides" type="Node3D" parent="."]
+editor_description = "O que cobre as paredes lisas das lojas da ponta (W121-A): as duas da rua do ônibus e a da praça."
+
+[node name="StreetNorth" parent="Sides" instance=ExtResource("20_side")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.98, 0, -7)
+shutter_at = 0.9
+title = "CHAVEIRO
+VOLTO JÁ"
+posters = Array[String](["SHOW NA
+PRAÇA", "SALDÃO
+TUDO FORA"])
+poster_places = Array[float]([-2.35, -1.45])
+words = "SOCORRO"
+words_at = Vector2(0.3, 1.25)
+words_height = 0.6
+
+[node name="StreetSouth" parent="Sides" instance=ExtResource("20_side")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.98, 0, 7)
+shutter_at = -1.2
+title = "ALUGA-SE
+ESTE PONTO"
+board = Color(0.5, 0.36, 0.1, 0.4)
+posters = Array[String](["VOCÊ VIU
+ESTE HOMEM?", "BAILE DE
+SÁBADO", "VOTE
+NELE"])
+poster_places = Array[float]([0.75, 1.55, 2.35])
+words = "NÃO DURMA"
+words_at = Vector2(-0.6, 1.0)
+words_height = 0.45
+words_color = Color(0.06, 0.06, 0.08, 0)
+random_seed = 2
+
+[node name="Square" parent="Sides" instance=ExtResource("20_side")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32.02, 0, 7)
+shutter = 0.0
+posters = Array[String](["CORAL DA
+CIDADE", "FEIRA DE
+DOMINGO", "VOCÊ VIU
+ESTA MOÇA?", "AULAS DE
+VIOLÃO"])
+poster_places = Array[float]([-2.1, -1.35, 1.1, 1.9])
+words = "ELES VOLTAM"
+words_at = Vector2(0, 2.6)
+words_height = 0.55
+words_color = Color(0.1, 0.25, 0.6, 0)
+random_seed = 3
+
+[node name="Party" type="Node3D" parent="."]
+editor_description = "O que sobrou do movimento no calçadão (W121-A): as mesas, o carrinho de pipoca, as lixeiras e as bandeirinhas."
+
+[node name="Table1" parent="Party" instance=ExtResource("21_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 2)
+
+[node name="Table2" parent="Party" instance=ExtResource("21_table")]
+transform = Transform3D(-0.7, 0, 0.714, 0, 1, 0, -0.714, 0, -0.7, 33.4, 0, 8.4)
+
+[node name="PopcornCart" parent="Party" instance=ExtResource("22_popcorn")]
+transform = Transform3D(0.94, 0, 0.342, 0, 1, 0, -0.342, 0, 0.94, 34.2, 0, -9)
+
+[node name="Bin1" parent="Party" instance=ExtResource("25_bin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, -2.9)
+
+[node name="Bin2" parent="Party" instance=ExtResource("25_bin")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 40, 0, 13.6)
+
+[node name="Bunting" parent="Party" instance=ExtResource("23_bunting")]
+ends = PackedVector3Array(12.2, 4.1, -4, 13.2, 4.1, 4, 17.6, 4.1, -4, 16.6, 4.1, 4, 25, 4.1, -4, 26.4, 4.1, 4, 32, 4.1, -13, 41, 4.1, -12.2, 32, 4.1, -20.4, 41, 4.1, -21.2, 32, 4.1, 14, 41, 4.1, 14.8, 32, 4.1, 21.6, 41, 4.1, 20.4)
+
+[node name="Weeds" type="Node3D" parent="."]
+editor_description = "O mato nas frestas do piso e no pé das paredes (W121-A)."
+
+[node name="MainNorth" parent="Weeds" instance=ExtResource("24_kerb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21, 0, -3.95)
+length = 22.0
+stones = false
+bare = Array[Vector2]([Vector2(0.2, 2.8)])
+weeds = 70
+tall = 0.26
+spread = 0.12
+random_seed = 41
+
+[node name="MainSouth" parent="Weeds" instance=ExtResource("24_kerb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21, 0, 3.95)
+length = 22.0
+stones = false
+bare = Array[Vector2]([Vector2(8.3, 11)])
+weeds = 70
+tall = 0.26
+spread = 0.12
+random_seed = 42
+
+[node name="MainCracks" parent="Weeds" instance=ExtResource("24_kerb")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 21, 0, 0)
+length = 21.0
+stones = false
+weeds = 45
+tall = 0.14
+spread = 3.4
+random_seed = 43
+
+[node name="Cross" parent="Weeds" instance=ExtResource("24_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.5, 0, 0)
+length = 50.0
+stones = false
+bare = Array[Vector2]([Vector2(-9.5, 9.5)])
+weeds = 170
+tall = 0.24
+spread = 4.4
+random_seed = 44
+
+[node name="Street" parent="Weeds" instance=ExtResource("24_kerb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 0, 0)
+length = 20.0
+stones = false
+bare = Array[Vector2]([Vector2(-4, 4)])
+weeds = 130
+tall = 0.42
+spread = 0.2
+random_seed = 45
 
 [node name="Lamps" type="Node3D" parent="."]
 
