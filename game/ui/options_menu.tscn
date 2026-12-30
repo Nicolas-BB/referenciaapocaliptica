@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game/ui/options_menu.gd" id="1_options"]
 [ext_resource type="PackedScene" path="res://game/ui/keys_menu.tscn" id="2_keys"]
+[ext_resource type="PackedScene" path="res://game/ui/performance_menu.tscn" id="3_performance"]
 
 [node name="OptionsMenu" type="Control"]
 layout_mode = 3
@@ -117,11 +118,6 @@ custom_minimum_size = Vector2(56, 0)
 layout_mode = 2
 horizontal_alignment = 2
 
-[node name="ShadowsSwitch" type="CheckButton" parent="Center/Panel/Items"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Sombras (desligue se o jogo estiver lento)"
-
 [node name="FlashingSwitch" type="CheckButton" parent="Center/Panel/Items"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -137,6 +133,11 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "Palavrão no grito do Megafone"
+
+[node name="PerformanceButton" type="Button" parent="Center/Panel/Items"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Desempenho (jogo lento?)"
 
 [node name="KeysButton" type="Button" parent="Center/Panel/Items"]
 unique_name_in_owner = true
@@ -154,6 +155,11 @@ layout_mode = 2
 text = "Voltar"
 
 [node name="KeysMenu" parent="." instance=ExtResource("2_keys")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="PerformanceMenu" parent="." instance=ExtResource("3_performance")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

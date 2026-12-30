@@ -171,7 +171,7 @@ Dá para trocar quase todas em **Opções** → **Teclas**, no menu principal ou
 
 ### Opções
 
-Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de visão e os volumes. **Jogo lento?** Desligue "Sombras". **Enjoo?** Desligue "Balanço da câmera". **Sensibilidade à luz?** Desligue "Luz piscando" antes de começar.
+Também em **Opções**, dá para mudar a sensibilidade do mouse, o campo de visão e os volumes. **Jogo lento?** Abra **Desempenho** e clique em "Deixar o mais leve possível"; depois, religue o que quiser, olhando os FPS com o F3. **Enjoo?** Desligue "Balanço da câmera". **Sensibilidade à luz?** Desligue "Luz piscando" antes de começar.
 
 ### Créditos
 

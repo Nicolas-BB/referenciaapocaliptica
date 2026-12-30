@@ -17,6 +17,19 @@ func _grows(point: Vector3) -> bool:
 	return CornRules.grows_at(_cells, _bounds, Vector2(point.x, point.z))
 
 
+## X316-Ok: a light PC only draws the first half of the list.
+func test_the_first_half_of_the_plants_is_a_chessboard() -> void:
+	for side: int in [6, 11, 12]:
+		var used := {}
+		for index in side * side:
+			var slot := CornRules.slot_of(index, side)
+			used[slot] = true
+			var white := (index % side + floori(index / float(side))) % 2 == 0
+			assert_eq(slot < ceili(side * side / 2.0), white)
+		assert_eq(used.size(), side * side, "each plant has its own place")
+		assert_eq(used.keys().max(), side * side - 1)
+
+
 func test_it_covers_most_of_the_field() -> void:
 	var share := _cells.count(CornRules.CORN) / float(_cells.size())
 	assert_between(share, 0.6, 0.9)

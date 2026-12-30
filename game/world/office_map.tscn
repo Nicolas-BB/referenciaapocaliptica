@@ -27,6 +27,7 @@
 [ext_resource type="Script" path="res://game/world/internet_lights.gd" id="26_internet_lights"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_smooth.webp" id="26_wood"]
 [ext_resource type="PackedScene" path="res://game/world/clue_screen.tscn" id="27_clue_screen"]
+[ext_resource type="Script" path="res://game/world/map_environment.gd" id="28_environment"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lit"]
 albedo_color = Color(0.9, 0.9, 0.88, 1)
@@ -225,6 +226,7 @@ points = PackedVector3Array(0, 0, 0, 1.5, 0, 0, 0, 0.54, 0, 0, 0, -2, 1.5, 0, -2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_office")
+script = ExtResource("28_environment")
 
 [node name="Lights" parent="." instance=ExtResource("8_lights")]
 

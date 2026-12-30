@@ -1,9 +1,10 @@
 class_name OptionsMenu
 extends Control
-## The options screen (RF-44): the mouse, the field of view, the volumes (F29-B), the shadows,
-## the flashing lights, the sway of the camera (N114-A) and the word of the Deploy (X210-A). The
-## main menu and the Esc menu open the same one (U12-A). Each change counts at once (Y13-A), and
-## the file is written when the screen closes. The keys have a screen of their own (U13-A).
+## The options screen (RF-44): the mouse, the field of view, the volumes (F29-B), the flashing
+## lights, the sway of the camera (N114-A) and the word of the Deploy (X210-A). The main menu and
+## the Esc menu open the same one (U12-A). Each change counts at once (Y13-A), and the file is
+## written when the screen closes. The keys have a screen of their own (U13-A), and so does what
+## makes the game lighter (X316-Ok).
 ## The switch of the word stays hidden: the Deploy only has the light one (X289-Ok).
 
 signal closed
@@ -11,6 +12,8 @@ signal closed
 @onready var _center: Control = $Center
 @onready var _keys_menu: KeysMenu = %KeysMenu
 @onready var _keys_button: Button = %KeysButton
+@onready var _performance_menu: PerformanceMenu = %PerformanceMenu
+@onready var _performance_button: Button = %PerformanceButton
 @onready var _sensitivity_slider: HSlider = %SensitivitySlider
 @onready var _sensitivity_value: Label = %SensitivityValue
 @onready var _fov_slider: HSlider = %FovSlider
@@ -19,7 +22,6 @@ signal closed
 @onready var _effects_value: Label = %EffectsValue
 @onready var _music_slider: HSlider = %MusicSlider
 @onready var _music_value: Label = %MusicValue
-@onready var _shadows_switch: CheckButton = %ShadowsSwitch
 @onready var _flashing_switch: CheckButton = %FlashingSwitch
 @onready var _sway_switch: CheckButton = %SwaySwitch
 @onready var _word_switch: CheckButton = %WordSwitch
@@ -48,13 +50,15 @@ func _ready() -> void:
 	_music_slider.value_changed.connect(
 		func(value: float) -> void: Options.music_volume = roundi(value)
 	)
-	_shadows_switch.toggled.connect(func(on: bool) -> void: Options.shadows = on)
 	_flashing_switch.toggled.connect(func(on: bool) -> void: Options.flashing = on)
 	_sway_switch.toggled.connect(func(on: bool) -> void: Options.camera_sway = on)
 	_word_switch.toggled.connect(func(on: bool) -> void: Options.strong_word = on)
 	_keys_button.pressed.connect(_center.hide)
 	_keys_button.pressed.connect(_keys_menu.open)
 	_keys_menu.closed.connect(_center.show)
+	_performance_button.pressed.connect(_center.hide)
+	_performance_button.pressed.connect(_performance_menu.open)
+	_performance_menu.closed.connect(_center.show)
 	_restore_button.pressed.connect(Options.restore_defaults)
 	_back_button.pressed.connect(close)
 	Options.changed.connect(_show_values)
@@ -92,7 +96,6 @@ func _show_values() -> void:
 	_effects_value.text = OptionsRules.volume_text(Options.effects_volume)
 	_music_slider.set_value_no_signal(Options.music_volume)
 	_music_value.text = OptionsRules.volume_text(Options.music_volume)
-	_shadows_switch.set_pressed_no_signal(Options.shadows)
 	_flashing_switch.set_pressed_no_signal(Options.flashing)
 	_sway_switch.set_pressed_no_signal(Options.camera_sway)
 	_word_switch.set_pressed_no_signal(Options.strong_word)

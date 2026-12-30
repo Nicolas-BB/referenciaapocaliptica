@@ -161,6 +161,7 @@ Fase criada na rodada 70 (E9-A, E10-A). Antes do M5, um teste no mapa cinza conf
 | RF-78 | Cachorro zumbi, em matilha, e lobisomem, raro e forte | N316-A, D71-A, N336-A a N350-A, X297-A, X299-A a X301-Ok |
 | RF-79 | Ambientação de cada região e da estrada, a partir das fotos do usuário, uma região por versão, depois do M7 | W111-A, D67-A |
 | RF-80 | Uma habilidade ativa para cada classe, na tecla Q: raio de cura, barreira, torreta e grito de guerra | E25-A, E26-A, K25-A a K29-A, H63-A a H69-A, H70-Ok, H71-A, H72-A, D69-A, D70-A, N317-A a N335-A, X291-A a X296-A |
+| RF-81 | Tela de desempenho nas opções: um botão que deixa o jogo o mais leve possível, resolução do 3D, limite de FPS, sombras, brilho, detalhes do cenário e V-Sync | X316-Ok |
 
 Decisões das rodadas 119 a 126 (2026-12-22 e 23):
 

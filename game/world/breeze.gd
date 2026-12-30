@@ -40,7 +40,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_amount = move_toward(_amount, 1.0 if _outside else 0.0, delta / FADE)
+	var blows := _outside and Options.details  # none on a light PC (X316-Ok)
+	_amount = move_toward(_amount, 1.0 if blows else 0.0, delta / FADE)
 	visible = _amount > 0.0
 	if not visible:
 		return

@@ -2231,3 +2231,11 @@ O usuário pediu mais estandes, com armas diferentes e em mais lugares das regi�
 |---|---|
 | G52-Ok | Cinco armas da caixa também ficam na parede (proposto): Trovão e Marimbondo, R$ 1.000; Coice, R$ 1.500; Ferrão, R$ 1.750; Sertão, R$ 2.000. A munição custa 40% do preço. Só na caixa: Gavião, Britadeira, Rojão, Megafone e Leitor a Laser (revê a G48-A e a G50-A) |
 | W122-Ok | São 8 estandes novos (proposto): 1 na recepção, 2 no posto, 2 na Central de Dados e 3 no centro comercial |
+
+## Rodada 176 · Opções de desempenho (2026-12-30)
+
+O usuário pediu mais opções no menu, para deixar o jogo o mais leve possível, já com a release. O agente escolheu as opções medindo, no vídeo integrado, quanto cada uma pesa.
+
+| Código | Decisão |
+|---|---|
+| X316-Ok | Uma tela "Desempenho" dentro das opções (proposto): um botão que deixa tudo no mais leve, resolução do 3D, limite de FPS, sombras, brilho com ajuste de cor, detalhes e V-Sync. O padrão continua o mesmo de antes. O lixo e o mato do chão não ganham opção, porque desligá-los quase não muda os FPS |

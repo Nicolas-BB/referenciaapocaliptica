@@ -32,6 +32,7 @@ var _places := {}  # body -> where it was in the last frame
 var _speeds := {}  # body -> m/s seen by this PC
 var _voices: Array[AudioStreamPlayer3D] = []
 var _far := Node3D.new()  # the plants seen from afar
+var _kinds: Array[MultiMesh] = []  # the plants of a patch, from close by to afar
 
 
 ## Before entering the tree: [param bounds] is the field, as (x, z).
@@ -95,6 +96,16 @@ func _ready() -> void:
 		_voices.append(voice)
 	add_child(_far)
 	_plant()
+	Options.changed.connect(_apply_options)
+	_apply_options()
+
+
+## A light PC draws half of the plants (X316-Ok). The corn hides the players just the same.
+func _apply_options() -> void:
+	for plants in _kinds:
+		plants.visible_instance_count = (
+			-1 if Options.details else ceili(plants.instance_count / 2.0)
+		)
 
 
 func _process(delta: float) -> void:
@@ -151,16 +162,15 @@ func _plant() -> void:
 	_close = material(cells, area)
 	var still := material(cells, area)
 	var plants: Array[ArrayMesh] = [CornPlant.whole(), CornPlant.clump(), CornPlant.hedge()]
-	var kinds: Array[MultiMesh] = []
 	for kind in plants.size():
 		plants[kind].surface_set_material(0, _close if kind == 0 else still)
-		kinds.append(_scatter(plants[kind], SPACES[kind], PATCH / 2.0 if kind == 0 else PATCH))
+		_kinds.append(_scatter(plants[kind], SPACES[kind], PATCH / 2.0 if kind == 0 else PATCH))
 	var count := Vector2i((_bounds.size / PATCH).ceil())
 	for row in count.y:
 		for column in count.x:
 			var part := Rect2(_bounds.position + Vector2(column, row) * PATCH, Vector2.ONE * PATCH)
 			if CornRules.grows_in(_cells, _bounds, part):
-				_add_patch(part, kinds, (row * 7 + column * 3) % 4)
+				_add_patch(part, _kinds, (row * 7 + column * 3) % 4)
 
 
 ## One patch of plants, with [param size] m on each side and [param space] m from one plant to the
@@ -179,7 +189,8 @@ func _scatter(plant: ArrayMesh, space: float, size: float) -> MultiMesh:
 		var turned := Basis(Vector3.UP, random.randf() * TAU)
 		var tall := Vector3(1.0, random.randf_range(0.86, 1.1), 1.0)
 		var at := Vector3(place.x, 0.0, place.y) * size
-		patch.set_instance_transform(index, Transform3D(turned.scaled(tall), at))
+		var slot := CornRules.slot_of(index, side)
+		patch.set_instance_transform(slot,Transform3D(turned.scaled(tall), at))
 	return patch
 
 
